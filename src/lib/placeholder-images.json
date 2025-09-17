@@ -92,6 +92,42 @@
       "imageHint": "garage doors"
     },
     {
+      "id": "project-1",
+      "description": "Modern building facade with geometric patterns.",
+      "imageUrl": "https://picsum.photos/seed/p1/600/400",
+      "imageHint": "modern building facade"
+    },
+    {
+      "id": "project-2",
+      "description": "A two-story modern house with large windows and a wooden exterior.",
+      "imageUrl": "https://picsum.photos/seed/p2/600/400",
+      "imageHint": "house large windows"
+    },
+    {
+      "id": "project-3",
+      "description": "Interior of a modern office with glass partition walls.",
+      "imageUrl": "https://picsum.photos/seed/p3/600/400",
+      "imageHint": "office interior glass"
+    },
+    {
+      "id": "project-4",
+      "description": "Installation of new windows in a residential building.",
+      "imageUrl": "https://picsum.photos/seed/p4/600/400",
+      "imageHint": "residential window installation"
+    },
+    {
+      "id": "project-5",
+      "description": "The entrance of a commercial building with automatic sliding doors.",
+      "imageUrl": "https://picsum.photos/seed/p5/600/400",
+      "imageHint": "commercial building entrance"
+    },
+    {
+      "id": "project-6",
+      "description": "A bright sunroom with a glass roof and large windows.",
+      "imageUrl": "https://picsum.photos/seed/p6/600/400",
+      "imageHint": "sunroom glass roof"
+    },
+    {
       "id": "blog-1",
       "description": "An engineer inspecting a plastic mold in a factory.",
       "imageUrl": "https://picsum.photos/seed/b1/600/400",

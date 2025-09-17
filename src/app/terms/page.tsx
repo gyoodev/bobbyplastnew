@@ -3,16 +3,24 @@
 import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 import { LanguageProvider, useLanguage } from '@/context/language-context';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { useRef } from 'react';
 
 const TermsContent = () => {
     const { language } = useLanguage();
     const isBG = language === 'BG';
+    const container = useRef(null);
+
+    useGSAP(() => {
+        gsap.fromTo(".prose-anim > *", { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.5, ease: "power3.out" });
+    }, { scope: container });
 
     return (
-        <div className="flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-screen" ref={container}>
             <Header />
             <main className="flex-grow container mx-auto px-4 py-12 md:py-16">
-                <div className="prose lg:prose-xl max-w-4xl mx-auto">
+                <div className="prose lg:prose-xl max-w-4xl mx-auto prose-anim">
                     <h1>{isBG ? "Условия за ползване" : "Terms of Service"}</h1>
                     <p>{isBG ? "Последна актуализация: 25 юли 2024 г." : "Last updated: July 25, 2024"}</p>
                     

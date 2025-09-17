@@ -15,6 +15,7 @@ const Footer = () => {
   const quickLinks = [
     { title: t.links.about, href: "#" },
     { title: t.links.products, href: "#" },
+    { title: t.links.projects, href: "/projects" },
     { title: t.links.blog, href: "#" },
     { title: t.links.contact, href: "#" },
   ];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -10,11 +10,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Services = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const { language } = useLanguage();
   const t = translations[language].services;
+  const container = useRef(null);
 
   const services = [
     {
@@ -35,10 +41,15 @@ const Services = () => {
     },
   ];
 
+  useGSAP(() => {
+    gsap.fromTo(".services-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".services-title", start: "top 80%" } });
+    gsap.fromTo(".service-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".services-grid", start: "top 80%" } });
+  }, { scope: container });
+
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-background" ref={container}>
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 services-title">
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4"
             dangerouslySetInnerHTML={{ __html: t.title }}
            />
@@ -46,14 +57,14 @@ const Services = () => {
             {t.subtitle}
           </p>
         </div>
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-8 services-grid">
           {services.map((service) => {
             const serviceImage = PlaceHolderImages.find(p => p.id === service.image);
             const isSelected = selectedId === service.id;
             return (
               <motion.div
                 key={service.id}
-                className="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer"
+                className="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer service-card"
                 onClick={() => setSelectedId(isSelected ? null : service.id)}
               >
                 <Card className="overflow-hidden border-none">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -11,23 +11,40 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const HomeProducts = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const { language } = useLanguage();
   const t = translations[language].products;
   const servicesT = translations[language].services;
+  const container = useRef(null);
+
+  useGSAP(() => {
+    gsap.fromTo(".products-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".products-title", start: "top 80%" } });
+    gsap.fromTo(".product-card", { opacity: 0, y: 50 }, {
+      opacity: 1, y: 0, stagger: 0.1, duration: 0.5, ease: "power3.out",
+      scrollTrigger: {
+        trigger: ".products-grid",
+        start: "top 80%"
+      }
+    });
+  }, { scope: container });
 
   return (
-    <section className="py-16 md:py-24 bg-card">
+    <section className="py-16 md:py-24 bg-card" ref={container}>
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 products-title">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
             {t.title}
           </h2>
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 products-grid">
           {products.map((product) => {
             const productImage = PlaceHolderImages.find(
               (p) => p.id === product.image
@@ -38,7 +55,7 @@ const HomeProducts = () => {
             return (
               <motion.div
                 key={product.id}
-                className="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer"
+                className="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer product-card"
                 onMouseEnter={() => setSelectedId(product.id)}
                 onMouseLeave={() => setSelectedId(null)}
               >

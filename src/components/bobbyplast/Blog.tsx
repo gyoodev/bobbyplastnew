@@ -10,8 +10,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { blogPosts } from "@/lib/data/blog";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
 
 type EnrichedBlogPost = BlogPostType & { 
   preview?: string;
@@ -29,7 +35,7 @@ const BlogPost = ({ post }: { post: EnrichedBlogPost }) => {
   const preview = isBG ? post.preview : post.preview; // Preview is already generated
 
   return (
-    <Card className="overflow-hidden group">
+    <Card className="overflow-hidden group blog-card">
        <div className="relative h-56 overflow-hidden">
           {postImage && (
           <Image
@@ -58,6 +64,12 @@ const Blog = () => {
   const { language } = useLanguage();
   const t = translations[language].blog;
   const [posts, setPosts] = useState<EnrichedBlogPost[]>([]);
+  const container = useRef(null);
+
+  useGSAP(() => {
+    gsap.fromTo(".blog-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".blog-title", start: "top 80%" } });
+    gsap.fromTo(".blog-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".blog-grid", start: "top 80%" } });
+  }, { scope: container, dependencies: [posts] });
 
   useEffect(() => {
     const processPosts = async () => {
@@ -104,13 +116,13 @@ const Blog = () => {
   }, [language]);
   
   return (
-    <section className="py-16 md:py-24 bg-secondary">
+    <section className="py-16 md:py-24 bg-secondary" ref={container}>
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 blog-title">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 blog-grid">
           {posts.map((post) => <BlogPost key={post.id} post={post} />)}
         </div>
       </div>

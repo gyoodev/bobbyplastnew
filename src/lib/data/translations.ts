@@ -35,6 +35,11 @@ export const translations = {
       title: "Our Products",
       readMore: "Read More",
     },
+    projects: {
+        title: "Our Projects",
+        subtitle: "Explore some of our completed projects and get inspired for yours.",
+        cardTitle: "Project"
+    },
     whyUs: {
       title: "Why BobbyPlast?",
       subtitle: "We combine experience, technology, and a commitment to quality to deliver plastic solutions that exceed expectations.",
@@ -98,6 +103,7 @@ export const translations = {
       links: {
         about: "About Us",
         products: "Products",
+        projects: "Projects",
         sustainability: "Sustainability",
         blog: "Blog",
         contact: "Contact",
@@ -150,6 +156,11 @@ export const translations = {
     products: {
       title: "Нашите продукти",
       readMore: "Прочети повече",
+    },
+    projects: {
+        title: "Нашите Проекти",
+        subtitle: "Разгледайте някои от нашите завършени проекти и се вдъхновете за вашия.",
+        cardTitle: "Проект"
     },
     whyUs: {
       title: "Защо BobbyPlast?",
@@ -214,6 +225,7 @@ export const translations = {
       links: {
         about: "За нас",
         products: "Продукти",
+        projects: "Проекти",
         sustainability: "Устойчивост",
         blog: "Блог",
         contact: "Контакти",

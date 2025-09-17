@@ -6,7 +6,6 @@ import {
   Menu,
   X,
   Sun,
-  Home, Rss, LayoutGrid, ShieldCheck, Wrench, Mail
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 
