@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import Logo from "@/components/bobbyplast/Logo";
 
 export default function LoginPage() {
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const router = useRouter();
@@ -19,13 +20,13 @@ export default function LoginPage() {
     setError("");
 
     // In a real app, this would be a secure API call
-    if (password === "admin") {
+    if (email === "admin@example.com" && password === "admin") {
       // Simulate session creation
       sessionStorage.setItem("isAdmin", "true");
       sessionStorage.setItem("loginTime", Date.now().toString());
       router.push("/admin/dashboard");
     } else {
-      setError("Invalid password");
+      setError("Invalid email or password");
     }
   };
 
@@ -37,10 +38,21 @@ export default function LoginPage() {
              <Logo />
             </div>
           <CardTitle>Admin Panel</CardTitle>
-          <CardDescription>Enter your password to access the dashboard</CardDescription>
+          <CardDescription>Enter your credentials to access the dashboard</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@example.com"
+                required
+              />
+            </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
               <Input
