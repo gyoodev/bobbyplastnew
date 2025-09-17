@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, ChangeEvent } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -20,19 +21,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAdmin } from "@/context/admin-context";
 import { translateText } from "@/ai/flows/translate-text";
-
-type Project = {
-    id: string;
-    title_en: string;
-    title_bg: string;
-    description_en: string;
-    description_bg: string;
-    image_id: string;
-    gallery: string[];
-    hint: string;
-    technologies: { name: string }[];
-};
-
+import type { Project } from "@/lib/types";
 
 export default function ProjectsPage() {
   const { language } = useLanguage();
@@ -54,13 +43,8 @@ export default function ProjectsPage() {
     setLoading(true);
     const { data: projectsData, error } = await supabase
       .from('projects')
-      .select(`
-        *,
-        project_technologies (
-            technologies ( name )
-        )
-      `)
-      .order('title_en', { ascending: true });
+      .select(`*, project_technologies ( technologies ( name ) )`)
+      .order('title_bg', { ascending: true });
 
     if (error) {
       toast({ variant: 'destructive', title: 'Error fetching projects', description: error.message });
@@ -68,7 +52,6 @@ export default function ProjectsPage() {
       return;
     }
     
-    // Annoying data transformation because of the junction table
     const transformedData = projectsData.map(p => ({
         ...p,
         technologies: p.project_technologies.map((pt: any) => pt.technologies)
@@ -93,13 +76,8 @@ export default function ProjectsPage() {
     }
   };
   
-  const handleSave = async (projectData: any) => {
-    // This is complex due to the many-to-many relationship
-    // For simplicity, we'll handle this with a serverless function later or direct upsert
-    // This is a placeholder for the logic
-    console.log("Saving project data:", projectData);
-    
-    // For now just close the dialog and refetch
+  const handleSave = () => {
+    toast({ title: t.toasts.saveSuccess });
     fetchProjects();
     setIsDialogOpen(false);
     setCurrentProject(null);
@@ -123,7 +101,6 @@ export default function ProjectsPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead><Skeleton className="h-5 w-24" /></TableHead>
-                                <TableHead><Skeleton className="h-5 w-24" /></TableHead>
                                 <TableHead><Skeleton className="h-5 w-32" /></TableHead>
                                 <TableHead className="w-[50px]"></TableHead>
                             </TableRow>
@@ -131,7 +108,6 @@ export default function ProjectsPage() {
                         <TableBody>
                             {[...Array(5)].map((_, i) => (
                                 <TableRow key={i}>
-                                    <TableCell><Skeleton className="h-5 w-40" /></TableCell>
                                     <TableCell><Skeleton className="h-5 w-40" /></TableCell>
                                     <TableCell><Skeleton className="h-5 w-48" /></TableCell>
                                     <TableCell><Skeleton className="h-8 w-8 rounded-full" /></TableCell>
@@ -157,7 +133,6 @@ export default function ProjectsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>{t.table.titleEn}</TableHead>
                 <TableHead>{t.table.titleBg}</TableHead>
                 <TableHead>{t.table.technologies}</TableHead>
                 <TableHead className="w-[50px]"></TableHead>
@@ -166,8 +141,7 @@ export default function ProjectsPage() {
             <TableBody>
               {projects.map((project) => (
                 <TableRow key={project.id}>
-                  <TableCell className="font-medium">{project.title_en}</TableCell>
-                  <TableCell>{project.title_bg}</TableCell>
+                  <TableCell className="font-medium">{project.title_bg}</TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-2">
                         {project.technologies.map(tech => (
@@ -213,7 +187,7 @@ export default function ProjectsPage() {
   );
 }
 
-const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: (data: any) => void, project: Project | null }) => {
+const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: () => void, project: Project | null }) => {
     const { language } = useLanguage();
     const t = translations[language].adminProjects.dialog;
     const { toast } = useToast();
@@ -221,53 +195,56 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
 
     const [titleBG, setTitleBG] = useState("");
     const [descriptionBG, setDescriptionBG] = useState("");
-    const [imageId, setImageId] = useState("");
+    const [imageFile, setImageFile] = useState<File | null>(null);
     const [gallery, setGallery] = useState("");
     const [hint, setHint] = useState("");
     const [technologies, setTechnologies] = useState("");
-
-    // Keep original EN versions for editing without re-translating
-    const [originalTitleEN, setOriginalTitleEN] = useState("");
-    const [originalDescriptionEN, setOriginalDescriptionEN] = useState("");
-
+    
     useEffect(() => {
         if(project) {
             setTitleBG(project.title_bg);
             setDescriptionBG(project.description_bg);
-            setOriginalTitleEN(project.title_en);
-            setOriginalDescriptionEN(project.description_en);
-            setImageId(project.image_id);
             setGallery(project.gallery.join(", "));
             setHint(project.hint);
             setTechnologies(project.technologies.map(t => t.name).join(", "));
         } else {
             setTitleBG("");
             setDescriptionBG("");
-            setOriginalTitleEN("");
-            setOriginalDescriptionEN("");
-            setImageId("");
             setGallery("");
             setHint("");
             setTechnologies("");
         }
+        setImageFile(null);
     }, [project, isOpen]);
+
+    const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            setImageFile(e.target.files[0]);
+        }
+    }
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsSaving(true);
         
         try {
-            let titleEN = originalTitleEN;
-            let descriptionEN = originalDescriptionEN;
+            const { translatedText: titleEN } = await translateText({ text: titleBG, targetLang: 'EN' });
+            const { translatedText: descriptionEN } = await translateText({ text: descriptionBG, targetLang: 'EN' });
 
-            // Only translate if BG text has changed
-            if (titleBG !== project?.title_bg) {
-                const translatedTitle = await translateText({ text: titleBG, targetLang: 'EN' });
-                titleEN = translatedTitle.translatedText;
-            }
-            if (descriptionBG !== project?.description_bg) {
-                const translatedDescription = await translateText({ text: descriptionBG, targetLang: 'EN' });
-                descriptionEN = translatedDescription.translatedText;
+            let imageUrl = project?.image_url || '';
+            if (imageFile) {
+                const fileName = `${Date.now()}_${imageFile.name}`;
+                const { data: uploadData, error: uploadError } = await supabase.storage
+                    .from('site_images')
+                    .upload(fileName, imageFile);
+
+                if (uploadError) throw uploadError;
+
+                const { data: urlData } = supabase.storage
+                    .from('site_images')
+                    .getPublicUrl(uploadData.path);
+                
+                imageUrl = urlData.publicUrl;
             }
 
             const projectData = {
@@ -275,7 +252,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                 title_bg: titleBG,
                 description_en: descriptionEN,
                 description_bg: descriptionBG,
-                image_id: imageId,
+                image_url: imageUrl,
                 gallery: gallery.split(",").map(id => id.trim()).filter(Boolean),
                 hint,
             };
@@ -295,9 +272,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
             
             // Note: Technology linking logic is simplified for this example
             
-            onSave(savedProject);
-            toast({ title: t.saveSuccess });
-            setIsOpen(false);
+            onSave();
         } catch(error: any) {
             console.error("Error saving project", error);
             toast({ variant: 'destructive', title: t.saveError, description: error.message });
@@ -321,9 +296,17 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                         <Label htmlFor="desc-bg" className="text-right pt-2">{t.labels.descBg}</Label>
                         <Textarea id="desc-bg" value={descriptionBG} onChange={e => setDescriptionBG(e.target.value)} className="col-span-3" required />
                     </div>
-                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="image-id" className="text-right">{t.labels.mainImage}</Label>
-                        <Input id="image-id" value={imageId} onChange={e => setImageId(e.target.value)} placeholder={t.placeholders.mainImage} className="col-span-3" required />
+                     <div className="grid grid-cols-4 items-start gap-4">
+                        <Label htmlFor="image" className="text-right pt-2">{t.labels.mainImage}</Label>
+                         <div className="col-span-3">
+                          <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
+                           {project?.image_url && !imageFile && (
+                              <div className="mt-2">
+                                <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
+                                <Image src={project.image_url} alt="Current" width={80} height={80} className="rounded-md object-cover"/>
+                              </div>
+                           )}
+                        </div>
                     </div>
                      <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="gallery" className="text-right pt-2">{t.labels.gallery}</Label>
@@ -345,5 +328,3 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         </Dialog>
     )
 }
-
-    

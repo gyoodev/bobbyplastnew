@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, ChangeEvent } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -17,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Product } from "@/lib/types";
 import { useAdmin } from "@/context/admin-context";
+import { translateText } from "@/ai/flows/translate-text";
 
 export default function ProductsPage() {
   const { language } = useLanguage();
@@ -37,7 +39,7 @@ export default function ProductsPage() {
     const { data, error } = await supabase
       .from('products')
       .select('*')
-      .order('title_en', { ascending: true });
+      .order('title_bg', { ascending: true });
 
     if (error) {
       toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
@@ -63,19 +65,11 @@ export default function ProductsPage() {
     }
   };
   
-  const handleSave = async (productData: Omit<Product, 'id'>, id?: string) => {
-    const { error } = id
-      ? await supabase.from('products').update(productData).eq('id', id).select().single()
-      : await supabase.from('products').insert(productData).select().single();
-
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });
-    } else {
+  const handleSave = () => {
       toast({ title: t.toasts.saveSuccess });
       fetchProducts();
       setIsDialogOpen(false);
       setCurrentProduct(null);
-    }
   };
 
   const openDialog = (product?: Product) => {
@@ -129,18 +123,18 @@ export default function ProductsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>{t.table.titleEn}</TableHead>
                 <TableHead>{t.table.titleBg}</TableHead>
-                <TableHead>{t.table.imageId}</TableHead>
+                <TableHead>{t.table.imageUrl}</TableHead>
                 <TableHead className="w-[50px]"></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {products.map((product) => (
                 <TableRow key={product.id}>
-                  <TableCell className="font-medium">{product.title_en}</TableCell>
-                  <TableCell>{product.title_bg}</TableCell>
-                  <TableCell>{product.image_id}</TableCell>
+                  <TableCell className="font-medium">{product.title_bg}</TableCell>
+                  <TableCell>
+                    {product.image_url && <Image src={product.image_url} alt={product.title_bg} width={40} height={40} className="rounded-md object-cover" />}
+                  </TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -176,40 +170,76 @@ export default function ProductsPage() {
   );
 }
 
-const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: (data: Omit<Product, 'id'>, id?:string) => void, product: Product | null }) => {
+const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: () => void, product: Product | null }) => {
     const { language } = useLanguage();
     const t = translations[language].adminProducts.dialog;
+    const { toast } = useToast();
+    const [isSaving, setIsSaving] = useState(false);
 
-    const [titleEN, setTitleEN] = useState("");
     const [titleBG, setTitleBG] = useState("");
-    const [imageId, setImageId] = useState("");
+    const [imageFile, setImageFile] = useState<File | null>(null);
     const [hint, setHint] = useState("");
 
     useEffect(() => {
         if(product) {
-            setTitleEN(product.title_en);
             setTitleBG(product.title_bg);
-            setImageId(product.image_id);
             setHint(product.image_hint || "");
         } else {
-            setTitleEN("");
             setTitleBG("");
-            setImageId("");
             setHint("");
         }
+        setImageFile(null);
     }, [product, isOpen]);
+
+    const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            setImageFile(e.target.files[0]);
+        }
+    }
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        
-        const productData = {
-            title_en: titleEN,
-            title_bg: titleBG,
-            image_id: imageId,
-            image_hint: hint,
-        };
+        setIsSaving(true);
+        try {
+            const { translatedText: titleEN } = await translateText({ text: titleBG, targetLang: 'EN' });
+            
+            let imageUrl = product?.image_url || '';
 
-        onSave(productData, product?.id);
+            if (imageFile) {
+                const fileName = `${Date.now()}_${imageFile.name}`;
+                const { data: uploadData, error: uploadError } = await supabase.storage
+                    .from('site_images')
+                    .upload(fileName, imageFile);
+
+                if (uploadError) throw uploadError;
+
+                const { data: urlData } = supabase.storage
+                    .from('site_images')
+                    .getPublicUrl(uploadData.path);
+                
+                imageUrl = urlData.publicUrl;
+            }
+            
+            const productData = {
+                title_en: titleEN,
+                title_bg: titleBG,
+                image_url: imageUrl,
+                image_hint: hint,
+            };
+
+            const query = product
+              ? supabase.from('products').update(productData).eq('id', product.id)
+              : supabase.from('products').insert(productData);
+
+            const { error } = await query;
+            if (error) throw error;
+            
+            onSave();
+        } catch (error: any) {
+            toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });
+        } finally {
+            setIsSaving(false);
+        }
     }
     
     return (
@@ -219,24 +249,28 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
                 <DialogTitle>{product ? t.editTitle : t.addTitle}</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleSubmit} className="grid gap-4 py-4">
-                    <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="title-en" className="text-right">{t.labels.titleEn}</Label>
-                        <Input id="title-en" value={titleEN} onChange={e => setTitleEN(e.target.value)} className="col-span-3" required />
-                    </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="title-bg" className="text-right">{t.labels.titleBg}</Label>
                         <Input id="title-bg" value={titleBG} onChange={e => setTitleBG(e.target.value)} className="col-span-3" required />
                     </div>
-                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="image-id" className="text-right">{t.labels.imageId}</Label>
-                        <Input id="image-id" value={imageId} onChange={e => setImageId(e.target.value)} placeholder={t.placeholders.imageId} className="col-span-3" required />
+                     <div className="grid grid-cols-4 items-start gap-4">
+                        <Label htmlFor="image" className="text-right pt-2">{t.labels.image}</Label>
+                        <div className="col-span-3">
+                          <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
+                           {product?.image_url && !imageFile && (
+                              <div className="mt-2">
+                                <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
+                                <Image src={product.image_url} alt="Current" width={80} height={80} className="rounded-md object-cover"/>
+                              </div>
+                           )}
+                        </div>
                     </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="hint" className="text-right">{t.labels.hint}</Label>
                         <Input id="hint" value={hint} onChange={e => setHint(e.target.value)} placeholder={t.placeholders.hint} className="col-span-3" />
                     </div>
                     <div className="flex justify-end pt-4">
-                        <Button type="submit">{t.save}</Button>
+                        <Button type="submit" disabled={isSaving}>{isSaving ? t.saving : t.save}</Button>
                     </div>
                 </form>
             </DialogContent>

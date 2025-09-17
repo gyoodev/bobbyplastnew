@@ -18,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Testimonial } from "@/lib/types";
 import { useAdmin } from "@/context/admin-context";
+import { translateText } from "@/ai/flows/translate-text";
 
 export default function TestimonialsPage() {
   const { language } = useLanguage();
@@ -64,19 +65,11 @@ export default function TestimonialsPage() {
     }
   };
   
-  const handleSave = async (testimonialData: Omit<Testimonial, 'id'>, id?: string) => {
-    const { error } = id
-      ? await supabase.from('testimonials').update(testimonialData).eq('id', id)
-      : await supabase.from('testimonials').insert(testimonialData);
-
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });
-    } else {
+  const handleSave = () => {
       toast({ title: t.toasts.saveSuccess });
       fetchTestimonials();
       setIsDialogOpen(false);
       setCurrentTestimonial(null);
-    }
   };
 
   const openDialog = (testimonial?: Testimonial) => {
@@ -173,22 +166,23 @@ export default function TestimonialsPage() {
   );
 }
 
-const TestimonialDialog = ({ isOpen, setIsOpen, onSave, testimonial }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: (data: any, id?:string) => void, testimonial: Testimonial | null }) => {
+const TestimonialDialog = ({ isOpen, setIsOpen, onSave, testimonial }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: () => void, testimonial: Testimonial | null }) => {
     const { language } = useLanguage();
     const t = translations[language].adminTestimonials.dialog;
+    const { toast } = useToast();
+    const [isSaving, setIsSaving] = useState(false);
 
-    const [formData, setFormData] = useState({ name: "", company: "", quote_en: "", quote_bg: "" });
+    const [formData, setFormData] = useState({ name: "", company: "", quote_bg: "" });
 
     useEffect(() => {
         if(testimonial) {
             setFormData({
                 name: testimonial.name,
                 company: testimonial.company || "",
-                quote_en: testimonial.quote_en,
                 quote_bg: testimonial.quote_bg,
             });
         } else {
-            setFormData({ name: "", company: "", quote_en: "", quote_bg: "" });
+            setFormData({ name: "", company: "", quote_bg: "" });
         }
     }, [testimonial, isOpen]);
 
@@ -197,9 +191,32 @@ const TestimonialDialog = ({ isOpen, setIsOpen, onSave, testimonial }: { isOpen:
         setFormData(prev => ({...prev, [id]: value }));
     }
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        onSave(formData, testimonial?.id);
+        setIsSaving(true);
+        try {
+            const { translatedText: quoteEN } = await translateText({ text: formData.quote_bg, targetLang: 'EN' });
+            
+            const dataToSave = {
+                name: formData.name,
+                company: formData.company,
+                quote_en: quoteEN,
+                quote_bg: formData.quote_bg,
+            };
+
+            const query = testimonial
+                ? supabase.from('testimonials').update(dataToSave).eq('id', testimonial.id)
+                : supabase.from('testimonials').insert(dataToSave);
+            
+            const { error } = await query;
+            if (error) throw error;
+            
+            onSave();
+        } catch (error: any) {
+             toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });
+        } finally {
+            setIsSaving(false);
+        }
     }
     
     return (
@@ -218,15 +235,11 @@ const TestimonialDialog = ({ isOpen, setIsOpen, onSave, testimonial }: { isOpen:
                         <Input id="company" value={formData.company} onChange={handleChange} className="col-span-3" placeholder={t.placeholders.company} />
                     </div>
                     <div className="grid grid-cols-4 items-start gap-4">
-                        <Label htmlFor="quote_en" className="text-right pt-2">{t.labels.quoteEn}</Label>
-                        <Textarea id="quote_en" value={formData.quote_en} onChange={handleChange} className="col-span-3" required />
-                    </div>
-                    <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="quote_bg" className="text-right pt-2">{t.labels.quoteBg}</Label>
                         <Textarea id="quote_bg" value={formData.quote_bg} onChange={handleChange} className="col-span-3" required />
                     </div>
                     <div className="flex justify-end pt-4 sticky bottom-0 bg-background/95 pb-2 -mb-2">
-                        <Button type="submit">{t.save}</Button>
+                        <Button type="submit" disabled={isSaving}>{isSaving ? t.saving : t.save}</Button>
                     </div>
                 </form>
             </DialogContent>

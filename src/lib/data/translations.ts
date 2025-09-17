@@ -6,6 +6,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -103,7 +104,6 @@ export const translations = {
       title: "Manage Projects",
       add: "Add Project",
       table: {
-        titleEn: "Title (EN)",
         titleBg: "Title (BG)",
         technologies: "Technologies",
       },
@@ -111,18 +111,16 @@ export const translations = {
         addTitle: "Add New Project",
         editTitle: "Edit Project",
         labels: {
-            titleEn: "Title (EN)",
             titleBg: "Title (BG)",
-            descEn: "Desc (EN)",
-            descBg: "Desc (BG)",
-            mainImage: "Main Image ID",
-            gallery: "Gallery IDs",
+            descBg: "Description (BG)",
+            mainImage: "Main Image",
+            currentImage: "Current Image",
+            gallery: "Gallery URLs",
             hint: "Image Hint",
             technologies: "Technologies",
         },
         placeholders: {
-            mainImage: "e.g. project-7",
-            gallery: "Comma-separated e.g. project-1, service-windows",
+            gallery: "Comma-separated URLs",
             hint: "e.g. modern building",
             technologies: "Comma-separated, e.g. PVC, Aluminum",
         },
@@ -145,24 +143,23 @@ export const translations = {
       title: "Manage Products",
       add: "Add Product",
       table: {
-        titleEn: "Title (EN)",
         titleBg: "Title (BG)",
-        imageId: "Image ID",
+        imageUrl: "Image",
       },
       dialog: {
         addTitle: "Add New Product",
         editTitle: "Edit Product",
         labels: {
-            titleEn: "Title (EN)",
             titleBg: "Title (BG)",
-            imageId: "Image ID",
+            image: "Image",
+            currentImage: "Current Image",
             hint: "Image Hint",
         },
         placeholders: {
-            imageId: "e.g. product-1",
             hint: "e.g. pvc profiles",
         },
         save: "Save changes",
+        saving: "Saving...",
       },
       actions: {
           edit: "Edit",
@@ -180,27 +177,24 @@ export const translations = {
       title: "Manage Blog Posts",
       add: "Add Post",
       table: {
-        titleEn: "Title (EN)",
+        titleBg: "Title (BG)",
         published: "Published",
       },
       dialog: {
         addTitle: "Add New Post",
         editTitle: "Edit Post",
         labels: {
-            titleEn: "Title (EN)",
             titleBg: "Title (BG)",
-            contentEn: "Content (EN)",
             contentBg: "Content (BG)",
-            previewEn: "Preview (EN)",
-            previewBg: "Preview (BG)",
-            imageId: "Image ID",
+            image: "Image",
+            currentImage: "Current Image",
             hint: "Image Hint",
         },
         placeholders: {
-            imageId: "e.g. blog-1",
             hint: "e.g. modern building",
         },
         save: "Save changes",
+        saving: "Saving...",
       },
       actions: {
           edit: "Edit",
@@ -218,25 +212,23 @@ export const translations = {
       title: "Manage Services",
       add: "Add Service",
       table: {
-        titleEn: "Title (EN)",
         titleBg: "Title (BG)",
       },
       dialog: {
         addTitle: "Add New Service",
         editTitle: "Edit Service",
         labels: {
-            titleEn: "Title (EN)",
             titleBg: "Title (BG)",
-            subtitleEn: "Subtitle (EN)",
             subtitleBg: "Subtitle (BG)",
-            imageId: "Image ID",
+            image: "Image",
+            currentImage: "Current Image",
             hint: "Image Hint",
         },
         placeholders: {
-            imageId: "e.g. service-windows",
             hint: "e.g. modern house windows",
         },
         save: "Save changes",
+        saving: "Saving...",
       },
       actions: {
           edit: "Edit",
@@ -263,7 +255,6 @@ export const translations = {
         labels: {
             name: "Name",
             company: "Company",
-            quoteEn: "Quote (EN)",
             quoteBg: "Quote (BG)",
         },
         placeholders: {
@@ -271,6 +262,7 @@ export const translations = {
             company: "e.g. Innovate Corp",
         },
         save: "Save changes",
+        saving: "Saving...",
       },
       actions: {
           edit: "Edit",
@@ -547,7 +539,6 @@ export const translations = {
         title: "Управление на проекти",
         add: "Добави проект",
         table: {
-          titleEn: "Заглавие (EN)",
           titleBg: "Заглавие (BG)",
           technologies: "Технологии",
         },
@@ -555,19 +546,17 @@ export const translations = {
           addTitle: "Добавяне на нов проект",
           editTitle: "Редактиране на проект",
           labels: {
-              titleEn: "Заглавие (EN)",
               titleBg: "Заглавие (BG)",
-              descEn: "Описание (EN)",
               descBg: "Описание (BG)",
-              mainImage: "ID на осн. снимка",
-              gallery: "ID-та на галерия",
+              mainImage: "Основна снимка",
+              currentImage: "Текуща снимка",
+              gallery: "URL адреси на галерия",
               hint: "Hint за снимка",
               technologies: "Технологии",
           },
           placeholders: {
-              mainImage: "напр. project-7",
-              gallery: "Разделени със запетая, напр. project-1, service-windows",
-              hint: "напр. modern building",
+              gallery: "URL адреси, разделени със запетая",
+              hint: "напр. модерна сграда",
               technologies: "Разделени със запетая, напр. PVC, Aluminum",
           },
           save: "Запази",
@@ -589,24 +578,23 @@ export const translations = {
       title: "Управление на продукти",
       add: "Добави продукт",
       table: {
-        titleEn: "Заглавие (EN)",
         titleBg: "Заглавие (BG)",
-        imageId: "ID на снимка",
+        imageUrl: "Снимка",
       },
       dialog: {
         addTitle: "Добавяне на нов продукт",
         editTitle: "Редактиране на продукт",
         labels: {
-            titleEn: "Заглавие (EN)",
             titleBg: "Заглавие (BG)",
-            imageId: "ID на снимка",
+            image: "Снимка",
+            currentImage: "Текуща снимка",
             hint: "Hint за снимка",
         },
         placeholders: {
-            imageId: "напр. product-1",
-            hint: "напр. pvc profiles",
+            hint: "напр. pvc профили",
         },
         save: "Запази промените",
+        saving: "Запазване...",
       },
       actions: {
           edit: "Редактирай",
@@ -624,27 +612,24 @@ export const translations = {
       title: "Управление на блог",
       add: "Добави публикация",
       table: {
-        titleEn: "Заглавие (EN)",
+        titleBg: "Заглавие (BG)",
         published: "Публикувано на",
       },
       dialog: {
         addTitle: "Добавяне на нова публикация",
         editTitle: "Редактиране на публикация",
         labels: {
-            titleEn: "Заглавие (EN)",
             titleBg: "Заглавие (BG)",
-            contentEn: "Съдържание (EN)",
             contentBg: "Съдържание (BG)",
-            previewEn: "Превю (EN)",
-            previewBg: "Превю (BG)",
-            imageId: "ID на снимка",
+            image: "Снимка",
+            currentImage: "Текуща снимка",
             hint: "Hint за снимка",
         },
         placeholders: {
-            imageId: "напр. blog-1",
-            hint: "напр. modern building",
+            hint: "напр. модерна сграда",
         },
         save: "Запази промените",
+        saving: "Запазване...",
       },
       actions: {
           edit: "Редактирай",
@@ -662,25 +647,23 @@ export const translations = {
       title: "Управление на услуги",
       add: "Добави услуга",
       table: {
-        titleEn: "Заглавие (EN)",
         titleBg: "Заглавие (BG)",
       },
       dialog: {
         addTitle: "Добавяне на нова услуга",
         editTitle: "Редактиране на услуга",
         labels: {
-            titleEn: "Заглавие (EN)",
             titleBg: "Заглавие (BG)",
-            subtitleEn: "Подзаглавие (EN)",
             subtitleBg: "Подзаглавие (BG)",
-            imageId: "ID на снимка",
+            image: "Снимка",
+            currentImage: "Текуща снимка",
             hint: "Hint за снимка",
         },
         placeholders: {
-            imageId: "напр. service-windows",
-            hint: "напр. modern house windows",
+            hint: "напр. модерни къщи с прозорци",
         },
         save: "Запази промените",
+        saving: "Запазване...",
       },
       actions: {
           edit: "Редактирай",
@@ -707,7 +690,6 @@ export const translations = {
         labels: {
             name: "Име",
             company: "Компания",
-            quoteEn: "Цитат (EN)",
             quoteBg: "Цитат (BG)",
         },
         placeholders: {
@@ -715,6 +697,7 @@ export const translations = {
             company: "напр. Иновейт Корп",
         },
         save: "Запази промените",
+        saving: "Запазване...",
       },
       actions: {
           edit: "Редактирай",

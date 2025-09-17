@@ -1,5 +1,6 @@
 
 
+
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -21,13 +22,13 @@ export type Product = {
   id: string;
   title_en: string;
   title_bg: string;
-  image_id: string;
+  image_url: string;
   image_hint: string;
 };
 
 export type Project = {
   id: string;
-  image_id: string; // Corresponds to Supabase column
+  image_url: string; 
   title_en: string;
   title_bg: string;
   description_en: string;
@@ -53,7 +54,7 @@ export type BlogPost = {
   content_bg: string;
   preview_en: string;
   preview_bg: string;
-  image_id: string;
+  image_url: string;
   image_hint: string;
   published_at: string;
 };
@@ -64,7 +65,7 @@ export type Service = {
     title_bg: string;
     subtitle_en: string;
     subtitle_bg: string;
-    image_id: string;
+    image_url: string;
     image_hint: string;
 }
 

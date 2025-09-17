@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, ChangeEvent } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -18,6 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Service } from "@/lib/types";
 import { useAdmin } from "@/context/admin-context";
+import { translateText } from "@/ai/flows/translate-text";
 
 export default function ServicesPage() {
   const { language } = useLanguage();
@@ -38,7 +40,7 @@ export default function ServicesPage() {
     const { data, error } = await supabase
       .from('services')
       .select('*')
-      .order('title_en', { ascending: true });
+      .order('title_bg', { ascending: true });
 
     if (error) {
       toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
@@ -65,19 +67,11 @@ export default function ServicesPage() {
     }
   };
   
-  const handleSave = async (serviceData: Omit<Service, 'id'>, id?: string) => {
-    const { error } = id
-      ? await supabase.from('services').update(serviceData).eq('id', id)
-      : await supabase.from('services').insert(serviceData);
-
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });
-    } else {
-      toast({ title: t.toasts.saveSuccess });
-      fetchServices();
-      setIsDialogOpen(false);
-      setCurrentService(null);
-    }
+  const handleSave = () => {
+    toast({ title: t.toasts.saveSuccess });
+    fetchServices();
+    setIsDialogOpen(false);
+    setCurrentService(null);
   };
 
 
@@ -97,15 +91,13 @@ export default function ServicesPage() {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead><Skeleton className="h-5 w-1/2" /></TableHead>
-                                <TableHead><Skeleton className="h-5 w-1/2" /></TableHead>
+                                <TableHead><Skeleton className="h-5 w-full" /></TableHead>
                                 <TableHead className="w-[50px]"></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             {[...Array(3)].map((_, i) => (
                                 <TableRow key={i}>
-                                    <TableCell><Skeleton className="h-5 w-full" /></TableCell>
                                     <TableCell><Skeleton className="h-5 w-full" /></TableCell>
                                     <TableCell><Skeleton className="h-8 w-8 rounded-full" /></TableCell>
                                 </TableRow>
@@ -130,7 +122,6 @@ export default function ServicesPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>{t.table.titleEn}</TableHead>
                 <TableHead>{t.table.titleBg}</TableHead>
                 <TableHead className="w-[50px]"></TableHead>
               </TableRow>
@@ -138,8 +129,7 @@ export default function ServicesPage() {
             <TableBody>
               {services.map((service) => (
                 <TableRow key={service.id}>
-                  <TableCell className="font-medium">{service.title_en}</TableCell>
-                  <TableCell>{service.title_bg}</TableCell>
+                  <TableCell className="font-medium">{service.title_bg}</TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -175,29 +165,27 @@ export default function ServicesPage() {
   );
 }
 
-const ServiceDialog = ({ isOpen, setIsOpen, onSave, service }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: (data: any, id?:string) => void, service: Service | null }) => {
+const ServiceDialog = ({ isOpen, setIsOpen, onSave, service }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: () => void, service: Service | null }) => {
     const { language } = useLanguage();
     const t = translations[language].adminServices.dialog;
+    const { toast } = useToast();
+    const [isSaving, setIsSaving] = useState(false);
 
-    const [formData, setFormData] = useState({
-        title_en: "", title_bg: "", subtitle_en: "", subtitle_bg: "", image_id: "", image_hint: ""
-    });
+    const [formData, setFormData] = useState({ title_bg: "", subtitle_bg: "", image_hint: "" });
+    const [imageFile, setImageFile] = useState<File | null>(null);
+
 
     useEffect(() => {
         if(service) {
             setFormData({
-                title_en: service.title_en,
                 title_bg: service.title_bg,
-                subtitle_en: service.subtitle_en || "",
                 subtitle_bg: service.subtitle_bg || "",
-                image_id: service.image_id || "",
                 image_hint: service.image_hint || "",
             });
         } else {
-            setFormData({
-                title_en: "", title_bg: "", subtitle_en: "", subtitle_bg: "", image_id: "", image_hint: ""
-            });
+            setFormData({ title_bg: "", subtitle_bg: "", image_hint: "" });
         }
+        setImageFile(null);
     }, [service, isOpen]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -205,9 +193,50 @@ const ServiceDialog = ({ isOpen, setIsOpen, onSave, service }: { isOpen: boolean
         setFormData(prev => ({...prev, [id]: value }));
     }
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            setImageFile(e.target.files[0]);
+        }
+    }
+
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        onSave(formData, service?.id);
+        setIsSaving(true);
+        try {
+            const { translatedText: titleEN } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
+            const { translatedText: subtitleEN } = await translateText({ text: formData.subtitle_bg, targetLang: 'EN' });
+
+            let imageUrl = service?.image_url || '';
+            if (imageFile) {
+                const fileName = `${Date.now()}_${imageFile.name}`;
+                const { data: uploadData, error: uploadError } = await supabase.storage.from('site_images').upload(fileName, imageFile);
+                if (uploadError) throw uploadError;
+                const { data: urlData } = supabase.storage.from('site_images').getPublicUrl(uploadData.path);
+                imageUrl = urlData.publicUrl;
+            }
+
+            const dataToSave = {
+                title_en: titleEN,
+                title_bg: formData.title_bg,
+                subtitle_en: subtitleEN,
+                subtitle_bg: formData.subtitle_bg,
+                image_url: imageUrl,
+                image_hint: formData.image_hint,
+            };
+
+            const query = service
+              ? supabase.from('services').update(dataToSave).eq('id', service.id)
+              : supabase.from('services').insert(dataToSave);
+            
+            const { error } = await query;
+            if (error) throw error;
+            
+            onSave();
+        } catch (error: any) {
+             toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });
+        } finally {
+            setIsSaving(false);
+        }
     }
     
     return (
@@ -217,32 +246,32 @@ const ServiceDialog = ({ isOpen, setIsOpen, onSave, service }: { isOpen: boolean
                 <DialogTitle>{service ? t.editTitle : t.addTitle}</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleSubmit} className="grid gap-4 py-4 max-h-[70vh] overflow-y-auto pr-6">
-                    <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="title_en" className="text-right">{t.labels.titleEn}</Label>
-                        <Input id="title_en" value={formData.title_en} onChange={handleChange} className="col-span-3" required />
-                    </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="title_bg" className="text-right">{t.labels.titleBg}</Label>
                         <Input id="title_bg" value={formData.title_bg} onChange={handleChange} className="col-span-3" required />
                     </div>
                     <div className="grid grid-cols-4 items-start gap-4">
-                        <Label htmlFor="subtitle_en" className="text-right pt-2">{t.labels.subtitleEn}</Label>
-                        <Textarea id="subtitle_en" value={formData.subtitle_en} onChange={handleChange} className="col-span-3" />
-                    </div>
-                    <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="subtitle_bg" className="text-right pt-2">{t.labels.subtitleBg}</Label>
                         <Textarea id="subtitle_bg" value={formData.subtitle_bg} onChange={handleChange} className="col-span-3" />
                     </div>
-                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="image_id" className="text-right">{t.labels.imageId}</Label>
-                        <Input id="image_id" value={formData.image_id} onChange={handleChange} placeholder={t.placeholders.imageId} className="col-span-3" />
+                    <div className="grid grid-cols-4 items-start gap-4">
+                        <Label htmlFor="image" className="text-right pt-2">{t.labels.image}</Label>
+                        <div className="col-span-3">
+                          <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
+                           {service?.image_url && !imageFile && (
+                              <div className="mt-2">
+                                <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
+                                <Image src={service.image_url} alt="Current" width={80} height={80} className="rounded-md object-cover"/>
+                              </div>
+                           )}
+                        </div>
                     </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="image_hint" className="text-right">{t.labels.hint}</Label>
                         <Input id="image_hint" value={formData.image_hint} onChange={handleChange} placeholder={t.placeholders.hint} className="col-span-3" />
                     </div>
                     <div className="flex justify-end pt-4 sticky bottom-0 bg-background/95 pb-2 -mb-2">
-                        <Button type="submit">{t.save}</Button>
+                        <Button type="submit" disabled={isSaving}>{isSaving ? t.saving : t.save}</Button>
                     </div>
                 </form>
             </DialogContent>

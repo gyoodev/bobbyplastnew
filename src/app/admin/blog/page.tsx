@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, ChangeEvent } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -19,6 +20,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { BlogPost } from "@/lib/types";
 import { format } from "date-fns";
 import { useAdmin } from "@/context/admin-context";
+import { translateText } from "@/ai/flows/translate-text";
+import { generateBlogPreviews } from "@/ai/flows/generate-blog-previews";
 
 export default function BlogPage() {
   const { language } = useLanguage();
@@ -65,24 +68,11 @@ export default function BlogPage() {
     }
   };
   
-  const handleSave = async (postData: Omit<BlogPost, 'id' | 'published_at'>, id?: string) => {
-    const dataToSave = {
-        ...postData,
-        published_at: new Date().toISOString(),
-    }
-
-    const { error } = id
-      ? await supabase.from('blog_posts').update(dataToSave).eq('id', id)
-      : await supabase.from('blog_posts').insert(dataToSave);
-
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });
-    } else {
-      toast({ title: t.toasts.saveSuccess });
-      fetchPosts();
-      setIsDialogOpen(false);
-      setCurrentPost(null);
-    }
+  const handleSave = () => {
+    toast({ title: t.toasts.saveSuccess });
+    fetchPosts();
+    setIsDialogOpen(false);
+    setCurrentPost(null);
   };
 
   const openDialog = (post?: BlogPost) => {
@@ -134,7 +124,7 @@ export default function BlogPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>{t.table.titleEn}</TableHead>
+                <TableHead>{t.table.titleBg}</TableHead>
                 <TableHead>{t.table.published}</TableHead>
                 <TableHead className="w-[50px]"></TableHead>
               </TableRow>
@@ -142,7 +132,7 @@ export default function BlogPage() {
             <TableBody>
               {posts.map((post) => (
                 <TableRow key={post.id}>
-                  <TableCell className="font-medium">{post.title_en}</TableCell>
+                  <TableCell className="font-medium">{post.title_bg}</TableCell>
                   <TableCell>{format(new Date(post.published_at), "PPP")}</TableCell>
                   <TableCell>
                     <DropdownMenu>
@@ -182,33 +172,34 @@ export default function BlogPage() {
 type PostDialogProps = {
     isOpen: boolean;
     setIsOpen: (open: boolean) => void;
-    onSave: (data: Omit<BlogPost, 'id' | 'published_at'>, id?:string) => void;
+    onSave: () => void;
     post: BlogPost | null;
 }
 
 const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
     const { language } = useLanguage();
     const t = translations[language].adminBlog.dialog;
+    const { toast } = useToast();
+    const [isSaving, setIsSaving] = useState(false);
 
     const [formData, setFormData] = useState({
-        title_en: "", title_bg: "", content_en: "", content_bg: "",
-        preview_en: "", preview_bg: "", image_id: "", image_hint: ""
+        title_bg: "", content_bg: "", image_hint: ""
     });
+    const [imageFile, setImageFile] = useState<File | null>(null);
 
     useEffect(() => {
         if(post) {
             setFormData({
-                title_en: post.title_en, title_bg: post.title_bg,
-                content_en: post.content_en, content_bg: post.content_bg,
-                preview_en: post.preview_en || "", preview_bg: post.preview_bg || "",
-                image_id: post.image_id || "", image_hint: post.image_hint || ""
+                title_bg: post.title_bg,
+                content_bg: post.content_bg,
+                image_hint: post.image_hint || ""
             });
         } else {
             setFormData({
-                title_en: "", title_bg: "", content_en: "", content_bg: "",
-                preview_en: "", preview_bg: "", image_id: "", image_hint: ""
+                title_bg: "", content_bg: "", image_hint: ""
             });
         }
+        setImageFile(null);
     }, [post, isOpen]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -216,9 +207,57 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
         setFormData(prev => ({...prev, [id]: value }));
     }
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            setImageFile(e.target.files[0]);
+        }
+    }
+
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        onSave(formData, post?.id);
+        setIsSaving(true);
+        try {
+            // Translations
+            const { translatedText: titleEN } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
+            const { translatedText: contentEN } = await translateText({ text: formData.content_bg, targetLang: 'EN' });
+
+            // Previews
+            const { previewText: previewBG } = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
+            const { previewText: previewEN } = await generateBlogPreviews({ title: titleEN, content: contentEN });
+
+            let imageUrl = post?.image_url || '';
+            if (imageFile) {
+                const fileName = `${Date.now()}_${imageFile.name}`;
+                const { data: uploadData, error: uploadError } = await supabase.storage.from('site_images').upload(fileName, imageFile);
+                if (uploadError) throw uploadError;
+                const { data: urlData } = supabase.storage.from('site_images').getPublicUrl(uploadData.path);
+                imageUrl = urlData.publicUrl;
+            }
+
+            const dataToSave = {
+                title_en: titleEN,
+                title_bg: formData.title_bg,
+                content_en: contentEN,
+                content_bg: formData.content_bg,
+                preview_en: previewEN,
+                preview_bg: previewBG,
+                image_url: imageUrl,
+                image_hint: formData.image_hint,
+                published_at: post ? post.published_at : new Date().toISOString(),
+            }
+
+            const { error } = post
+              ? await supabase.from('blog_posts').update(dataToSave).eq('id', post.id)
+              : await supabase.from('blog_posts').insert(dataToSave);
+            
+            if (error) throw error;
+
+            onSave();
+        } catch (error: any) {
+             toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });
+        } finally {
+            setIsSaving(false);
+        }
     }
     
     return (
@@ -228,40 +267,32 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
                     <DialogTitle>{post ? t.editTitle : t.addTitle}</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleSubmit} className="grid gap-4 py-4 max-h-[70vh] overflow-y-auto pr-6">
-                    <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="title_en" className="text-right">{t.labels.titleEn}</Label>
-                        <Input id="title_en" value={formData.title_en} onChange={handleChange} className="col-span-3" required />
-                    </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="title_bg" className="text-right">{t.labels.titleBg}</Label>
                         <Input id="title_bg" value={formData.title_bg} onChange={handleChange} className="col-span-3" required />
                     </div>
                     <div className="grid grid-cols-4 items-start gap-4">
-                        <Label htmlFor="content_en" className="text-right pt-2">{t.labels.contentEn}</Label>
-                        <Textarea id="content_en" value={formData.content_en} onChange={handleChange} className="col-span-3" rows={5} required />
-                    </div>
-                    <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="content_bg" className="text-right pt-2">{t.labels.contentBg}</Label>
-                        <Textarea id="content_bg" value={formData.content_bg} onChange={handleChange} className="col-span-3" rows={5} required />
+                        <Textarea id="content_bg" value={formData.content_bg} onChange={handleChange} className="col-span-3" rows={8} required />
                     </div>
                     <div className="grid grid-cols-4 items-start gap-4">
-                        <Label htmlFor="preview_en" className="text-right pt-2">{t.labels.previewEn}</Label>
-                        <Textarea id="preview_en" value={formData.preview_en} onChange={handleChange} className="col-span-3" rows={3} />
-                    </div>
-                    <div className="grid grid-cols-4 items-start gap-4">
-                        <Label htmlFor="preview_bg" className="text-right pt-2">{t.labels.previewBg}</Label>
-                        <Textarea id="preview_bg" value={formData.preview_bg} onChange={handleChange} className="col-span-3" rows={3} />
-                    </div>
-                     <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="image_id" className="text-right">{t.labels.imageId}</Label>
-                        <Input id="image_id" value={formData.image_id} onChange={handleChange} placeholder={t.placeholders.imageId} className="col-span-3" />
+                        <Label htmlFor="image" className="text-right pt-2">{t.labels.image}</Label>
+                        <div className="col-span-3">
+                          <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
+                           {post?.image_url && !imageFile && (
+                              <div className="mt-2">
+                                <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
+                                <Image src={post.image_url} alt="Current" width={80} height={80} className="rounded-md object-cover"/>
+                              </div>
+                           )}
+                        </div>
                     </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="image_hint" className="text-right">{t.labels.hint}</Label>
                         <Input id="image_hint" value={formData.image_hint} onChange={handleChange} placeholder={t.placeholders.hint} className="col-span-3" />
                     </div>
                     <div className="flex justify-end pt-4 sticky bottom-0 bg-background/95 pb-2 -mb-2">
-                        <Button type="submit">{t.save}</Button>
+                        <Button type="submit" disabled={isSaving}>{isSaving ? t.saving : t.save}</Button>
                     </div>
                 </form>
             </DialogContent>
