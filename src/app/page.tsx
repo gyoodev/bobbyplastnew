@@ -9,6 +9,7 @@ import Testimonials from '@/components/bobbyplast/Testimonials';
 import Blog from '@/components/bobbyplast/Blog';
 import Contact from '@/components/bobbyplast/Contact';
 import Footer from '@/components/bobbyplast/Footer';
+import Services2 from '@/components/bobbyplast/Services2';
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Services />
+        <Services2 />
         <About />
         <Stats />
         <Products />

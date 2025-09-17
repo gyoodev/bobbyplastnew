@@ -31,6 +31,18 @@
       "imageHint": "sliding glass doors"
     },
     {
+      "id": "service-windows-2",
+      "description": "A black window frame, open.",
+      "imageUrl": "https://picsum.photos/seed/window2/400/400",
+      "imageHint": "window frame"
+    },
+    {
+      "id": "service-sliding-systems-2",
+      "description": "Cross-section of a sliding window system.",
+      "imageUrl": "https://picsum.photos/seed/sliding2/400/300",
+      "imageHint": "sliding door cross-section"
+    },
+    {
       "id": "product-1",
       "description": "Plastic container for food packaging.",
       "imageUrl": "https://picsum.photos/seed/p1/400/300",
