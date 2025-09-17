@@ -30,14 +30,27 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useLanguage } from "@/context/language-context";
+import { useMounted } from "@/hooks/use-mounted";
+
+const LanguageSwitcher = () => {
+    const { language, setLanguage } = useLanguage();
+    const mounted = useMounted();
+  
+    const toggleLanguage = () => {
+      setLanguage(language === 'EN' ? 'BG' : 'EN');
+    }
+  
+    if (!mounted) {
+      return null;
+    }
+  
+    return (
+      <Button variant="ghost" onClick={toggleLanguage}>{language === 'EN' ? 'BG' : 'EN'}</Button>
+    );
+  }
 
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
-  const { language, setLanguage } = useLanguage();
-
-  const toggleLanguage = () => {
-    setLanguage(language === 'EN' ? 'BG' : 'EN');
-  }
 
   return (
     <header className="sticky w-full top-0 z-50 transition-all duration-300 bg-card shadow-md">
@@ -55,13 +68,13 @@ const Header = () => {
                 <DesktopNav />
              </div>
             <div className="flex items-center gap-2">
-                <Button variant="ghost" onClick={toggleLanguage}>{language === 'EN' ? 'BG' : 'EN'}</Button>
+                <LanguageSwitcher />
             </div>
           </div>
 
           {/* Mobile Menu */}
           <div className="lg:hidden flex items-center pr-4">
-             <Button variant="ghost" onClick={toggleLanguage}>{language === 'EN' ? 'BG' : 'EN'}</Button>
+             <LanguageSwitcher />
              <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
                 <SheetTrigger asChild>
                     <Button variant="ghost" size="icon">
@@ -70,16 +83,18 @@ const Header = () => {
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="p-0 w-full max-w-sm">
-                    <SheetHeader className="p-4 flex-row justify-between items-center border-b">
-                       <SheetTitle>Menu</SheetTitle>
-                       <Link href="/" onClick={() => setOpenMobileMenu(false)}>
-                          <Logo />
-                       </Link>
-                        <Button variant="ghost" size="icon" onClick={() => setOpenMobileMenu(false)}>
-                            <X />
-                            <span className="sr-only">Close menu</span>
-                        </Button>
-                    </SheetHeader>
+                  <SheetHeader className="p-4 border-b">
+                    <SheetTitle className="sr-only">Menu</SheetTitle>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => setOpenMobileMenu(false)}
+                      className="ml-auto"
+                    >
+                      <X />
+                      <span className="sr-only">Close menu</span>
+                    </Button>
+                  </SheetHeader>
                     <MobileNav setOpen={setOpenMobileMenu} />
                 </SheetContent>
             </Sheet>
@@ -120,9 +135,9 @@ const DesktopNav = () => {
             </NavigationMenuItem>
           ) : (
             <NavigationMenuItem key={link.title[language]}>
-              <Link href={link.href} legacyBehavior passHref>
-                <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
-                  {link.title[language]}
+               <Link href={link.href} passHref legacyBehavior>
+                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
+                   <a>{link.title[language]}</a>
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
