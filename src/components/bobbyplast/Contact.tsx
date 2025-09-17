@@ -14,7 +14,6 @@ const Contact = () => {
     { icon: MapPin, text: "ул. Вела Пеева 64, гр. Глоджево, обл. Русе", href: "#" },
     { icon: Phone, text: "087 697 3770", href: "tel:0876973770" },
     { icon: Mail, text: "bobby_plast2004@abv.bg", href: "mailto:bobby_plast2004@abv.bg" },
-    { icon: Instagram, text: "bobby_windows_production", href: "https://instagram.com/bobby_windows_production" },
   ];
 
   return (
