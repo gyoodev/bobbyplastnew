@@ -6,6 +6,11 @@ export const translations = {
       subtitle: "Delivering innovative and sustainable plastic products tailored to your needs.",
       button: "Discover More",
     },
+    mobileNav: {
+        requestOffer: "Request an Offer",
+        calculator: "Calculator",
+        soon: "SOON",
+    },
     services: {
         title: "Highest-Class <span class=\"text-accent\">Solutions</span>",
         subtitle: "We provide a wide range of plastic solutions, tailored for different needs and applications.",
@@ -127,6 +132,11 @@ export const translations = {
       title: "Висококачествени пластмасови решения",
       subtitle: "Предоставяне на иновативни и устойчиви пластмасови продукти, съобразени с вашите нужди.",
       button: "Научете повече",
+    },
+    mobileNav: {
+        requestOffer: "Направете запитване",
+        calculator: "Дограма калкулатор",
+        soon: "СКОРО",
     },
     services: {
         title: "Най-висок клас <span class=\"text-accent\">решения</span>",

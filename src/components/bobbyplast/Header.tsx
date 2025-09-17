@@ -6,6 +6,8 @@ import {
   Menu,
   X,
   Sun,
+  Calculator,
+  Send
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 
@@ -29,6 +31,7 @@ import {
 } from "@/components/ui/accordion";
 import { useLanguage } from "@/context/language-context";
 import { useMounted } from "@/hooks/use-mounted";
+import { translations } from "@/lib/data/translations";
 
 const LanguageSwitcher = () => {
     const { language, setLanguage } = useLanguage();
@@ -79,7 +82,7 @@ const Header = () => {
                         <span className="sr-only">Open menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="p-0 w-full max-w-sm">
+                <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col">
                   <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
                     <SheetTitle>
                        <Logo />
@@ -106,6 +109,8 @@ const Header = () => {
 const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
     const { language } = useLanguage();
     const pathname = usePathname();
+    const t = translations[language].mobileNav;
+
     const handleLinkClick = (href: string) => {
       // For anchor links, just close the menu. For page links, Next's Link will handle it.
       if (href.startsWith('#')) {
@@ -154,10 +159,33 @@ const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
     };
   
     return (
-      <div className="py-4">
-        <Accordion type="multiple" className="w-full flex flex-col">
-          {renderNavLinks(navLinks)}
-        </Accordion>
+        <div className="flex-grow flex flex-col justify-between">
+            <div className="py-4 overflow-y-auto">
+                <Accordion type="multiple" className="w-full flex flex-col">
+                {renderNavLinks(navLinks)}
+                </Accordion>
+            </div>
+            <div className="p-4 border-t bg-secondary">
+                <div className="grid grid-cols-2 gap-4">
+                     <Button variant="outline" size="lg" className="h-auto py-3 flex flex-col items-center justify-center text-center" asChild>
+                         <Link href="#">
+                            <Send size={20} className="mb-1" />
+                            <span className="text-xs font-semibold whitespace-normal">{t.requestOffer}</span>
+                         </Link>
+                    </Button>
+                    <div className="relative">
+                         <Button variant="default" size="lg" className="h-auto py-3 w-full flex flex-col items-center justify-center text-center" asChild>
+                             <Link href="#">
+                                <Calculator size={20} className="mb-1" />
+                                <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
+                            </Link>
+                        </Button>
+                        <div className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                            {t.soon}
+                        </div>
+                    </div>
+                </div>
+            </div>
       </div>
     );
   };
