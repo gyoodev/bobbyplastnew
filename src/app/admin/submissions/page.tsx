@@ -1,0 +1,197 @@
+
+"use client";
+
+import { useState, useEffect, useCallback } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { MoreHorizontal, Trash, Eye } from "lucide-react";
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
+import { supabase } from "@/lib/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { ContactSubmission } from "@/lib/types";
+import { useAdmin } from "@/context/admin-context";
+import { format } from "date-fns";
+import { enUS, bg } from 'date-fns/locale';
+
+export default function SubmissionsPage() {
+  const { language } = useLanguage();
+  const t = translations[language].adminSubmissions;
+  const [submissions, setSubmissions] = useState<ContactSubmission[]>([]);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [currentSubmission, setCurrentSubmission] = useState<ContactSubmission | null>(null);
+  const [loading, setLoading] = useState(true);
+  const { toast } = useToast();
+  const { setPageTitle } = useAdmin();
+
+  useEffect(() => {
+    setPageTitle(t.title);
+  }, [language, setPageTitle, t.title]);
+
+  const fetchSubmissions = useCallback(async () => {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from('contact_submissions')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
+      setLoading(false);
+      return;
+    }
+    
+    setSubmissions(data as ContactSubmission[]);
+    setLoading(false);
+  }, [toast, t]);
+
+  useEffect(() => {
+    fetchSubmissions();
+  }, [fetchSubmissions]);
+
+  const handleDelete = async (id: string) => {
+    const { error } = await supabase.from('contact_submissions').delete().eq('id', id);
+    if (error) {
+      toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
+    } else {
+      toast({ title: t.toasts.deleteSuccess });
+      fetchSubmissions();
+    }
+  };
+
+  const openDialog = (submission: ContactSubmission) => {
+    setCurrentSubmission(submission);
+    setIsDialogOpen(true);
+  };
+
+  if (loading) {
+    return (
+        <div className="p-4 sm:p-6 md:p-8">
+            <Card>
+                <CardContent className="p-0">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead><Skeleton className="h-5 w-32" /></TableHead>
+                                <TableHead><Skeleton className="h-5 w-48" /></TableHead>
+                                <TableHead><Skeleton className="h-5 w-32" /></TableHead>
+                                <TableHead><Skeleton className="h-5 w-40" /></TableHead>
+                                <TableHead className="w-[50px]"></TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {[...Array(5)].map((_, i) => (
+                                <TableRow key={i}>
+                                    <TableCell><Skeleton className="h-5 w-full" /></TableCell>
+                                    <TableCell><Skeleton className="h-5 w-full" /></TableCell>
+                                    <TableCell><Skeleton className="h-5 w-full" /></TableCell>
+                                    <TableCell><Skeleton className="h-5 w-full" /></TableCell>
+                                    <TableCell><Skeleton className="h-8 w-8 rounded-full" /></TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
+        </div>
+    )
+  }
+
+  return (
+    <div className="p-4 sm:p-6 md:p-8">
+      <Card>
+        <CardContent className="p-0">
+          {submissions.length === 0 ? (
+             <div className="text-center p-8 text-muted-foreground">{t.noSubmissions}</div>
+          ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t.table.name}</TableHead>
+                <TableHead>{t.table.email}</TableHead>
+                <TableHead>{t.table.phone}</TableHead>
+                <TableHead>{t.table.date}</TableHead>
+                <TableHead className="w-[50px]"></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {submissions.map((submission) => (
+                <TableRow key={submission.id}>
+                  <TableCell className="font-medium">{submission.name}</TableCell>
+                  <TableCell>{submission.email}</TableCell>
+                  <TableCell>{submission.phone}</TableCell>
+                  <TableCell>{format(new Date(submission.created_at), "PPP p", { locale: language === 'BG' ? bg : enUS })}</TableCell>
+                  <TableCell>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                          <span className="sr-only">Open menu</span>
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => openDialog(submission)}>
+                          <Eye className="mr-2 h-4 w-4" /> {t.actions.view}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDelete(submission.id)} className="text-destructive">
+                          <Trash className="mr-2 h-4 w-4" /> {t.actions.delete}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          )}
+        </CardContent>
+      </Card>
+      
+      {currentSubmission && (
+        <SubmissionDialog 
+          isOpen={isDialogOpen}
+          setIsOpen={setIsDialogOpen}
+          submission={currentSubmission}
+        />
+      )}
+    </div>
+  );
+}
+
+type SubmissionDialogProps = {
+    isOpen: boolean;
+    setIsOpen: (open: boolean) => void;
+    submission: ContactSubmission;
+}
+
+const SubmissionDialog = ({ isOpen, setIsOpen, submission }: SubmissionDialogProps) => {
+    const { language } = useLanguage();
+    const t = translations[language].adminSubmissions.dialog;
+    
+    return (
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
+            <DialogContent className="sm:max-w-[525px]">
+                <DialogHeader>
+                    <DialogTitle>{t.title}</DialogTitle>
+                    <DialogDescription>
+                        {t.from} <span className="font-semibold">{submission.name}</span> ({submission.email}) {t.at} {format(new Date(submission.created_at), "PPP p", { locale: language === 'BG' ? bg : enUS })}
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="py-4 space-y-4">
+                    <div>
+                        <h4 className="font-semibold text-sm mb-1">{t.message}</h4>
+                        <p className="p-4 bg-muted rounded-md text-sm whitespace-pre-wrap">{submission.message}</p>
+                    </div>
+                     <div>
+                        <h4 className="font-semibold text-sm mb-1">{t.lang}</h4>
+                        <p className="text-sm">{submission.language}</p>
+                    </div>
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}

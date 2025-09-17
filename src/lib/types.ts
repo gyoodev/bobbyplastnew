@@ -1,4 +1,5 @@
 
+
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -74,3 +75,13 @@ export type ContactFormData = {
   message: string;
   language: string;
 };
+
+export type ContactSubmission = {
+    id: string;
+    created_at: string;
+    name: string;
+    phone: string;
+    email: string;
+    message: string;
+    language: string;
+}

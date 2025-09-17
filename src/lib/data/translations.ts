@@ -4,6 +4,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -70,6 +71,7 @@ export const translations = {
         testimonials: "Testimonials",
         admins: "Admins",
         settings: "Settings",
+        submissions: "Submissions",
     },
     adminDashboard: {
         title: "Admin Dashboard",
@@ -311,6 +313,32 @@ export const translations = {
           saveSuccess: "Admin saved successfully",
       }
     },
+    adminSubmissions: {
+        title: "Contact Form Submissions",
+        table: {
+            name: "Name",
+            email: "Email",
+            phone: "Phone",
+            date: "Date",
+        },
+        dialog: {
+            title: "Submission Details",
+            from: "From",
+            at: "at",
+            message: "Message",
+            lang: "Language",
+        },
+        actions: {
+            view: "View",
+            delete: "Delete",
+        },
+        toasts: {
+            fetchError: "Error fetching submissions",
+            deleteError: "Error deleting submission",
+            deleteSuccess: "Submission deleted successfully",
+        },
+        noSubmissions: "No submissions yet.",
+    },
     adminSettings: {
         title: "Settings",
         account: {
@@ -376,6 +404,10 @@ export const translations = {
       language: "Preferred Language",
       submit: "Send Message",
       submitting: "Sending...",
+      successTitle: "Message Sent!",
+      successDescription: "Thank you for contacting us. We will get back to you shortly.",
+      errorTitle: "An Error Occurred",
+      errorDescription: "There was a problem sending your message. Please try again later.",
     },
     footer: {
       aboutText: "Leading the plastic industry with innovation, quality, and a commitment to a sustainable future.",
@@ -479,9 +511,10 @@ export const translations = {
         products: "Продукти",
         blog: "Блог",
         services: "Услуги",
-        testimonials: "Препоръки",
+        testimonials: "Отзиви",
         admins: "Админи",
         settings: "Настройки",
+        submissions: "Запитвания",
     },
     adminDashboard: {
         title: "Админ табло",
@@ -497,8 +530,8 @@ export const translations = {
         totalPosts: "Общо публикации",
         services: "Услуги",
         servicesOffered: "Предлагани услуги",
-        testimonials: "Препоръки",
-        customerTestimonials: "Клиентски препоръки",
+        testimonials: "Отзиви",
+        customerTestimonials: "Клиентски отзиви",
         recentActivity: "Последна дейност",
         noRecentActivity: "Няма скорошна дейност за показване.",
          quickTools: {
@@ -659,15 +692,15 @@ export const translations = {
       }
     },
     adminTestimonials: {
-      title: "Управление на препоръки",
-      add: "Добави препоръка",
+      title: "Управление на отзиви",
+      add: "Добави отзив",
       table: {
         name: "Име",
         company: "Компания",
       },
       dialog: {
-        addTitle: "Добавяне на нова препоръка",
-        editTitle: "Редактиране на препоръка",
+        addTitle: "Добавяне на нов отзив",
+        editTitle: "Редактиране на отзив",
         labels: {
             name: "Име",
             company: "Компания",
@@ -685,11 +718,11 @@ export const translations = {
           delete: "Изтрий",
       },
       toasts: {
-          fetchError: "Грешка при извличане на препоръките",
-          deleteError: "Грешка при изтриване на препоръката",
-          deleteSuccess: "Препоръката е изтрита успешно",
-          saveError: "Грешка при записване на препоръката",
-          saveSuccess: "Препоръката е записана успешно",
+          fetchError: "Грешка при извличане на отзивите",
+          deleteError: "Грешка при изтриване на отзива",
+          deleteSuccess: "Отзивът е изтрит успешно",
+          saveError: "Грешка при записване на отзива",
+          saveSuccess: "Отзивът е записан успешно",
       }
     },
     adminUsers: {
@@ -722,6 +755,32 @@ export const translations = {
           saveError: "Грешка при записване на админа",
           saveSuccess: "Админът е записан успешно",
       }
+    },
+    adminSubmissions: {
+        title: "Запитвания от контактната форма",
+        table: {
+            name: "Име",
+            email: "Имейл",
+            phone: "Телефон",
+            date: "Дата",
+        },
+        dialog: {
+            title: "Детайли за запитването",
+            from: "От",
+            at: "в",
+            message: "Съобщение",
+            lang: "Език",
+        },
+        actions: {
+            view: "Преглед",
+            delete: "Изтрий",
+        },
+        toasts: {
+            fetchError: "Грешка при извличане на запитванията",
+            deleteError: "Грешка при изтриване на запитването",
+            deleteSuccess: "Запитването е изтрито успешно",
+        },
+        noSubmissions: "Все още няма запитвания.",
     },
     adminSettings: {
         title: "Настройки",
@@ -766,7 +825,7 @@ export const translations = {
     },
     testimonials: {
       title: "Какво казват нашите клиенти?",
-      loading: "Зареждане на препоръки...",
+      loading: "Зареждане на отзиви...",
     },
     blog: {
       title: "Последни новини от нашия блог",
@@ -788,6 +847,10 @@ export const translations = {
       language: "Предпочитан език",
       submit: "Изпрати съобщение",
       submitting: "Изпращане...",
+      successTitle: "Съобщението е изпратено!",
+      successDescription: "Благодарим ви, че се свързахте с нас. Ще ви отговорим скоро.",
+      errorTitle: "Възникна грешка",
+      errorDescription: "Възникна проблем при изпращането на вашето съобщение. Моля, опитайте отново по-късно.",
     },
     footer: {
       aboutText: "Водещи в пластмасовата индустрия с иновации, качество и ангажимент към устойчиво бъдеще.",
