@@ -3,6 +3,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -67,6 +68,7 @@ export const translations = {
         blog: "Blog",
         services: "Services",
         testimonials: "Testimonials",
+        admins: "Admins",
         settings: "Settings",
     },
     adminDashboard: {
@@ -278,6 +280,37 @@ export const translations = {
           saveSuccess: "Testimonial saved successfully",
       }
     },
+     adminUsers: {
+      title: "Manage Admins",
+      add: "Add Admin",
+      table: {
+        email: "Email",
+      },
+      dialog: {
+        addTitle: "Add New Admin",
+        editTitle: "Edit Admin",
+        labels: {
+            email: "Email",
+            password: "Password",
+        },
+        placeholders: {
+            email: "admin@example.com",
+            password: "Leave blank to keep unchanged",
+        },
+        save: "Save changes",
+      },
+      actions: {
+          edit: "Edit",
+          delete: "Delete",
+      },
+      toasts: {
+          fetchError: "Error fetching admins",
+          deleteError: "Error deleting admin",
+          deleteSuccess: "Admin deleted successfully",
+          saveError: "Error saving admin",
+          saveSuccess: "Admin saved successfully",
+      }
+    },
     adminSettings: {
         title: "Settings",
         account: {
@@ -447,6 +480,7 @@ export const translations = {
         blog: "Блог",
         services: "Услуги",
         testimonials: "Препоръки",
+        admins: "Админи",
         settings: "Настройки",
     },
     adminDashboard: {
@@ -656,6 +690,37 @@ export const translations = {
           deleteSuccess: "Препоръката е изтрита успешно",
           saveError: "Грешка при записване на препоръката",
           saveSuccess: "Препоръката е записана успешно",
+      }
+    },
+    adminUsers: {
+      title: "Управление на админи",
+      add: "Добави админ",
+      table: {
+        email: "Имейл",
+      },
+      dialog: {
+        addTitle: "Добавяне на нов админ",
+        editTitle: "Редактиране на админ",
+        labels: {
+            email: "Имейл",
+            password: "Парола",
+        },
+        placeholders: {
+            email: "admin@example.com",
+            password: "Оставете празно, за да не се променя",
+        },
+        save: "Запази промените",
+      },
+      actions: {
+          edit: "Редактирай",
+          delete: "Изтрий",
+      },
+      toasts: {
+          fetchError: "Грешка при извличане на админите",
+          deleteError: "Грешка при изтриване на админа",
+          deleteSuccess: "Админът е изтрит успешно",
+          saveError: "Грешка при записване на админа",
+          saveSuccess: "Админът е записан успешно",
       }
     },
     adminSettings: {
