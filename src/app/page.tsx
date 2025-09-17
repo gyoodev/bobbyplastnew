@@ -1,5 +1,6 @@
 import Header from '@/components/bobbyplast/Header';
 import Hero from '@/components/bobbyplast/Hero';
+import Services from '@/components/bobbyplast/Services';
 import About from '@/components/bobbyplast/About';
 import Stats from '@/components/bobbyplast/Stats';
 import Products from '@/components/bobbyplast/Products';
@@ -15,6 +16,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Services />
         <About />
         <Stats />
         <Products />

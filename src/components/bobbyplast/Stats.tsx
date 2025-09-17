@@ -11,7 +11,7 @@ const stats = [
   { id: 4, icon: Award, value: 15, label: "AWARDS WON" },
 ];
 
-function AnimatedCounter({ to }: { to: number }) {
+function AnimatedCounter({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -21,13 +21,13 @@ function AnimatedCounter({ to }: { to: number }) {
         duration: 2,
         onUpdate(value) {
           if(ref.current) {
-            ref.current.textContent = Math.round(value).toLocaleString() + (to > 200 ? '+' : '');
+            ref.current.textContent = Math.round(value).toLocaleString() + suffix;
           }
         },
       });
       return () => controls.stop();
     }
-  }, [isInView, to]);
+  }, [isInView, to, suffix]);
 
   return <span ref={ref}>0</span>;
 }
@@ -52,7 +52,7 @@ const Stats = () => {
                   </div>
               </div>
               <p className="text-4xl md:text-5xl font-extrabold text-primary">
-                <AnimatedCounter to={stat.value} />
+                <AnimatedCounter to={stat.value} suffix={stat.value > 200 ? '+' : ''} />
               </p>
               <p className="text-sm font-semibold text-muted-foreground mt-2 tracking-wider">{stat.label}</p>
             </motion.div>
