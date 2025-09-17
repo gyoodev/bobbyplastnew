@@ -136,7 +136,7 @@ const DesktopNav = () => {
             </NavigationMenuItem>
           ) : (
             <NavigationMenuItem key={link.title[language]}>
-              <Link href={link.href} legacyBehavior passHref>
+              <Link href={link.href} passHref>
                 <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
                   {link.title[language]}
                 </NavigationMenuLink>
