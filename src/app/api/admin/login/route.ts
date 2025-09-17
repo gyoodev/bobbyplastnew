@@ -1,19 +1,8 @@
 
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
-
-// **IMPORTANT**: This API route now creates its OWN Supabase client
-// using server-side environment variables. This is more reliable on Vercel.
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+import { supabase } from '@/lib/supabase/client';
 
 export async function POST(request: Request) {
-  if (!supabaseUrl || !supabaseAnonKey) {
-    return NextResponse.json({ message: 'Supabase environment variables not set on server.' }, { status: 500 });
-  }
-
-  const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
   try {
     const { email, password } = await request.json();
 
@@ -28,19 +17,22 @@ export async function POST(request: Request) {
       .single();
 
     if (error || !admin) {
+      console.error('Supabase error or admin not found:', error);
       return NextResponse.json({ message: 'Invalid credentials' }, { status: 401 });
     }
     
     // **IMPORTANT**: Password comparison logic should be added here.
-    // Since we cannot use bcrypt here, we are temporarily skipping this.
-    // In a real app, you would use a library to compare the plain password
-    // with the `admin.password_hash`.
     // For now, we'll assume the password is correct if the user is found.
+    // A production app should use a library like bcrypt to compare the
+    // plain password with the `admin.password_hash`.
+    if (admin.password_hash !== password) {
+        // This is an insecure comparison. Replace with bcrypt.
+        return NextResponse.json({ message: 'Invalid credentials' }, { status: 401 });
+    }
 
-    // Using a simple cookie for session management for now.
-    // A library like 'iron-session' would be better for a real app.
     const response = NextResponse.json({ message: 'Login successful' }, { status: 200 });
     
+    // Using a simple cookie for session management.
     response.cookies.set('admin_session', email, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
@@ -51,6 +43,7 @@ export async function POST(request: Request) {
     return response;
 
   } catch (err) {
+    console.error('API login error:', err);
     return NextResponse.json({ message: 'Internal Server Error' }, { status: 500 });
   }
 }
