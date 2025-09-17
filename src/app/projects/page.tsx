@@ -78,7 +78,7 @@ const ProjectsContent = () => {
                             </p>
                         </div>
                         
-                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8 projects-grid">
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 projects-grid">
                                 {projects.map((project) => {
                                     const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
                                     return (
@@ -103,7 +103,7 @@ const ProjectsContent = () => {
                                             <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 z-10">
                                                 <div className="bg-white rounded-full shadow-md p-2 flex flex-col gap-2">
                                                     {project.technologies.slice(0, 3).map(tech => (
-                                                        <Popover key={tech} onOpenChange={(e) => e.stopPropagation()}>
+                                                        <Popover key={tech}>
                                                             <PopoverTrigger asChild onClick={(e) => e.stopPropagation()}>
                                                                 <button className="p-1.5 bg-gray-100 rounded-full cursor-pointer hover:bg-gray-200 transition-colors">
                                                                     <TechIcon tech={tech} />
@@ -198,5 +198,3 @@ export default function ProjectsPage() {
         </LanguageProvider>
     );
 }
-
-    
