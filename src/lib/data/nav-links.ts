@@ -20,7 +20,6 @@ export const navLinks: NavLink[] = [
       }
     ]
   },
-  { title: { EN: 'SUSTAINABILITY', BG: 'УСТОЙЧИВОСТ' }, href: '#' , separator: true},
   { title: { EN: 'BLOG', BG: 'БЛОГ' }, href: '#' },
   { title: { EN: 'CONTACT', BG: 'КОНТАКТИ' }, href: '#' },
 ];
