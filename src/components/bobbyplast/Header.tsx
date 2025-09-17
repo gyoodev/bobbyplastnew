@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import {
   Menu,
-  Search,
   X,
 } from "lucide-react";
 
@@ -56,18 +55,12 @@ const Header = () => {
                 <DesktopNav />
              </div>
             <div className="flex items-center gap-2">
-                <Button variant="ghost" size="icon">
-                    <Search />
-                </Button>
                 <Button variant="ghost" onClick={toggleLanguage}>{language === 'EN' ? 'BG' : 'EN'}</Button>
             </div>
           </div>
 
           {/* Mobile Menu */}
           <div className="lg:hidden flex items-center pr-4">
-             <Button variant="ghost" size="icon">
-                <Search />
-            </Button>
              <Button variant="ghost" onClick={toggleLanguage}>{language === 'EN' ? 'BG' : 'EN'}</Button>
              <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
                 <SheetTrigger asChild>
