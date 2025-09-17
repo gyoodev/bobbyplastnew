@@ -2,111 +2,111 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "A woman holding a cup in a modern office.",
+      "description": "Modern architecture with large glass windows and clean lines.",
       "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
-      "imageHint": "woman office"
+      "imageHint": "modern architecture"
     },
     {
       "id": "about-us-image",
-      "description": "A group of engineers collaborating over blueprints.",
+      "description": "A factory floor with plastic extrusion machinery.",
       "imageUrl": "https://picsum.photos/seed/about/600/750",
-      "imageHint": "engineers collaboration"
+      "imageHint": "plastic factory"
     },
     {
       "id": "why-us-background",
-      "description": "Abstract background with blue and yellow geometric shapes.",
+      "description": "Close-up of a high-quality PVC window frame.",
       "imageUrl": "https://picsum.photos/seed/whyus/1920/800",
-      "imageHint": "abstract background"
+      "imageHint": "window frame"
     },
     {
       "id": "service-windows",
-      "description": "Modern house with large windows.",
+      "description": "Modern house with large, high-performance windows.",
       "imageUrl": "https://picsum.photos/seed/windows/800/600",
       "imageHint": "modern house windows"
     },
     {
       "id": "service-sliding-systems",
-      "description": "Living room with large sliding glass doors.",
+      "description": "Living room with large sliding glass doors opening to a patio.",
       "imageUrl": "https://picsum.photos/seed/sliding/800/600",
       "imageHint": "sliding glass doors"
     },
     {
       "id": "service-windows-2",
-      "description": "A black window frame, open.",
+      "description": "A detailed shot of a black PVC window frame profile.",
       "imageUrl": "https://picsum.photos/seed/window2/400/400",
-      "imageHint": "window frame"
+      "imageHint": "window profile"
     },
     {
       "id": "service-sliding-systems-2",
-      "description": "Cross-section of a sliding window system.",
+      "description": "Cross-section of a high-performance sliding door system.",
       "imageUrl": "https://picsum.photos/seed/sliding2/400/300",
-      "imageHint": "sliding door cross-section"
+      "imageHint": "sliding door section"
     },
     {
       "id": "product-1",
-      "description": "Plastic container for food packaging.",
+      "description": "High-quality PVC window and door profiles.",
       "imageUrl": "https://picsum.photos/seed/p1/400/300",
-      "imageHint": "plastic container"
+      "imageHint": "pvc profiles"
     },
     {
       "id": "product-2",
-      "description": "Industrial plastic pipes and fittings.",
+      "description": "Industrial grade plastic pipes and fittings.",
       "imageUrl": "https://picsum.photos/seed/p2/400/300",
       "imageHint": "industrial pipes"
     },
     {
       "id": "product-3",
-      "description": "Automotive plastic components.",
+      "description": "Custom automotive plastic interior components.",
       "imageUrl": "https://picsum.photos/seed/p3/400/300",
-      "imageHint": "automotive components"
+      "imageHint": "automotive interior"
     },
     {
       "id": "product-4",
-      "description": "Medical-grade plastic syringes.",
+      "description": "Sterile medical-grade plastic containers.",
       "imageUrl": "https://picsum.photos/seed/p4/400/300",
-      "imageHint": "medical syringes"
+      "imageHint": "medical containers"
     },
     {
       "id": "product-5",
-      "description": "Colorful plastic toys for children.",
+      "description": "Durable plastic components for consumer electronics.",
       "imageUrl": "https://picsum.photos/seed/p5/400/300",
-      "imageHint": "plastic toys"
+      "imageHint": "electronic casings"
     },
     {
       "id": "product-6",
-      "description": "Agricultural plastic films and sheets.",
+      "description": "UV-resistant agricultural plastic sheeting.",
       "imageUrl": "https://picsum.photos/seed/p6/400/300",
       "imageHint": "agricultural film"
     },
     {
       "id": "product-7",
-      "description": "Household plastic items like chairs and tables.",
+      "description": "Weather-resistant plastic outdoor furniture.",
       "imageUrl": "https://picsum.photos/seed/p7/400/300",
       "imageHint": "plastic chair"
     },
     {
       "id": "product-8",
-      "description": "Recycled plastic pellets.",
+      "description": "High-purity recycled plastic pellets for manufacturing.",
       "imageUrl": "https://picsum.photos/seed/p8/400/300",
-      "imageHint": "recycled plastic"
+      "imageHint": "recycled plastic pellets"
     },
     {
       "id": "blog-1",
-      "description": "A close-up of a high-tech manufacturing machine.",
+      "description": "An engineer inspecting a plastic mold in a factory.",
       "imageUrl": "https://picsum.photos/seed/b1/600/400",
-      "imageHint": "manufacturing machine"
+      "imageHint": "plastic engineering"
     },
     {
       "id": "blog-2",
-      "description": "A person holding a plant growing from recycled plastic.",
+      "description": "A collection of biodegradable plastic containers.",
       "imageUrl": "https://picsum.photos/seed/b2/600/400",
-      "imageHint": "sustainable plastic"
+      "imageHint": "bioplastic containers"
     },
     {
       "id": "blog-3",
-      "description": "A futuristic concept car with plastic body panels.",
+      "description": "A modern car dashboard featuring sleek plastic components.",
       "imageUrl": "https://picsum.photos/seed/b3/600/400",
-      "imageHint": "concept car"
+      "imageHint": "car dashboard"
     }
   ]
 }

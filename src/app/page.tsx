@@ -17,11 +17,12 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Services2 />
+        <Services />
         <About />
         <Stats />
         <Products />
         <WhyUs />
+        <Services2 />
         <Testimonials />
         <Blog />
         <Contact />
