@@ -3,13 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 import {
-  Facebook,
-  Instagram,
-  Linkedin,
-  Mail,
   Menu,
-  Phone,
-  ChevronDown,
+  Search,
   X,
 } from "lucide-react";
 
@@ -36,63 +31,37 @@ import {
 } from "@/components/ui/accordion";
 
 const Header = () => {
-  const [isSticky, setIsSticky] = React.useState(false);
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
 
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setIsSticky(window.scrollY > 80);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
   return (
-    <header className={cn("w-full top-0 z-50 transition-all duration-300", isSticky ? 'sticky bg-background/95 shadow-md backdrop-blur-sm' : 'relative')}>
-      {/* Top Bar */}
-      <div className="bg-primary text-primary-foreground py-2 text-xs">
-        <div className="container mx-auto px-4 flex justify-between items-center">
-          <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2">
-              <Phone size={14} />
-              <span>+90 123 456 78 90</span>
-            </div>
-            <div className="hidden md:flex items-center gap-2">
-              <Mail size={14} />
-              <span>info@bobbyplast.com</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              <Link href="#" aria-label="Facebook"><Facebook size={14} /></Link>
-              <Link href="#" aria-label="Instagram"><Instagram size={14} /></Link>
-              <Link href="#" aria-label="LinkedIn"><Linkedin size={14} /></Link>
-            </div>
-            <div className="flex items-center gap-1">
-              <Button variant="ghost" size="sm" className="h-auto p-1 text-xs text-primary-foreground hover:bg-white/10">EN</Button>
-              <span>/</span>
-              <Button variant="ghost" size="sm" className="h-auto p-1 text-xs text-primary-foreground/70 hover:bg-white/10">TR</Button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navigation */}
+    <header className="w-full top-0 z-50 transition-all duration-300 relative">
       <nav className="border-b">
-        <div className="container mx-auto px-4 flex justify-between items-center h-20">
-          <Link href="/">
-            <Logo />
-          </Link>
+        <div className="container mx-auto px-0 flex justify-between items-stretch h-20">
+          <div className="bg-primary flex items-center px-8">
+            <Link href="/">
+              <Logo className="text-white" />
+            </Link>
+          </div>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:block">
-            <DesktopNav />
+          <div className="hidden lg:flex flex-1 justify-end items-center pr-4">
+             <div className="flex-1">
+                <DesktopNav />
+             </div>
+            <div className="flex items-center gap-2">
+                <Button variant="ghost" size="icon">
+                    <Search />
+                </Button>
+                <Button variant="ghost">BG</Button>
+            </div>
           </div>
 
           {/* Mobile Menu */}
-          <div className="lg:hidden">
+          <div className="lg:hidden flex items-center pr-4">
+             <Button variant="ghost" size="icon">
+                <Search />
+            </Button>
+             <Button variant="ghost">BG</Button>
              <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
                 <SheetTrigger asChild>
                     <Button variant="ghost" size="icon">
@@ -100,7 +69,7 @@ const Header = () => {
                         <span className="sr-only">Open menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="p-0 w-full max-w-sm">
+                <SheetContent side="right" className="p-0 w-full max-w-sm">
                     <div className="p-4 flex justify-between items-center border-b">
                         <Logo />
                         <Button variant="ghost" size="icon" onClick={() => setOpenMobileMenu(false)}>

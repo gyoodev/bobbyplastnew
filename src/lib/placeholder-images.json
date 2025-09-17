@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "A wide shot of a modern factory interior with machinery.",
+      "description": "A woman holding a cup in a modern office.",
       "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
-      "imageHint": "factory interior"
+      "imageHint": "woman office"
     },
     {
       "id": "about-us-image",
