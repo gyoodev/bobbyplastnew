@@ -41,7 +41,7 @@ const Header = () => {
   }
 
   return (
-    <header className="w-full top-0 z-50 transition-all duration-300 relative">
+    <header className="sticky w-full top-0 z-50 transition-all duration-300 bg-card shadow-md">
       <nav className="border-b">
         <div className="container mx-auto px-0 flex justify-between items-stretch h-20">
           <div className="bg-primary flex items-center px-8">

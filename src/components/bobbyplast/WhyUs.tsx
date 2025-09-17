@@ -29,7 +29,7 @@ const WhyUs = () => {
           data-ai-hint={bgImage.imageHint}
         />
       )}
-      <div className="absolute inset-0 bg-primary/80 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-primary/90 backdrop-blur-sm" />
       
       <div className="relative container mx-auto px-4">
         <div className="text-center mb-12">
