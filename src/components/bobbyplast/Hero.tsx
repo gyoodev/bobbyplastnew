@@ -1,15 +1,43 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 const Hero = () => {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
+  const container = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (!container.current) return;
+
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    tl.fromTo(
+      ".hero-title",
+      { opacity: 0, y: 50 },
+      { opacity: 1, y: 0, duration: 1, stagger: 0.2 }
+    )
+    .fromTo(
+      ".hero-subtitle",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.8 },
+      "-=0.6"
+    )
+    .fromTo(
+      ".hero-button",
+      { opacity: 0, scale: 0.9 },
+      { opacity: 1, scale: 1, duration: 0.5 },
+      "-=0.5"
+    );
+  }, { scope: container });
 
   return (
-    <section className="relative h-[60vh] min-h-[500px] md:h-[70vh] lg:h-screen text-white">
+    <section className="relative h-[60vh] min-h-[500px] md:h-[70vh] lg:h-screen text-white" ref={container}>
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -24,20 +52,15 @@ const Hero = () => {
       <div className="relative h-full flex items-center">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl text-left">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4">
-              Високо качество дограма от OXPLAST
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 hero-title">
+              High-Quality Plastic Solutions
             </h1>
-            <div className="mb-6">
-                <span className="text-lg">Официален представител на </span>
-                <span className="inline-block bg-red-600 text-white font-bold px-2 py-1">aluplast</span>
-                <span className="text-lg"> за България</span>
-            </div>
-            <p className="text-lg md:text-xl mb-8">
-              Изработка ПО ИНДИВИДУАЛЕН ПРОЕКТ на гарантирано добри цени
+            <p className="text-lg md:text-xl mb-8 hero-subtitle">
+              Delivering innovative and sustainable plastic products tailored to your needs.
             </p>
             <div>
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 rounded-none">
-                <Link href="#">НАПРАВЕТЕ ЗАПИТВАНЕ</Link>
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 rounded-none hero-button">
+                <Link href="#">Discover More</Link>
               </Button>
             </div>
           </div>

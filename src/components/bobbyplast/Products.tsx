@@ -3,12 +3,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
 import { products } from "@/lib/data/products";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent } from "@/components/ui/card";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Products = () => {
+  useGSAP(() => {
+    gsap.fromTo(".product-card", 
+      { opacity: 0, y: 50 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 0.5,
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: ".products-grid",
+          start: "top 80%",
+          end: "bottom 60%",
+          toggleActions: "play none none none"
+        }
+      }
+    );
+  }, []);
+
   return (
     <section className="py-16 md:py-24 bg-card">
       <div className="container mx-auto px-4">
@@ -17,17 +39,11 @@ const Products = () => {
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {products.map((product, index) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 products-grid">
+          {products.map((product) => {
             const productImage = PlaceHolderImages.find(p => p.id === product.image);
             return (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                viewport={{ once: true, amount: 0.3 }}
-              >
+              <div key={product.id} className="product-card">
                 <Card className="group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
                   <div className="relative h-48 overflow-hidden">
                     {productImage && (
@@ -47,7 +63,7 @@ const Products = () => {
                     </Link>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             );
           })}
         </div>
