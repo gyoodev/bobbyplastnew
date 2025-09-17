@@ -11,8 +11,6 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Code, Eye } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -71,34 +69,26 @@ const ProjectsContent = () => {
                             {projects.map((project) => {
                                 const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
                                 return (
-                                    <Card key={project.id} className="overflow-hidden group project-card bg-card shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col">
+                                    <Card key={project.id} className="overflow-hidden group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
                                         <div className="relative h-56 overflow-hidden">
                                             {projectImage && (
                                                 <Image
                                                     src={projectImage.imageUrl}
                                                     alt={`Project ${project.id}`}
                                                     fill
-                                                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
+                                                    className="object-cover"
                                                     data-ai-hint={project.hint}
                                                 />
                                             )}
                                         </div>
                                         <CardContent className="p-6 flex-grow flex flex-col">
                                           <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
-                                          <h3 className="text-xl font-bold text-primary mb-3">{t.cardTitle} {project.id}</h3>
-                                          <p className="text-muted-foreground mb-4 flex-grow">{t.description}</p>
+                                          <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{t.cardTitle} {project.id}</h3>
                                           
-                                          <div className="flex flex-wrap gap-2 mb-6">
+                                          <div className="flex flex-wrap gap-2">
                                             {project.technologies.map(tech => (
-                                                <Badge key={tech} variant="secondary">{tech}</Badge>
+                                                <Badge key={tech} variant="outline" className="font-normal">{tech}</Badge>
                                             ))}
-                                          </div>
-                                          
-                                          <div className="flex items-center gap-2 mt-auto">
-                                            <Button variant="default" size="sm" className="flex-1">
-                                                <Eye className="mr-2 h-4 w-4" />
-                                                {t.liveDemo}
-                                            </Button>
                                           </div>
                                         </CardContent>
                                     </Card>
