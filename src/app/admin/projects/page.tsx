@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { MoreHorizontal, PlusCircle, Trash, Edit, X } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash, Edit, X, Check, ChevronsUpDown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
 import { useLanguage } from "@/context/language-context";
@@ -22,6 +22,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAdmin } from "@/context/admin-context";
 import { translateText } from "@/ai/flows/translate-text";
 import type { Project } from "@/lib/types";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { cn } from "@/lib/utils";
 
 export default function ProjectsPage() {
   const { language } = useLanguage();
@@ -190,16 +193,24 @@ export default function ProjectsPage() {
 const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: () => void, project: Project | null }) => {
     const { language } = useLanguage();
     const t = translations[language].adminProjects.dialog;
+    const techT = translations[language].technologies;
     const { toast } = useToast();
     const [isSaving, setIsSaving] = useState(false);
 
     const [titleBG, setTitleBG] = useState("");
     const [descriptionBG, setDescriptionBG] = useState("");
+    
     const [imageFile, setImageFile] = useState<File | null>(null);
-    const [galleryFiles, setGalleryFiles] = useState<FileList | null>(null);
+    const [imagePreview, setImagePreview] = useState<string | null>(null);
+    
+    const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
+    const [galleryPreviews, setGalleryPreviews] = useState<string[]>([]);
+
     const [existingGallery, setExistingGallery] = useState<string[]>([]);
     const [hint, setHint] = useState("");
-    const [technologies, setTechnologies] = useState("");
+    const [selectedTechnologies, setSelectedTechnologies] = useState<string[]>([]);
+
+    const allTechnologies = Object.entries(techT).map(([key, value]) => ({ value: key, label: value }));
     
     useEffect(() => {
         if(project) {
@@ -207,26 +218,47 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
             setDescriptionBG(project.description_bg);
             setExistingGallery(project.gallery || []);
             setHint(project.hint);
-            setTechnologies(project.technologies.map(t => t.name).join(", "));
+            setSelectedTechnologies(project.technologies.map(t => t.name));
         } else {
             setTitleBG("");
             setDescriptionBG("");
             setExistingGallery([]);
             setHint("");
-            setTechnologies("");
+            setSelectedTechnologies([]);
         }
+        // Reset file inputs and previews
         setImageFile(null);
-        setGalleryFiles(null);
+        setImagePreview(null);
+        setGalleryFiles([]);
+        setGalleryPreviews([]);
+
     }, [project, isOpen]);
 
+    // Clean up object URLs
+    useEffect(() => {
+      return () => {
+          if (imagePreview) URL.revokeObjectURL(imagePreview);
+          galleryPreviews.forEach(url => URL.revokeObjectURL(url));
+      }
+    }, [imagePreview, galleryPreviews]);
+
+
     const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (imagePreview) URL.revokeObjectURL(imagePreview);
         if (e.target.files && e.target.files[0]) {
-            setImageFile(e.target.files[0]);
+            const file = e.target.files[0];
+            setImageFile(file);
+            setImagePreview(URL.createObjectURL(file));
         }
     }
 
     const handleGalleryChange = (e: ChangeEvent<HTMLInputElement>) => {
-        setGalleryFiles(e.target.files);
+        galleryPreviews.forEach(url => URL.revokeObjectURL(url));
+        if (e.target.files) {
+            const files = Array.from(e.target.files);
+            setGalleryFiles(files);
+            setGalleryPreviews(files.map(file => URL.createObjectURL(file)));
+        }
     }
     
     const handleRemoveExistingImage = (url: string) => {
@@ -259,8 +291,8 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
             }
 
             const newGalleryUrls: string[] = [...existingGallery];
-            if (galleryFiles) {
-                for(const file of Array.from(galleryFiles)) {
+            if (galleryFiles.length > 0) {
+                for(const file of galleryFiles) {
                     const fileName = `${Date.now()}_${file.name}`;
                     const { data: uploadData, error: uploadError } = await supabase.storage
                         .from('site_images')
@@ -270,7 +302,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
 
                     const { data: urlData } = supabase.storage
                         .from('site_images')
-                        .getPublicUrl(uploadData.path);
+                        .getPublicUrl(urlData.path);
                     
                     newGalleryUrls.push(urlData.publicUrl);
                 }
@@ -285,8 +317,6 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                 gallery: newGalleryUrls,
                 hint,
             };
-
-            const techList = technologies.split(",").map(t => t.trim()).filter(Boolean);
 
             let savedProject;
             if (project) {
@@ -328,11 +358,11 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                      <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="image" className="text-right pt-2">{t.labels.mainImage}</Label>
                          <div className="col-span-3">
-                          <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
-                           {project?.image_url && !imageFile && (
+                            <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
+                           {(project?.image_url || imagePreview) && (
                               <div className="mt-2">
-                                <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
-                                <Image src={project.image_url} alt="Current" width={80} height={80} className="rounded-md object-cover"/>
+                                <p className="text-sm text-muted-foreground mb-2">{imagePreview ? t.labels.newImage : t.labels.currentImage}</p>
+                                <Image src={imagePreview || project?.image_url || ''} alt="Preview" width={80} height={80} className="rounded-md object-cover"/>
                               </div>
                            )}
                         </div>
@@ -356,6 +386,18 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                                     </div>
                                 </div>
                             )}
+                             {galleryPreviews.length > 0 && (
+                                <div className="mt-2">
+                                    <p className="text-sm text-muted-foreground mb-2">{t.labels.newGallery}</p>
+                                    <div className="flex flex-wrap gap-2">
+                                        {galleryPreviews.map((url, i) => (
+                                            <div key={i} className="relative w-20 h-20">
+                                                <Image src={url} alt={`Preview ${i}`} layout="fill" className="rounded-md object-cover"/>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     </div>
                      <div className="grid grid-cols-4 items-center gap-4">
@@ -363,8 +405,10 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                         <Input id="hint" value={hint} onChange={e => setHint(e.target.value)} placeholder={t.placeholders.hint} className="col-span-3" required />
                     </div>
                     <div className="grid grid-cols-4 items-start gap-4">
-                        <Label htmlFor="technologies" className="text-right pt-2">{t.labels.technologies}</Label>
-                        <Textarea id="technologies" value={technologies} onChange={e => setTechnologies(e.target.value)} placeholder={t.placeholders.technologies} className="col-span-3" required />
+                        <Label className="text-right pt-2">{t.labels.technologies}</Label>
+                         <div className="col-span-3">
+                             <MultiSelect technologies={allTechnologies} selected={selectedTechnologies} onChange={setSelectedTechnologies} />
+                        </div>
                     </div>
                     <div className="flex justify-end pt-4 sticky bottom-0 bg-background/95 pb-2 -mb-2">
                         <Button type="submit" disabled={isSaving}>{isSaving ? t.saving : t.save}</Button>
@@ -372,6 +416,72 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                 </form>
             </DialogContent>
         </Dialog>
+    )
+}
+
+const MultiSelect = ({ technologies, selected, onChange }: { technologies: {value: string, label: string}[], selected: string[], onChange: (selected: string[]) => void }) => {
+    const [open, setOpen] = useState(false)
+    const t = translations.BG.adminProjects.dialog; // Assuming language context is not needed here
+    
+    const handleSelect = (currentValue: string) => {
+        const newSelected = selected.includes(currentValue)
+          ? selected.filter((item) => item !== currentValue)
+          : [...selected, currentValue];
+        onChange(newSelected);
+    }
+    
+    return (
+        <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+                <Button
+                    variant="outline"
+                    role="combobox"
+                    aria-expanded={open}
+                    className="w-full justify-between h-auto min-h-10"
+                >
+                    <div className="flex flex-wrap gap-1">
+                        {selected.length > 0
+                            ? selected.map(value => (
+                                <Badge variant="secondary" key={value} onClick={(e) => { e.stopPropagation(); handleSelect(value); }}>
+                                    {technologies.find(t => t.value === value)?.label}
+                                    <X className="ml-1 h-3 w-3" />
+                                </Badge>
+                            ))
+                            : t.placeholders.technologies
+                        }
+                    </div>
+                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+                <Command>
+                    <CommandInput placeholder={t.placeholders.technologiesSearch} />
+                    <CommandList>
+                        <CommandEmpty>{t.noTechFound}</CommandEmpty>
+                        <CommandGroup>
+                            {technologies.map((tech) => (
+                                <CommandItem
+                                    key={tech.value}
+                                    value={tech.value}
+                                    onSelect={(currentValue) => {
+                                        handleSelect(currentValue);
+                                        setOpen(true);
+                                    }}
+                                >
+                                    <Check
+                                        className={cn(
+                                            "mr-2 h-4 w-4",
+                                            selected.includes(tech.value) ? "opacity-100" : "opacity-0"
+                                        )}
+                                    />
+                                    {tech.label}
+                                </CommandItem>
+                            ))}
+                        </CommandGroup>
+                    </CommandList>
+                </Command>
+            </PopoverContent>
+        </Popover>
     )
 }
 

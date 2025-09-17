@@ -8,6 +8,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -116,18 +117,22 @@ export const translations = {
             descBg: "Description (BG)",
             mainImage: "Main Image",
             currentImage: "Current Image",
+            newImage: "New Image Preview",
             gallery: "Gallery Images",
             currentGallery: "Current Gallery Images",
+            newGallery: "New Gallery Images Preview",
             hint: "Image Hint",
             technologies: "Technologies",
         },
         placeholders: {
             gallery: "Comma-separated URLs",
             hint: "e.g. modern building",
-            technologies: "Comma-separated, e.g. PVC, Aluminum",
+            technologies: "Select technologies...",
+            technologiesSearch: "Search technology..."
         },
         save: "Save",
         saving: "Saving...",
+        noTechFound: "No technology found.",
       },
       actions: {
           edit: "Edit",
@@ -552,18 +557,22 @@ export const translations = {
               descBg: "Описание (BG)",
               mainImage: "Основна снимка",
               currentImage: "Текуща снимка",
+              newImage: "Превю на нова снимка",
               gallery: "Снимки за галерия",
               currentGallery: "Текущи снимки в галерията",
+              newGallery: "Превю на нови снимки",
               hint: "Hint за снимка",
               technologies: "Технологии",
           },
           placeholders: {
               gallery: "URL адреси, разделени със запетая",
               hint: "напр. модерна сграда",
-              technologies: "Разделени със запетая, напр. PVC, Aluminum",
+              technologies: "Изберете технологии...",
+              technologiesSearch: "Търсене на технология..."
           },
           save: "Запази",
           saving: "Запазване...",
+          noTechFound: "Няма намерена технология."
         },
         actions: {
             edit: "Редактирай",
@@ -882,6 +891,8 @@ export const translations = {
     }
   },
 };
+
+    
 
     
 
