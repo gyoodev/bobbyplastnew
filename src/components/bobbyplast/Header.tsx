@@ -121,15 +121,19 @@ const DesktopNav = () => {
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
                   {link.submenu.map((sublink) => (
-                    <ListItem key={sublink.title[language]} title={sublink.title[language]} href={sublink.href}>
-                      {sublink.submenu ? (
-                        <div className="mt-2 space-y-2">
-                          {sublink.submenu.map(item => (
-                               <Link key={item.title[language]} href={item.href} className="block text-sm text-muted-foreground hover:text-foreground">{item.title[language]}</Link>
-                          ))}
-                        </div>
-                      ) : null}
-                    </ListItem>
+                     <ListItem
+                        key={sublink.title[language]}
+                        href={sublink.href}
+                        title={sublink.title[language]}
+                      >
+                         {sublink.submenu && (
+                           <div className="mt-2 space-y-2">
+                             {sublink.submenu.map(item => (
+                                   <Link key={item.title[language]} href={item.href} className="block text-sm text-muted-foreground hover:text-foreground">{item.title[language]}</Link>
+                              ))}
+                            </div>
+                         )}
+                      </ListItem>
                   ))}
                 </ul>
               </NavigationMenuContent>
