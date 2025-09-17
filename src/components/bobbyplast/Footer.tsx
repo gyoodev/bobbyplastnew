@@ -29,6 +29,12 @@ const Footer = () => {
     { title: { EN: 'Aluminum Systems', BG: 'Алуминиеви системи' }, href: '/products/aluminum-systems' },
     { title: { EN: 'Garage Doors', BG: 'Гаражни врати' }, href: '/products/garage-doors' },
   ];
+  
+  const legalLinks = [
+      { title: t.links.terms, href: "/terms" },
+      { title: t.links.privacy, href: "/privacy" },
+      { title: t.links.faq, href: "/faq" },
+  ]
 
   return (
     <footer className="bg-neutral-800 text-white">
@@ -64,6 +70,13 @@ const Footer = () => {
                   </Link>
                 </li>
               ))}
+                {legalLinks.map((link) => (
+                    <li key={link.title}>
+                    <Link href={link.href} className="text-sm text-white/70 hover:text-white transition-colors">
+                        {link.title}
+                    </Link>
+                    </li>
+                ))}
             </ul>
           </div>
 

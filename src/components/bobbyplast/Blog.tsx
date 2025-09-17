@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { generateBlogPreviews } from "@/ai/flows/generate-blog-previews";
-import { translateText } from "@/ai/flows/translate-text";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import type { BlogPost as BlogPostType } from "@/lib/types";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,8 +14,6 @@ import { blogPosts } from "@/lib/data/blog";
 
 type EnrichedBlogPost = BlogPostType & { 
   preview?: string; 
-  translatedTitle?: string; 
-  translatedPreview?: string 
 };
 
 const BlogPost = ({ post }: { post: EnrichedBlogPost }) => {
@@ -24,8 +21,8 @@ const BlogPost = ({ post }: { post: EnrichedBlogPost }) => {
   const t = translations[language].blog;
   const postImage = PlaceHolderImages.find(p => p.id === post.image);
 
-  const title = language === 'BG' ? post.translatedTitle : post.title;
-  const preview = language === 'BG' ? post.translatedPreview : post.preview;
+  const title = post.title;
+  const preview = post.preview;
 
   return (
     <Card className="overflow-hidden group">
@@ -66,14 +63,10 @@ const Blog = () => {
             fetchedPosts.map(async (post) => {
               try {
                 const previewData = await generateBlogPreviews({ title: post.title, content: post.content });
-                const translatedTitle = await translateText({ text: post.title, targetLanguage: 'Bulgarian' });
-                const translatedPreview = await translateText({ text: previewData.previewText, targetLanguage: 'Bulgarian' });
                 
                 return { 
                   ...post, 
                   preview: previewData.previewText, 
-                  translatedTitle: translatedTitle.translatedText,
-                  translatedPreview: translatedPreview.translatedText,
                 };
               } catch (error) {
                 console.error(`Failed to process post "${post.title}":`, error);
@@ -81,8 +74,6 @@ const Blog = () => {
                 return { 
                     ...post, 
                     preview: post.content.substring(0, 120) + '...',
-                    translatedTitle: post.title,
-                    translatedPreview: post.content.substring(0, 120) + '...',
                 };
               }
             })

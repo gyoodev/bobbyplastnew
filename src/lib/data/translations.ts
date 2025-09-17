@@ -101,6 +101,9 @@ export const translations = {
         sustainability: "Sustainability",
         blog: "Blog",
         contact: "Contact",
+        terms: "Terms of Service",
+        privacy: "Privacy Policy",
+        faq: "FAQ",
       },
       productsTitle: "Products",
       productLinks: {
@@ -173,11 +176,11 @@ export const translations = {
     services2: {
         windows: {
             title: "Прозорци",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
         },
         slidingSystems: {
             title: "Плъзгащи системи",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
         },
     },
     testimonials: {
@@ -214,6 +217,9 @@ export const translations = {
         sustainability: "Устойчивост",
         blog: "Блог",
         contact: "Контакти",
+        terms: "Условия за ползване",
+        privacy: "Политика за поверителност",
+        faq: "Често задавани въпроси",
       },
       productsTitle: "Продукти",
       productLinks: {
