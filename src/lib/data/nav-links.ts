@@ -1,4 +1,10 @@
 import type { NavLink } from '@/lib/types';
+import { products } from './products';
+
+const productSubmenu: NavLink[] = products.map(product => ({
+  title: product.title,
+  href: `/products/${product.title.EN.toLowerCase().replace(/\s+/g, '-')}`
+}));
 
 export const navLinks: NavLink[] = [
   { title: { EN: 'HOME', BG: 'НАЧАЛО' }, href: '/' },
@@ -8,26 +14,11 @@ export const navLinks: NavLink[] = [
     href: '#',
     submenu: [
       {
-        title: { EN: 'Food Packaging', BG: 'Опаковки за храни' },
+        title: { EN: 'All Products', BG: 'Всички продукти' },
         href: '#',
-        submenu: [
-          { title: { EN: 'Containers', BG: 'Контейнери' }, href: '#' },
-          { title: { EN: 'Films', BG: 'Фолиа' }, href: '#' },
-          { title: { EN: 'Bottles', BG: 'Бутилки' }, href: '#' },
-        ],
-      },
-      {
-        title: { EN: 'Industrial', BG: 'Индустриални' },
-        href: '#',
-        submenu: [
-          { title: { EN: 'Pipes & Fittings', BG: 'Тръби и фитинги' }, href: '#' },
-          { title: { EN: 'Sheets', BG: 'Листове' }, href: '#' },
-          { title: { EN: 'Components', BG: 'Компоненти' }, href: '#' },
-        ],
-      },
-      { title: { EN: 'Automotive', BG: 'Автомобилни' }, href: '#' },
-      { title: { EN: 'Medical', BG: 'Медицински' }, href: '#' },
-    ],
+        submenu: productSubmenu
+      }
+    ]
   },
   { title: { EN: 'SUSTAINABILITY', BG: 'УСТОЙЧИВОСТ' }, href: '#' , separator: true},
   { title: { EN: 'BLOG', BG: 'БЛОГ' }, href: '#' },
