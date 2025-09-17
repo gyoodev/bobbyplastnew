@@ -10,6 +10,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -73,7 +74,7 @@ export const translations = {
         products: "Products",
         blog: "Blog",
         services: "Services",
-        testimonials: "Testimonials",
+        testimonials: "Отзиви",
         admins: "Admins",
         settings: "Settings",
         submissions: "Submissions",
@@ -168,6 +169,10 @@ export const translations = {
         },
         save: "Save changes",
         saving: "Saving...",
+        toasts: {
+            saveError: "Error saving product",
+            saveSuccess: "Product saved successfully",
+        }
       },
       actions: {
           edit: "Edit",
@@ -203,6 +208,10 @@ export const translations = {
         },
         save: "Save changes",
         saving: "Saving...",
+         toasts: {
+          saveError: "Error saving post",
+          saveSuccess: "Post saved successfully",
+      }
       },
       actions: {
           edit: "Edit",
@@ -237,6 +246,10 @@ export const translations = {
         },
         save: "Save changes",
         saving: "Saving...",
+         toasts: {
+          saveError: "Error saving service",
+          saveSuccess: "Service saved successfully",
+      }
       },
       actions: {
           edit: "Edit",
@@ -271,6 +284,10 @@ export const translations = {
         },
         save: "Save changes",
         saving: "Saving...",
+         toasts: {
+          saveError: "Error saving testimonial",
+          saveSuccess: "Testimonial saved successfully",
+        }
       },
       actions: {
           edit: "Edit",
@@ -625,6 +642,10 @@ export const translations = {
         },
         save: "Запази промените",
         saving: "Запазване...",
+        toasts: {
+            saveError: "Грешка при записване на продукта",
+            saveSuccess: "Продуктът е записан успешно",
+        }
       },
       actions: {
           edit: "Редактирай",
@@ -660,6 +681,10 @@ export const translations = {
         },
         save: "Запази промените",
         saving: "Запазване...",
+        toasts: {
+          saveError: "Грешка при записване на публикацията",
+          saveSuccess: "Публикацията е записана успешно",
+      }
       },
       actions: {
           edit: "Редактирай",
@@ -694,6 +719,10 @@ export const translations = {
         },
         save: "Запази промените",
         saving: "Запазване...",
+        toasts: {
+          saveError: "Грешка при записване на услугата",
+          saveSuccess: "Услугата е записана успешно",
+      }
       },
       actions: {
           edit: "Редактирай",
@@ -728,6 +757,10 @@ export const translations = {
         },
         save: "Запази промените",
         saving: "Запазване...",
+        toasts: {
+          saveError: "Грешка при записване на отзива",
+          saveSuccess: "Отзивът е записан успешно",
+        }
       },
       actions: {
           edit: "Редактирай",
