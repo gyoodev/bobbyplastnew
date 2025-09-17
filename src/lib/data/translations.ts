@@ -1,3 +1,4 @@
+
 export const translations = {
   EN: {
     hero: {
@@ -140,7 +141,7 @@ export const translations = {
     stats: {
       experience: "ГОДИНИ ОПИТ",
       clients: "ДОВОЛНИ КЛИЕНТИ",
-      production: "ПРОДУКЦИЯ (м²)",
+      production: "Произведени изделия",
       awards: "СПЕЧЕЛЕНИ НАГРАДИ",
     },
     products: {
