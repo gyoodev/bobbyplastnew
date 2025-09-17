@@ -6,11 +6,17 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useAdmin } from "@/context/admin-context";
 
 export default function SettingsPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [userEmail, setUserEmail] = useState<string | null>(null);
+  const { setPageTitle } = useAdmin();
+
+  useEffect(() => {
+    setPageTitle("Settings");
+  }, [setPageTitle]);
 
   useEffect(() => {
     const checkUser = async () => {
@@ -31,12 +37,11 @@ export default function SettingsPage() {
   }
 
   if (loading) {
-      return <div>Loading...</div>
+      return <div className="p-4 sm:p-6 md:p-8">Loading...</div>
   }
 
   return (
     <div className="p-4 sm:p-6 md:p-8">
-      <h1 className="text-3xl font-bold mb-6">Settings</h1>
       <div className="grid gap-6 max-w-2xl">
          <Card>
             <CardHeader>

@@ -18,6 +18,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Testimonial } from "@/lib/types";
+import { useAdmin } from "@/context/admin-context";
 
 export default function TestimonialsPage() {
   const { language } = useLanguage();
@@ -28,6 +29,11 @@ export default function TestimonialsPage() {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
   const { toast } = useToast();
+  const { setPageTitle } = useAdmin();
+
+  useEffect(() => {
+    setPageTitle(t.title);
+  }, [language, setPageTitle, t.title]);
 
   const fetchTestimonials = useCallback(async () => {
     setLoading(true);
@@ -91,8 +97,7 @@ export default function TestimonialsPage() {
   if (loading) {
     return (
         <div className="p-4 sm:p-6 md:p-8">
-            <div className="flex items-center justify-between mb-6">
-                <Skeleton className="h-9 w-64" />
+            <div className="flex items-center justify-end mb-6">
                 <Skeleton className="h-10 w-44" />
             </div>
             <Card>
@@ -123,8 +128,7 @@ export default function TestimonialsPage() {
 
   return (
     <div className="p-4 sm:p-6 md:p-8">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold">{t.title}</h1>
+      <div className="flex items-center justify-end mb-6">
         <Button onClick={() => openDialog()}>
           <PlusCircle className="mr-2 h-4 w-4" /> {t.add}
         </Button>

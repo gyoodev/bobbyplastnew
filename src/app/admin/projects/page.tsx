@@ -19,6 +19,7 @@ import { translations } from "@/lib/data/translations";
 import { supabase } from "@/lib/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAdmin } from "@/context/admin-context";
 
 type Project = {
     id: string;
@@ -43,6 +44,12 @@ export default function ProjectsPage() {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
   const { toast } = useToast();
+  const { setPageTitle } = useAdmin();
+
+  useEffect(() => {
+    setPageTitle(t.title);
+  }, [language, setPageTitle, t.title]);
+
 
   const fetchProjects = useCallback(async () => {
     setLoading(true);
@@ -116,8 +123,7 @@ export default function ProjectsPage() {
   if (loading) {
     return (
         <div className="p-4 sm:p-6 md:p-8">
-            <div className="flex items-center justify-between mb-6">
-                <Skeleton className="h-9 w-48" />
+            <div className="flex items-center justify-end mb-6">
                 <Skeleton className="h-10 w-36" />
             </div>
             <Card>
@@ -150,8 +156,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="p-4 sm:p-6 md:p-8">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold">{t.title}</h1>
+      <div className="flex items-center justify-end mb-6">
         <Button onClick={() => openDialog()}>
           <PlusCircle className="mr-2 h-4 w-4" /> {t.add}
         </Button>

@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAdmin } from "@/context/admin-context";
 
 type Counts = {
     products: number;
@@ -23,20 +24,25 @@ export default function DashboardPage() {
   const [counts, setCounts] = useState<Counts>({ products: 0, blog_posts: 0, services: 0, testimonials: 0 });
   const { language } = useLanguage();
   const t = translations[language].adminDashboard;
+  const { setPageTitle } = useAdmin();
 
   const fetchCounts = useCallback(async () => {
     const { data: products, error: productsError } = await supabase.from('products').select('id', { count: 'exact', head: true });
-    const { data: blog_posts, error: blogError } = await supabase.from('blog_posts').select('id', { count: 'exact', head: true });
-    const { data: services, error: servicesError } = await supabase.from('services').select('id', { count: 'exact', head: true });
-    const { data: testimonials, error: testimonialsError } = await supabase.from('testimonials').select('id', { count: 'exact', head: true });
+    const { count: blog_posts_count } = await supabase.from('blog_posts').select('id', { count: 'exact', head: true });
+    const { count: services_count } = await supabase.from('services').select('id', { count: 'exact', head: true });
+    const { count: testimonials_count } = await supabase.from('testimonials').select('id', { count: 'exact', head: true });
 
     setCounts({
-        products: products?.count ?? 0,
-        blog_posts: blog_posts?.count ?? 0,
-        services: services?.count ?? 0,
-        testimonials: testimonials?.count ?? 0,
+        products: products?.length ?? 0,
+        blog_posts: blog_posts_count ?? 0,
+        services: services_count ?? 0,
+        testimonials: testimonials_count ?? 0,
     });
   }, []);
+
+  useEffect(() => {
+    setPageTitle(t.title);
+  }, [language, setPageTitle, t.title]);
 
   useEffect(() => {
     const checkUser = async () => {
@@ -54,7 +60,6 @@ export default function DashboardPage() {
   if (loading) {
       return (
          <div className="p-4 sm:p-6 md:p-8">
-            <Skeleton className="h-9 w-72 mb-6" />
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <Skeleton className="h-32 w-full" />
                 <Skeleton className="h-32 w-full" />
@@ -71,7 +76,6 @@ export default function DashboardPage() {
 
   return (
     <div className="p-4 sm:p-6 md:p-8">
-      <h1 className="text-3xl font-bold mb-6">{t.title}</h1>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
