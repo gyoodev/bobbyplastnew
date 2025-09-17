@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { generateBlogPreviews } from "@/ai/flows/generate-blog-previews";
+import { translateText } from "@/ai/flows/translate-text";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import type { BlogPost as BlogPostType } from "@/lib/types";
 import { Card, CardContent } from "@/components/ui/card";
@@ -13,7 +14,9 @@ import { useEffect, useState } from "react";
 import { blogPosts } from "@/lib/data/blog";
 
 type EnrichedBlogPost = BlogPostType & { 
-  preview?: string; 
+  preview?: string;
+  translatedTitle?: string;
+  translatedContent?: string;
 };
 
 const BlogPost = ({ post }: { post: EnrichedBlogPost }) => {
@@ -21,8 +24,9 @@ const BlogPost = ({ post }: { post: EnrichedBlogPost }) => {
   const t = translations[language].blog;
   const postImage = PlaceHolderImages.find(p => p.id === post.image);
 
-  const title = post.title;
-  const preview = post.preview;
+  const isBG = language === 'BG';
+  const title = isBG ? post.translatedTitle : post.title;
+  const preview = isBG ? post.preview : post.preview; // Preview is already generated
 
   return (
     <Card className="overflow-hidden group">
@@ -64,9 +68,23 @@ const Blog = () => {
               try {
                 const previewData = await generateBlogPreviews({ title: post.title, content: post.content });
                 
+                let translatedTitle = post.title;
+                let translatedContent = post.content;
+
+                if (language === 'BG') {
+                    try {
+                        const titleTranslation = await translateText({ text: post.title, targetLang: 'BG' });
+                        translatedTitle = titleTranslation.translatedText;
+                    } catch (e) {
+                        console.error('Title translation failed, falling back.', e);
+                    }
+                }
+
                 return { 
                   ...post, 
-                  preview: previewData.previewText, 
+                  preview: previewData.previewText,
+                  translatedTitle,
+                  translatedContent
                 };
               } catch (error) {
                 console.error(`Failed to process post "${post.title}":`, error);
@@ -74,6 +92,8 @@ const Blog = () => {
                 return { 
                     ...post, 
                     preview: post.content.substring(0, 120) + '...',
+                    translatedTitle: post.title,
+                    translatedContent: post.content,
                 };
               }
             })
