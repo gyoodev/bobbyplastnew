@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash, Edit, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
 import { useLanguage } from "@/context/language-context";
@@ -196,7 +196,8 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
     const [titleBG, setTitleBG] = useState("");
     const [descriptionBG, setDescriptionBG] = useState("");
     const [imageFile, setImageFile] = useState<File | null>(null);
-    const [gallery, setGallery] = useState("");
+    const [galleryFiles, setGalleryFiles] = useState<FileList | null>(null);
+    const [existingGallery, setExistingGallery] = useState<string[]>([]);
     const [hint, setHint] = useState("");
     const [technologies, setTechnologies] = useState("");
     
@@ -204,17 +205,18 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         if(project) {
             setTitleBG(project.title_bg);
             setDescriptionBG(project.description_bg);
-            setGallery(project.gallery.join(", "));
+            setExistingGallery(project.gallery || []);
             setHint(project.hint);
             setTechnologies(project.technologies.map(t => t.name).join(", "));
         } else {
             setTitleBG("");
             setDescriptionBG("");
-            setGallery("");
+            setExistingGallery([]);
             setHint("");
             setTechnologies("");
         }
         setImageFile(null);
+        setGalleryFiles(null);
     }, [project, isOpen]);
 
     const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -222,6 +224,15 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
             setImageFile(e.target.files[0]);
         }
     }
+
+    const handleGalleryChange = (e: ChangeEvent<HTMLInputElement>) => {
+        setGalleryFiles(e.target.files);
+    }
+    
+    const handleRemoveExistingImage = (url: string) => {
+        setExistingGallery(prev => prev.filter(imgUrl => imgUrl !== url));
+    }
+
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -247,13 +258,31 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                 imageUrl = urlData.publicUrl;
             }
 
+            const newGalleryUrls: string[] = [...existingGallery];
+            if (galleryFiles) {
+                for(const file of Array.from(galleryFiles)) {
+                    const fileName = `${Date.now()}_${file.name}`;
+                    const { data: uploadData, error: uploadError } = await supabase.storage
+                        .from('site_images')
+                        .upload(fileName, file);
+
+                    if (uploadError) throw uploadError;
+
+                    const { data: urlData } = supabase.storage
+                        .from('site_images')
+                        .getPublicUrl(uploadData.path);
+                    
+                    newGalleryUrls.push(urlData.publicUrl);
+                }
+            }
+
             const projectData = {
                 title_en: titleEN,
                 title_bg: titleBG,
                 description_en: descriptionEN,
                 description_bg: descriptionBG,
                 image_url: imageUrl,
-                gallery: gallery.split(",").map(id => id.trim()).filter(Boolean),
+                gallery: newGalleryUrls,
                 hint,
             };
 
@@ -275,7 +304,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
             onSave();
         } catch(error: any) {
             console.error("Error saving project", error);
-            toast({ variant: 'destructive', title: t.saveError, description: error.message });
+            toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });
         } finally {
             setIsSaving(false);
         }
@@ -283,11 +312,11 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
     
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-            <DialogContent className="sm:max-w-[525px]">
+            <DialogContent className="sm:max-w-[625px]">
                 <DialogHeader>
-                <DialogTitle>{project ? t.editTitle : t.addTitle}</DialogTitle>
+                    <DialogTitle>{project ? t.editTitle : t.addTitle}</DialogTitle>
                 </DialogHeader>
-                <form onSubmit={handleSubmit} className="grid gap-4 py-4 max-h-[70vh] overflow-y-auto pr-6">
+                <form onSubmit={handleSubmit} className="grid gap-4 py-4 max-h-[80vh] overflow-y-auto pr-6">
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="title-bg" className="text-right">{t.labels.titleBg}</Label>
                         <Input id="title-bg" value={titleBG} onChange={e => setTitleBG(e.target.value)} className="col-span-3" required />
@@ -310,7 +339,24 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                     </div>
                      <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="gallery" className="text-right pt-2">{t.labels.gallery}</Label>
-                        <Textarea id="gallery" value={gallery} onChange={e => setGallery(e.target.value)} placeholder={t.placeholders.gallery} className="col-span-3" required />
+                        <div className="col-span-3">
+                            <Input id="gallery" type="file" onChange={handleGalleryChange} accept="image/*" multiple className="col-span-3" />
+                            {existingGallery.length > 0 && (
+                                <div className="mt-2">
+                                    <p className="text-sm text-muted-foreground mb-2">{t.labels.currentGallery}</p>
+                                    <div className="flex flex-wrap gap-2">
+                                        {existingGallery.map(url => (
+                                            <div key={url} className="relative w-20 h-20">
+                                                <Image src={url} alt="Gallery image" layout="fill" className="rounded-md object-cover"/>
+                                                <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-6 w-6 rounded-full" onClick={() => handleRemoveExistingImage(url)}>
+                                                    <X className="h-4 w-4"/>
+                                                </Button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                     </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="hint" className="text-right">{t.labels.hint}</Label>
@@ -328,3 +374,5 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         </Dialog>
     )
 }
+
+    

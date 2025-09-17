@@ -7,6 +7,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -115,7 +116,8 @@ export const translations = {
             descBg: "Description (BG)",
             mainImage: "Main Image",
             currentImage: "Current Image",
-            gallery: "Gallery URLs",
+            gallery: "Gallery Images",
+            currentGallery: "Current Gallery Images",
             hint: "Image Hint",
             technologies: "Technologies",
         },
@@ -550,7 +552,8 @@ export const translations = {
               descBg: "Описание (BG)",
               mainImage: "Основна снимка",
               currentImage: "Текуща снимка",
-              gallery: "URL адреси на галерия",
+              gallery: "Снимки за галерия",
+              currentGallery: "Текущи снимки в галерията",
               hint: "Hint за снимка",
               technologies: "Технологии",
           },
@@ -879,5 +882,7 @@ export const translations = {
     }
   },
 };
+
+    
 
     
