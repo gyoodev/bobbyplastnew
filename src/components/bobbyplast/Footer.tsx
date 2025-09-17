@@ -41,7 +41,7 @@ const Footer = () => {
                 <Link href="#" aria-label="Facebook"><Facebook size={20} /></Link>
               </Button>
                <Button asChild variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 text-white">
-                <Link href="#" aria-label="Instagram"><Instagram size={20} /></Link>
+                <Link href="https://instagram.com/bobby_windows_production" target="_blank" aria-label="Instagram"><Instagram size={20} /></Link>
               </Button>
                <Button asChild variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 text-white">
                 <Link href="#" aria-label="LinkedIn"><Linkedin size={20} /></Link>
@@ -81,9 +81,9 @@ const Footer = () => {
           <div>
              <h3 className="text-lg font-semibold mb-4">{t.contactTitle}</h3>
              <div className="space-y-2 text-sm text-primary-foreground/70">
-                <p>123 Plastic Ave, Industry City, 34000</p>
-                <p>+90 123 456 78 90</p>
-                <p>info@bobbyplast.com</p>
+                <p>ул. Вела Пеева 64, гр. Глоджево, обл. Русе</p>
+                <p>087 697 3770</p>
+                <p>bobby_plast2004@abv.bg</p>
              </div>
           </div>
 

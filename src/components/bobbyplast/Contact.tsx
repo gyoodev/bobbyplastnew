@@ -1,18 +1,20 @@
 "use client";
 
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "./ContactForm";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import Link from "next/link";
 
 const Contact = () => {
   const { language } = useLanguage();
   const t = translations[language].contact;
   
   const contactDetails = [
-    { icon: MapPin, text: "123 Plastic Ave, Industry City, 34000" },
-    { icon: Phone, text: "+90 123 456 78 90" },
-    { icon: Mail, text: "info@bobbyplast.com" },
+    { icon: MapPin, text: "ул. Вела Пеева 64, гр. Глоджево, обл. Русе", href: "#" },
+    { icon: Phone, text: "087 697 3770", href: "tel:0876973770" },
+    { icon: Mail, text: "bobby_plast2004@abv.bg", href: "mailto:bobby_plast2004@abv.bg" },
+    { icon: Instagram, text: "bobby_windows_production", href: "https://instagram.com/bobby_windows_production" },
   ];
 
   return (
@@ -39,7 +41,9 @@ const Contact = () => {
                     <detail.icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-lg font-semibold text-primary">{detail.text}</p>
+                    <Link href={detail.href} target="_blank">
+                      <p className="text-lg font-semibold text-primary hover:underline">{detail.text}</p>
+                    </Link>
                   </div>
                 </div>
               ))}
