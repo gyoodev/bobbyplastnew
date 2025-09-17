@@ -108,6 +108,18 @@
       "description": "A modern car dashboard featuring sleek plastic components.",
       "imageUrl": "https://picsum.photos/seed/b3/600/400",
       "imageHint": "car dashboard"
+    },
+    {
+      "id": "blog-4",
+      "description": "A close-up of a PVC window profile.",
+      "imageUrl": "https://picsum.photos/seed/b4/600/400",
+      "imageHint": "pvc profile closeup"
+    },
+    {
+      "id": "blog-5",
+      "description": "A view through a clean window insect screen.",
+      "imageUrl": "https://picsum.photos/seed/b5/600/400",
+      "imageHint": "window screen view"
     }
   ]
 }
