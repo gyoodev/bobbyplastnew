@@ -12,6 +12,8 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Badge } from "@/components/ui/badge";
+import { Docker, GitMerge, Js, Nextjs, Python, ReactIcon, Tailwind } from "@/components/icons";
+import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,6 +26,20 @@ const projects = [
     { id: 6, imageId: 'project-6', hint: 'sunroom with glass roof', technologies: ['Glass Roofs', 'Custom Design'] },
 ]
 
+const TechIcon = ({ tech }: { tech: string }) => {
+    switch (tech.toLowerCase()) {
+        case 'pvc': return <Nextjs className="h-6 w-6" />;
+        case 'aluminum': return <ReactIcon className="h-6 w-6" />;
+        case 'double glazing': return <Tailwind className="h-6 w-6" />;
+        case 'sliding systems': return <Js className="h-6 w-6" />;
+        case 'energy efficient': return <Python className="h-6 w-6" />;
+        case 'interior glazing': return <Docker className="h-6 w-6" />;
+        case 'safety glass': return <GitMerge className="h-6 w-6" />;
+        default: return <div className="w-6 h-6 bg-gray-200 rounded-full" />;
+    }
+}
+
+
 const ProjectsContent = () => {
     const { language } = useLanguage();
     const t = translations[language].projects;
@@ -34,7 +50,7 @@ const ProjectsContent = () => {
             { opacity: 0, y: -50 },
             { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
         );
-        gsap.fromTo(".project-card",
+        gsap.fromTo(".project-card-container",
             { opacity: 0, scale: 0.9, y: 50 },
             {
                 opacity: 1,
@@ -65,33 +81,44 @@ const ProjectsContent = () => {
                                 {t.subtitle}
                             </p>
                         </div>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 projects-grid">
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 projects-grid">
                             {projects.map((project) => {
                                 const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
                                 return (
-                                    <Card key={project.id} className="overflow-hidden group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
-                                        <div className="relative h-56 overflow-hidden">
-                                            {projectImage && (
-                                                <Image
-                                                    src={projectImage.imageUrl}
-                                                    alt={`Project ${project.id}`}
-                                                    fill
-                                                    className="object-cover"
-                                                    data-ai-hint={project.hint}
-                                                />
-                                            )}
+                                    <div key={project.id} className="relative project-card-container">
+                                        <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
+                                            <div className="relative h-56 overflow-hidden rounded-t-lg">
+                                                {projectImage && (
+                                                    <Image
+                                                        src={projectImage.imageUrl}
+                                                        alt={`Project ${project.id}`}
+                                                        fill
+                                                        className="object-cover"
+                                                        data-ai-hint={project.hint}
+                                                    />
+                                                )}
+                                            </div>
+                                            <CardContent className="p-6 flex-grow flex flex-col">
+                                              <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
+                                              <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{t.cardTitle} {project.id}</h3>
+                                              
+                                              <div className="flex flex-wrap gap-2">
+                                                {project.technologies.map(tech => (
+                                                    <Badge key={tech} variant="outline" className="font-normal">{tech}</Badge>
+                                                ))}
+                                              </div>
+                                            </CardContent>
+                                        </Card>
+                                        <div className="absolute top-1/2 -right-5 -translate-y-1/2 z-10">
+                                            <div className="bg-white rounded-full shadow-md p-2 flex flex-col gap-2">
+                                                {project.technologies.slice(0, 3).map(tech => (
+                                                    <div key={tech} className="p-1.5 bg-gray-100 rounded-full">
+                                                        <TechIcon tech={tech} />
+                                                    </div>
+                                                ))}
+                                            </div>
                                         </div>
-                                        <CardContent className="p-6 flex-grow flex flex-col">
-                                          <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
-                                          <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{t.cardTitle} {project.id}</h3>
-                                          
-                                          <div className="flex flex-wrap gap-2">
-                                            {project.technologies.map(tech => (
-                                                <Badge key={tech} variant="outline" className="font-normal">{tech}</Badge>
-                                            ))}
-                                          </div>
-                                        </CardContent>
-                                    </Card>
+                                    </div>
                                 )
                             })}
                         </div>
