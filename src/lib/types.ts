@@ -8,6 +8,7 @@ export type NavLink = {
   title: TranslatedString;
   href: string;
   submenu?: NavLink[];
+  separator?: boolean;
 };
 
 export type Product = {
