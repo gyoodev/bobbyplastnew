@@ -2,10 +2,10 @@ import { cn } from "@/lib/utils";
 
 const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
   <svg
-    viewBox="0 0 130 28"
+    viewBox="0 0 180 28"
     className={cn("text-primary h-7", className)}
     {...props}
-    aria-label="Oxplast Logo"
+    aria-label="BobbyPlast Logo"
   >
     <text
       x="0"
@@ -15,7 +15,7 @@ const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
       fontWeight="800"
       className="fill-current tracking-widest"
     >
-      OXPLAST.
+      BobbyPlast
     </text>
   </svg>
 );
