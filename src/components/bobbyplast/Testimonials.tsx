@@ -13,6 +13,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { Testimonial as TestimonialType } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import { testimonials as staticTestimonials } from "@/lib/data/testimonials";
 
 const Testimonials = () => {
   const [testimonials, setTestimonials] = React.useState<TestimonialType[]>([]);
@@ -21,19 +22,9 @@ const Testimonials = () => {
   const t = translations[language].testimonials;
 
   React.useEffect(() => {
-    const fetchTestimonials = async () => {
-      try {
-        const res = await fetch('/api/testimonials');
-        if (!res.ok) throw new Error('Failed to fetch testimonials');
-        const data = await res.json();
-        setTestimonials(data);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchTestimonials();
+    // Simulate fetching data
+    setTestimonials(staticTestimonials);
+    setIsLoading(false);
   }, []);
 
   return (

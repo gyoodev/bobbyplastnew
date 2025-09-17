@@ -11,29 +11,13 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { useEffect, useState } from "react";
-
-// In a real app, this would be an absolute URL from an environment variable
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || '';
+import { blogPosts } from "@/lib/data/blog";
 
 type EnrichedBlogPost = BlogPostType & { 
   preview?: string; 
   translatedTitle?: string; 
   translatedPreview?: string 
 };
-
-async function fetchBlogPosts() {
-  try {
-    const res = await fetch(`${APP_URL}/api/blog`, { cache: 'no-store' });
-    if (!res.ok) {
-      console.error('Failed to fetch blog posts, status:', res.status);
-      return [];
-    }
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching blog posts:', error);
-    return [];
-  }
-}
 
 const BlogPost = ({ post }: { post: EnrichedBlogPost }) => {
   const { language } = useLanguage();
@@ -76,7 +60,7 @@ const Blog = () => {
 
   useEffect(() => {
     const processPosts = async () => {
-        const fetchedPosts: BlogPostType[] = await fetchBlogPosts();
+        const fetchedPosts: BlogPostType[] = blogPosts;
 
         const postsWithPreviews = await Promise.all(
             fetchedPosts.map(async (post) => {
