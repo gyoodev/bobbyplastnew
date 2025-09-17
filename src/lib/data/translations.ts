@@ -23,7 +23,7 @@ export const translations = {
       title: "Who Are We?",
       p1: "With years of experience in the plastic industry, BobbyPlast has established itself as a leader in innovation and quality. Our mission is to provide cutting-edge plastic solutions that meet the diverse needs of our clients worldwide.",
       p2: "We are committed to sustainability, utilizing advanced technologies and recycled materials to minimize our environmental impact. Our dedicated team of experts works tirelessly to ensure every product meets the highest standards of excellence.",
-      button: "Corporate",
+      button: "About BobbyPlast",
     },
     stats: {
       experience: "YEARS OF EXPERIENCE",
@@ -136,7 +136,7 @@ export const translations = {
       title: "Кои сме ние?",
       p1: "С дългогодишен опит в пластмасовата индустрия, BobbyPlast се утвърди като лидер в иновациите и качеството. Нашата мисия е да предоставяме авангардни пластмасови решения, които отговарят на разнообразните нужди на нашите клиенти по целия свят.",
       p2: "Ние сме ангажирани с устойчивостта, като използваме съвременни технологии и рециклирани материали, за да сведем до минимум нашето въздействие върху околната среда. Нашият всеотдаен екип от експерти работи неуморно, за да гарантира, че всеки продукт отговаря на най-високите стандарти за съвършенство.",
-      button: "Корпоративен",
+      button: "За BobbyPlast",
     },
     stats: {
       experience: "ГОДИНИ ОПИТ",
