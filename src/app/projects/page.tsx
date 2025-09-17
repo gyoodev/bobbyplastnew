@@ -12,34 +12,16 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Layers, MoveHorizontal, Leaf, ShieldCheck, DoorOpen, Wind, FolderKanban } from "lucide-react";
-import { Frame } from "lucide-react";
 import { projects } from "@/lib/data/projects";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import { TechIcon } from "@/components/bobbyplast/TechIcon";
 
 
 gsap.registerPlugin(ScrollTrigger);
-
-const TechIcon = ({ tech }: { tech: string }) => {
-    switch (tech.toLowerCase()) {
-        case 'pvc': return <Frame className="h-6 w-6" />;
-        case 'aluminum': return <Frame className="h-6 w-6 text-blue-500" />;
-        case 'double glazing': return <Layers className="h-6 w-6" />;
-        case 'sliding systems': return <MoveHorizontal className="h-6 w-6" />;
-        case 'energy efficient': return <Leaf className="h-6 w-6 text-green-500" />;
-        case 'interior glazing': return <Layers className="h-6 w-6" />;
-        case 'safety glass': return <ShieldCheck className="h-6 w-6 text-green-600" />;
-        case 'installation': return <Wind className="h-6 w-6" />;
-        case 'renovation': return <Wind className="h-6 w-6" />;
-        case 'automatic doors': return <DoorOpen className="h-6 w-6" />;
-        default: return <div className="w-6 h-6 bg-gray-200 rounded-full" />;
-    }
-}
-
 
 const ProjectsContent = () => {
     const { language } = useLanguage();
@@ -83,11 +65,11 @@ const ProjectsContent = () => {
                             </p>
                         </div>
                         
-                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-8 projects-grid">
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8 projects-grid">
                                 {projects.map((project) => {
                                     const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
                                     return (
-                                        <div key={project.id} className="relative project-card-container px-4">
+                                        <div key={project.id} className="relative project-card-container">
                                             <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
                                                 <div className="relative h-56 overflow-hidden rounded-t-lg">
                                                     {projectImage && (
@@ -105,16 +87,16 @@ const ProjectsContent = () => {
                                                 <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{project.title[language]}</h3>
                                                 </CardContent>
                                             </Card>
-                                            <div className="absolute top-1/2 right-0 -translate-y-1/2 z-10">
+                                            <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 z-10">
                                                 <div className="bg-white rounded-full shadow-md p-2 flex flex-col gap-2">
                                                     {project.technologies.slice(0, 3).map(tech => (
                                                         <Popover key={tech}>
                                                             <PopoverTrigger asChild>
-                                                                <button className="p-1.5 bg-gray-100 rounded-full cursor-pointer">
+                                                                <button className="p-1.5 bg-gray-100 rounded-full cursor-pointer hover:bg-gray-200 transition-colors">
                                                                     <TechIcon tech={tech} />
                                                                 </button>
                                                             </PopoverTrigger>
-                                                            <PopoverContent className="w-auto p-2">
+                                                            <PopoverContent side="left" className="w-auto p-2">
                                                                 <p>{tech}</p>
                                                             </PopoverContent>
                                                         </Popover>
@@ -141,3 +123,5 @@ export default function ProjectsPage() {
         </LanguageProvider>
     );
 }
+
+    

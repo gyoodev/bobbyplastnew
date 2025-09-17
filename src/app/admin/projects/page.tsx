@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -14,6 +14,7 @@ import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
 import { projects as initialProjects } from "@/lib/data/projects";
 import type { Project } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
+import { TechIcon } from "@/components/bobbyplast/TechIcon";
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<Project[]>(initialProjects);
@@ -66,8 +67,13 @@ export default function ProjectsPage() {
                   <TableCell className="font-medium">{project.title.EN}</TableCell>
                   <TableCell>{project.title.BG}</TableCell>
                   <TableCell>
-                    <div className="flex flex-wrap gap-1">
-                        {project.technologies.map(tech => <Badge key={tech} variant="secondary">{tech}</Badge>)}
+                    <div className="flex flex-wrap gap-2">
+                        {project.technologies.map(tech => (
+                            <Badge key={tech} variant="secondary" className="flex items-center gap-1.5">
+                                <TechIcon tech={tech} className="h-4 w-4" />
+                                <span>{tech}</span>
+                            </Badge>
+                        ))}
                     </div>
                   </TableCell>
                   <TableCell>
@@ -112,7 +118,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
     const [hint, setHint] = useState("");
     const [technologies, setTechnologies] = useState("");
 
-    useState(() => {
+    useEffect(() => {
         if(project) {
             setTitleEN(project.title.EN);
             setTitleBG(project.title.BG);
@@ -126,7 +132,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
             setHint("");
             setTechnologies("");
         }
-    });
+    }, [project, isOpen]);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -175,3 +181,5 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         </Dialog>
     )
 }
+
+    
