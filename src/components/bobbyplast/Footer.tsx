@@ -54,9 +54,6 @@ const Footer = () => {
                <Button asChild variant="ghost" size="icon" className="bg-background hover:bg-muted text-foreground">
                 <Link href="https://instagram.com/bobby_windows_production" target="_blank" aria-label="Instagram"><Instagram size={20} /></Link>
               </Button>
-               <Button asChild variant="ghost" size="icon" className="bg-background hover:bg-muted text-foreground">
-                <Link href="#" aria-label="LinkedIn"><Linkedin size={20} /></Link>
-              </Button>
             </div>
           </div>
 
