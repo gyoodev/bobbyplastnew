@@ -1,17 +1,90 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/lib/data/products";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
+  const { language } = useLanguage();
+  const t = translations[language].products;
+  const [isSelected, setIsSelected] = useState(false);
+  const productImage = PlaceHolderImages.find((p) => p.id === product.image);
+  const slug = product.title["EN"].toLowerCase().replace(/\s+/g, "-");
+
+  return (
+    <motion.div
+      layout
+      className="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer product-card"
+      onClick={() => setIsSelected(!isSelected)}
+    >
+      <Card className="overflow-hidden border-none">
+        <div className="relative h-80">
+          {productImage && (
+            <Image
+              src={productImage.imageUrl}
+              alt={product.title[language]}
+              fill
+              className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
+              data-ai-hint={product.imageHint}
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+
+          <AnimatePresence>
+            {!isSelected && (
+              <motion.div
+                className="absolute bottom-0 left-0 p-6 text-white"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ duration: 0.3 }}
+              >
+                <h3 className="text-2xl font-bold">
+                  {product.title[language]}
+                </h3>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <AnimatePresence>
+            {isSelected && (
+              <motion.div
+                className="absolute bottom-0 left-0 right-0 p-6 bg-black/60 text-white"
+                initial={{ y: "100%" }}
+                animate={{ y: 0 }}
+                exit={{ y: "100%" }}
+                transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
+              >
+                <h3 className="text-2xl font-bold mb-2">
+                  {product.title[language]}
+                </h3>
+                <Button asChild variant="secondary" size="sm">
+                  <Link href={`/products/${slug}`}>
+                    {t.readMore} <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </Card>
+    </motion.div>
+  );
+};
+
 
 const Products = () => {
   const { language } = useLanguage();
@@ -44,30 +117,9 @@ const Products = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 products-grid">
-          {products.map((product) => {
-            const productImage = PlaceHolderImages.find(p => p.id === product.image);
-            const slug = product.title['EN'].toLowerCase().replace(/\s+/g, '-');
-            return (
-              <Link key={product.id} href={`/products/${slug}`} className="product-card block">
-                <Card className="group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
-                  <div className="relative h-48 overflow-hidden">
-                    {productImage && (
-                       <Image
-                        src={productImage.imageUrl}
-                        alt={product.title[language]}
-                        fill
-                        className="object-cover group-hover:scale-110 transition-transform duration-500"
-                        data-ai-hint={product.imageHint}
-                      />
-                    )}
-                  </div>
-                  <CardContent className="p-6 flex-grow flex flex-col justify-center items-center">
-                    <h3 className="text-xl font-bold text-primary text-center">{product.title[language]}</h3>
-                  </CardContent>
-                </Card>
-              </Link>
-            );
-          })}
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       </div>
     </section>

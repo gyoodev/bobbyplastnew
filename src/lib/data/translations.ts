@@ -32,6 +32,7 @@ export const translations = {
     },
     products: {
       title: "Our Products",
+      readMore: "Read More",
     },
     whyUs: {
       title: "Why BobbyPlast?",
@@ -144,6 +145,7 @@ export const translations = {
     },
     products: {
       title: "Нашите продукти",
+      readMore: "Прочети повече",
     },
     whyUs: {
       title: "Защо BobbyPlast?",
