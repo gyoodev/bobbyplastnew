@@ -23,6 +23,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/lib/types";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,13 +79,14 @@ const ProjectsContent = () => {
                             </p>
                         </div>
                         
+                        <TooltipProvider>
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 projects-grid">
                             {projects.map((project) => {
                                 const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
                                 return (
-                                    <div key={project.id} className="relative project-card-container flex items-center" onClick={() => handleOpenDialog(project)}>
-                                        <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex-1 flex-col h-full cursor-pointer">
-                                            <div className="relative h-56 overflow-hidden rounded-t-lg">
+                                    <div key={project.id} className="relative project-card-container" onClick={() => handleOpenDialog(project)}>
+                                        <Card className="overflow-hidden group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col cursor-pointer">
+                                            <div className="relative h-56">
                                                 {projectImage && (
                                                     <Image
                                                         src={projectImage.imageUrl}
@@ -100,7 +102,8 @@ const ProjectsContent = () => {
                                             <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{project.title[language]}</h3>
                                             </CardContent>
                                         </Card>
-                                        <div className="ml-2 z-10">
+
+                                        <div className="absolute top-1/2 -translate-y-1/2 right-0 translate-x-[calc(50%-0.5rem)] z-10">
                                             <div className="bg-background rounded-full shadow-md p-2 flex flex-col gap-2">
                                                 {project.technologies.slice(0, 3).map(tech => (
                                                     <Popover key={tech}>
@@ -120,6 +123,7 @@ const ProjectsContent = () => {
                                 )
                             })}
                         </div>
+                        </TooltipProvider>
                         
                     </div>
                 </section>
