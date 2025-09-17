@@ -42,7 +42,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* About */}
           <div className="space-y-4">
-            <Logo className="text-white"/>
+            <Logo />
             <p className="text-sm text-white/70">
               {t.aboutText}
             </p>
