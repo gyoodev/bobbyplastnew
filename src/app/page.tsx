@@ -9,7 +9,6 @@ import Testimonials from '@/components/bobbyplast/Testimonials';
 import Blog from '@/components/bobbyplast/Blog';
 import Contact from '@/components/bobbyplast/Contact';
 import Footer from '@/components/bobbyplast/Footer';
-import HomeProducts from '@/components/bobbyplast/HomeProducts';
 import { LanguageProvider } from '@/context/language-context';
 
 export default function Home() {
@@ -24,7 +23,6 @@ export default function Home() {
           <Stats />
           <Products />
           <WhyUs />
-          <HomeProducts />
           <Testimonials />
           <Blog />
           <Contact />

@@ -28,7 +28,8 @@ const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
     <motion.div
       layout
       className="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer product-card"
-      onClick={() => setIsSelected(!isSelected)}
+      onMouseEnter={() => setIsSelected(true)}
+      onMouseLeave={() => setIsSelected(false)}
     >
       <Card className="overflow-hidden border-none">
         <div className="relative h-80">
@@ -62,11 +63,11 @@ const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
           <AnimatePresence>
             {isSelected && (
               <motion.div
-                className="absolute bottom-0 left-0 right-0 p-6 bg-black/60 text-white"
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
-                exit={{ y: "100%" }}
-                transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
+                className="absolute inset-0 p-6 bg-black/60 text-white flex flex-col justify-end"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
               >
                 <h3 className="text-2xl font-bold mb-2">
                   {product.title[language]}
