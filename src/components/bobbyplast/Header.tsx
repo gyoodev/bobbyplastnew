@@ -29,7 +29,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useLanguage } from "@/context/language-context";
-import { Separator } from "../ui/separator";
 
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
@@ -71,7 +70,9 @@ const Header = () => {
                 </SheetTrigger>
                 <SheetContent side="right" className="p-0 w-full max-w-sm">
                     <div className="p-4 flex justify-between items-center border-b">
-                        <Logo />
+                        <Link href="/" onClick={() => setOpenMobileMenu(false)}>
+                            <Logo />
+                        </Link>
                         <Button variant="ghost" size="icon" onClick={() => setOpenMobileMenu(false)}>
                             <X />
                             <span className="sr-only">Close menu</span>
@@ -93,12 +94,8 @@ const DesktopNav = () => {
   return (
     <NavigationMenu>
       <NavigationMenuList>
-        {navLinks.map((link, index) => {
-           if (link.separator) {
-            return <Separator key={index} orientation="vertical" className="h-6 mx-2" />
-           }
-          
-          return link.submenu ? (
+        {navLinks.map((link) => (
+          link.submenu ? (
             <NavigationMenuItem key={link.title[language]}>
               <NavigationMenuTrigger className="text-sm font-semibold uppercase tracking-wider">
                 {link.title[language]}
@@ -121,14 +118,14 @@ const DesktopNav = () => {
             </NavigationMenuItem>
           ) : (
             <NavigationMenuItem key={link.title[language]}>
-              <Link href={link.href} passHref>
+              <Link href={link.href} legacyBehavior passHref>
                 <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
                   {link.title[language]}
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
           )
-        })}
+        ))}
       </NavigationMenuList>
     </NavigationMenu>
   )
@@ -139,10 +136,7 @@ const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
   const handleLinkClick = () => setOpen(false);
 
   const renderNavLinks = (links: NavLinkType[], isSubmenu = false) => {
-    return links.map((link, index) => {
-      if (link.separator) {
-        return <Separator key={index} className="my-2" />;
-      }
+    return links.map((link) => {
       if (link.submenu) {
         return (
           <AccordionItem key={link.title[language]} value={link.title[language]} className="border-b-0">

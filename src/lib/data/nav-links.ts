@@ -14,7 +14,6 @@ export const navLinks: NavLink[] = [
     href: '#',
     submenu: productSubmenu
   },
-  { title: { EN: '', BG: ''}, href: '#', separator: true },
   { title: { EN: 'BLOG', BG: 'БЛОГ' }, href: '#' },
   { title: { EN: 'CONTACT', BG: 'КОНТАКТИ' }, href: '#' },
 ];
