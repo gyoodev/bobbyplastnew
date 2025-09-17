@@ -81,7 +81,7 @@ const ProjectsContent = () => {
                                 {t.subtitle}
                             </p>
                         </div>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-16 projects-grid">
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-8 projects-grid">
                             {projects.map((project) => {
                                 const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
                                 return (
@@ -101,12 +101,6 @@ const ProjectsContent = () => {
                                             <CardContent className="p-6 flex-grow flex flex-col">
                                               <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
                                               <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{t.cardTitle} {project.id}</h3>
-                                              
-                                              <div className="flex flex-wrap gap-2">
-                                                {project.technologies.map(tech => (
-                                                    <Badge key={tech} variant="outline" className="font-normal">{tech}</Badge>
-                                                ))}
-                                              </div>
                                             </CardContent>
                                         </Card>
                                         <div className="absolute top-1/2 right-0 -translate-y-1/2 z-10">
