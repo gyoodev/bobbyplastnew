@@ -78,48 +78,48 @@ const ProjectsContent = () => {
                             </p>
                         </div>
                         
-                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 projects-grid">
-                                {projects.map((project) => {
-                                    const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
-                                    return (
-                                        <div key={project.id} className="relative project-card-container -mr-4" onClick={() => handleOpenDialog(project)}>
-                                            <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full cursor-pointer">
-                                                <div className="relative h-56 overflow-hidden rounded-t-lg">
-                                                    {projectImage && (
-                                                        <Image
-                                                            src={projectImage.imageUrl}
-                                                            alt={project.title[language]}
-                                                            fill
-                                                            className="object-cover"
-                                                            data-ai-hint={project.hint}
-                                                        />
-                                                    )}
-                                                </div>
-                                                <CardContent className="p-6 flex-grow flex flex-col">
-                                                <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
-                                                <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{project.title[language]}</h3>
-                                                </CardContent>
-                                            </Card>
-                                            <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-[calc(50%-0.5rem)] z-10">
-                                                <div className="bg-background rounded-full shadow-md p-2 flex flex-col gap-2">
-                                                    {project.technologies.slice(0, 3).map(tech => (
-                                                        <Popover key={tech}>
-                                                            <PopoverTrigger asChild onClick={(e) => e.stopPropagation()}>
-                                                                <button className="p-1.5 bg-muted rounded-full cursor-pointer hover:bg-secondary transition-colors">
-                                                                    <TechIcon tech={tech} />
-                                                                </button>
-                                                            </PopoverTrigger>
-                                                            <PopoverContent side="left" align="start" className="w-auto p-2" onClick={(e) => e.stopPropagation()}>
-                                                                <p className="text-sm font-medium">{tech}</p>
-                                                            </PopoverContent>
-                                                        </Popover>
-                                                    ))}
-                                                </div>
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 projects-grid">
+                            {projects.map((project) => {
+                                const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
+                                return (
+                                    <div key={project.id} className="relative project-card-container flex items-center" onClick={() => handleOpenDialog(project)}>
+                                        <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex-1 flex-col h-full cursor-pointer">
+                                            <div className="relative h-56 overflow-hidden rounded-t-lg">
+                                                {projectImage && (
+                                                    <Image
+                                                        src={projectImage.imageUrl}
+                                                        alt={project.title[language]}
+                                                        fill
+                                                        className="object-cover"
+                                                        data-ai-hint={project.hint}
+                                                    />
+                                                )}
+                                            </div>
+                                            <CardContent className="p-6 flex-grow flex flex-col">
+                                            <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
+                                            <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{project.title[language]}</h3>
+                                            </CardContent>
+                                        </Card>
+                                        <div className="ml-2 z-10">
+                                            <div className="bg-background rounded-full shadow-md p-2 flex flex-col gap-2">
+                                                {project.technologies.slice(0, 3).map(tech => (
+                                                    <Popover key={tech}>
+                                                        <PopoverTrigger asChild onClick={(e) => e.stopPropagation()}>
+                                                            <button className="p-1.5 bg-muted rounded-full cursor-pointer hover:bg-secondary transition-colors">
+                                                                <TechIcon tech={tech} />
+                                                            </button>
+                                                        </PopoverTrigger>
+                                                        <PopoverContent side="left" align="center" className="w-auto p-2" onClick={(e) => e.stopPropagation()}>
+                                                            <p className="text-sm font-medium">{tech}</p>
+                                                        </PopoverContent>
+                                                    </Popover>
+                                                ))}
                                             </div>
                                         </div>
-                                    )
-                                })}
-                            </div>
+                                    </div>
+                                )
+                            })}
+                        </div>
                         
                     </div>
                 </section>
