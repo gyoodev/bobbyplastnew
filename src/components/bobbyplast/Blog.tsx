@@ -13,7 +13,7 @@ import { translations } from "@/lib/data/translations";
 import { useEffect, useState } from "react";
 
 // In a real app, this would be an absolute URL from an environment variable
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:9002';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || '';
 
 type EnrichedBlogPost = BlogPostType & { 
   preview?: string; 
