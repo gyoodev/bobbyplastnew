@@ -37,23 +37,23 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-neutral-800 text-white">
+    <footer className="bg-secondary text-foreground">
       <div className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* About */}
           <div className="space-y-4">
             <Logo />
-            <p className="text-sm text-white/70">
+            <p className="text-sm text-muted-foreground">
               {t.aboutText}
             </p>
             <div className="flex items-center gap-3 pt-2">
-              <Button asChild variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 text-white">
+              <Button asChild variant="ghost" size="icon" className="bg-background hover:bg-muted text-foreground">
                 <Link href="#" aria-label="Facebook"><Facebook size={20} /></Link>
               </Button>
-               <Button asChild variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 text-white">
+               <Button asChild variant="ghost" size="icon" className="bg-background hover:bg-muted text-foreground">
                 <Link href="https://instagram.com/bobby_windows_production" target="_blank" aria-label="Instagram"><Instagram size={20} /></Link>
               </Button>
-               <Button asChild variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 text-white">
+               <Button asChild variant="ghost" size="icon" className="bg-background hover:bg-muted text-foreground">
                 <Link href="#" aria-label="LinkedIn"><Linkedin size={20} /></Link>
               </Button>
             </div>
@@ -61,18 +61,18 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">{t.quickLinksTitle}</h3>
+            <h3 className="text-lg font-semibold mb-4 text-primary">{t.quickLinksTitle}</h3>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.title}>
-                  <Link href={link.href} className="text-sm text-white/70 hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                     {link.title}
                   </Link>
                 </li>
               ))}
                 {legalLinks.map((link) => (
                     <li key={link.title}>
-                    <Link href={link.href} className="text-sm text-white/70 hover:text-white transition-colors">
+                    <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                         {link.title}
                     </Link>
                     </li>
@@ -82,11 +82,11 @@ const Footer = () => {
 
           {/* Products */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">{t.productsTitle}</h3>
+            <h3 className="text-lg font-semibold mb-4 text-primary">{t.productsTitle}</h3>
             <ul className="space-y-2">
               {productLinks.map((link) => (
                 <li key={link.title[language]}>
-                  <Link href={link.href} className="text-sm text-white/70 hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                     {link.title[language]}
                   </Link>
                 </li>
@@ -96,8 +96,8 @@ const Footer = () => {
           
           {/* Contact */}
           <div>
-             <h3 className="text-lg font-semibold mb-4">{t.contactTitle}</h3>
-             <div className="space-y-2 text-sm text-white/70">
+             <h3 className="text-lg font-semibold mb-4 text-primary">{t.contactTitle}</h3>
+             <div className="space-y-2 text-sm text-muted-foreground">
                 <p>ул. Вела Пеева 64, гр. Глоджево, обл. Русе</p>
                 <p>087 697 3770</p>
                 <p>bobby_plast2004@abv.bg</p>
@@ -106,14 +106,14 @@ const Footer = () => {
 
         </div>
       </div>
-      <div className="bg-black/20 py-4">
-        <div className="container mx-auto px-4 text-center text-xs text-white/50">
+      <div className="bg-background/80 py-4">
+        <div className="container mx-auto px-4 text-center text-xs text-muted-foreground">
           <div className="flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-4">
             <p>&copy; {new Date().getFullYear()} BobbyPlast. {t.copyright}</p>
-            <span className="hidden sm:inline text-white/30">|</span>
+            <span className="hidden sm:inline">|</span>
             <div className="flex items-center gap-1.5">
                 <Code size={14} />
-                <Link href="https://gkdev.org" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                <Link href="https://gkdev.org" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
                     Разработено от GKDEV
                 </Link>
             </div>
