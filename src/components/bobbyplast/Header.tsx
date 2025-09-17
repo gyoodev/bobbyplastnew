@@ -30,7 +30,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useLanguage } from "@/context/language-context";
-import { translations } from "@/lib/data/translations";
+import { Separator } from "../ui/separator";
 
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
@@ -100,8 +100,12 @@ const DesktopNav = () => {
   return (
     <NavigationMenu>
       <NavigationMenuList>
-        {navLinks.map((link) =>
-          link.submenu ? (
+        {navLinks.map((link, index) => {
+           if (link.separator) {
+            return <Separator key={index} orientation="vertical" className="h-6 mx-2" />
+           }
+          
+          return link.submenu ? (
             <NavigationMenuItem key={link.title[language]}>
               <NavigationMenuTrigger className="text-sm font-semibold uppercase tracking-wider">
                 {link.title[language]}
@@ -131,7 +135,7 @@ const DesktopNav = () => {
               </Link>
             </NavigationMenuItem>
           )
-        )}
+        })}
       </NavigationMenuList>
     </NavigationMenu>
   )
@@ -142,7 +146,10 @@ const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
   const handleLinkClick = () => setOpen(false);
 
   const renderNavLinks = (links: NavLinkType[], isSubmenu = false) => {
-    return links.map((link) => {
+    return links.map((link, index) => {
+      if (link.separator) {
+        return <Separator key={index} className="my-2" />;
+      }
       if (link.submenu) {
         return (
           <AccordionItem key={link.title[language]} value={link.title[language]} className="border-b-0">

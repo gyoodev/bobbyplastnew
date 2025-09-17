@@ -12,14 +12,9 @@ export const navLinks: NavLink[] = [
   {
     title: { EN: 'PRODUCTS', BG: 'ПРОДУКТИ' },
     href: '#',
-    submenu: [
-      {
-        title: { EN: 'All Products', BG: 'Всички продукти' },
-        href: '#',
-        submenu: productSubmenu
-      }
-    ]
+    submenu: productSubmenu
   },
+  { title: { EN: '', BG: ''}, href: '#', separator: true },
   { title: { EN: 'BLOG', BG: 'БЛОГ' }, href: '#' },
   { title: { EN: 'CONTACT', BG: 'КОНТАКТИ' }, href: '#' },
 ];
