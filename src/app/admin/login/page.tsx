@@ -8,14 +8,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Logo from "@/components/bobbyplast/Logo";
-import { supabase } from "@/lib/supabase/client";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { Globe } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { TooltipProvider } from "@radix-ui/react-tooltip";
 
-export default function LoginPage() {
+const LoginContent = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -27,25 +26,21 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
 
-    const { data: { user }, error: signInError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (signInError) {
-      setError(signInError.message);
-      return;
-    } 
-    
-    if (user) {
-        const { data: isAdmin, error: rpcError } = await supabase.rpc('is_admin');
-
-        if(rpcError || !isAdmin) {
-            await supabase.auth.signOut();
-            setError("You are not authorized to access this panel.");
-        } else {
-            router.push("/admin/dashboard");
-        }
+      if (res.ok) {
+        router.push("/admin/dashboard");
+      } else {
+        const data = await res.json();
+        setError(data.message || "Invalid credentials");
+      }
+    } catch (err) {
+      setError("An unexpected error occurred.");
     }
   };
   
@@ -109,4 +104,10 @@ export default function LoginPage() {
         </Card>
     </div>
   );
+}
+
+export default function LoginPage() {
+    return (
+        <LoginContent />
+    )
 }
