@@ -1,12 +1,12 @@
 import type { Product } from '@/lib/types';
 
 export const products: Product[] = [
-  { id: '1', title: 'Food Packaging', image: 'product-1', imageHint: 'plastic container' },
-  { id: '2', title: 'Industrial Products', image: 'product-2', imageHint: 'industrial pipes' },
-  { id: '3', title: 'Automotive Parts', image: 'product-3', imageHint: 'automotive components' },
-  { id: '4', title: 'Medical Supplies', image: 'product-4', imageHint: 'medical syringes' },
-  { id: '5', title: 'Consumer Goods', image: 'product-5', imageHint: 'plastic toys' },
-  { id: '6', title: 'Agricultural Films', image: 'product-6', imageHint: 'agricultural film' },
-  { id: '7', title: 'Furniture', image: 'product-7', imageHint: 'plastic chair' },
-  { id: '8', title: 'Recycled Materials', image: 'product-8', imageHint: 'recycled plastic' },
+  { id: '1', title: 'PVC Profiles', image: 'product-1', imageHint: 'pvc window profiles' },
+  { id: '2', title: 'Window Accessories', image: 'product-2', imageHint: 'window hardware' },
+  { id: '3', title: 'Sliding Systems', image: 'product-3', imageHint: 'sliding glass doors' },
+  { id: '4', title: 'Glass and Glazing', image: 'product-4', imageHint: 'different glass types' },
+  { id: '5', title: 'Shutters and Blinds', image: 'product-5', imageHint: 'window shutters' },
+  { id: '6', title: 'Insect Screens', image: 'product-6', imageHint: 'window insect screen' },
+  { id: '7', title: 'Aluminum Systems', image: 'product-7', imageHint: 'aluminum profiles' },
+  { id_ts: '8', title: 'Garage Doors', image: 'product-8', imageHint: 'modern garage door' },
 ];

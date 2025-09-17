@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -45,50 +46,50 @@
     {
       "id": "product-1",
       "description": "High-quality PVC window and door profiles.",
-      "imageUrl": "https://picsum.photos/seed/p1/400/300",
+      "imageUrl": "https://i.postimg.cc/3RRh6jCN/category1.png",
       "imageHint": "pvc profiles"
     },
     {
       "id": "product-2",
-      "description": "Industrial grade plastic pipes and fittings.",
-      "imageUrl": "https://picsum.photos/seed/p2/400/300",
-      "imageHint": "industrial pipes"
+      "description": "A collection of window and door accessories.",
+      "imageUrl": "https://i.postimg.cc/FKGmDCSw/category2.png",
+      "imageHint": "window accessories"
     },
     {
       "id": "product-3",
-      "description": "Custom automotive plastic interior components.",
-      "imageUrl": "https://picsum.photos/seed/p3/400/300",
-      "imageHint": "automotive interior"
+      "description": "Modern and efficient sliding door systems.",
+      "imageUrl": "https://i.postimg.cc/MGzq0Jny/category3.png",
+      "imageHint": "sliding systems"
     },
     {
       "id": "product-4",
-      "description": "Sterile medical-grade plastic containers.",
-      "imageUrl": "https://picsum.photos/seed/p4/400/300",
-      "imageHint": "medical containers"
+      "description": "Various types of glass and glazing options.",
+      "imageUrl": "https://i.postimg.cc/65GWt0sG/category4.png",
+      "imageHint": "glass glazing"
     },
     {
       "id": "product-5",
-      "description": "Durable plastic components for consumer electronics.",
-      "imageUrl": "https://picsum.photos/seed/p5/400/300",
-      "imageHint": "electronic casings"
+      "description": "A selection of window shutters and blinds.",
+      "imageUrl": "https://i.postimg.cc/cLysHnZk/category5.png",
+      "imageHint": "shutters blinds"
     },
     {
       "id": "product-6",
-      "description": "UV-resistant agricultural plastic sheeting.",
-      "imageUrl": "https://picsum.photos/seed/p6/400/300",
-      "imageHint": "agricultural film"
+      "description": "Durable and effective insect screens for windows.",
+      "imageUrl": "https://i.postimg.cc/nh4nQhhF/category6.png",
+      "imageHint": "insect screens"
     },
     {
       "id": "product-7",
-      "description": "Weather-resistant plastic outdoor furniture.",
-      "imageUrl": "https://picsum.photos/seed/p7/400/300",
-      "imageHint": "plastic chair"
+      "description": "Sleek and strong aluminum systems for construction.",
+      "imageUrl": "https://i.postimg.cc/QNz82zz3/category7.png",
+      "imageHint": "aluminum systems"
     },
     {
       "id": "product-8",
-      "description": "High-purity recycled plastic pellets for manufacturing.",
-      "imageUrl": "https://picsum.photos/seed/p8/400/300",
-      "imageHint": "recycled plastic pellets"
+      "description": "Secure and stylish garage doors.",
+      "imageUrl": "https://i.postimg.cc/pr3PK9jT/category8.png",
+      "imageHint": "garage doors"
     },
     {
       "id": "blog-1",
