@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -24,13 +25,15 @@ export type Product = {
 
 export type Project = {
   id: string;
-  imageId: string;
-  title: TranslatedString;
-  description: TranslatedString;
+  image_id: string; // Corresponds to Supabase column
+  title_en: string;
+  title_bg: string;
+  description_en: string;
+  description_bg: string;
   gallery: string[];
   hint: string;
-  technologies: string[];
-}
+  technologies: { name: string }[];
+};
 
 export type Testimonial = {
   id:string;
@@ -57,5 +60,3 @@ export type ContactFormData = {
   message: string;
   language: string;
 };
-
-    

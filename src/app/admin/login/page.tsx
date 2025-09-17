@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Logo from "@/components/bobbyplast/Logo";
+import { supabase } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -19,14 +20,27 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
 
-    // In a real app, this would be a secure API call
-    if (email === "admin@example.com" && password === "admin") {
-      // Simulate session creation
-      sessionStorage.setItem("isAdmin", "true");
-      sessionStorage.setItem("loginTime", Date.now().toString());
-      router.push("/admin/dashboard");
+    const { error: signInError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (signInError) {
+      setError(signInError.message);
     } else {
-      setError("Invalid email or password");
+        // Now check if the user is in our custom admins table
+        const { data: adminUser, error: adminError } = await supabase
+            .from('admins')
+            .select('email')
+            .eq('email', email)
+            .single();
+        
+        if(adminError || !adminUser) {
+            await supabase.auth.signOut();
+            setError("You are not authorized to access this panel.");
+        } else {
+            router.push("/admin/dashboard");
+        }
     }
   };
 

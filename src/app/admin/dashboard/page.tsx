@@ -1,26 +1,32 @@
 
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Newspaper, ShoppingBag, Star, Users } from "lucide-react";
+import { supabase } from "@/lib/supabase/client";
 
 export default function DashboardPage() {
   const router = useRouter();
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const isAdmin = sessionStorage.getItem("isAdmin") === "true";
-    const loginTime = sessionStorage.getItem("loginTime");
-    const now = Date.now();
-
-    if (!isAdmin || !loginTime || (now - parseInt(loginTime, 10) > 3600000)) { // 1 hour
-      sessionStorage.removeItem("isAdmin");
-      sessionStorage.removeItem("loginTime");
-      router.push("/admin/login");
-    }
+    const checkUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        router.push("/admin/login");
+      } else {
+        setLoading(false);
+      }
+    };
+    checkUser();
   }, [router]);
   
+  if (loading) {
+      return <div>Loading...</div>
+  }
+
   return (
     <div className="p-4 sm:p-6 md:p-8">
       <h1 className="text-3xl font-bold mb-6">Admin Dashboard</h1>

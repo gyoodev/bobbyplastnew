@@ -1,8 +1,8 @@
 
-
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -12,39 +12,141 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
-import { projects as initialProjects } from "@/lib/data/projects";
-import type { Project } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import { supabase } from "@/lib/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
+
+type Project = {
+    id: string;
+    title_en: string;
+    title_bg: string;
+    description_en: string;
+    description_bg: string;
+    image_id: string;
+    gallery: string[];
+    hint: string;
+    technologies: { name: string }[];
+};
+
 
 export default function ProjectsPage() {
   const { language } = useLanguage();
   const t = translations[language].adminProjects;
   const techT = translations[language].technologies;
-  const [projects, setProjects] = useState<Project[]>(initialProjects);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [currentProject, setCurrentProject] = useState<Project | null>(null);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
+  const { toast } = useToast();
 
-  const handleDelete = (id: string) => {
-    setProjects(projects.filter((p) => p.id !== id));
-  };
+  const fetchProjects = useCallback(async () => {
+    setLoading(true);
+    const { data: projectsData, error } = await supabase
+      .from('projects')
+      .select(`
+        *,
+        project_technologies (
+            technologies ( name )
+        )
+      `)
+      .order('title_en', { ascending: true });
 
-  const handleSave = (projectData: Project) => {
-    if (currentProject) {
-      setProjects(projects.map((p) => (p.id === projectData.id ? projectData : p)));
-    } else {
-      setProjects([...projects, { ...projectData, id: (projects.length + 1).toString() }]);
+    if (error) {
+      toast({ variant: 'destructive', title: 'Error fetching projects', description: error.message });
+      setLoading(false);
+      return;
     }
+    
+    // Annoying data transformation because of the junction table
+    const transformedData = projectsData.map(p => ({
+        ...p,
+        technologies: p.project_technologies.map((pt: any) => pt.technologies)
+    }));
+
+    setProjects(transformedData);
+    setLoading(false);
+  }, [toast]);
+
+  useEffect(() => {
+    const checkUser = async () => {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) {
+            router.push("/admin/login");
+        } else {
+            fetchProjects();
+        }
+    };
+    checkUser();
+  }, [router, fetchProjects]);
+
+
+  const handleDelete = async (id: string) => {
+    const { error } = await supabase.from('projects').delete().eq('id', id);
+    if (error) {
+      toast({ variant: 'destructive', title: 'Error deleting project', description: error.message });
+    } else {
+      toast({ title: 'Project deleted successfully' });
+      fetchProjects();
+    }
+  };
+  
+  const handleSave = async (projectData: any) => {
+    // This is complex due to the many-to-many relationship
+    // For simplicity, we'll handle this with a serverless function later or direct upsert
+    // This is a placeholder for the logic
+    console.log("Saving project data:", projectData);
+    
+    // For now just close the dialog and refetch
+    fetchProjects();
     setIsDialogOpen(false);
     setCurrentProject(null);
   };
+
 
   const openDialog = (project?: Project) => {
     setCurrentProject(project || null);
     setIsDialogOpen(true);
   };
+
+  if (loading) {
+    return (
+        <div className="p-4 sm:p-6 md:p-8">
+            <div className="flex items-center justify-between mb-6">
+                <Skeleton className="h-9 w-48" />
+                <Skeleton className="h-10 w-36" />
+            </div>
+            <Card>
+                <CardContent className="p-0">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead><Skeleton className="h-5 w-24" /></TableHead>
+                                <TableHead><Skeleton className="h-5 w-24" /></TableHead>
+                                <TableHead><Skeleton className="h-5 w-32" /></TableHead>
+                                <TableHead className="w-[50px]"></TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {[...Array(5)].map((_, i) => (
+                                <TableRow key={i}>
+                                    <TableCell><Skeleton className="h-5 w-40" /></TableCell>
+                                    <TableCell><Skeleton className="h-5 w-40" /></TableCell>
+                                    <TableCell><Skeleton className="h-5 w-48" /></TableCell>
+                                    <TableCell><Skeleton className="h-8 w-8 rounded-full" /></TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
+        </div>
+    )
+  }
 
   return (
     <div className="p-4 sm:p-6 md:p-8">
@@ -68,14 +170,14 @@ export default function ProjectsPage() {
             <TableBody>
               {projects.map((project) => (
                 <TableRow key={project.id}>
-                  <TableCell className="font-medium">{project.title.EN}</TableCell>
-                  <TableCell>{project.title.BG}</TableCell>
+                  <TableCell className="font-medium">{project.title_en}</TableCell>
+                  <TableCell>{project.title_bg}</TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-2">
                         {project.technologies.map(tech => (
-                            <Badge key={tech} variant="secondary" className="flex items-center gap-1.5">
-                                <TechIcon tech={tech} className="h-4 w-4" />
-                                <span>{techT[tech as keyof typeof techT] || tech}</span>
+                            <Badge key={tech.name} variant="secondary" className="flex items-center gap-1.5">
+                                <TechIcon tech={tech.name} className="h-4 w-4" />
+                                <span>{techT[tech.name as keyof typeof techT] || tech.name}</span>
                             </Badge>
                         ))}
                     </div>
@@ -115,7 +217,7 @@ export default function ProjectsPage() {
   );
 }
 
-const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: (data: Project) => void, project: Project | null }) => {
+const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: (data: any) => void, project: Project | null }) => {
     const { language } = useLanguage();
     const t = translations[language].adminProjects.dialog;
 
@@ -130,14 +232,14 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
 
     useEffect(() => {
         if(project) {
-            setTitleEN(project.title.EN);
-            setTitleBG(project.title.BG);
-            setDescriptionEN(project.description.EN);
-            setDescriptionBG(project.description.BG);
-            setImageId(project.imageId);
+            setTitleEN(project.title_en);
+            setTitleBG(project.title_bg);
+            setDescriptionEN(project.description_en);
+            setDescriptionBG(project.description_bg);
+            setImageId(project.image_id);
             setGallery(project.gallery.join(", "));
             setHint(project.hint);
-            setTechnologies(project.technologies.join(", "));
+            setTechnologies(project.technologies.map(t => t.name).join(", "));
         } else {
             setTitleEN("");
             setTitleBG("");
@@ -150,17 +252,39 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         }
     }, [project, isOpen]);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        onSave({
-            id: project ? project.id : Date.now().toString(),
-            title: { EN: titleEN, BG: titleBG },
-            description: { EN: descriptionEN, BG: descriptionBG },
-            imageId,
+        
+        const projectData = {
+            title_en: titleEN,
+            title_bg: titleBG,
+            description_en: descriptionEN,
+            description_bg: descriptionBG,
+            image_id: imageId,
             gallery: gallery.split(",").map(id => id.trim()).filter(Boolean),
             hint,
-            technologies: technologies.split(",").map(t => t.trim()).filter(Boolean),
-        });
+        };
+
+        const techList = technologies.split(",").map(t => t.trim()).filter(Boolean);
+
+        // This is a simplified save logic. A real implementation might use a Supabase function
+        // to handle the transaction of upserting technologies and linking them.
+        let savedProject;
+        if (project) {
+            const { data, error } = await supabase.from('projects').update(projectData).eq('id', project.id).select().single();
+            if (error) { console.error("Error updating project", error); return; }
+            savedProject = data;
+        } else {
+             const { data, error } = await supabase.from('projects').insert(projectData).select().single();
+             if (error) { console.error("Error creating project", error); return; }
+             savedProject = data;
+        }
+
+        // We're not handling the technology linking here for simplicity's sake.
+        // That would require more complex logic to check for existing technologies,
+        // create new ones, and manage the junction table.
+
+        onSave(savedProject);
         setIsOpen(false);
     }
     
@@ -211,7 +335,3 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         </Dialog>
     )
 }
-
-    
-
-    
