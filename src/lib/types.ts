@@ -18,9 +18,10 @@ export type NavLink = {
 
 export type Product = {
   id: string;
-  title: TranslatedString;
-  image: string;
-  imageHint: string;
+  title_en: string;
+  title_bg: string;
+  image_id: string;
+  image_hint: string;
 };
 
 export type Project = {
@@ -36,22 +37,35 @@ export type Project = {
 };
 
 export type Testimonial = {
-  id:string;
+  id: string;
   name: string;
   company: string;
-  quote: TranslatedString;
+  quote_en: string;
+  quote_bg: string;
 };
 
 export type BlogPost = {
   id: string;
-  title: string;
-  content: string;
-  image: string;
-  imageHint: string;
-  date: string;
-  preview: TranslatedString;
-  translatedTitle: TranslatedString;
+  title_en: string;
+  title_bg: string;
+  content_en: string;
+  content_bg: string;
+  preview_en: string;
+  preview_bg: string;
+  image_id: string;
+  image_hint: string;
+  published_at: string;
 };
+
+export type Service = {
+    id: string;
+    title_en: string;
+    title_bg: string;
+    subtitle_en: string;
+    subtitle_bg: string;
+    image_id: string;
+    image_hint: string;
+}
 
 export type ContactFormData = {
   name: string;

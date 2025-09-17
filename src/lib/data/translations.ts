@@ -1,5 +1,6 @@
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -49,6 +50,27 @@ export const translations = {
         gallery: "Project Gallery",
         technologies: "Technologies Used",
     },
+    adminLogin: {
+        title: "Admin Panel",
+        description: "Enter your credentials to access the dashboard",
+        emailLabel: "Email",
+        passwordLabel: "Password",
+        loginButton: "Login",
+        languageTooltip: "Select Language",
+    },
+    adminDashboard: {
+        title: "Admin Dashboard",
+        products: "Products",
+        totalProducts: "Total products",
+        blogPosts: "Blog Posts",
+        totalPosts: "Total posts",
+        services: "Services",
+        servicesOffered: "Services offered",
+        testimonials: "Testimonials",
+        customerTestimonials: "Customer testimonials",
+        recentActivity: "Recent Activity",
+        noRecentActivity: "No recent activity to display.",
+    },
     adminProjects: {
       title: "Manage Projects",
       add: "Add Project",
@@ -81,6 +103,156 @@ export const translations = {
       actions: {
           edit: "Edit",
           delete: "Delete",
+      },
+      toasts: {
+          fetchError: "Error fetching projects",
+          deleteError: "Error deleting project",
+          deleteSuccess: "Project deleted successfully",
+          saveError: "Error saving project",
+          saveSuccess: "Project saved successfully",
+      }
+    },
+     adminProducts: {
+      title: "Manage Products",
+      add: "Add Product",
+      table: {
+        titleEn: "Title (EN)",
+        titleBg: "Title (BG)",
+        imageId: "Image ID",
+      },
+      dialog: {
+        addTitle: "Add New Product",
+        editTitle: "Edit Product",
+        labels: {
+            titleEn: "Title (EN)",
+            titleBg: "Title (BG)",
+            imageId: "Image ID",
+            hint: "Image Hint",
+        },
+        placeholders: {
+            imageId: "e.g. product-1",
+            hint: "e.g. pvc profiles",
+        },
+        save: "Save changes",
+      },
+      actions: {
+          edit: "Edit",
+          delete: "Delete",
+      },
+      toasts: {
+          fetchError: "Error fetching products",
+          deleteError: "Error deleting product",
+          deleteSuccess: "Product deleted successfully",
+          saveError: "Error saving product",
+          saveSuccess: "Product saved successfully",
+      }
+    },
+    adminBlog: {
+      title: "Manage Blog Posts",
+      add: "Add Post",
+      table: {
+        titleEn: "Title (EN)",
+        published: "Published",
+      },
+      dialog: {
+        addTitle: "Add New Post",
+        editTitle: "Edit Post",
+        labels: {
+            titleEn: "Title (EN)",
+            titleBg: "Title (BG)",
+            contentEn: "Content (EN)",
+            contentBg: "Content (BG)",
+            previewEn: "Preview (EN)",
+            previewBg: "Preview (BG)",
+            imageId: "Image ID",
+            hint: "Image Hint",
+        },
+        placeholders: {
+            imageId: "e.g. blog-1",
+            hint: "e.g. modern building",
+        },
+        save: "Save changes",
+      },
+      actions: {
+          edit: "Edit",
+          delete: "Delete",
+      },
+       toasts: {
+          fetchError: "Error fetching posts",
+          deleteError: "Error deleting post",
+          deleteSuccess: "Post deleted successfully",
+          saveError: "Error saving post",
+          saveSuccess: "Post saved successfully",
+      }
+    },
+    adminServices: {
+      title: "Manage Services",
+      add: "Add Service",
+      table: {
+        titleEn: "Title (EN)",
+        titleBg: "Title (BG)",
+      },
+      dialog: {
+        addTitle: "Add New Service",
+        editTitle: "Edit Service",
+        labels: {
+            titleEn: "Title (EN)",
+            titleBg: "Title (BG)",
+            subtitleEn: "Subtitle (EN)",
+            subtitleBg: "Subtitle (BG)",
+            imageId: "Image ID",
+            hint: "Image Hint",
+        },
+        placeholders: {
+            imageId: "e.g. service-windows",
+            hint: "e.g. modern house windows",
+        },
+        save: "Save changes",
+      },
+      actions: {
+          edit: "Edit",
+          delete: "Delete",
+      },
+       toasts: {
+          fetchError: "Error fetching services",
+          deleteError: "Error deleting service",
+          deleteSuccess: "Service deleted successfully",
+          saveError: "Error saving service",
+          saveSuccess: "Service saved successfully",
+      }
+    },
+    adminTestimonials: {
+      title: "Manage Testimonials",
+      add: "Add Testimonial",
+      table: {
+        name: "Name",
+        company: "Company",
+      },
+      dialog: {
+        addTitle: "Add New Testimonial",
+        editTitle: "Edit Testimonial",
+        labels: {
+            name: "Name",
+            company: "Company",
+            quoteEn: "Quote (EN)",
+            quoteBg: "Quote (BG)",
+        },
+        placeholders: {
+            name: "e.g. John Doe",
+            company: "e.g. Innovate Corp",
+        },
+        save: "Save changes",
+      },
+      actions: {
+          edit: "Edit",
+          delete: "Delete",
+      },
+      toasts: {
+          fetchError: "Error fetching testimonials",
+          deleteError: "Error deleting testimonial",
+          deleteSuccess: "Testimonial deleted successfully",
+          saveError: "Error saving testimonial",
+          saveSuccess: "Testimonial saved successfully",
       }
     },
     whyUs: {
@@ -228,6 +400,27 @@ export const translations = {
         gallery: "Галерия на проекта",
         technologies: "Използвани технологии",
     },
+     adminLogin: {
+        title: "Админ панел",
+        description: "Въведете вашите данни за достъп до таблото за управление",
+        emailLabel: "Имейл",
+        passwordLabel: "Парола",
+        loginButton: "Вход",
+        languageTooltip: "Избор на език",
+    },
+    adminDashboard: {
+        title: "Админ табло",
+        products: "Продукти",
+        totalProducts: "Общо продукти",
+        blogPosts: "Блог публикации",
+        totalPosts: "Общо публикации",
+        services: "Услуги",
+        servicesOffered: "Предлагани услуги",
+        testimonials: "Препоръки",
+        customerTestimonials: "Клиентски препоръки",
+        recentActivity: "Последна дейност",
+        noRecentActivity: "Няма скорошна дейност за показване.",
+    },
     adminProjects: {
         title: "Управление на проекти",
         add: "Добави проект",
@@ -260,8 +453,158 @@ export const translations = {
         actions: {
             edit: "Редактирай",
             delete: "Изтрий",
+        },
+        toasts: {
+            fetchError: "Грешка при извличане на проектите",
+            deleteError: "Грешка при изтриване на проекта",
+            deleteSuccess: "Проектът е изтрит успешно",
+            saveError: "Грешка при записване на проекта",
+            saveSuccess: "Проектът е записан успешно",
         }
+    },
+     adminProducts: {
+      title: "Управление на продукти",
+      add: "Добави продукт",
+      table: {
+        titleEn: "Заглавие (EN)",
+        titleBg: "Заглавие (BG)",
+        imageId: "ID на снимка",
       },
+      dialog: {
+        addTitle: "Добавяне на нов продукт",
+        editTitle: "Редактиране на продукт",
+        labels: {
+            titleEn: "Заглавие (EN)",
+            titleBg: "Заглавие (BG)",
+            imageId: "ID на снимка",
+            hint: "Hint за снимка",
+        },
+        placeholders: {
+            imageId: "напр. product-1",
+            hint: "напр. pvc profiles",
+        },
+        save: "Запази промените",
+      },
+      actions: {
+          edit: "Редактирай",
+          delete: "Изтрий",
+      },
+      toasts: {
+          fetchError: "Грешка при извличане на продуктите",
+          deleteError: "Грешка при изтриване на продукта",
+          deleteSuccess: "Продуктът е изтрит успешно",
+          saveError: "Грешка при записване на продукта",
+          saveSuccess: "Продуктът е записан успешно",
+      }
+    },
+    adminBlog: {
+      title: "Управление на блог",
+      add: "Добави публикация",
+      table: {
+        titleEn: "Заглавие (EN)",
+        published: "Публикувано на",
+      },
+      dialog: {
+        addTitle: "Добавяне на нова публикация",
+        editTitle: "Редактиране на публикация",
+        labels: {
+            titleEn: "Заглавие (EN)",
+            titleBg: "Заглавие (BG)",
+            contentEn: "Съдържание (EN)",
+            contentBg: "Съдържание (BG)",
+            previewEn: "Превю (EN)",
+            previewBg: "Превю (BG)",
+            imageId: "ID на снимка",
+            hint: "Hint за снимка",
+        },
+        placeholders: {
+            imageId: "напр. blog-1",
+            hint: "напр. modern building",
+        },
+        save: "Запази промените",
+      },
+      actions: {
+          edit: "Редактирай",
+          delete: "Изтрий",
+      },
+       toasts: {
+          fetchError: "Грешка при извличане на публикациите",
+          deleteError: "Грешка при изтриване на публикацията",
+          deleteSuccess: "Публикацията е изтрита успешно",
+          saveError: "Грешка при записване на публикацията",
+          saveSuccess: "Публикацията е записана успешно",
+      }
+    },
+    adminServices: {
+      title: "Управление на услуги",
+      add: "Добави услуга",
+      table: {
+        titleEn: "Заглавие (EN)",
+        titleBg: "Заглавие (BG)",
+      },
+      dialog: {
+        addTitle: "Добавяне на нова услуга",
+        editTitle: "Редактиране на услуга",
+        labels: {
+            titleEn: "Заглавие (EN)",
+            titleBg: "Заглавие (BG)",
+            subtitleEn: "Подзаглавие (EN)",
+            subtitleBg: "Подзаглавие (BG)",
+            imageId: "ID на снимка",
+            hint: "Hint за снимка",
+        },
+        placeholders: {
+            imageId: "напр. service-windows",
+            hint: "напр. modern house windows",
+        },
+        save: "Запази промените",
+      },
+      actions: {
+          edit: "Редактирай",
+          delete: "Изтрий",
+      },
+       toasts: {
+          fetchError: "Грешка при извличане на услугите",
+          deleteError: "Грешка при изтриване на услугата",
+          deleteSuccess: "Услугата е изтрита успешно",
+          saveError: "Грешка при записване на услугата",
+          saveSuccess: "Услугата е записана успешно",
+      }
+    },
+    adminTestimonials: {
+      title: "Управление на препоръки",
+      add: "Добави препоръка",
+      table: {
+        name: "Име",
+        company: "Компания",
+      },
+      dialog: {
+        addTitle: "Добавяне на нова препоръка",
+        editTitle: "Редактиране на препоръка",
+        labels: {
+            name: "Име",
+            company: "Компания",
+            quoteEn: "Цитат (EN)",
+            quoteBg: "Цитат (BG)",
+        },
+        placeholders: {
+            name: "напр. Иван Иванов",
+            company: "напр. Иновейт Корп",
+        },
+        save: "Запази промените",
+      },
+      actions: {
+          edit: "Редактирай",
+          delete: "Изтрий",
+      },
+      toasts: {
+          fetchError: "Грешка при извличане на препоръките",
+          deleteError: "Грешка при изтриване на препоръката",
+          deleteSuccess: "Препоръката е изтрита успешно",
+          saveError: "Грешка при записване на препоръката",
+          saveSuccess: "Препоръката е записана успешно",
+      }
+    },
     whyUs: {
       title: "Защо BobbyPlast?",
       subtitle: "Ние съчетаваме опит, технология и ангажимент към качеството, за да доставяме пластмасови решения, които надхвърлят очакванията.",
@@ -360,8 +703,3 @@ export const translations = {
     }
   },
 };
-
-    
-
-    
-
