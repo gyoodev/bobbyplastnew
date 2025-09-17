@@ -52,7 +52,7 @@ const Hero = () => {
           data-ai-hint={heroImage.imageHint}
         />
       )}
-      <div className="absolute inset-0 bg-primary/60" />
+      <div className="absolute inset-0 bg-neutral-800/70" />
       <div className="relative h-full flex items-center">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl text-left">

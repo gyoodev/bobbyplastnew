@@ -14,26 +14,29 @@ const Footer = () => {
   const quickLinks = [
     { title: t.links.about, href: "#" },
     { title: t.links.products, href: "#" },
-    { title: t.links.sustainability, href: "#" },
     { title: t.links.blog, href: "#" },
     { title: t.links.contact, href: "#" },
   ];
 
   const productLinks = [
-    { title: t.productLinks.food, href: "#" },
-    { title: t.productLinks.industrial, href: "#" },
-    { title: t.productLinks.automotive, href: "#" },
-    { title: t.productLinks.medical, href: "#" },
+    { title: { EN: 'PVC Profiles', BG: 'PVC Профили' }, href: '/products/pvc-profiles' },
+    { title: { EN: 'Window Accessories', BG: 'Аксесоари за прозорци' }, href: '/products/window-accessories' },
+    { title: { EN: 'Sliding Systems', BG: 'Плъзгащи системи' }, href: '/products/sliding-systems' },
+    { title: { EN: 'Glass and Glazing', BG: 'Стъкло и остъкляване' }, href: '/products/glass-and-glazing' },
+    { title: { EN: 'Shutters and Blinds', BG: 'Капаци и щори' }, href: '/products/shutters-and-blinds' },
+    { title: { EN: 'Insect Screens', BG: 'Мрежи против насекоми' }, href: '/products/insect-screens' },
+    { title: { EN: 'Aluminum Systems', BG: 'Алуминиеви системи' }, href: '/products/aluminum-systems' },
+    { title: { EN: 'Garage Doors', BG: 'Гаражни врати' }, href: '/products/garage-doors' },
   ];
 
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="bg-neutral-800 text-white">
       <div className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* About */}
           <div className="space-y-4">
             <Logo className="text-white"/>
-            <p className="text-sm text-primary-foreground/70">
+            <p className="text-sm text-white/70">
               {t.aboutText}
             </p>
             <div className="flex items-center gap-3 pt-2">
@@ -55,7 +58,7 @@ const Footer = () => {
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.title}>
-                  <Link href={link.href} className="text-sm text-primary-foreground/70 hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm text-white/70 hover:text-white transition-colors">
                     {link.title}
                   </Link>
                 </li>
@@ -68,9 +71,9 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">{t.productsTitle}</h3>
             <ul className="space-y-2">
               {productLinks.map((link) => (
-                <li key={link.title}>
-                  <Link href={link.href} className="text-sm text-primary-foreground/70 hover:text-white transition-colors">
-                    {link.title}
+                <li key={link.title[language]}>
+                  <Link href={link.href} className="text-sm text-white/70 hover:text-white transition-colors">
+                    {link.title[language]}
                   </Link>
                 </li>
               ))}
@@ -80,7 +83,7 @@ const Footer = () => {
           {/* Contact */}
           <div>
              <h3 className="text-lg font-semibold mb-4">{t.contactTitle}</h3>
-             <div className="space-y-2 text-sm text-primary-foreground/70">
+             <div className="space-y-2 text-sm text-white/70">
                 <p>ул. Вела Пеева 64, гр. Глоджево, обл. Русе</p>
                 <p>087 697 3770</p>
                 <p>bobby_plast2004@abv.bg</p>
@@ -90,7 +93,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="bg-black/20 py-4">
-        <div className="container mx-auto px-4 text-center text-xs text-primary-foreground/50">
+        <div className="container mx-auto px-4 text-center text-xs text-white/50">
           <p>&copy; {new Date().getFullYear()} BobbyPlast. {t.copyright}</p>
         </div>
       </div>
