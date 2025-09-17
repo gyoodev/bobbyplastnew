@@ -9,13 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Logo from "@/components/bobbyplast/Logo";
 import { supabase } from "@/lib/supabase/client";
-import { LanguageProvider, useLanguage } from "@/context/language-context";
+import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { Globe } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { TooltipProvider } from "@radix-ui/react-tooltip";
 
-const LoginContent = () => {
+export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -38,7 +38,6 @@ const LoginContent = () => {
     } 
     
     if (user) {
-        // Now check if the user is an admin using our RPC function
         const { data: isAdmin, error: rpcError } = await supabase.rpc('is_admin');
 
         if(rpcError || !isAdmin) {
@@ -109,13 +108,5 @@ const LoginContent = () => {
             </CardContent>
         </Card>
     </div>
-  );
-}
-
-export default function LoginPage() {
-  return (
-    <LanguageProvider>
-      <LoginContent />
-    </LanguageProvider>
   );
 }

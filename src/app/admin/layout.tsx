@@ -7,7 +7,8 @@ import Logo from "@/components/bobbyplast/Logo";
 import { LanguageProvider } from "@/context/language-context";
 import { AdminProvider } from "@/context/admin-context";
 import AdminHeader from "@/components/bobbyplast/AdminHeader";
-import { useState } from "react";
+import { useState }from "react";
+import { usePathname } from "next/navigation";
 
 export default function AdminLayout({
   children,
@@ -15,6 +16,15 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const [pageTitle, setPageTitle] = useState("Dashboard");
+  const pathname = usePathname();
+
+  if (pathname === "/admin/login") {
+    return (
+        <LanguageProvider>
+            {children}
+        </LanguageProvider>
+    );
+  }
 
   return (
     <LanguageProvider>
