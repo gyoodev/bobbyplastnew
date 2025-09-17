@@ -81,11 +81,11 @@ const ProjectsContent = () => {
                                 {t.subtitle}
                             </p>
                         </div>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 projects-grid">
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-16 projects-grid">
                             {projects.map((project) => {
                                 const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
                                 return (
-                                    <div key={project.id} className="relative project-card-container">
+                                    <div key={project.id} className="relative project-card-container px-4">
                                         <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
                                             <div className="relative h-56 overflow-hidden rounded-t-lg">
                                                 {projectImage && (
@@ -109,7 +109,7 @@ const ProjectsContent = () => {
                                               </div>
                                             </CardContent>
                                         </Card>
-                                        <div className="absolute top-1/2 -right-5 -translate-y-1/2 z-10">
+                                        <div className="absolute top-1/2 right-0 -translate-y-1/2 z-10">
                                             <div className="bg-white rounded-full shadow-md p-2 flex flex-col gap-2">
                                                 {project.technologies.slice(0, 3).map(tech => (
                                                     <div key={tech} className="p-1.5 bg-gray-100 rounded-full">
