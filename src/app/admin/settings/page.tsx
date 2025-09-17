@@ -7,16 +7,21 @@ import { supabase } from "@/lib/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useAdmin } from "@/context/admin-context";
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
 
 export default function SettingsPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const { setPageTitle } = useAdmin();
+  const { language } = useLanguage();
+  const t = translations[language].adminSettings;
+
 
   useEffect(() => {
-    setPageTitle("Settings");
-  }, [setPageTitle]);
+    setPageTitle(t.title);
+  }, [setPageTitle, language, t.title]);
 
   useEffect(() => {
     const checkUser = async () => {
@@ -45,15 +50,15 @@ export default function SettingsPage() {
       <div className="grid gap-6 max-w-2xl">
          <Card>
             <CardHeader>
-                <CardTitle>Account</CardTitle>
-                <CardDescription>Manage your account settings.</CardDescription>
+                <CardTitle>{t.account.title}</CardTitle>
+                <CardDescription>{t.account.description}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
                 <div>
-                    <p className="text-sm font-medium">Email</p>
+                    <p className="text-sm font-medium">{t.account.email}</p>
                     <p className="text-sm text-muted-foreground">{userEmail}</p>
                 </div>
-                <Button variant="destructive" onClick={handleLogout}>Log Out</Button>
+                <Button variant="destructive" onClick={handleLogout}>{t.account.logout}</Button>
             </CardContent>
          </Card>
       </div>

@@ -2,6 +2,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -58,6 +59,15 @@ export const translations = {
         passwordLabel: "Password",
         loginButton: "Login",
         languageTooltip: "Select Language",
+    },
+    adminSidebar: {
+        dashboard: "Dashboard",
+        projects: "Projects",
+        products: "Products",
+        blog: "Blog",
+        services: "Services",
+        testimonials: "Testimonials",
+        settings: "Settings",
     },
     adminDashboard: {
         title: "Admin Dashboard",
@@ -268,6 +278,15 @@ export const translations = {
           saveSuccess: "Testimonial saved successfully",
       }
     },
+    adminSettings: {
+        title: "Settings",
+        account: {
+            title: "Account",
+            description: "Manage your account settings.",
+            email: "Email",
+            logout: "Log Out",
+        }
+    },
     whyUs: {
       title: "Why BobbyPlast?",
       subtitle: "We combine experience, technology, and a commitment to quality to deliver plastic solutions that exceed expectations.",
@@ -420,6 +439,15 @@ export const translations = {
         passwordLabel: "Парола",
         loginButton: "Вход",
         languageTooltip: "Избор на език",
+    },
+    adminSidebar: {
+        dashboard: "Табло",
+        projects: "Проекти",
+        products: "Продукти",
+        blog: "Блог",
+        services: "Услуги",
+        testimonials: "Препоръки",
+        settings: "Настройки",
     },
     adminDashboard: {
         title: "Админ табло",
@@ -630,6 +658,15 @@ export const translations = {
           saveSuccess: "Препоръката е записана успешно",
       }
     },
+    adminSettings: {
+        title: "Настройки",
+        account: {
+            title: "Акаунт",
+            description: "Управлявайте настройките на вашия акаунт.",
+            email: "Имейл",
+            logout: "Изход",
+        }
+    },
     whyUs: {
       title: "Защо BobbyPlast?",
       subtitle: "Ние съчетаваме опит, технология и ангажимент към качеството, за да доставяме пластмасови решения, които надхвърлят очакванията.",
@@ -728,5 +765,3 @@ export const translations = {
     }
   },
 };
-
-    
