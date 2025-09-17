@@ -9,6 +9,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -453,6 +454,18 @@ export const translations = {
         'Automatic Doors': 'Automatic Doors',
         'Custom Design': 'Custom Design',
         'Glass and Glazing': 'Glass and Glazing',
+    },
+    errorPages: {
+        notFound: {
+            title: "Page Not Found",
+            description: "Sorry, the page you are looking for doesn't exist or has been moved.",
+        },
+        genericError: {
+            title: "Something went wrong",
+            description: "An unexpected error occurred. Please try again later.",
+        },
+        goHome: "Go back to Home",
+        tryAgain: "Try Again",
     }
   },
   BG: {
@@ -898,6 +911,18 @@ export const translations = {
         'Automatic Doors': 'Автоматични врати',
         'Custom Design': 'Индивидуален дизайн',
         'Glass and Glazing': 'Стъкло и остъкляване',
+    },
+    errorPages: {
+        notFound: {
+            title: "Страницата не е намерена",
+            description: "Съжаляваме, страницата, която търсите, не съществува или е била преместена.",
+        },
+        genericError: {
+            title: "Нещо се обърка",
+            description: "Възникна неочаквана грешка. Моля, опитайте отново по-късно.",
+        },
+        goHome: "Към началната страница",
+        tryAgain: "Опитайте отново",
     }
   },
 };
