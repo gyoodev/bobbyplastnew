@@ -18,9 +18,6 @@ const HomeProducts = () => {
   const t = translations[language].products;
   const servicesT = translations[language].services;
 
-  // We'll show a subset of products, e.g., the first 4
-  const featuredProducts = products.slice(0, 4);
-
   return (
     <section className="py-16 md:py-24 bg-card">
       <div className="container mx-auto px-4">
@@ -31,7 +28,7 @@ const HomeProducts = () => {
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {featuredProducts.map((product) => {
+          {products.map((product) => {
             const productImage = PlaceHolderImages.find(
               (p) => p.id === product.image
             );
