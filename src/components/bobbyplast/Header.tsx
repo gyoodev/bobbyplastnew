@@ -71,11 +71,10 @@ const Header = () => {
                 </SheetTrigger>
                 <SheetContent side="right" className="p-0 w-full max-w-sm">
                     <SheetHeader className="p-4 flex-row justify-between items-center border-b">
-                       <SheetTitle>
-                          <Link href="/" onClick={() => setOpenMobileMenu(false)}>
-                              <Logo />
-                          </Link>
-                        </SheetTitle>
+                       <SheetTitle className="sr-only">Menu</SheetTitle>
+                       <Link href="/" onClick={() => setOpenMobileMenu(false)}>
+                          <Logo />
+                       </Link>
                         <Button variant="ghost" size="icon" onClick={() => setOpenMobileMenu(false)}>
                             <X />
                             <span className="sr-only">Close menu</span>
@@ -121,9 +120,11 @@ const DesktopNav = () => {
             </NavigationMenuItem>
           ) : (
             <NavigationMenuItem key={link.title[language]}>
-              <Link href={link.href} passHref>
-                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
-                  <a>{link.title[language]}</a>
+              <Link href={link.href} legacyBehavior passHref>
+                <NavigationMenuLink asChild>
+                  <a className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
+                    {link.title[language]}
+                  </a>
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
