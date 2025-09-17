@@ -94,37 +94,37 @@
     {
       "id": "project-1",
       "description": "Modern building facade with geometric patterns.",
-      "imageUrl": "https://picsum.photos/seed/p1/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1671250056971-49b560c1a3af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bW9kZXJuJTIwYnVpbGRpbmclMjBmYWNhZGV8ZW58MHx8fHwxNzU4MTEyMzg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern building facade"
     },
     {
       "id": "project-2",
       "description": "A two-story modern house with large windows and a wooden exterior.",
-      "imageUrl": "https://picsum.photos/seed/p2/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1516661257610-98c1d9098b1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aG91c2UlMjB3aXRoJTIwbGFyZ2UlMjB3aW5kb3dzfGVufDB8fHx8MTc1ODExMjM4OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "house large windows"
     },
     {
       "id": "project-3",
       "description": "Interior of a modern office with glass partition walls.",
-      "imageUrl": "https://picsum.photos/seed/p3/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1747655759564-00315fb33b86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxvZmZpY2UlMjBpbnRlcmlvciUyMGdsYXNzJTIwd2FsbHxlbnwwfHx8fDE3NTgxMTIzODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "office interior glass"
     },
     {
       "id": "project-4",
       "description": "Installation of new windows in a residential building.",
-      "imageUrl": "https://picsum.photos/seed/p4/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1693025534104-deacec3a6e2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXNpZGVudGlhbCUyMHdpbmRvdyUyMGluc3RhbGxhdGlvbnxlbnwwfHx8fDE3NTgxMTIzODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "residential window installation"
     },
     {
       "id": "project-5",
       "description": "The entrance of a commercial building with automatic sliding doors.",
-      "imageUrl": "https://picsum.photos/seed/p5/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1737326738469-a79835f92e70?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb21tZXJjaWFsJTIwYnVpbGRpbmclMjBlbnRyYW5jZXxlbnwwfHx8fDE3NTgxMTIzODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "commercial building entrance"
     },
     {
       "id": "project-6",
       "description": "A bright sunroom with a glass roof and large windows.",
-      "imageUrl": "https://picsum.photos/seed/p6/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1616714004733-803fc9e621b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdW5yb29tJTIwd2l0aCUyMGdsYXNzJTIwcm9vZnxlbnwwfHx8fDE3NTgxMTIzODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "sunroom glass roof"
     },
     {
