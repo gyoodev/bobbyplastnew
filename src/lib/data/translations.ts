@@ -27,7 +27,7 @@ export const translations = {
     stats: {
       experience: "YEARS OF EXPERIENCE",
       clients: "HAPPY CLIENTS",
-      production: "TONS OF PRODUCTION",
+      production: "PRODUCTION (m²)",
       awards: "AWARDS WON",
     },
     products: {
@@ -140,7 +140,7 @@ export const translations = {
     stats: {
       experience: "ГОДИНИ ОПИТ",
       clients: "ДОВОЛНИ КЛИЕНТИ",
-      production: "ТОНА ПРОДУКЦИЯ",
+      production: "ПРОДУКЦИЯ (м²)",
       awards: "СПЕЧЕЛЕНИ НАГРАДИ",
     },
     products: {

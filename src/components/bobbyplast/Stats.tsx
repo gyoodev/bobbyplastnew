@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useInView, animate, motion } from 'framer-motion';
-import { Award, Briefcase, Smile, Weight } from 'lucide-react';
+import { Award, Briefcase, Smile, Layers } from 'lucide-react';
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 
@@ -34,7 +34,7 @@ const Stats = () => {
   const stats = [
     { id: 1, icon: Briefcase, value: 25, label: t.experience },
     { id: 2, icon: Smile, value: 300, label: t.clients },
-    { id: 3, icon: Weight, value: 5000, label: t.production },
+    { id: 3, icon: Layers, value: 5000, label: t.production },
     { id: 4, icon: Award, value: 15, label: t.awards },
   ];
 
