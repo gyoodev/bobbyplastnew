@@ -45,8 +45,42 @@ export const translations = {
         subtitle: "Explore some of our completed projects and get inspired for yours.",
         cardTitle: "Project",
         category: "Residential",
-        description: "A successful installation of high-quality PVC windows.",
-        liveDemo: "Live Demo",
+        gallery: "Project Gallery",
+        technologies: "Technologies Used",
+    },
+    adminProjects: {
+      title: "Manage Projects",
+      add: "Add Project",
+      table: {
+        titleEn: "Title (EN)",
+        titleBg: "Title (BG)",
+        technologies: "Technologies",
+      },
+      dialog: {
+        addTitle: "Add New Project",
+        editTitle: "Edit Project",
+        labels: {
+            titleEn: "Title (EN)",
+            titleBg: "Title (BG)",
+            descEn: "Desc (EN)",
+            descBg: "Desc (BG)",
+            mainImage: "Main Image ID",
+            gallery: "Gallery IDs",
+            hint: "Image Hint",
+            technologies: "Technologies",
+        },
+        placeholders: {
+            mainImage: "e.g. project-7",
+            gallery: "Comma-separated e.g. project-1, service-windows",
+            hint: "e.g. modern building",
+            technologies: "Comma-separated, e.g. PVC, Aluminum",
+        },
+        save: "Save changes",
+      },
+      actions: {
+          edit: "Edit",
+          delete: "Delete",
+      }
     },
     whyUs: {
       title: "Why BobbyPlast?",
@@ -175,9 +209,43 @@ export const translations = {
         subtitle: "Разгледайте някои от нашите завършени проекти и се вдъхновете за вашия.",
         cardTitle: "Проект",
         category: "Жилищен",
-        description: "Успешен монтаж на висококачествена PVC дограма.",
-        liveDemo: "Виж на живо",
+        gallery: "Галерия на проекта",
+        technologies: "Използвани технологии",
     },
+    adminProjects: {
+        title: "Управление на проекти",
+        add: "Добави проект",
+        table: {
+          titleEn: "Заглавие (EN)",
+          titleBg: "Заглавие (BG)",
+          technologies: "Технологии",
+        },
+        dialog: {
+          addTitle: "Добавяне на нов проект",
+          editTitle: "Редактиране на проект",
+          labels: {
+              titleEn: "Заглавие (EN)",
+              titleBg: "Заглавие (BG)",
+              descEn: "Описание (EN)",
+              descBg: "Описание (BG)",
+              mainImage: "ID на осн. снимка",
+              gallery: "ID-та на галерия",
+              hint: "Hint за снимка",
+              technologies: "Технологии",
+          },
+          placeholders: {
+              mainImage: "напр. project-7",
+              gallery: "Разделени със запетая, напр. project-1, service-windows",
+              hint: "напр. modern building",
+              technologies: "Разделени със запетая, напр. PVC, Aluminum",
+          },
+          save: "Запази промените",
+        },
+        actions: {
+            edit: "Редактирай",
+            delete: "Изтрий",
+        }
+      },
     whyUs: {
       title: "Защо BobbyPlast?",
       subtitle: "Ние съчетаваме опит, технология и ангажимент към качеството, за да доставяме пластмасови решения, които надхвърлят очакванията.",
@@ -261,3 +329,5 @@ export const translations = {
     },
   },
 };
+
+    

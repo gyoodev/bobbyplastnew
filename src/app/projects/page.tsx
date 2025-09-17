@@ -149,7 +149,7 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose }: { project: Project; 
                 </DialogHeader>
                 <div className="grid gap-6 p-6">
                     <div>
-                        <h4 className="text-lg font-semibold mb-4">Project Gallery</h4>
+                        <h4 className="text-lg font-semibold mb-4">{t.gallery}</h4>
                          <Carousel className="w-full">
                             <CarouselContent>
                                 {project.gallery.map((imageId, index) => {
@@ -175,7 +175,7 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose }: { project: Project; 
                         </Carousel>
                     </div>
                     <div>
-                        <h4 className="text-lg font-semibold mb-4">Technologies Used</h4>
+                        <h4 className="text-lg font-semibold mb-4">{t.technologies}</h4>
                         <div className="flex flex-wrap gap-2">
                             {project.technologies.map(tech => (
                                 <Badge key={tech} variant="secondary" className="flex items-center gap-2 text-sm">
@@ -198,3 +198,5 @@ export default function ProjectsPage() {
         </LanguageProvider>
     );
 }
+
+    
