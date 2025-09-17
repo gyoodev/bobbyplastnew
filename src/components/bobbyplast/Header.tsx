@@ -29,9 +29,16 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
 
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
+  const { language, setLanguage } = useLanguage();
+
+  const toggleLanguage = () => {
+    setLanguage(language === 'EN' ? 'BG' : 'EN');
+  }
 
   return (
     <header className="w-full top-0 z-50 transition-all duration-300 relative">
@@ -52,7 +59,7 @@ const Header = () => {
                 <Button variant="ghost" size="icon">
                     <Search />
                 </Button>
-                <Button variant="ghost">BG</Button>
+                <Button variant="ghost" onClick={toggleLanguage}>{language === 'EN' ? 'BG' : 'EN'}</Button>
             </div>
           </div>
 
@@ -61,7 +68,7 @@ const Header = () => {
              <Button variant="ghost" size="icon">
                 <Search />
             </Button>
-             <Button variant="ghost">BG</Button>
+             <Button variant="ghost" onClick={toggleLanguage}>{language === 'EN' ? 'BG' : 'EN'}</Button>
              <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
                 <SheetTrigger asChild>
                     <Button variant="ghost" size="icon">
@@ -87,55 +94,60 @@ const Header = () => {
   );
 };
 
-const DesktopNav = () => (
-  <NavigationMenu>
-    <NavigationMenuList>
-      {navLinks.map((link) =>
-        link.submenu ? (
-          <NavigationMenuItem key={link.title}>
-            <NavigationMenuTrigger className="text-sm font-semibold uppercase tracking-wider">
-              {link.title}
-            </NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-                {link.submenu.map((sublink) => (
-                  <ListItem key={sublink.title} title={sublink.title} href={sublink.href}>
-                    {sublink.submenu ? (
-                      <div className="mt-2 space-y-2">
-                        {sublink.submenu.map(item => (
-                             <Link key={item.title} href={item.href} className="block text-sm text-muted-foreground hover:text-foreground">{item.title}</Link>
-                        ))}
-                      </div>
-                    ) : null}
-                  </ListItem>
-                ))}
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-        ) : (
-          <NavigationMenuItem key={link.title}>
-            <Link href={link.href} passHref>
-              <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
-                {link.title}
-              </NavigationMenuLink>
-            </Link>
-          </NavigationMenuItem>
-        )
-      )}
-    </NavigationMenuList>
-  </NavigationMenu>
-);
+const DesktopNav = () => {
+  const { language } = useLanguage();
+
+  return (
+    <NavigationMenu>
+      <NavigationMenuList>
+        {navLinks.map((link) =>
+          link.submenu ? (
+            <NavigationMenuItem key={link.title[language]}>
+              <NavigationMenuTrigger className="text-sm font-semibold uppercase tracking-wider">
+                {link.title[language]}
+              </NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                  {link.submenu.map((sublink) => (
+                    <ListItem key={sublink.title[language]} title={sublink.title[language]} href={sublink.href}>
+                      {sublink.submenu ? (
+                        <div className="mt-2 space-y-2">
+                          {sublink.submenu.map(item => (
+                               <Link key={item.title[language]} href={item.href} className="block text-sm text-muted-foreground hover:text-foreground">{item.title[language]}</Link>
+                          ))}
+                        </div>
+                      ) : null}
+                    </ListItem>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          ) : (
+            <NavigationMenuItem key={link.title[language]}>
+              <Link href={link.href} legacyBehavior passHref>
+                <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
+                  {link.title[language]}
+                </NavigationMenuLink>
+              </Link>
+            </NavigationMenuItem>
+          )
+        )}
+      </NavigationMenuList>
+    </NavigationMenu>
+  )
+};
 
 const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
+  const { language } = useLanguage();
   const handleLinkClick = () => setOpen(false);
 
   const renderNavLinks = (links: NavLinkType[], isSubmenu = false) => {
     return links.map((link) => {
       if (link.submenu) {
         return (
-          <AccordionItem key={link.title} value={link.title} className="border-b-0">
+          <AccordionItem key={link.title[language]} value={link.title[language]} className="border-b-0">
             <AccordionTrigger className="py-3 px-4 text-left justify-between hover:no-underline hover:bg-muted">
-              {link.title}
+              {link.title[language]}
             </AccordionTrigger>
             <AccordionContent className="pb-0 pl-4 bg-secondary/50">
               <Accordion type="multiple" className="w-full">
@@ -146,9 +158,9 @@ const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
         );
       }
       return (
-        <div key={link.title} className={cn("border-b", isSubmenu && "border-t")}>
+        <div key={link.title[language]} className={cn("border-b", isSubmenu && "border-t")}>
             <Link href={link.href} onClick={handleLinkClick} className="block py-3 px-4 hover:bg-muted">
-            {link.title}
+            {link.title[language]}
             </Link>
         </div>
       );

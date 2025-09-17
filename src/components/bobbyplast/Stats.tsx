@@ -3,13 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { useInView, animate, motion } from 'framer-motion';
 import { Award, Briefcase, Smile, Weight } from 'lucide-react';
-
-const stats = [
-  { id: 1, icon: Briefcase, value: 25, label: "YEARS OF EXPERIENCE" },
-  { id: 2, icon: Smile, value: 300, label: "HAPPY CLIENTS" },
-  { id: 3, icon: Weight, value: 5000, label: "TONS OF PRODUCTION" },
-  { id: 4, icon: Award, value: 15, label: "AWARDS WON" },
-];
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
 
 function AnimatedCounter({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -33,6 +28,16 @@ function AnimatedCounter({ to, suffix = '' }: { to: number; suffix?: string }) {
 }
 
 const Stats = () => {
+  const { language } = useLanguage();
+  const t = translations[language].stats;
+  
+  const stats = [
+    { id: 1, icon: Briefcase, value: 25, label: t.experience },
+    { id: 2, icon: Smile, value: 300, label: t.clients },
+    { id: 3, icon: Weight, value: 5000, label: t.production },
+    { id: 4, icon: Award, value: 15, label: t.awards },
+  ];
+
   return (
     <section className="py-16 md:py-24 bg-secondary">
       <div className="container mx-auto px-4">

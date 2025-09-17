@@ -10,24 +10,27 @@ import Blog from '@/components/bobbyplast/Blog';
 import Contact from '@/components/bobbyplast/Contact';
 import Footer from '@/components/bobbyplast/Footer';
 import Services2 from '@/components/bobbyplast/Services2';
+import { LanguageProvider } from '@/context/language-context';
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main>
-        <Hero />
-        <Services />
-        <About />
-        <Stats />
-        <Products />
-        <WhyUs />
-        <Services2 />
-        <Testimonials />
-        <Blog />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <div className="flex flex-col min-h-screen">
+        <Header />
+        <main>
+          <Hero />
+          <Services />
+          <About />
+          <Stats />
+          <Products />
+          <WhyUs />
+          <Services2 />
+          <Testimonials />
+          <Blog />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
   );
 }

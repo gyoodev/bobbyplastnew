@@ -1,16 +1,22 @@
+"use client";
+
 import Image from "next/image";
 import { Award, Factory, Leaf, TestTube } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-const features = [
-  { icon: TestTube, title: "High Technology", description: "Utilizing state-of-the-art equipment for superior products." },
-  { icon: Award, title: "Quality Assurance", description: "Rigorous testing to ensure the highest quality standards." },
-  { icon: Factory, title: "Wide Product Range", description: "A diverse portfolio to meet all your plastic needs." },
-  { icon: Leaf, title: "Eco-Friendly", description: "Committed to sustainable and environmentally responsible practices." },
-];
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
 
 const WhyUs = () => {
   const bgImage = PlaceHolderImages.find(p => p.id === 'why-us-background');
+  const { language } = useLanguage();
+  const t = translations[language].whyUs;
+
+  const features = [
+    { icon: TestTube, title: t.features.technology.title, description: t.features.technology.description },
+    { icon: Award, title: t.features.quality.title, description: t.features.quality.description },
+    { icon: Factory, title: t.features.range.title, description: t.features.range.description },
+    { icon: Leaf, title: t.features.eco.title, description: t.features.eco.description },
+  ];
 
   return (
     <section className="relative py-16 md:py-24 text-white">
@@ -27,10 +33,10 @@ const WhyUs = () => {
       
       <div className="relative container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Why BobbyPlast?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{t.title}</h2>
           <div className="w-16 h-1.5 bg-accent mx-auto mb-6"></div>
           <p className="max-w-3xl mx-auto text-lg text-primary-foreground/80">
-            We combine experience, technology, and a commitment to quality to deliver plastic solutions that exceed expectations.
+            {t.subtitle}
           </p>
         </div>
 

@@ -8,38 +8,42 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card } from "@/components/ui/card";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "../ui/button";
-
-const services = [
-  {
-    id: "windows",
-    title: "Windows",
-    subtitle: "PVC and Aluminum frames to order",
-    image: "service-windows",
-    imageHint: "modern house windows",
-    href: "#",
-  },
-  {
-    id: "sliding-systems",
-    title: "Sliding Systems",
-    subtitle: "Modern and efficient sliding solutions",
-    image: "service-sliding-systems",
-    imageHint: "sliding glass doors",
-    href: "#",
-  },
-];
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
 
 const Services = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const { language } = useLanguage();
+  const t = translations[language].services;
+
+  const services = [
+    {
+      id: "windows",
+      title: t.windows.title,
+      subtitle: t.windows.subtitle,
+      image: "service-windows",
+      imageHint: "modern house windows",
+      href: "#",
+    },
+    {
+      id: "sliding-systems",
+      title: t.slidingSystems.title,
+      subtitle: t.slidingSystems.subtitle,
+      image: "service-sliding-systems",
+      imageHint: "sliding glass doors",
+      href: "#",
+    },
+  ];
 
   return (
     <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
-            Highest-Class <span className="text-accent">Solutions</span>
-          </h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4"
+            dangerouslySetInnerHTML={{ __html: t.title }}
+           />
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            We provide a wide range of plastic solutions, tailored for different needs and applications.
+            {t.subtitle}
           </p>
         </div>
         <div className="grid md:grid-cols-2 gap-8">
@@ -96,7 +100,7 @@ const Services = () => {
                         <p className="mb-4">{service.subtitle}</p>
                         <Button asChild variant="secondary">
                            <Link href={service.href}>
-                            Read More <ArrowRight className="ml-2 h-4 w-4" />
+                            {t.readMore} <ArrowRight className="ml-2 h-4 w-4" />
                           </Link>
                         </Button>
                       </motion.div>

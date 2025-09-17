@@ -1,21 +1,27 @@
+export type Language = 'EN' | 'BG';
+
+export type TranslatedString = {
+  [key in Language]: string;
+}
+
 export type NavLink = {
-  title: string;
+  title: TranslatedString;
   href: string;
   submenu?: NavLink[];
 };
 
 export type Product = {
   id: string;
-  title: string;
+  title: TranslatedString;
   image: string;
   imageHint: string;
 };
 
 export type Testimonial = {
-  id: string;
+  id:string;
   name: string;
   company: string;
-  quote: string;
+  quote: TranslatedString;
 };
 
 export type BlogPost = {

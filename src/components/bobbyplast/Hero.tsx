@@ -7,10 +7,14 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
 
 const Hero = () => {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const container = useRef<HTMLDivElement>(null);
+  const { language } = useLanguage();
+  const t = translations[language].hero;
 
   useGSAP(() => {
     if (!container.current) return;
@@ -53,14 +57,14 @@ const Hero = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-2xl text-left">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 hero-title">
-              High-Quality Plastic Solutions
+              {t.title}
             </h1>
             <p className="text-lg md:text-xl mb-8 hero-subtitle">
-              Delivering innovative and sustainable plastic products tailored to your needs.
+              {t.subtitle}
             </p>
             <div>
               <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 rounded-none hero-button">
-                <Link href="#">Discover More</Link>
+                <Link href="#">{t.button}</Link>
               </Button>
             </div>
           </div>

@@ -1,0 +1,226 @@
+export const translations = {
+  EN: {
+    hero: {
+      title: "High-Quality Plastic Solutions",
+      subtitle: "Delivering innovative and sustainable plastic products tailored to your needs.",
+      button: "Discover More",
+    },
+    services: {
+        title: "Highest-Class <span class=\"text-accent\">Solutions</span>",
+        subtitle: "We provide a wide range of plastic solutions, tailored for different needs and applications.",
+        windows: {
+            title: "Windows",
+            subtitle: "PVC and Aluminum frames to order",
+        },
+        slidingSystems: {
+            title: "Sliding Systems",
+            subtitle: "Modern and efficient sliding solutions",
+        },
+        readMore: "Read More",
+    },
+    about: {
+      title: "Who Are We?",
+      p1: "With years of experience in the plastic industry, BobbyPlast has established itself as a leader in innovation and quality. Our mission is to provide cutting-edge plastic solutions that meet the diverse needs of our clients worldwide.",
+      p2: "We are committed to sustainability, utilizing advanced technologies and recycled materials to minimize our environmental impact. Our dedicated team of experts works tirelessly to ensure every product meets the highest standards of excellence.",
+      button: "Corporate",
+    },
+    stats: {
+      experience: "YEARS OF EXPERIENCE",
+      clients: "HAPPY CLIENTS",
+      production: "TONS OF PRODUCTION",
+      awards: "AWARDS WON",
+    },
+    products: {
+      title: "Our Products",
+    },
+    whyUs: {
+      title: "Why BobbyPlast?",
+      subtitle: "We combine experience, technology, and a commitment to quality to deliver plastic solutions that exceed expectations.",
+      features: {
+        technology: {
+          title: "High Technology",
+          description: "Utilizing state-of-the-art equipment for superior products.",
+        },
+        quality: {
+          title: "Quality Assurance",
+          description: "Rigorous testing to ensure the highest quality standards.",
+        },
+        range: {
+          title: "Wide Product Range",
+          description: "A diverse portfolio to meet all your plastic needs.",
+        },
+        eco: {
+          title: "Eco-Friendly",
+          description: "Committed to sustainable and environmentally responsible practices.",
+        },
+      },
+    },
+    services2: {
+        windows: {
+            title: "Windows",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        slidingSystems: {
+            title: "Sliding Systems",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        }
+    },
+    testimonials: {
+      title: "What Our Customers Say?",
+      loading: "Loading testimonials...",
+    },
+    blog: {
+      title: "Latest From Our Blog",
+      readMore: "Read More",
+    },
+    contact: {
+      title: "Contact Us",
+      formTitle: "Send us a Message",
+      getInTouchTitle: "Get in Touch",
+      getInTouchText: "We'd love to hear from you. Whether you have a question about our products, pricing, or anything else, our team is ready to answer all your questions.",
+    },
+    contactForm: {
+      name: "Your Name",
+      namePlaceholder: "John Doe",
+      phone: "Phone Number",
+      email: "Email Address",
+      message: "Your Message",
+      messagePlaceholder: "Tell us how we can help...",
+      language: "Preferred Language",
+      submit: "Send Message",
+      submitting: "Sending...",
+    },
+    footer: {
+      aboutText: "Leading the plastic industry with innovation, quality, and a commitment to a sustainable future.",
+      quickLinksTitle: "Quick Links",
+      links: {
+        about: "About Us",
+        products: "Products",
+        sustainability: "Sustainability",
+        blog: "Blog",
+        contact: "Contact",
+      },
+      productsTitle: "Products",
+      productLinks: {
+        food: "Food Packaging",
+        industrial: "Industrial",
+        automotive: "Automotive",
+        medical: "Medical",
+      },
+      contactTitle: "Contact",
+      copyright: "All Rights Reserved.",
+    },
+  },
+  BG: {
+    hero: {
+      title: "Висококачествени пластмасови решения",
+      subtitle: "Предоставяне на иновативни и устойчиви пластмасови продукти, съобразени с вашите нужди.",
+      button: "Научете повече",
+    },
+    services: {
+        title: "Най-висок клас <span class=\"text-accent\">решения</span>",
+        subtitle: "Ние предлагаме широка гама от пластмасови решения, съобразени с различни нужди и приложения.",
+        windows: {
+            title: "Прозорци",
+            subtitle: "PVC и алуминиеви рамки по поръчка",
+        },
+        slidingSystems: {
+            title: "Плъзгащи системи",
+            subtitle: "Модерни и ефективни плъзгащи решения",
+        },
+        readMore: "Прочети повече",
+    },
+    about: {
+      title: "Кои сме ние?",
+      p1: "С дългогодишен опит в пластмасовата индустрия, BobbyPlast се утвърди като лидер в иновациите и качеството. Нашата мисия е да предоставяме авангардни пластмасови решения, които отговарят на разнообразните нужди на нашите клиенти по целия свят.",
+      p2: "Ние сме ангажирани с устойчивостта, като използваме съвременни технологии и рециклирани материали, за да сведем до минимум нашето въздействие върху околната среда. Нашият всеотдаен екип от експерти работи неуморно, за да гарантира, че всеки продукт отговаря на най-високите стандарти за съвършенство.",
+      button: "Корпоративен",
+    },
+    stats: {
+      experience: "ГОДИНИ ОПИТ",
+      clients: "ДОВОЛНИ КЛИЕНТИ",
+      production: "ТОНА ПРОДУКЦИЯ",
+      awards: "СПЕЧЕЛЕНИ НАГРАДИ",
+    },
+    products: {
+      title: "Нашите продукти",
+    },
+    whyUs: {
+      title: "Защо BobbyPlast?",
+      subtitle: "Ние съчетаваме опит, технология и ангажимент към качеството, за да доставяме пластмасови решения, които надхвърлят очакванията.",
+      features: {
+        technology: {
+          title: "Високи технологии",
+          description: "Използване на най-съвременно оборудване за превъзходни продукти.",
+        },
+        quality: {
+          title: "Гарантиране на качеството",
+          description: "Строги тестове за осигуряване на най-високите стандарти за качество.",
+        },
+        range: {
+          title: "Широка гама продукти",
+          description: "Разнообразно портфолио, което да отговори на всички ваши нужди от пластмаса.",
+        },
+        eco: {
+          title: "Екологично чисти",
+          description: "Ангажимент към устойчиви и екологично отговорни практики.",
+        },
+      },
+    },
+    services2: {
+        windows: {
+            title: "Прозорци",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        },
+        slidingSystems: {
+            title: "Плъзгащи системи",
+            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        },
+    },
+    testimonials: {
+      title: "Какво казват нашите клиенти?",
+      loading: "Зареждане на препоръки...",
+    },
+    blog: {
+      title: "Последни новини от нашия блог",
+      readMore: "Прочети повече",
+    },
+    contact: {
+      title: "Свържете се с нас",
+      formTitle: "Изпратете ни съобщение",
+      getInTouchTitle: "Свържете се",
+      getInTouchText: "Ще се радваме да чуем от вас. Независимо дали имате въпрос относно нашите продукти, цени или нещо друго, нашият екип е готов да отговори на всичките ви въпроси.",
+    },
+    contactForm: {
+      name: "Вашето име",
+      namePlaceholder: "Иван Иванов",
+      phone: "Телефонен номер",
+      email: "Имейл адрес",
+      message: "Вашето съобщение",
+      messagePlaceholder: "Кажете ни как можем да помогнем...",
+      language: "Предпочитан език",
+      submit: "Изпрати съобщение",
+      submitting: "Изпращане...",
+    },
+    footer: {
+      aboutText: "Водещи в пластмасовата индустрия с иновации, качество и ангажимент към устойчиво бъдеще.",
+      quickLinksTitle: "Бързи връзки",
+      links: {
+        about: "За нас",
+        products: "Продукти",
+        sustainability: "Устойчивост",
+        blog: "Блог",
+        contact: "Контакти",
+      },
+      productsTitle: "Продукти",
+      productLinks: {
+        food: "Опаковки за храни",
+        industrial: "Индустриални",
+        automotive: "Автомобилни",
+        medical: "Медицински",
+      },
+      contactTitle: "Контакти",
+      copyright: "Всички права запазени.",
+    },
+  },
+};

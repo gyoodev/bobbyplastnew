@@ -23,6 +23,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -36,6 +38,9 @@ type FormData = z.infer<typeof formSchema>;
 
 export function ContactForm() {
   const { toast } = useToast();
+  const { language } = useLanguage();
+  const t = translations[language].contactForm;
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -43,7 +48,7 @@ export function ContactForm() {
       phone: "",
       email: "",
       message: "",
-      language: "EN",
+      language: language,
     },
   });
 
@@ -84,9 +89,9 @@ export function ContactForm() {
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Your Name</FormLabel>
+                <FormLabel>{t.name}</FormLabel>
                 <FormControl>
-                  <Input placeholder="John Doe" {...field} />
+                  <Input placeholder={t.namePlaceholder} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -97,7 +102,7 @@ export function ContactForm() {
             name="phone"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Phone Number</FormLabel>
+                <FormLabel>{t.phone}</FormLabel>
                 <FormControl>
                   <Input placeholder="+1 234 567 890" {...field} />
                 </FormControl>
@@ -111,7 +116,7 @@ export function ContactForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email Address</FormLabel>
+              <FormLabel>{t.email}</FormLabel>
               <FormControl>
                 <Input placeholder="you@example.com" {...field} />
               </FormControl>
@@ -124,9 +129,9 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Your Message</FormLabel>
+              <FormLabel>{t.message}</FormLabel>
               <FormControl>
-                <Textarea placeholder="Tell us how we can help..." {...field} rows={5} />
+                <Textarea placeholder={t.messagePlaceholder} {...field} rows={5} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -137,7 +142,7 @@ export function ContactForm() {
           name="language"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Preferred Language</FormLabel>
+              <FormLabel>{t.language}</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
@@ -146,7 +151,7 @@ export function ContactForm() {
                 </FormControl>
                 <SelectContent>
                   <SelectItem value="EN">English</SelectItem>
-                  <SelectItem value="TR">Turkish</SelectItem>
+                  <SelectItem value="BG">Bulgarian</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -154,7 +159,7 @@ export function ContactForm() {
           )}
         />
         <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? "Sending..." : "Send Message"}
+          {form.formState.isSubmitting ? t.submitting : t.submit}
         </Button>
       </form>
     </Form>

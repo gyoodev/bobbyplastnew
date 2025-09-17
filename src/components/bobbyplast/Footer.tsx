@@ -1,24 +1,31 @@
+"use client";
+
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import Logo from "./Logo";
 import { Button } from "@/components/ui/button";
-
-const quickLinks = [
-  { title: "About Us", href: "#" },
-  { title: "Products", href: "#" },
-  { title: "Sustainability", href: "#" },
-  { title: "Blog", href: "#" },
-  { title: "Contact", href: "#" },
-];
-
-const productLinks = [
-  { title: "Food Packaging", href: "#" },
-  { title: "Industrial", href: "#" },
-  { title: "Automotive", href: "#" },
-  { title: "Medical", href: "#" },
-];
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
 
 const Footer = () => {
+  const { language } = useLanguage();
+  const t = translations[language].footer;
+
+  const quickLinks = [
+    { title: t.links.about, href: "#" },
+    { title: t.links.products, href: "#" },
+    { title: t.links.sustainability, href: "#" },
+    { title: t.links.blog, href: "#" },
+    { title: t.links.contact, href: "#" },
+  ];
+
+  const productLinks = [
+    { title: t.productLinks.food, href: "#" },
+    { title: t.productLinks.industrial, href: "#" },
+    { title: t.productLinks.automotive, href: "#" },
+    { title: t.productLinks.medical, href: "#" },
+  ];
+
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 py-16">
@@ -27,7 +34,7 @@ const Footer = () => {
           <div className="space-y-4">
             <Logo className="text-white"/>
             <p className="text-sm text-primary-foreground/70">
-              Leading the plastic industry with innovation, quality, and a commitment to a sustainable future.
+              {t.aboutText}
             </p>
             <div className="flex items-center gap-3 pt-2">
               <Button asChild variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 text-white">
@@ -44,7 +51,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
+            <h3 className="text-lg font-semibold mb-4">{t.quickLinksTitle}</h3>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.title}>
@@ -58,7 +65,7 @@ const Footer = () => {
 
           {/* Products */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Products</h3>
+            <h3 className="text-lg font-semibold mb-4">{t.productsTitle}</h3>
             <ul className="space-y-2">
               {productLinks.map((link) => (
                 <li key={link.title}>
@@ -72,7 +79,7 @@ const Footer = () => {
           
           {/* Contact */}
           <div>
-             <h3 className="text-lg font-semibold mb-4">Contact</h3>
+             <h3 className="text-lg font-semibold mb-4">{t.contactTitle}</h3>
              <div className="space-y-2 text-sm text-primary-foreground/70">
                 <p>123 Plastic Ave, Industry City, 34000</p>
                 <p>+90 123 456 78 90</p>
@@ -84,7 +91,7 @@ const Footer = () => {
       </div>
       <div className="bg-black/20 py-4">
         <div className="container mx-auto px-4 text-center text-xs text-primary-foreground/50">
-          <p>&copy; {new Date().getFullYear()} BobbyPlast. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} BobbyPlast. {t.copyright}</p>
         </div>
       </div>
     </footer>

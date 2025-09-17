@@ -1,35 +1,35 @@
 import type { NavLink } from '@/lib/types';
 
 export const navLinks: NavLink[] = [
-  { title: 'HOME', href: '/' },
-  { title: 'ABOUT US', href: '#' },
+  { title: { EN: 'HOME', BG: 'НАЧАЛО' }, href: '/' },
+  { title: { EN: 'ABOUT US', BG: 'ЗА НАС' }, href: '#' },
   {
-    title: 'PRODUCTS',
+    title: { EN: 'PRODUCTS', BG: 'ПРОДУКТИ' },
     href: '#',
     submenu: [
       {
-        title: 'Food Packaging',
+        title: { EN: 'Food Packaging', BG: 'Опаковки за храни' },
         href: '#',
         submenu: [
-          { title: 'Containers', href: '#' },
-          { title: 'Films', href: '#' },
-          { title: 'Bottles', href: '#' },
+          { title: { EN: 'Containers', BG: 'Контейнери' }, href: '#' },
+          { title: { EN: 'Films', BG: 'Фолиа' }, href: '#' },
+          { title: { EN: 'Bottles', BG: 'Бутилки' }, href: '#' },
         ],
       },
       {
-        title: 'Industrial',
+        title: { EN: 'Industrial', BG: 'Индустриални' },
         href: '#',
         submenu: [
-          { title: 'Pipes & Fittings', href: '#' },
-          { title: 'Sheets', href: '#' },
-          { title: 'Components', href: '#' },
+          { title: { EN: 'Pipes & Fittings', BG: 'Тръби и фитинги' }, href: '#' },
+          { title: { EN: 'Sheets', BG: 'Листове' }, href: '#' },
+          { title: { EN: 'Components', BG: 'Компоненти' }, href: '#' },
         ],
       },
-      { title: 'Automotive', href: '#' },
-      { title: 'Medical', href: '#' },
+      { title: { EN: 'Automotive', BG: 'Автомобилни' }, href: '#' },
+      { title: { EN: 'Medical', BG: 'Медицински' }, href: '#' },
     ],
   },
-  { title: 'SUSTAINABILITY', href: '#' },
-  { title: 'BLOG', href: '#' },
-  { title: 'CONTACT', href: '#' },
+  { title: { EN: 'SUSTAINABILITY', BG: 'УСТОЙЧИВОСТ' }, href: '#' },
+  { title: { EN: 'BLOG', BG: 'БЛОГ' }, href: '#' },
+  { title: { EN: 'CONTACT', BG: 'КОНТАКТИ' }, href: '#' },
 ];

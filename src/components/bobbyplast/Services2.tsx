@@ -1,24 +1,31 @@
+"use client";
+
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-const services = [
-  {
-    id: "windows",
-    title: "Windows",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    image: "service-windows-2",
-    imageHint: "window frame",
-  },
-  {
-    id: "sliding-systems",
-    title: "Sliding Systems",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-    image: "service-sliding-systems-2",
-    imageHint: "sliding door cross-section",
-  },
-];
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/lib/data/translations";
 
 const Services2 = () => {
+  const { language } = useLanguage();
+  const t = translations[language].services2;
+
+  const services = [
+    {
+      id: "windows",
+      title: t.windows.title,
+      description: t.windows.description,
+      image: "service-windows-2",
+      imageHint: "window frame",
+    },
+    {
+      id: "sliding-systems",
+      title: t.slidingSystems.title,
+      description: t.slidingSystems.description,
+      image: "service-sliding-systems-2",
+      imageHint: "sliding door cross-section",
+    },
+  ];
+
   return (
     <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
