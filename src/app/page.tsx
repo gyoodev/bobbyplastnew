@@ -3,7 +3,7 @@ import Hero from '@/components/bobbyplast/Hero';
 import Services from '@/components/bobbyplast/Services';
 import About from '@/components/bobbyplast/About';
 import Stats from '@/components/bobbyplast/Stats';
-import Products from '@/components/bobbyplast/Products';
+import HomeProducts from '@/components/bobbyplast/HomeProducts';
 import WhyUs from '@/components/bobbyplast/WhyUs';
 import Testimonials from '@/components/bobbyplast/Testimonials';
 import Blog from '@/components/bobbyplast/Blog';
@@ -21,7 +21,7 @@ export default function Home() {
           <Services />
           <About />
           <Stats />
-          <Products />
+          <HomeProducts />
           <WhyUs />
           <Testimonials />
           <Blog />

@@ -10,9 +10,12 @@ const productSubmenu: NavLink[] = products.map(product => ({
 
 export const navLinks: NavLink[] = [
   { title: { EN: 'Home', BG: 'Начало' }, href: '/', icon: Home },
-  { title: { EN: 'Blog', BG: 'Блог' }, href: '#', icon: Rss },
-  { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: LayoutGrid },
-  { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '#', icon: ShieldCheck },
+  {
+    title: { EN: 'Products', BG: 'Продукти' },
+    href: '#',
+    icon: LayoutGrid,
+    submenu: productSubmenu
+  },
   {
     title: { EN: 'Services', BG: 'Услуги' },
     href: '#',
@@ -22,5 +25,7 @@ export const navLinks: NavLink[] = [
         { title: { EN: 'Sliding Systems', BG: 'Плъзгащи системи' }, href: '#' },
     ]
   },
+  { title: { EN: 'Blog', BG: 'Блог' }, href: '#', icon: Rss },
+  { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '#', icon: ShieldCheck },
   { title: { EN: 'Contact', BG: 'Контакти' }, href: '#', icon: Mail },
 ];

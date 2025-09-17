@@ -22,12 +22,13 @@ const HomeProducts = () => {
   const featuredProducts = products.slice(0, 4);
 
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-card">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
             {t.title}
           </h2>
+          <div className="w-16 h-1.5 bg-accent mx-auto"></div>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {featuredProducts.map((product) => {
@@ -41,7 +42,8 @@ const HomeProducts = () => {
               <motion.div
                 key={product.id}
                 className="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer"
-                onClick={() => setSelectedId(isSelected ? null : product.id)}
+                onMouseEnter={() => setSelectedId(product.id)}
+                onMouseLeave={() => setSelectedId(null)}
               >
                 <Card className="overflow-hidden border-none">
                   <div className="relative h-80">
@@ -75,12 +77,11 @@ const HomeProducts = () => {
                     <AnimatePresence>
                       {isSelected && (
                         <motion.div
-                          className="absolute bottom-0 left-0 right-0 p-6 bg-black/60 text-white"
-                          initial={{ y: "100%" }}
-                          animate={{ y: 0 }}
-                          exit={{ y: "100%" }}
+                          className="absolute inset-0 p-6 bg-black/60 text-white flex flex-col justify-end"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
                           transition={{
-                            type: "tween",
                             duration: 0.3,
                             ease: "easeOut",
                           }}
