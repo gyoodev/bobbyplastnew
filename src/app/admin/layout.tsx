@@ -10,6 +10,8 @@ import { AdminProvider } from "@/context/admin-context";
 import AdminHeader from "@/components/bobbyplast/AdminHeader";
 import { useState }from "react";
 import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
   const [pageTitle, setPageTitle] = useState("Dashboard");
@@ -52,9 +54,11 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
             <SidebarMenu>
               {menuItems.map(item => (
                 <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton href={item.href} tooltip={item.tooltip}>
-                    <item.icon />
-                    <span>{item.label}</span>
+                  <SidebarMenuButton asChild tooltip={item.tooltip} isActive={pathname === item.href}>
+                    <Link href={item.href}>
+                      <item.icon />
+                      <span>{item.label}</span>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
