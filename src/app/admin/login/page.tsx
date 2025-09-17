@@ -34,15 +34,14 @@ const LoginContent = () => {
 
     if (signInError) {
       setError(signInError.message);
-    } else if (user) {
-        // Now check if the user is in our custom admins table
-        const { data: adminUser, error: adminError } = await supabase
-            .from('admins')
-            .select('user_id')
-            .eq('user_id', user.id)
-            .single();
-        
-        if(adminError || !adminUser) {
+      return;
+    } 
+    
+    if (user) {
+        // Now check if the user is an admin using our RPC function
+        const { data: isAdmin, error: rpcError } = await supabase.rpc('is_admin');
+
+        if(rpcError || !isAdmin) {
             await supabase.auth.signOut();
             setError("You are not authorized to access this panel.");
         } else {
