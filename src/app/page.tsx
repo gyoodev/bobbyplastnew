@@ -10,6 +10,7 @@ import Blog from '@/components/bobbyplast/Blog';
 import Contact from '@/components/bobbyplast/Contact';
 import Footer from '@/components/bobbyplast/Footer';
 import { LanguageProvider } from '@/context/language-context';
+import CookieBanner from '@/components/bobbyplast/CookieBanner';
 
 export default function Home() {
   return (
@@ -28,7 +29,10 @@ export default function Home() {
           <Contact />
         </main>
         <Footer />
+        <CookieBanner />
       </div>
     </LanguageProvider>
   );
 }
+
+    

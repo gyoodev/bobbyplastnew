@@ -410,6 +410,11 @@ export const translations = {
       errorTitle: "An Error Occurred",
       errorDescription: "There was a problem sending your message. Please try again later.",
     },
+    cookieBanner: {
+      message: "We use cookies to enhance your browsing experience. By clicking 'Accept', you consent to our use of cookies.",
+      accept: "Accept",
+      readMore: "Read More",
+    },
     footer: {
       aboutText: "Leading the plastic industry with innovation, quality, and a commitment to a sustainable future.",
       quickLinksTitle: "Quick Links",
@@ -850,6 +855,11 @@ export const translations = {
       errorTitle: "Възникна грешка",
       errorDescription: "Възникна проблем при изпращането на вашето съобщение. Моля, опитайте отново по-късно.",
     },
+    cookieBanner: {
+      message: "Ние използваме бисквитки, за да подобрим вашето потребителско изживяване. С натискането на 'Приемам', вие се съгласявате с използването им.",
+      accept: "Приемам",
+      readMore: "Научете повече",
+    },
     footer: {
       aboutText: "Водещи в пластмасовата индустрия с иновации, качество и ангажимент към устойчиво бъдеще.",
       quickLinksTitle: "Бързи връзки",
@@ -891,6 +901,8 @@ export const translations = {
     }
   },
 };
+
+    
 
     
 
