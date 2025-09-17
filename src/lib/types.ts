@@ -22,6 +22,14 @@ export type Product = {
   imageHint: string;
 };
 
+export type Project = {
+  id: string;
+  imageId: string;
+  title: TranslatedString;
+  hint: string;
+  technologies: string[];
+}
+
 export type Testimonial = {
   id:string;
   name: string;

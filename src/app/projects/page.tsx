@@ -12,8 +12,9 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Layers, MoveHorizontal, Leaf, ShieldCheck, DoorOpen, Wind } from "lucide-react";
+import { Layers, MoveHorizontal, Leaf, ShieldCheck, DoorOpen, Wind, FolderKanban } from "lucide-react";
 import { Frame } from "lucide-react";
+import { projects } from "@/lib/data/projects";
 import {
   Tooltip,
   TooltipContent,
@@ -23,15 +24,6 @@ import {
 
 
 gsap.registerPlugin(ScrollTrigger);
-
-const projects = [
-    { id: 1, imageId: 'project-1', hint: 'modern building facade', technologies: ['PVC', 'Aluminum', 'Double Glazing'] },
-    { id: 2, imageId: 'project-2', hint: 'house with large windows', technologies: ['Sliding Systems', 'Energy Efficient'] },
-    { id: 3, imageId: 'project-3', hint: 'office interior glass wall', technologies: ['Interior Glazing', 'Safety Glass'] },
-    { id: 4, imageId: 'project-4', hint: 'residential window installation', technologies: ['PVC', 'Installation', 'Renovation'] },
-    { id: 5, imageId: 'project-5', hint: 'commercial building entrance', technologies: ['Aluminum', 'Automatic Doors'] },
-    { id: 6, imageId: 'project-6', hint: 'sunroom with glass roof', technologies: ['Glass Roofs', 'Custom Design'] },
-]
 
 const TechIcon = ({ tech }: { tech: string }) => {
     switch (tech.toLowerCase()) {
@@ -111,7 +103,7 @@ const ProjectsContent = () => {
                                                 </div>
                                                 <CardContent className="p-6 flex-grow flex flex-col">
                                                 <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
-                                                <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{t.cardTitle} {project.id}</h3>
+                                                <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{project.title[language]}</h3>
                                                 </CardContent>
                                             </Card>
                                             <div className="absolute top-1/2 right-0 -translate-y-1/2 z-10">
