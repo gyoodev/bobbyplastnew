@@ -11,9 +11,8 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Badge } from "@/components/ui/badge";
-import { Docker, GitMerge, Js, Nextjs, Python, ReactIcon, Tailwind } from "@/components/icons";
-import { cn } from "@/lib/utils";
+import { Layers, MoveHorizontal, Leaf, ShieldCheck, DoorOpen, Wind } from "lucide-react";
+import { Frame } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,13 +27,16 @@ const projects = [
 
 const TechIcon = ({ tech }: { tech: string }) => {
     switch (tech.toLowerCase()) {
-        case 'pvc': return <Nextjs className="h-6 w-6" />;
-        case 'aluminum': return <ReactIcon className="h-6 w-6" />;
-        case 'double glazing': return <Tailwind className="h-6 w-6" />;
-        case 'sliding systems': return <Js className="h-6 w-6" />;
-        case 'energy efficient': return <Python className="h-6 w-6" />;
-        case 'interior glazing': return <Docker className="h-6 w-6" />;
-        case 'safety glass': return <GitMerge className="h-6 w-6" />;
+        case 'pvc': return <Frame className="h-6 w-6" />;
+        case 'aluminum': return <Frame className="h-6 w-6 text-blue-500" />;
+        case 'double glazing': return <Layers className="h-6 w-6" />;
+        case 'sliding systems': return <MoveHorizontal className="h-6 w-6" />;
+        case 'energy efficient': return <Leaf className="h-6 w-6 text-green-500" />;
+        case 'interior glazing': return <Layers className="h-6 w-6" />;
+        case 'safety glass': return <ShieldCheck className="h-6 w-6 text-green-600" />;
+        case 'installation': return <Wind className="h-6 w-6" />;
+        case 'renovation': return <Wind className="h-6 w-6" />;
+        case 'automatic doors': return <DoorOpen className="h-6 w-6" />;
         default: return <div className="w-6 h-6 bg-gray-200 rounded-full" />;
     }
 }
