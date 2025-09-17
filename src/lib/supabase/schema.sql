@@ -1,34 +1,45 @@
--- Drop policies in reverse order of dependency
-DROP POLICY IF EXISTS "Allow admin write access" ON blog_posts;
-DROP POLICY IF EXISTS "Allow admin write access" ON testimonials;
-DROP POLICY IF EXISTS "Allow admin write access" ON project_technologies;
-DROP POLICY IF EXISTS "Allow admin write access" ON projects;
-DROP POLICY IF EXISTS "Allow admin write access" ON technologies;
-DROP POLICY IF EXISTS "Allow admin write access" ON products;
+-- Drop existing policies first in reverse order of creation or with CASCADE
 DROP POLICY IF EXISTS "Allow admin write access" ON services;
+DROP POLICY IF EXISTS "Allow public read access" ON services;
+DROP POLICY IF EXISTS "Allow admin write access" ON blog_posts;
+DROP POLICY IF EXISTS "Allow public read access" ON blog_posts;
+DROP POLICY IF EXISTS "Allow admin write access" ON testimonials;
+DROP POLICY IF EXISTS "Allow public read access" ON testimonials;
+DROP POLICY IF EXISTS "Allow admin write access" ON project_technologies;
+DROP POLICY IF EXISTS "Allow public read access" ON project_technologies;
+DROP POLICY IF EXISTS "Allow admin write access" ON projects;
+DROP POLICY IF EXISTS "Allow public read access" ON projects;
+DROP POLICY IF EXISTS "Allow admin write access" ON technologies;
+DROP POLICY IF EXISTS "Allow public read access" ON technologies;
+DROP POLICY IF EXISTS "Allow admin write access" ON products;
+DROP POLICY IF EXISTS "Allow public read access" ON products;
 DROP POLICY IF EXISTS "Allow admin write access" ON admins;
+DROP POLICY IF EXISTS "Allow public read access" ON admins;
 
--- Drop function
+-- Drop the function that policies depend on
 DROP FUNCTION IF EXISTS is_admin();
+
 
 -- Create Admins Table
 CREATE TABLE IF NOT EXISTS admins (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
+    email TEXT NOT NULL UNIQUE,
     created_at TIMESTAMPTZ DEFAULT now()
 );
 
--- Create Services Table
-CREATE TABLE IF NOT EXISTS services (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    title_en TEXT NOT NULL,
-    title_bg TEXT NOT NULL,
-    subtitle_en TEXT,
-    subtitle_bg TEXT,
-    image_id TEXT,
-    image_hint TEXT
-);
 
+-- is_admin function
+CREATE OR REPLACE FUNCTION is_admin()
+RETURNS boolean
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+    select exists(
+        select 1 from admins
+        where email = auth.email()
+    );
+$$;
 
 -- Create Products Table
 CREATE TABLE IF NOT EXISTS products (
@@ -39,13 +50,11 @@ CREATE TABLE IF NOT EXISTS products (
     image_hint TEXT
 );
 
-
 -- Create Technologies Table
 CREATE TABLE IF NOT EXISTS technologies (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name TEXT NOT NULL UNIQUE
 );
-
 
 -- Create Projects Table
 CREATE TABLE IF NOT EXISTS projects (
@@ -92,45 +101,55 @@ CREATE TABLE IF NOT EXISTS blog_posts (
     published_at TIMESTAMPTZ DEFAULT now()
 );
 
--- is_admin helper function
-create or replace function is_admin()
-returns boolean
-language sql
-security definer
-as $$
-  select exists (
-    select 1
-    from admins
-    where user_id = auth.uid()
-  );
-$$;
+-- Create Services Table
+CREATE TABLE IF NOT EXISTS services (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    title_en TEXT NOT NULL,
+    title_bg TEXT NOT NULL,
+    subtitle_en TEXT,
+    subtitle_bg TEXT,
+    image_id TEXT NOT NULL,
+    image_hint TEXT
+);
 
--- Enable RLS for all tables
+
+-- POLICIES
+-- Admins Table Policies
 ALTER TABLE admins ENABLE ROW LEVEL SECURITY;
-ALTER TABLE services ENABLE ROW LEVEL SECURITY;
-ALTER TABLE products ENABLE ROW LEVEL SECURITY;
-ALTER TABLE technologies ENABLE ROW LEVEL SECURITY;
-ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
-ALTER TABLE project_technologies ENABLE ROW LEVEL SECURITY;
-ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
-ALTER TABLE blog_posts ENABLE ROW LEVEL SECURITY;
-
--- Policies for public read access
 CREATE POLICY "Allow public read access" ON admins FOR SELECT USING (true);
-CREATE POLICY "Allow public read access" ON services FOR SELECT USING (true);
-CREATE POLICY "Allow public read access" ON products FOR SELECT USING (true);
-CREATE POLICY "Allow public read access" ON technologies FOR SELECT USING (true);
-CREATE POLICY "Allow public read access" ON projects FOR SELECT USING (true);
-CREATE POLICY "Allow public read access" ON project_technologies FOR SELECT USING (true);
-CREATE POLICY "Allow public read access" ON testimonials FOR SELECT USING (true);
-CREATE POLICY "Allow public read access" ON blog_posts FOR SELECT USING (true);
-
--- Policies for admin write access
 CREATE POLICY "Allow admin write access" ON admins FOR ALL USING (is_admin());
-CREATE POLICY "Allow admin write access" ON services FOR ALL USING (is_admin());
+
+-- Products Table Policies
+ALTER TABLE products ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public read access" ON products FOR SELECT USING (true);
 CREATE POLICY "Allow admin write access" ON products FOR ALL USING (is_admin());
+
+-- Technologies Table Policies
+ALTER TABLE technologies ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public read access" ON technologies FOR SELECT USING (true);
 CREATE POLICY "Allow admin write access" ON technologies FOR ALL USING (is_admin());
+
+-- Projects Table Policies
+ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public read access" ON projects FOR SELECT USING (true);
 CREATE POLICY "Allow admin write access" ON projects FOR ALL USING (is_admin());
+
+-- Project Technologies Table Policies
+ALTER TABLE project_technologies ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public read access" ON project_technologies FOR SELECT USING (true);
 CREATE POLICY "Allow admin write access" ON project_technologies FOR ALL USING (is_admin());
+
+-- Testimonials Table Policies
+ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public read access" ON testimonials FOR SELECT USING (true);
 CREATE POLICY "Allow admin write access" ON testimonials FOR ALL USING (is_admin());
+
+-- Blog Posts Table Policies
+ALTER TABLE blog_posts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public read access" ON blog_posts FOR SELECT USING (true);
 CREATE POLICY "Allow admin write access" ON blog_posts FOR ALL USING (is_admin());
+
+-- Services Table Policies
+ALTER TABLE services ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Allow public read access" ON services FOR SELECT USING (true);
+CREATE POLICY "Allow admin write access" ON services FOR ALL USING (is_admin());
