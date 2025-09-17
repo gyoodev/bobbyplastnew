@@ -41,7 +41,8 @@ const LanguageSwitcher = () => {
     }
   
     if (!mounted) {
-      return null;
+      // Return a placeholder or null to avoid hydration mismatch
+      return <Button variant="ghost" style={{ width: '48px' }}></Button>;
     }
   
     return (
