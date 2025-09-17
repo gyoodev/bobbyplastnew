@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef } from "react";
@@ -13,6 +14,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Layers, MoveHorizontal, Leaf, ShieldCheck, DoorOpen, Wind } from "lucide-react";
 import { Frame } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,41 +91,50 @@ const ProjectsContent = () => {
                                 {t.subtitle}
                             </p>
                         </div>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-8 projects-grid">
-                            {projects.map((project) => {
-                                const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
-                                return (
-                                    <div key={project.id} className="relative project-card-container px-4">
-                                        <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
-                                            <div className="relative h-56 overflow-hidden rounded-t-lg">
-                                                {projectImage && (
-                                                    <Image
-                                                        src={projectImage.imageUrl}
-                                                        alt={`Project ${project.id}`}
-                                                        fill
-                                                        className="object-cover"
-                                                        data-ai-hint={project.hint}
-                                                    />
-                                                )}
-                                            </div>
-                                            <CardContent className="p-6 flex-grow flex flex-col">
-                                              <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
-                                              <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{t.cardTitle} {project.id}</h3>
-                                            </CardContent>
-                                        </Card>
-                                        <div className="absolute top-1/2 right-0 -translate-y-1/2 z-10">
-                                            <div className="bg-white rounded-full shadow-md p-2 flex flex-col gap-2">
-                                                {project.technologies.slice(0, 3).map(tech => (
-                                                    <div key={tech} className="p-1.5 bg-gray-100 rounded-full">
-                                                        <TechIcon tech={tech} />
-                                                    </div>
-                                                ))}
+                        <TooltipProvider>
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-8 projects-grid">
+                                {projects.map((project) => {
+                                    const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
+                                    return (
+                                        <div key={project.id} className="relative project-card-container px-4">
+                                            <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
+                                                <div className="relative h-56 overflow-hidden rounded-t-lg">
+                                                    {projectImage && (
+                                                        <Image
+                                                            src={projectImage.imageUrl}
+                                                            alt={`Project ${project.id}`}
+                                                            fill
+                                                            className="object-cover"
+                                                            data-ai-hint={project.hint}
+                                                        />
+                                                    )}
+                                                </div>
+                                                <CardContent className="p-6 flex-grow flex flex-col">
+                                                <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
+                                                <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{t.cardTitle} {project.id}</h3>
+                                                </CardContent>
+                                            </Card>
+                                            <div className="absolute top-1/2 right-0 -translate-y-1/2 z-10">
+                                                <div className="bg-white rounded-full shadow-md p-2 flex flex-col gap-2">
+                                                    {project.technologies.slice(0, 3).map(tech => (
+                                                        <Tooltip key={tech}>
+                                                            <TooltipTrigger asChild>
+                                                                <div className="p-1.5 bg-gray-100 rounded-full">
+                                                                    <TechIcon tech={tech} />
+                                                                </div>
+                                                            </TooltipTrigger>
+                                                            <TooltipContent>
+                                                                <p>{tech}</p>
+                                                            </TooltipContent>
+                                                        </Tooltip>
+                                                    ))}
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                )
-                            })}
-                        </div>
+                                    )
+                                })}
+                            </div>
+                        </TooltipProvider>
                     </div>
                 </section>
             </main>
