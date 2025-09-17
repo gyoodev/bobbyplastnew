@@ -1,3 +1,6 @@
+import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+
 export type Language = 'EN' | 'BG';
 
 export type TranslatedString = {
@@ -7,6 +10,7 @@ export type TranslatedString = {
 export type NavLink = {
   title: TranslatedString;
   href: string;
+  icon?: ComponentType<{ className?: string }>;
   submenu?: NavLink[];
   separator?: boolean;
 };

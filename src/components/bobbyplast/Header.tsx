@@ -6,7 +6,9 @@ import Link from "next/link";
 import {
   Menu,
   X,
+  ChevronDown
 } from "lucide-react";
+import { usePathname } from 'next/navigation';
 
 import { navLinks } from "@/lib/data/nav-links";
 import type { NavLink as NavLinkType } from "@/lib/types";
@@ -84,13 +86,14 @@ const Header = () => {
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="p-0 w-full max-w-sm">
-                  <SheetHeader className="p-4 border-b">
-                    <SheetTitle className="sr-only">Menu</SheetTitle>
+                  <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
+                    <SheetTitle>
+                      <Logo className="text-foreground" />
+                    </SheetTitle>
                     <Button
                       variant="ghost"
                       size="icon"
                       onClick={() => setOpenMobileMenu(false)}
-                      className="ml-auto"
                     >
                       <X />
                       <span className="sr-only">Close menu</span>
@@ -140,7 +143,7 @@ const DesktopNav = () => {
             </NavigationMenuItem>
           ) : (
             <NavigationMenuItem key={link.title[language]}>
-              <Link href={link.href} passHref>
+              <Link href={link.href} legacyBehavior passHref>
                 <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
                   {link.title[language]}
                 </NavigationMenuLink>
@@ -154,41 +157,65 @@ const DesktopNav = () => {
 };
 
 const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
-  const { language } = useLanguage();
-  const handleLinkClick = () => setOpen(false);
-
-  const renderNavLinks = (links: NavLinkType[], isSubmenu = false) => {
-    return links.map((link) => {
-      if (link.submenu) {
+    const { language } = useLanguage();
+    const pathname = usePathname();
+    const handleLinkClick = () => setOpen(false);
+  
+    const renderNavLinks = (links: NavLinkType[]) => {
+      return links.map((link) => {
+        const Icon = link.icon;
+        const isActive = pathname === link.href;
+  
+        if (link.submenu) {
+          return (
+            <AccordionItem key={link.title[language]} value={link.title[language]} className="border-b-0">
+              <AccordionTrigger className="py-3 px-4 text-lg justify-start gap-4 font-semibold hover:no-underline hover:bg-muted [&>svg]:h-5 [&>svg]:w-5">
+                {Icon && <Icon />}
+                <span>{link.title[language]}</span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-0 pl-12">
+                <div className="flex flex-col gap-2 py-2">
+                  {link.submenu.map(sublink => (
+                      <Link
+                          key={sublink.title[language]}
+                          href={sublink.href}
+                          onClick={handleLinkClick}
+                          className="block py-2 text-base hover:text-primary"
+                      >
+                          {sublink.title[language]}
+                      </Link>
+                  ))}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          );
+        }
         return (
-          <AccordionItem key={link.title[language]} value={link.title[language]} className="border-b-0">
-            <AccordionTrigger className="py-3 px-4 text-left justify-between hover:no-underline hover:bg-muted">
-              {link.title[language]}
-            </AccordionTrigger>
-            <AccordionContent className="pb-0 pl-4 bg-secondary/50">
-              <Accordion type="multiple" className="w-full">
-                {renderNavLinks(link.submenu, true)}
-              </Accordion>
-            </AccordionContent>
-          </AccordionItem>
-        );
-      }
-      return (
-        <div key={link.title[language]} className={cn("border-b", isSubmenu && "border-t")}>
-            <Link href={link.href} onClick={handleLinkClick} className="block py-3 px-4 hover:bg-muted">
-            {link.title[language]}
+          <div key={link.title[language]}>
+            <Link
+              href={link.href}
+              onClick={handleLinkClick}
+              className={cn(
+                "flex items-center gap-4 py-3 px-4 text-lg font-semibold hover:bg-muted",
+                isActive && "bg-blue-100 text-primary"
+              )}
+            >
+              {Icon && <Icon className="h-5 w-5" />}
+              <span>{link.title[language]}</span>
             </Link>
-        </div>
-      );
-    });
+          </div>
+        );
+      });
+    };
+  
+    return (
+      <div className="p-4">
+        <Accordion type="multiple" className="w-full flex flex-col gap-2">
+          {renderNavLinks(navLinks)}
+        </Accordion>
+      </div>
+    );
   };
-
-  return (
-    <Accordion type="multiple" className="w-full text-lg font-semibold uppercase tracking-wider">
-        {renderNavLinks(navLinks)}
-    </Accordion>
-  );
-};
 
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
