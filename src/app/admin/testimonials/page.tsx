@@ -2,7 +2,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -27,7 +26,6 @@ export default function TestimonialsPage() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [currentTestimonial, setCurrentTestimonial] = useState<Testimonial | null>(null);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
   const { toast } = useToast();
   const { setPageTitle } = useAdmin();
 
@@ -53,16 +51,8 @@ export default function TestimonialsPage() {
   }, [toast, t]);
 
   useEffect(() => {
-    const checkUser = async () => {
-        const { data: { user } } = await supabase.auth.getUser();
-        if (!user) {
-            router.push("/admin/login");
-        } else {
-            fetchTestimonials();
-        }
-    };
-    checkUser();
-  }, [router, fetchTestimonials]);
+    fetchTestimonials();
+  }, [fetchTestimonials]);
 
   const handleDelete = async (id: string) => {
     const { error } = await supabase.from('testimonials').delete().eq('id', id);

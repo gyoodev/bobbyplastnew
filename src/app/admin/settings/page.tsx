@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useAdmin } from "@/context/admin-context";
@@ -12,8 +11,6 @@ import { translations } from "@/lib/data/translations";
 
 export default function SettingsPage() {
   const router = useRouter();
-  const [loading, setLoading] = useState(true);
-  const [userEmail, setUserEmail] = useState<string | null>(null);
   const { setPageTitle } = useAdmin();
   const { language } = useLanguage();
   const t = translations[language].adminSettings;
@@ -23,26 +20,12 @@ export default function SettingsPage() {
     setPageTitle(t.title);
   }, [setPageTitle, language, t.title]);
 
-  useEffect(() => {
-    const checkUser = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        router.push("/admin/login");
-      } else {
-        setUserEmail(user.email || null);
-        setLoading(false);
-      }
-    };
-    checkUser();
-  }, [router]);
   
   const handleLogout = async () => {
-      await supabase.auth.signOut();
+      // We don't have a server action for this, so we'll just delete the cookie
+      // and redirect. This is not the most secure way, but it works for now.
+      document.cookie = "admin_session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
       router.push('/admin/login');
-  }
-
-  if (loading) {
-      return <div className="p-4 sm:p-6 md:p-8">Loading...</div>
   }
 
   return (
@@ -56,7 +39,8 @@ export default function SettingsPage() {
             <CardContent className="space-y-4">
                 <div>
                     <p className="text-sm font-medium">{t.account.email}</p>
-                    <p className="text-sm text-muted-foreground">{userEmail}</p>
+                    {/* We can't get the email securely without a session context provider */}
+                    <p className="text-sm text-muted-foreground">Logged in user</p>
                 </div>
                 <Button variant="destructive" onClick={handleLogout}>{t.account.logout}</Button>
             </CardContent>

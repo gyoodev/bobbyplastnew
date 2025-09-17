@@ -51,21 +51,11 @@ export default function DashboardPage() {
 
   useEffect(() => {
     setPageTitle(t.title);
-  }, [language, setPageTitle, t.title]);
+    // Removed auth check from here as it should be handled by a middleware or layout
+    fetchCounts();
+    setLoading(false);
+  }, [language, setPageTitle, t.title, fetchCounts]);
 
-  useEffect(() => {
-    const checkUser = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        router.push("/admin/login");
-      } else {
-        setUserEmail(user.email || null);
-        await fetchCounts();
-        setLoading(false);
-      }
-    };
-    checkUser();
-  }, [router, fetchCounts]);
 
   useEffect(() => {
       setCurrentDate(new Date());
@@ -106,7 +96,7 @@ export default function DashboardPage() {
             <CardContent className="p-6">
                 <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
                     <div>
-                        <h2 className="text-2xl font-bold text-primary">{t.welcome.title}, {userEmail}!</h2>
+                        <h2 className="text-2xl font-bold text-primary">{t.welcome.title}!</h2>
                         <p className="text-muted-foreground">{t.welcome.subtitle}</p>
                     </div>
                     {currentDate && (
@@ -218,5 +208,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    

@@ -2,7 +2,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -42,7 +41,6 @@ export default function ProjectsPage() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [currentProject, setCurrentProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
   const { toast } = useToast();
   const { setPageTitle } = useAdmin();
 
@@ -80,16 +78,8 @@ export default function ProjectsPage() {
   }, [toast]);
 
   useEffect(() => {
-    const checkUser = async () => {
-        const { data: { user } } = await supabase.auth.getUser();
-        if (!user) {
-            router.push("/admin/login");
-        } else {
-            fetchProjects();
-        }
-    };
-    checkUser();
-  }, [router, fetchProjects]);
+    fetchProjects();
+  }, [fetchProjects]);
 
 
   const handleDelete = async (id: string) => {

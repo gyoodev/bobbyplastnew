@@ -10,7 +10,6 @@ import { AdminProvider } from "@/context/admin-context";
 import AdminHeader from "@/components/bobbyplast/AdminHeader";
 import { useState }from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase/client";
 
 const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
   const [pageTitle, setPageTitle] = useState("Dashboard");
@@ -20,7 +19,7 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
   const t = translations[language].adminSidebar;
 
    const handleLogout = async () => {
-      await supabase.auth.signOut();
+      document.cookie = "admin_session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
       router.push('/admin/login');
   }
 

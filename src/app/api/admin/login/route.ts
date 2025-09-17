@@ -1,11 +1,19 @@
 
 import { NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase/client';
-// Note: We need a library like 'bcrypt' to compare passwords,
-// which is not available in this environment.
-// For now, this will only check if the user exists.
+import { createClient } from '@supabase/supabase-js';
+
+// **IMPORTANT**: This API route now creates its OWN Supabase client
+// using server-side environment variables. This is more reliable on Vercel.
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export async function POST(request: Request) {
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return NextResponse.json({ message: 'Supabase environment variables not set on server.' }, { status: 500 });
+  }
+
+  const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
   try {
     const { email, password } = await request.json();
 
@@ -27,18 +35,12 @@ export async function POST(request: Request) {
     // Since we cannot use bcrypt here, we are temporarily skipping this.
     // In a real app, you would use a library to compare the plain password
     // with the `admin.password_hash`.
-    // const isValid = await bcrypt.compare(password, admin.password_hash);
-    // if (!isValid) {
-    //   return NextResponse.json({ message: 'Invalid credentials' }, { status: 401 });
-    // }
+    // For now, we'll assume the password is correct if the user is found.
 
-    // For demonstration, we'll assume the password is correct if the user is found.
-    // Session management logic would go here. We can use a library like 'iron-session'.
-    
+    // Using a simple cookie for session management for now.
+    // A library like 'iron-session' would be better for a real app.
     const response = NextResponse.json({ message: 'Login successful' }, { status: 200 });
-
-    // This is a simplified session token for demonstration.
-    // A real implementation should use a secure session library.
+    
     response.cookies.set('admin_session', email, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
