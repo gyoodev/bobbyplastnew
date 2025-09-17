@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -70,10 +71,10 @@ const Header = () => {
                 </SheetTrigger>
                 <SheetContent side="right" className="p-0 w-full max-w-sm">
                     <SheetHeader className="p-4 flex-row justify-between items-center border-b">
-                        <SheetTitle>
-                            <Link href="/" onClick={() => setOpenMobileMenu(false)}>
-                                <Logo />
-                            </Link>
+                       <SheetTitle className="text-left">
+                          <Link href="/" onClick={() => setOpenMobileMenu(false)}>
+                              <Logo />
+                          </Link>
                         </SheetTitle>
                         <Button variant="ghost" size="icon" onClick={() => setOpenMobileMenu(false)}>
                             <X />
@@ -120,7 +121,7 @@ const DesktopNav = () => {
             </NavigationMenuItem>
           ) : (
             <NavigationMenuItem key={link.title[language]}>
-              <Link href={link.href} passHref legacyBehavior={false}>
+              <Link href={link.href} legacyBehavior passHref>
                 <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), "text-sm font-semibold uppercase tracking-wider")}>
                   {link.title[language]}
                 </NavigationMenuLink>
@@ -173,11 +174,12 @@ const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
   React.ComponentPropsWithoutRef<"a">
->(({ className, title, children, ...props }, ref) => {
+>(({ className, title, children, href, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a
+        <Link
+          href={href!}
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
@@ -189,7 +191,7 @@ const ListItem = React.forwardRef<
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   );
