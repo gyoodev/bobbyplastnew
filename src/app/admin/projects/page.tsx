@@ -114,7 +114,10 @@ export default function ProjectsPage() {
 const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: (data: Project) => void, project: Project | null }) => {
     const [titleEN, setTitleEN] = useState("");
     const [titleBG, setTitleBG] = useState("");
+    const [descriptionEN, setDescriptionEN] = useState("");
+    const [descriptionBG, setDescriptionBG] = useState("");
     const [imageId, setImageId] = useState("");
+    const [gallery, setGallery] = useState("");
     const [hint, setHint] = useState("");
     const [technologies, setTechnologies] = useState("");
 
@@ -122,13 +125,19 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         if(project) {
             setTitleEN(project.title.EN);
             setTitleBG(project.title.BG);
+            setDescriptionEN(project.description.EN);
+            setDescriptionBG(project.description.BG);
             setImageId(project.imageId);
+            setGallery(project.gallery.join(", "));
             setHint(project.hint);
             setTechnologies(project.technologies.join(", "));
         } else {
-             setTitleEN("");
+            setTitleEN("");
             setTitleBG("");
+            setDescriptionEN("");
+            setDescriptionBG("");
             setImageId("");
+            setGallery("");
             setHint("");
             setTechnologies("");
         }
@@ -139,7 +148,9 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         onSave({
             id: project ? project.id : Date.now().toString(),
             title: { EN: titleEN, BG: titleBG },
+            description: { EN: descriptionEN, BG: descriptionBG },
             imageId,
+            gallery: gallery.split(",").map(id => id.trim()).filter(Boolean),
             hint,
             technologies: technologies.split(",").map(t => t.trim()).filter(Boolean),
         });
@@ -148,11 +159,11 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
     
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-            <DialogContent className="sm:max-w-[425px]">
+            <DialogContent className="sm:max-w-[525px]">
                 <DialogHeader>
                 <DialogTitle>{project ? "Edit Project" : "Add New Project"}</DialogTitle>
                 </DialogHeader>
-                <form onSubmit={handleSubmit} className="grid gap-4 py-4">
+                <form onSubmit={handleSubmit} className="grid gap-4 py-4 max-h-[70vh] overflow-y-auto pr-6">
                     <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="title-en" className="text-right">Title (EN)</Label>
                         <Input id="title-en" value={titleEN} onChange={e => setTitleEN(e.target.value)} className="col-span-3" required />
@@ -161,19 +172,31 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                         <Label htmlFor="title-bg" className="text-right">Title (BG)</Label>
                         <Input id="title-bg" value={titleBG} onChange={e => setTitleBG(e.target.value)} className="col-span-3" required />
                     </div>
+                    <div className="grid grid-cols-4 items-start gap-4">
+                        <Label htmlFor="desc-en" className="text-right pt-2">Desc (EN)</Label>
+                        <Textarea id="desc-en" value={descriptionEN} onChange={e => setDescriptionEN(e.target.value)} className="col-span-3" required />
+                    </div>
+                    <div className="grid grid-cols-4 items-start gap-4">
+                        <Label htmlFor="desc-bg" className="text-right pt-2">Desc (BG)</Label>
+                        <Textarea id="desc-bg" value={descriptionBG} onChange={e => setDescriptionBG(e.target.value)} className="col-span-3" required />
+                    </div>
                      <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="image-id" className="text-right">Image ID</Label>
+                        <Label htmlFor="image-id" className="text-right">Main Image ID</Label>
                         <Input id="image-id" value={imageId} onChange={e => setImageId(e.target.value)} placeholder="e.g. project-7" className="col-span-3" required />
+                    </div>
+                     <div className="grid grid-cols-4 items-start gap-4">
+                        <Label htmlFor="gallery" className="text-right pt-2">Gallery IDs</Label>
+                        <Textarea id="gallery" value={gallery} onChange={e => setGallery(e.target.value)} placeholder="Comma-separated e.g. project-1, service-windows" className="col-span-3" required />
                     </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="hint" className="text-right">Image Hint</Label>
                         <Input id="hint" value={hint} onChange={e => setHint(e.target.value)} placeholder="e.g. modern building" className="col-span-3" required />
                     </div>
-                    <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="technologies" className="text-right">Technologies</Label>
+                    <div className="grid grid-cols-4 items-start gap-4">
+                        <Label htmlFor="technologies" className="text-right pt-2">Technologies</Label>
                         <Textarea id="technologies" value={technologies} onChange={e => setTechnologies(e.target.value)} placeholder="Comma-separated, e.g. PVC, Aluminum" className="col-span-3" required />
                     </div>
-                    <div className="flex justify-end pt-4">
+                    <div className="flex justify-end pt-4 sticky bottom-0 bg-background/95 pb-2 -mb-2">
                         <Button type="submit">Save changes</Button>
                     </div>
                 </form>
@@ -181,5 +204,3 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         </Dialog>
     )
 }
-
-    

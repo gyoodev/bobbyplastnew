@@ -26,6 +26,8 @@ export type Project = {
   id: string;
   imageId: string;
   title: TranslatedString;
+  description: TranslatedString;
+  gallery: string[];
   hint: string;
   technologies: string[];
 }

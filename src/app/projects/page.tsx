@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
@@ -12,14 +12,17 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { projects } from "@/lib/data/projects";
+import { projects as initialProjects } from "@/lib/data/projects";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
-
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Badge } from "@/components/ui/badge";
+import type { Project } from "@/lib/types";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,6 +30,16 @@ const ProjectsContent = () => {
     const { language } = useLanguage();
     const t = translations[language].projects;
     const container = useRef(null);
+    const [projects] = useState<Project[]>(initialProjects);
+    const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+    const handleOpenDialog = (project: Project) => {
+      setSelectedProject(project);
+    };
+  
+    const handleCloseDialog = () => {
+      setSelectedProject(null);
+    };
 
     useGSAP(() => {
         gsap.fromTo(".project-title", 
@@ -69,13 +82,13 @@ const ProjectsContent = () => {
                                 {projects.map((project) => {
                                     const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
                                     return (
-                                        <div key={project.id} className="relative project-card-container">
-                                            <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full">
+                                        <div key={project.id} className="relative project-card-container" onClick={() => handleOpenDialog(project)}>
+                                            <Card className="overflow-visible group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full cursor-pointer">
                                                 <div className="relative h-56 overflow-hidden rounded-t-lg">
                                                     {projectImage && (
                                                         <Image
                                                             src={projectImage.imageUrl}
-                                                            alt={`Project ${project.id}`}
+                                                            alt={project.title[language]}
                                                             fill
                                                             className="object-cover"
                                                             data-ai-hint={project.hint}
@@ -90,13 +103,13 @@ const ProjectsContent = () => {
                                             <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/2 z-10">
                                                 <div className="bg-white rounded-full shadow-md p-2 flex flex-col gap-2">
                                                     {project.technologies.slice(0, 3).map(tech => (
-                                                        <Popover key={tech}>
-                                                            <PopoverTrigger asChild>
+                                                        <Popover key={tech} onOpenChange={(e) => e.stopPropagation()}>
+                                                            <PopoverTrigger asChild onClick={(e) => e.stopPropagation()}>
                                                                 <button className="p-1.5 bg-gray-100 rounded-full cursor-pointer hover:bg-gray-200 transition-colors">
                                                                     <TechIcon tech={tech} />
                                                                 </button>
                                                             </PopoverTrigger>
-                                                            <PopoverContent side="left" className="w-auto p-2">
+                                                            <PopoverContent side="left" className="w-auto p-2" onClick={(e) => e.stopPropagation()}>
                                                                 <p>{tech}</p>
                                                             </PopoverContent>
                                                         </Popover>
@@ -112,8 +125,70 @@ const ProjectsContent = () => {
                 </section>
             </main>
             <Footer />
+            {selectedProject && (
+              <ProjectDetailsDialog
+                project={selectedProject}
+                isOpen={!!selectedProject}
+                onClose={handleCloseDialog}
+              />
+            )}
         </div>
     );
+}
+
+const ProjectDetailsDialog = ({ project, isOpen, onClose }: { project: Project; isOpen: boolean; onClose: () => void; }) => {
+    const { language } = useLanguage();
+    const t = translations[language].projects;
+
+    return (
+        <Dialog open={isOpen} onOpenChange={onClose}>
+            <DialogContent className="max-w-3xl p-0">
+                <DialogHeader className="p-6 pb-0">
+                    <DialogTitle className="text-2xl text-primary">{project.title[language]}</DialogTitle>
+                     <DialogDescription>{project.description[language]}</DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-6 p-6">
+                    <div>
+                        <h4 className="text-lg font-semibold mb-4">Project Gallery</h4>
+                         <Carousel className="w-full">
+                            <CarouselContent>
+                                {project.gallery.map((imageId, index) => {
+                                    const image = PlaceHolderImages.find(p => p.id === imageId);
+                                    return (
+                                        <CarouselItem key={index}>
+                                            <div className="relative h-64 md:h-80 rounded-lg overflow-hidden">
+                                            {image && (
+                                                <Image
+                                                src={image.imageUrl}
+                                                alt={`${project.title[language]} - Image ${index + 1}`}
+                                                fill
+                                                className="object-cover"
+                                                />
+                                            )}
+                                            </div>
+                                        </CarouselItem>
+                                    )
+                                })}
+                            </CarouselContent>
+                            <CarouselPrevious className="left-2" />
+                            <CarouselNext className="right-2" />
+                        </Carousel>
+                    </div>
+                    <div>
+                        <h4 className="text-lg font-semibold mb-4">Technologies Used</h4>
+                        <div className="flex flex-wrap gap-2">
+                            {project.technologies.map(tech => (
+                                <Badge key={tech} variant="secondary" className="flex items-center gap-2 text-sm">
+                                    <TechIcon tech={tech} className="h-4 w-4" />
+                                    <span>{tech}</span>
+                                </Badge>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
 }
 
 export default function ProjectsPage() {
@@ -123,5 +198,3 @@ export default function ProjectsPage() {
         </LanguageProvider>
     );
 }
-
-    
