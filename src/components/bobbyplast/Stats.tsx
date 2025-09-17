@@ -1,0 +1,66 @@
+"use client";
+
+import { useEffect, useRef } from 'react';
+import { useInView, animate, motion } from 'framer-motion';
+import { Award, Briefcase, Smile, Weight } from 'lucide-react';
+
+const stats = [
+  { id: 1, icon: Briefcase, value: 25, label: "YEARS OF EXPERIENCE" },
+  { id: 2, icon: Smile, value: 300, label: "HAPPY CLIENTS" },
+  { id: 3, icon: Weight, value: 5000, label: "TONS OF PRODUCTION" },
+  { id: 4, icon: Award, value: 15, label: "AWARDS WON" },
+];
+
+function AnimatedCounter({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  useEffect(() => {
+    if (isInView && ref.current) {
+      const controls = animate(0, to, {
+        duration: 2,
+        onUpdate(value) {
+          if(ref.current) {
+            ref.current.textContent = Math.round(value).toLocaleString() + (to > 200 ? '+' : '');
+          }
+        },
+      });
+      return () => controls.stop();
+    }
+  }, [isInView, to]);
+
+  return <span ref={ref}>0</span>;
+}
+
+const Stats = () => {
+  return (
+    <section className="py-16 md:py-24 bg-secondary">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {stats.map((stat, index) => (
+            <motion.div
+              key={stat.id}
+              className="text-center"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true, amount: 0.5 }}
+            >
+              <div className="flex justify-center mb-4">
+                  <div className="bg-primary text-primary-foreground p-4 rounded-full">
+                    <stat.icon className="h-8 w-8" />
+                  </div>
+              </div>
+              <p className="text-4xl md:text-5xl font-extrabold text-primary">
+                <AnimatedCounter to={stat.value} />
+              </p>
+              <p className="text-sm font-semibold text-muted-foreground mt-2 tracking-wider">{stat.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Stats;

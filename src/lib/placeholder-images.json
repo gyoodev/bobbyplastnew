@@ -1,3 +1,88 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "A wide shot of a modern factory interior with machinery.",
+      "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
+      "imageHint": "factory interior"
+    },
+    {
+      "id": "about-us-image",
+      "description": "A group of engineers collaborating over blueprints.",
+      "imageUrl": "https://picsum.photos/seed/about/600/750",
+      "imageHint": "engineers collaboration"
+    },
+    {
+      "id": "why-us-background",
+      "description": "Abstract background with blue and yellow geometric shapes.",
+      "imageUrl": "https://picsum.photos/seed/whyus/1920/800",
+      "imageHint": "abstract background"
+    },
+    {
+      "id": "product-1",
+      "description": "Plastic container for food packaging.",
+      "imageUrl": "https://picsum.photos/seed/p1/400/300",
+      "imageHint": "plastic container"
+    },
+    {
+      "id": "product-2",
+      "description": "Industrial plastic pipes and fittings.",
+      "imageUrl": "https://picsum.photos/seed/p2/400/300",
+      "imageHint": "industrial pipes"
+    },
+    {
+      "id": "product-3",
+      "description": "Automotive plastic components.",
+      "imageUrl": "https://picsum.photos/seed/p3/400/300",
+      "imageHint": "automotive components"
+    },
+    {
+      "id": "product-4",
+      "description": "Medical-grade plastic syringes.",
+      "imageUrl": "https://picsum.photos/seed/p4/400/300",
+      "imageHint": "medical syringes"
+    },
+    {
+      "id": "product-5",
+      "description": "Colorful plastic toys for children.",
+      "imageUrl": "https://picsum.photos/seed/p5/400/300",
+      "imageHint": "plastic toys"
+    },
+    {
+      "id": "product-6",
+      "description": "Agricultural plastic films and sheets.",
+      "imageUrl": "https://picsum.photos/seed/p6/400/300",
+      "imageHint": "agricultural film"
+    },
+    {
+      "id": "product-7",
+      "description": "Household plastic items like chairs and tables.",
+      "imageUrl": "https://picsum.photos/seed/p7/400/300",
+      "imageHint": "plastic chair"
+    },
+    {
+      "id": "product-8",
+      "description": "Recycled plastic pellets.",
+      "imageUrl": "https://picsum.photos/seed/p8/400/300",
+      "imageHint": "recycled plastic"
+    },
+    {
+      "id": "blog-1",
+      "description": "A close-up of a high-tech manufacturing machine.",
+      "imageUrl": "https://picsum.photos/seed/b1/600/400",
+      "imageHint": "manufacturing machine"
+    },
+    {
+      "id": "blog-2",
+      "description": "A person holding a plant growing from recycled plastic.",
+      "imageUrl": "https://picsum.photos/seed/b2/600/400",
+      "imageHint": "sustainable plastic"
+    },
+    {
+      "id": "blog-3",
+      "description": "A futuristic concept car with plastic body panels.",
+      "imageUrl": "https://picsum.photos/seed/b3/600/400",
+      "imageHint": "concept car"
+    }
+  ]
 }
