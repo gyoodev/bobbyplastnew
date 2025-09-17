@@ -16,11 +16,10 @@ import { Layers, MoveHorizontal, Leaf, ShieldCheck, DoorOpen, Wind, FolderKanban
 import { Frame } from "lucide-react";
 import { projects } from "@/lib/data/projects";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -83,7 +82,7 @@ const ProjectsContent = () => {
                                 {t.subtitle}
                             </p>
                         </div>
-                        <TooltipProvider>
+                        
                             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-8 projects-grid">
                                 {projects.map((project) => {
                                     const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
@@ -109,16 +108,16 @@ const ProjectsContent = () => {
                                             <div className="absolute top-1/2 right-0 -translate-y-1/2 z-10">
                                                 <div className="bg-white rounded-full shadow-md p-2 flex flex-col gap-2">
                                                     {project.technologies.slice(0, 3).map(tech => (
-                                                        <Tooltip key={tech}>
-                                                            <TooltipTrigger asChild>
-                                                                <div className="p-1.5 bg-gray-100 rounded-full">
+                                                        <Popover key={tech}>
+                                                            <PopoverTrigger asChild>
+                                                                <button className="p-1.5 bg-gray-100 rounded-full cursor-pointer">
                                                                     <TechIcon tech={tech} />
-                                                                </div>
-                                                            </TooltipTrigger>
-                                                            <TooltipContent>
+                                                                </button>
+                                                            </PopoverTrigger>
+                                                            <PopoverContent className="w-auto p-2">
                                                                 <p>{tech}</p>
-                                                            </TooltipContent>
-                                                        </Tooltip>
+                                                            </PopoverContent>
+                                                        </Popover>
                                                     ))}
                                                 </div>
                                             </div>
@@ -126,7 +125,7 @@ const ProjectsContent = () => {
                                     )
                                 })}
                             </div>
-                        </TooltipProvider>
+                        
                     </div>
                 </section>
             </main>
