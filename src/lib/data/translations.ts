@@ -1,4 +1,5 @@
 
+
 export const translations = {
   EN: {
     hero: {
@@ -163,6 +164,21 @@ export const translations = {
       contactTitle: "Contact",
       copyright: "All Rights Reserved.",
     },
+    technologies: {
+        'PVC': 'PVC',
+        'Aluminum': 'Aluminum',
+        'Triple Glazing': 'Triple Glazing',
+        'Sliding Systems': 'Sliding Systems',
+        'Energy Efficient': 'Energy Efficient',
+        'Double Glazing': 'Double Glazing',
+        'Interior Glazing': 'Interior Glazing',
+        'Safety Glass': 'Safety Glass',
+        'Installation': 'Installation',
+        'Renovation': 'Renovation',
+        'Automatic Doors': 'Automatic Doors',
+        'Custom Design': 'Custom Design',
+        'Glass and Glazing': 'Glass and Glazing',
+    }
   },
   BG: {
     hero: {
@@ -327,7 +343,24 @@ export const translations = {
       contactTitle: "Контакти",
       copyright: "Всички права запазени.",
     },
+    technologies: {
+        'PVC': 'ПВЦ',
+        'Aluminum': 'Алуминий',
+        'Triple Glazing': 'Троен стъклопакет',
+        'Sliding Systems': 'Плъзгащи системи',
+        'Energy Efficient': 'Енергийна ефективност',
+        'Double Glazing': 'Двоен стъклопакет',
+        'Interior Glazing': 'Вътрешно остъкляване',
+        'Safety Glass': 'Безопасно стъкло',
+        'Installation': 'Монтаж',
+        'Renovation': 'Реновация',
+        'Automatic Doors': 'Автоматични врати',
+        'Custom Design': 'Индивидуален дизайн',
+        'Glass and Glazing': 'Стъкло и остъкляване',
+    }
   },
 };
+
+    
 
     

@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -21,6 +22,7 @@ import { translations } from "@/lib/data/translations";
 export default function ProjectsPage() {
   const { language } = useLanguage();
   const t = translations[language].adminProjects;
+  const techT = translations[language].technologies;
   const [projects, setProjects] = useState<Project[]>(initialProjects);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [currentProject, setCurrentProject] = useState<Project | null>(null);
@@ -73,7 +75,7 @@ export default function ProjectsPage() {
                         {project.technologies.map(tech => (
                             <Badge key={tech} variant="secondary" className="flex items-center gap-1.5">
                                 <TechIcon tech={tech} className="h-4 w-4" />
-                                <span>{tech}</span>
+                                <span>{techT[tech as keyof typeof techT] || tech}</span>
                             </Badge>
                         ))}
                     </div>
@@ -209,5 +211,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         </Dialog>
     )
 }
+
+    
 
     

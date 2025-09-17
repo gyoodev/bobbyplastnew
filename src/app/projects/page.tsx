@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useRef, useState } from "react";
@@ -30,6 +31,7 @@ gsap.registerPlugin(ScrollTrigger);
 const ProjectsContent = () => {
     const { language } = useLanguage();
     const t = translations[language].projects;
+    const techT = translations[language].technologies;
     const container = useRef(null);
     const [projects] = useState<Project[]>(initialProjects);
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -113,7 +115,7 @@ const ProjectsContent = () => {
                                                             </button>
                                                         </PopoverTrigger>
                                                         <PopoverContent side="left" align="center" className="w-auto p-2" onClick={(e) => e.stopPropagation()}>
-                                                            <p className="text-sm font-medium">{tech}</p>
+                                                            <p className="text-sm font-medium">{techT[tech as keyof typeof techT] || tech}</p>
                                                         </PopoverContent>
                                                     </Popover>
                                                 ))}
@@ -143,6 +145,7 @@ const ProjectsContent = () => {
 const ProjectDetailsDialog = ({ project, isOpen, onClose }: { project: Project; isOpen: boolean; onClose: () => void; }) => {
     const { language } = useLanguage();
     const t = translations[language].projects;
+    const techT = translations[language].technologies;
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
@@ -184,7 +187,7 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose }: { project: Project; 
                             {project.technologies.map(tech => (
                                 <Badge key={tech} variant="secondary" className="flex items-center gap-2 text-sm">
                                     <TechIcon tech={tech} className="h-4 w-4" />
-                                    <span>{tech}</span>
+                                    <span>{techT[tech as keyof typeof techT] || tech}</span>
                                 </Badge>
                             ))}
                         </div>
@@ -202,3 +205,6 @@ export default function ProjectsPage() {
         </LanguageProvider>
     );
 }
+
+
+    
