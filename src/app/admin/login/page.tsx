@@ -9,13 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Logo from "@/components/bobbyplast/Logo";
 import { supabase } from "@/lib/supabase/client";
-import { useLanguage } from "@/context/language-context";
+import { LanguageProvider, useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { Globe } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { TooltipProvider } from "@radix-ui/react-tooltip";
 
-export default function LoginPage() {
+const LoginContent = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -56,8 +56,7 @@ export default function LoginPage() {
   }
 
   return (
-    <LanguageProvider>
-        <div className="flex items-center justify-center min-h-screen bg-secondary">
+    <div className="flex items-center justify-center min-h-screen bg-secondary">
         <Card className="w-full max-w-sm relative">
             <div className="absolute top-4 right-4">
                 <TooltipProvider>
@@ -110,7 +109,14 @@ export default function LoginPage() {
             </form>
             </CardContent>
         </Card>
-        </div>
+    </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <LanguageProvider>
+      <LoginContent />
     </LanguageProvider>
   );
 }
