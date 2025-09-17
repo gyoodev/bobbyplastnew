@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Code } from "lucide-react";
 import Logo from "./Logo";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
@@ -95,7 +95,16 @@ const Footer = () => {
       </div>
       <div className="bg-black/20 py-4">
         <div className="container mx-auto px-4 text-center text-xs text-white/50">
-          <p>&copy; {new Date().getFullYear()} BobbyPlast. {t.copyright}</p>
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-4">
+            <p>&copy; {new Date().getFullYear()} BobbyPlast. {t.copyright}</p>
+            <span className="hidden sm:inline text-white/30">|</span>
+            <div className="flex items-center gap-1.5">
+                <Code size={14} />
+                <Link href="https://gkdev.org" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                    Разработено от GKDEV
+                </Link>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
