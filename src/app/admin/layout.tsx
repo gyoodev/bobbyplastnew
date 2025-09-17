@@ -1,6 +1,6 @@
 
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
-import { Home, Newspaper, ShoppingBag, Settings, Star, Users, FolderKanban } from "lucide-react";
+import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building } from "lucide-react";
 import Logo from "@/components/bobbyplast/Logo";
 
 export default function AdminLayout({
@@ -27,7 +27,7 @@ export default function AdminLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton href="/admin/projects" tooltip="Projects">
-                <FolderKanban />
+                <Building />
                 <span>Projects</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
