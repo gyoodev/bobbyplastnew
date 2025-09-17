@@ -11,16 +11,19 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, Code, Eye } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
-    { id: 1, imageId: 'project-1', hint: 'modern building facade' },
-    { id: 2, imageId: 'project-2', hint: 'house with large windows' },
-    { id: 3, imageId: 'project-3', hint: 'office interior glass wall' },
-    { id: 4, imageId: 'project-4', hint: 'residential window installation' },
-    { id: 5, imageId: 'project-5', hint: 'commercial building entrance' },
-    { id: 6, imageId: 'project-6', hint: 'sunroom with glass roof' },
+    { id: 1, imageId: 'project-1', hint: 'modern building facade', technologies: ['PVC', 'Aluminum', 'Double Glazing'] },
+    { id: 2, imageId: 'project-2', hint: 'house with large windows', technologies: ['Sliding Systems', 'Energy Efficient'] },
+    { id: 3, imageId: 'project-3', hint: 'office interior glass wall', technologies: ['Interior Glazing', 'Safety Glass'] },
+    { id: 4, imageId: 'project-4', hint: 'residential window installation', technologies: ['PVC', 'Installation', 'Renovation'] },
+    { id: 5, imageId: 'project-5', hint: 'commercial building entrance', technologies: ['Aluminum', 'Automatic Doors'] },
+    { id: 6, imageId: 'project-6', hint: 'sunroom with glass roof', technologies: ['Glass Roofs', 'Custom Design'] },
 ]
 
 const ProjectsContent = () => {
@@ -68,8 +71,8 @@ const ProjectsContent = () => {
                             {projects.map((project) => {
                                 const projectImage = PlaceHolderImages.find(p => p.id === project.imageId);
                                 return (
-                                    <Card key={project.id} className="overflow-hidden group project-card">
-                                        <div className="relative h-80">
+                                    <Card key={project.id} className="overflow-hidden group project-card bg-card shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col">
+                                        <div className="relative h-56 overflow-hidden">
                                             {projectImage && (
                                                 <Image
                                                     src={projectImage.imageUrl}
@@ -80,8 +83,23 @@ const ProjectsContent = () => {
                                                 />
                                             )}
                                         </div>
-                                        <CardContent className="p-4 bg-card">
-                                            <p className="text-primary font-semibold">{t.cardTitle} {project.id}</p>
+                                        <CardContent className="p-6 flex-grow flex flex-col">
+                                          <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
+                                          <h3 className="text-xl font-bold text-primary mb-3">{t.cardTitle} {project.id}</h3>
+                                          <p className="text-muted-foreground mb-4 flex-grow">{t.description}</p>
+                                          
+                                          <div className="flex flex-wrap gap-2 mb-6">
+                                            {project.technologies.map(tech => (
+                                                <Badge key={tech} variant="secondary">{tech}</Badge>
+                                            ))}
+                                          </div>
+                                          
+                                          <div className="flex items-center gap-2 mt-auto">
+                                            <Button variant="default" size="sm" className="flex-1">
+                                                <Eye className="mr-2 h-4 w-4" />
+                                                {t.liveDemo}
+                                            </Button>
+                                          </div>
                                         </CardContent>
                                     </Card>
                                 )

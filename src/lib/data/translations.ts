@@ -43,7 +43,10 @@ export const translations = {
     projects: {
         title: "Our Projects",
         subtitle: "Explore some of our completed projects and get inspired for yours.",
-        cardTitle: "Project"
+        cardTitle: "Project",
+        category: "Residential",
+        description: "A successful installation of high-quality PVC windows.",
+        liveDemo: "Live Demo",
     },
     whyUs: {
       title: "Why BobbyPlast?",
@@ -170,7 +173,10 @@ export const translations = {
     projects: {
         title: "Нашите Проекти",
         subtitle: "Разгледайте някои от нашите завършени проекти и се вдъхновете за вашия.",
-        cardTitle: "Проект"
+        cardTitle: "Проект",
+        category: "Жилищен",
+        description: "Успешен монтаж на висококачествена PVC дограма.",
+        liveDemo: "Виж на живо",
     },
     whyUs: {
       title: "Защо BobbyPlast?",
