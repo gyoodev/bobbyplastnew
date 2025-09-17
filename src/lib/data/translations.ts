@@ -1,6 +1,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -60,6 +61,12 @@ export const translations = {
     },
     adminDashboard: {
         title: "Admin Dashboard",
+        welcome: {
+            title: "Welcome back",
+            subtitle: "This is your central hub for managing all content on the BobbyPlast website."
+        },
+        projects: "Projects",
+        totalProjects: "Total projects",
         products: "Products",
         totalProducts: "Total products",
         blogPosts: "Blog Posts",
@@ -70,6 +77,12 @@ export const translations = {
         customerTestimonials: "Customer testimonials",
         recentActivity: "Recent Activity",
         noRecentActivity: "No recent activity to display.",
+        quickTools: {
+            title: "Quick Tools",
+            projects: "Manage Projects",
+            products: "Manage Products",
+            blog: "Manage Blog",
+        }
     },
     adminProjects: {
       title: "Manage Projects",
@@ -410,6 +423,12 @@ export const translations = {
     },
     adminDashboard: {
         title: "Админ табло",
+        welcome: {
+            title: "Добре дошли отново",
+            subtitle: "Това е вашият централен хъб за управление на цялото съдържание на уебсайта на BobbyPlast."
+        },
+        projects: "Проекти",
+        totalProjects: "Общо проекти",
         products: "Продукти",
         totalProducts: "Общо продукти",
         blogPosts: "Блог публикации",
@@ -420,6 +439,12 @@ export const translations = {
         customerTestimonials: "Клиентски препоръки",
         recentActivity: "Последна дейност",
         noRecentActivity: "Няма скорошна дейност за показване.",
+         quickTools: {
+            title: "Бързи инструменти",
+            projects: "Упр. на проекти",
+            products: "Упр. на продукти",
+            blog: "Упр. на блог",
+        }
     },
     adminProjects: {
         title: "Управление на проекти",
@@ -703,3 +728,5 @@ export const translations = {
     }
   },
 };
+
+    
