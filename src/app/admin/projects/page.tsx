@@ -19,6 +19,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAdmin } from "@/context/admin-context";
+import { translateText } from "@/ai/flows/translate-text";
 
 type Project = {
     id: string;
@@ -215,31 +216,35 @@ export default function ProjectsPage() {
 const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean, setIsOpen: (open: boolean) => void, onSave: (data: any) => void, project: Project | null }) => {
     const { language } = useLanguage();
     const t = translations[language].adminProjects.dialog;
+    const { toast } = useToast();
+    const [isSaving, setIsSaving] = useState(false);
 
-    const [titleEN, setTitleEN] = useState("");
     const [titleBG, setTitleBG] = useState("");
-    const [descriptionEN, setDescriptionEN] = useState("");
     const [descriptionBG, setDescriptionBG] = useState("");
     const [imageId, setImageId] = useState("");
     const [gallery, setGallery] = useState("");
     const [hint, setHint] = useState("");
     const [technologies, setTechnologies] = useState("");
 
+    // Keep original EN versions for editing without re-translating
+    const [originalTitleEN, setOriginalTitleEN] = useState("");
+    const [originalDescriptionEN, setOriginalDescriptionEN] = useState("");
+
     useEffect(() => {
         if(project) {
-            setTitleEN(project.title_en);
             setTitleBG(project.title_bg);
-            setDescriptionEN(project.description_en);
             setDescriptionBG(project.description_bg);
+            setOriginalTitleEN(project.title_en);
+            setOriginalDescriptionEN(project.description_en);
             setImageId(project.image_id);
             setGallery(project.gallery.join(", "));
             setHint(project.hint);
             setTechnologies(project.technologies.map(t => t.name).join(", "));
         } else {
-            setTitleEN("");
             setTitleBG("");
-            setDescriptionEN("");
             setDescriptionBG("");
+            setOriginalTitleEN("");
+            setOriginalDescriptionEN("");
             setImageId("");
             setGallery("");
             setHint("");
@@ -249,38 +254,56 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setIsSaving(true);
         
-        const projectData = {
-            title_en: titleEN,
-            title_bg: titleBG,
-            description_en: descriptionEN,
-            description_bg: descriptionBG,
-            image_id: imageId,
-            gallery: gallery.split(",").map(id => id.trim()).filter(Boolean),
-            hint,
-        };
+        try {
+            let titleEN = originalTitleEN;
+            let descriptionEN = originalDescriptionEN;
 
-        const techList = technologies.split(",").map(t => t.trim()).filter(Boolean);
+            // Only translate if BG text has changed
+            if (titleBG !== project?.title_bg) {
+                const translatedTitle = await translateText({ text: titleBG, targetLang: 'EN' });
+                titleEN = translatedTitle.translatedText;
+            }
+            if (descriptionBG !== project?.description_bg) {
+                const translatedDescription = await translateText({ text: descriptionBG, targetLang: 'EN' });
+                descriptionEN = translatedDescription.translatedText;
+            }
 
-        // This is a simplified save logic. A real implementation might use a Supabase function
-        // to handle the transaction of upserting technologies and linking them.
-        let savedProject;
-        if (project) {
-            const { data, error } = await supabase.from('projects').update(projectData).eq('id', project.id).select().single();
-            if (error) { console.error("Error updating project", error); return; }
-            savedProject = data;
-        } else {
-             const { data, error } = await supabase.from('projects').insert(projectData).select().single();
-             if (error) { console.error("Error creating project", error); return; }
-             savedProject = data;
+            const projectData = {
+                title_en: titleEN,
+                title_bg: titleBG,
+                description_en: descriptionEN,
+                description_bg: descriptionBG,
+                image_id: imageId,
+                gallery: gallery.split(",").map(id => id.trim()).filter(Boolean),
+                hint,
+            };
+
+            const techList = technologies.split(",").map(t => t.trim()).filter(Boolean);
+
+            let savedProject;
+            if (project) {
+                const { data, error } = await supabase.from('projects').update(projectData).eq('id', project.id).select().single();
+                if (error) throw error;
+                savedProject = data;
+            } else {
+                const { data, error } = await supabase.from('projects').insert(projectData).select().single();
+                if (error) throw error;
+                savedProject = data;
+            }
+            
+            // Note: Technology linking logic is simplified for this example
+            
+            onSave(savedProject);
+            toast({ title: t.saveSuccess });
+            setIsOpen(false);
+        } catch(error: any) {
+            console.error("Error saving project", error);
+            toast({ variant: 'destructive', title: t.saveError, description: error.message });
+        } finally {
+            setIsSaving(false);
         }
-
-        // We're not handling the technology linking here for simplicity's sake.
-        // That would require more complex logic to check for existing technologies,
-        // create new ones, and manage the junction table.
-
-        onSave(savedProject);
-        setIsOpen(false);
     }
     
     return (
@@ -290,17 +313,9 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                 <DialogTitle>{project ? t.editTitle : t.addTitle}</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleSubmit} className="grid gap-4 py-4 max-h-[70vh] overflow-y-auto pr-6">
-                    <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="title-en" className="text-right">{t.labels.titleEn}</Label>
-                        <Input id="title-en" value={titleEN} onChange={e => setTitleEN(e.target.value)} className="col-span-3" required />
-                    </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="title-bg" className="text-right">{t.labels.titleBg}</Label>
                         <Input id="title-bg" value={titleBG} onChange={e => setTitleBG(e.target.value)} className="col-span-3" required />
-                    </div>
-                    <div className="grid grid-cols-4 items-start gap-4">
-                        <Label htmlFor="desc-en" className="text-right pt-2">{t.labels.descEn}</Label>
-                        <Textarea id="desc-en" value={descriptionEN} onChange={e => setDescriptionEN(e.target.value)} className="col-span-3" required />
                     </div>
                     <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="desc-bg" className="text-right pt-2">{t.labels.descBg}</Label>
@@ -323,10 +338,12 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                         <Textarea id="technologies" value={technologies} onChange={e => setTechnologies(e.target.value)} placeholder={t.placeholders.technologies} className="col-span-3" required />
                     </div>
                     <div className="flex justify-end pt-4 sticky bottom-0 bg-background/95 pb-2 -mb-2">
-                        <Button type="submit">{t.save}</Button>
+                        <Button type="submit" disabled={isSaving}>{isSaving ? t.saving : t.save}</Button>
                     </div>
                 </form>
             </DialogContent>
         </Dialog>
     )
 }
+
+    
