@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { generateBlogPreviews } from "@/ai/flows/generate-blog-previews";
-import { translateText } from "@/ai/flows/translate-text";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import type { BlogPost as BlogPostType } from "@/lib/types";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,21 +16,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-
-type EnrichedBlogPost = BlogPostType & { 
-  preview?: string;
-  translatedTitle?: string;
-  translatedContent?: string;
-};
-
-const BlogPost = ({ post }: { post: EnrichedBlogPost }) => {
+const BlogPost = ({ post }: { post: BlogPostType }) => {
   const { language } = useLanguage();
   const t = translations[language].blog;
   const postImage = PlaceHolderImages.find(p => p.id === post.image);
 
-  const isBG = language === 'BG';
-  const title = isBG ? post.translatedTitle : post.title;
-  const preview = isBG ? post.preview : post.preview; // Preview is already generated
+  const title = post.translatedTitle[language];
+  const preview = post.preview[language];
 
   return (
     <Card className="overflow-hidden group blog-card">
@@ -63,7 +53,7 @@ const BlogPost = ({ post }: { post: EnrichedBlogPost }) => {
 const Blog = () => {
   const { language } = useLanguage();
   const t = translations[language].blog;
-  const [posts, setPosts] = useState<EnrichedBlogPost[]>([]);
+  const [posts, setPosts] = useState<BlogPostType[]>([]);
   const container = useRef(null);
 
   useGSAP(() => {
@@ -72,48 +62,8 @@ const Blog = () => {
   }, { scope: container, dependencies: [posts] });
 
   useEffect(() => {
-    const processPosts = async () => {
-        const fetchedPosts: BlogPostType[] = blogPosts;
-
-        const postsWithPreviews = await Promise.all(
-            fetchedPosts.map(async (post) => {
-              try {
-                const previewData = await generateBlogPreviews({ title: post.title, content: post.content });
-                
-                let translatedTitle = post.title;
-                let translatedContent = post.content;
-
-                if (language === 'BG') {
-                    try {
-                        const titleTranslation = await translateText({ text: post.title, targetLang: 'BG' });
-                        translatedTitle = titleTranslation.translatedText;
-                    } catch (e) {
-                        console.error('Title translation failed, falling back.', e);
-                    }
-                }
-
-                return { 
-                  ...post, 
-                  preview: previewData.previewText,
-                  translatedTitle,
-                  translatedContent
-                };
-              } catch (error) {
-                console.error(`Failed to process post "${post.title}":`, error);
-                // Fallback to a simple truncation if AI fails
-                return { 
-                    ...post, 
-                    preview: post.content.substring(0, 120) + '...',
-                    translatedTitle: post.title,
-                    translatedContent: post.content,
-                };
-              }
-            })
-          );
-        setPosts(postsWithPreviews);
-    }
-    processPosts();
-  }, [language]);
+    setPosts(blogPosts);
+  }, []);
   
   return (
     <section className="py-16 md:py-24 bg-secondary" ref={container}>

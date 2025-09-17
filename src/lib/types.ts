@@ -36,6 +36,8 @@ export type BlogPost = {
   image: string;
   imageHint: string;
   date: string;
+  preview: TranslatedString;
+  translatedTitle: TranslatedString;
 };
 
 export type ContactFormData = {
