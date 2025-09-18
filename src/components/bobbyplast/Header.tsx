@@ -10,13 +10,19 @@ import {
   Moon,
   Laptop,
   Calculator,
-  Send
+  Send,
+  Home,
+  Rss,
+  LayoutGrid,
+  ShieldCheck,
+  Wrench,
+  Mail,
+  Building
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import { useTheme } from "next-themes";
 
-import { navLinks } from "@/lib/data/nav-links";
-import type { NavLink as NavLinkType } from "@/lib/types";
+import type { NavLink as NavLinkType, Product, Service } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/bobbyplast/Logo";
@@ -42,6 +48,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getDocs } from "firebase/firestore";
 
 const LanguageSwitcher = () => {
     const { language, setLanguage } = useLanguage();
@@ -92,6 +100,48 @@ const ThemeSwitcher = () => {
 
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
+  const [navLinks, setNavLinks] = React.useState<NavLinkType[]>([]);
+  const { language } = useLanguage();
+
+  React.useEffect(() => {
+    const fetchNavLinks = async () => {
+        const productSnapshot = await getDocs(collection(firestore, "products"));
+        const products = productSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()})) as Product[];
+        const productSubmenu: NavLinkType[] = products.map(product => ({
+            title: { EN: product.title_en, BG: product.title_bg },
+            href: `/products/${product.id}`
+        }));
+
+        const serviceSnapshot = await getDocs(collection(firestore, "services"));
+        const services = serviceSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()})) as Service[];
+        const serviceSubmenu: NavLinkType[] = services.map(service => ({
+            title: { EN: service.title_en, BG: service.title_bg },
+            href: `/services/${service.id}`
+        }));
+
+        const staticLinks: NavLinkType[] = [
+          { title: { EN: 'Home', BG: 'Начало' }, href: '/', icon: Home },
+          {
+            title: { EN: 'Products', BG: 'Продукти' },
+            href: '#',
+            icon: LayoutGrid,
+            submenu: productSubmenu
+          },
+          {
+            title: { EN: 'Services', BG: 'Услуги' },
+            href: '#',
+            icon: Wrench,
+            submenu: serviceSubmenu,
+          },
+          { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
+          { title: { EN: 'Blog', BG: 'Блог' }, href: '#', icon: Rss },
+          { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '#', icon: ShieldCheck },
+          { title: { EN: 'Contact', BG: 'Контакти' }, href: '#', icon: Mail },
+        ];
+        setNavLinks(staticLinks);
+    }
+    fetchNavLinks();
+  }, [])
 
   return (
     <header className="sticky w-full top-0 z-50 transition-all duration-300 bg-card shadow-sm">
@@ -101,7 +151,6 @@ const Header = () => {
               <Logo />
             </Link>
           
-          {/* Desktop & Mobile Menu */}
           <div className="flex items-center gap-1">
              <ThemeSwitcher />
              <LanguageSwitcher />
@@ -126,7 +175,7 @@ const Header = () => {
                       <span className="sr-only">Close menu</span>
                     </Button>
                   </SheetHeader>
-                    <MobileNav setOpen={setOpenMobileMenu} />
+                    <MobileNav navLinks={navLinks} setOpen={setOpenMobileMenu} />
                 </SheetContent>
             </Sheet>
           </div>
@@ -136,17 +185,15 @@ const Header = () => {
   );
 };
 
-const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
+const MobileNav = ({ navLinks, setOpen }: { navLinks: NavLinkType[], setOpen: (open: boolean) => void }) => {
     const { language } = useLanguage();
     const pathname = usePathname();
     const t = translations[language].mobileNav;
 
     const handleLinkClick = (href: string) => {
-      // For anchor links, just close the menu. For page links, Next's Link will handle it.
       if (href.startsWith('#')) {
         setOpen(false);
       }
-      // setOpen(false) will be called by the Link component's onClick
     };
   
     const renderNavLinks = (links: NavLinkType[], isSubmenu = false) => {
@@ -154,7 +201,7 @@ const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
         const Icon = link.icon;
         const isActive = pathname === link.href;
   
-        if (link.submenu) {
+        if (link.submenu && link.submenu.length > 0) {
           return (
             <AccordionItem key={link.title[language]} value={link.title[language]} className="border-b-0">
               <AccordionTrigger className="py-3 px-4 text-lg justify-start gap-4 font-semibold hover:no-underline hover:bg-muted [&>svg]:h-5 [&>svg]:w-5">
@@ -192,7 +239,7 @@ const MobileNav = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
         <div className="flex-grow flex flex-col justify-between">
             <div className="py-4 overflow-y-auto">
                 <Accordion type="multiple" className="w-full flex flex-col">
-                {renderNavLinks(navLinks)}
+                  {renderNavLinks(navLinks)}
                 </Accordion>
             </div>
             <div className="p-4 border-t bg-secondary">
