@@ -32,6 +32,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  SheetClose,
 } from "@/components/ui/sheet";
 import {
   Accordion,
@@ -161,11 +162,17 @@ const Header = () => {
                         <span className="sr-only">Open menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col">
-                  <SheetHeader className="p-4 border-b">
+                <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col" showCloseButton={false}>
+                  <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
                     <SheetTitle>
                        <Logo />
                     </SheetTitle>
+                     <SheetClose asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
+                          <X className="h-4 w-4" />
+                          <span className="sr-only">Close</span>
+                        </Button>
+                      </SheetClose>
                   </SheetHeader>
                     <MobileNav navLinks={navLinks} setOpen={setOpenMobileMenu} />
                 </SheetContent>
