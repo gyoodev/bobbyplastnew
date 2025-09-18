@@ -269,11 +269,11 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
                                 </NavigationMenuContent>
                             </>
                          ) : (
-                            <Link href={link.href} legacyBehavior passHref>
-                                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                                    <a>{link.title[language]}</a>
-                                </NavigationMenuLink>
-                            </Link>
+                            <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                                <Link href={link.href}>
+                                    {link.title[language]}
+                                </Link>
+                            </NavigationMenuLink>
                          )}
                      </NavigationMenuItem>
                 ))}
