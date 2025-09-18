@@ -58,8 +58,14 @@ export const BlogClient = ({ posts }: { posts: BlogPostType[] }) => {
 
   useGSAP(() => {
     gsap.fromTo(".blog-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".blog-title", start: "top 80%" } });
-    gsap.fromTo(".blog-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".blog-grid", start: "top 80%" } });
+    if(posts && posts.length > 0) {
+      gsap.fromTo(".blog-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".blog-grid", start: "top 80%" } });
+    }
   }, { scope: container, dependencies: [posts] });
+
+  if (!posts || posts.length === 0) {
+    return null; // Don't render anything if there are no posts
+  }
 
   return (
     <section className="py-16 md:py-24 bg-secondary" ref={container}>
