@@ -274,7 +274,7 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLink
     return (
         <div className="flex-grow flex flex-col justify-between">
             <div className="py-4 overflow-y-auto">
-                <div className="flex items-center justify-between px-4 pb-4 border-b">
+                <div className="flex items-center justify-start px-4 pb-4 border-b gap-2">
                     <LanguageSwitcher />
                     <ThemeToggle />
                 </div>
