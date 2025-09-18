@@ -22,11 +22,11 @@ const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
 )
 
 const socialIcons: { [key: string]: React.ComponentType<any> } = {
-  facebook: Facebook,
-  instagram: Instagram,
-  tiktok: TikTokIcon,
-  x: XIcon,
-  linkedin: Linkedin
+  Facebook: Facebook,
+  Instagram: Instagram,
+  TikTok: TikTokIcon,
+  X: XIcon,
+  LinkedIn: Linkedin
 };
 
 const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
@@ -70,7 +70,7 @@ const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
             </p>
             <div className="flex items-center gap-3 pt-2">
                {socialLinks.map(link => {
-                  const Icon = socialIcons[link.platform.toLowerCase()];
+                  const Icon = socialIcons[link.platform];
                   if (!Icon) return null;
                   return (
                     <Button asChild key={link.id} variant="ghost" size="icon" className="bg-background hover:bg-muted text-foreground">
@@ -149,5 +149,3 @@ const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
 };
 
 export default Footer;
-
-    

@@ -52,7 +52,7 @@ export default function Home() {
           <WhyUs />
           <Testimonials />
           <Blog />
-          <Contact />
+          <Contact settings={settings} />
         </main>
         <Footer socialLinks={settings?.socialLinks || []} />
         <CookieBanner />
@@ -60,3 +60,4 @@ export default function Home() {
     </LanguageProvider>
   );
 }
+
