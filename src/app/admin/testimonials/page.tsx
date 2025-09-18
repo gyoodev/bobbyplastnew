@@ -22,7 +22,7 @@ export default function TestimonialsPage() {
   const t = translations[language].adminTestimonials;
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
-  const { toast }_ = useToast();
+  const { toast } = useToast();
   const { setPageTitle } = useAdmin();
 
   useEffect(() => {
