@@ -152,19 +152,19 @@ const Header = () => {
                       </Button>
                   </SheetTrigger>
                   <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col" showCloseButton={false}>
-                    <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
-                      <SheetTitle>
-                        <Logo />
-                      </SheetTitle>
-                      <div className="flex items-center">
-                        <LanguageSwitcher />
-                        <SheetClose asChild>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
-                              <X className="h-4 w-4" />
-                              <span className="sr-only">Close</span>
-                            </Button>
-                          </SheetClose>
-                      </div>
+                    <SheetHeader className="p-4 border-b flex flex-row items-center justify-between gap-2">
+                        <SheetTitle>
+                            <Logo />
+                        </SheetTitle>
+                        <div className="flex items-center">
+                            <LanguageSwitcher />
+                            <SheetClose asChild>
+                                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
+                                <X className="h-4 w-4" />
+                                <span className="sr-only">Close</span>
+                                </Button>
+                            </SheetClose>
+                        </div>
                     </SheetHeader>
                       <MobileNav navLinks={navLinks} setOpen={setOpenMobileMenu} onOpenOfferDialog={() => setIsOfferDialogOpen(true)} />
                   </SheetContent>
@@ -329,3 +329,5 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLink
 
 
 export default Header;
+
+    
