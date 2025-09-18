@@ -12,6 +12,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -304,35 +305,14 @@ export const translations = {
     },
      adminUsers: {
       title: "Manage Admins",
-      description: "User management must be done through the Firebase Console for security reasons.",
-      add: "Add Admin",
+      description: "List of all registered administrators.",
       table: {
         email: "Email",
+        created: "Created",
         actions: "Actions"
-      },
-      dialog: {
-        addTitle: "Add New Admin",
-        editTitle: "Edit Admin",
-        labels: {
-            email: "Email",
-            password: "Password",
-        },
-        placeholders: {
-            email: "admin@example.com",
-            password: "Leave blank to keep unchanged",
-        },
-        save: "Save changes",
-      },
-      actions: {
-          edit: "Edit",
-          delete: "Delete",
       },
       toasts: {
           fetchError: "Error fetching admins",
-          deleteError: "Error deleting admin",
-          deleteSuccess: "Admin deleted successfully",
-          saveError: "Error saving admin",
-          saveSuccess: "Admin saved successfully",
       }
     },
     adminSubmissions: {
@@ -779,35 +759,14 @@ export const translations = {
     },
     adminUsers: {
       title: "Управление на админи",
-      description: "Управлението на потребителите трябва да се извършва през Firebase конзолата от съображения за сигурност.",
-      add: "Добави админ",
+      description: "Списък с всички регистрирани администратори.",
       table: {
         email: "Имейл",
+        created: "Създаден",
         actions: "Действия"
       },
-      dialog: {
-        addTitle: "Добавяне на нов админ",
-        editTitle: "Редактиране на админ",
-        labels: {
-            email: "Имейл",
-            password: "Парола",
-        },
-        placeholders: {
-            email: "admin@example.com",
-            password: "Оставете празно, за да не се променя",
-        },
-        save: "Запази промените",
-      },
-      actions: {
-          edit: "Редактирай",
-          delete: "Изтрий",
-      },
       toasts: {
-          fetchError: "Грешка при извличане на админите",
-          deleteError: "Грешка при изтриване на админа",
-          deleteSuccess: "Админът е изтрит успешно",
-          saveError: "Грешка при записване на админа",
-          saveSuccess: "Админът е записан успешно",
+          fetchError: "Грешка при извличане на администратори",
       }
     },
     adminSubmissions: {

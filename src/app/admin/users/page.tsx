@@ -2,7 +2,7 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
@@ -10,14 +10,12 @@ import { translations } from "@/lib/data/translations";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAdmin } from "@/context/admin-context";
-
-// This is a placeholder page. User management with Firebase Auth
-// is more complex and should be handled with care, preferably with
-// a backend and Firebase Admin SDK. This is a read-only display.
+import { format } from "date-fns";
 
 type AdminUser = {
-  id: string;
-  email: string | null;
+  uid: string;
+  email: string | undefined;
+  creationTime: string;
 };
 
 export default function AdminsPage() {
@@ -34,21 +32,24 @@ export default function AdminsPage() {
 
   const fetchAdmins = useCallback(async () => {
     setLoading(true);
-    // In a real app, you'd call a secure backend endpoint
-    // which uses the Firebase Admin SDK to list users.
-    // We cannot list users from the client-side SDK.
-    // For now, we will just show a placeholder.
-    setTimeout(() => {
-      setAdmins([
-        { id: "1", email: "admin@example.com (Placeholder)" },
-      ]);
-      setLoading(false);
-      toast({
-        title: "Displaying Placeholder Data",
-        description: "User management requires Firebase Admin SDK on a backend.",
-      });
-    }, 1000);
-  }, [toast]);
+    try {
+        const response = await fetch('/api/admin/users');
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || 'Failed to fetch users');
+        }
+        const data = await response.json();
+        setAdmins(data.users);
+    } catch (error: any) {
+        toast({
+            variant: "destructive",
+            title: t.toasts.fetchError,
+            description: error.message,
+        });
+    } finally {
+        setLoading(false);
+    }
+  }, [toast, t]);
 
   useEffect(() => {
     fetchAdmins();
@@ -63,12 +64,14 @@ export default function AdminsPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead><Skeleton className="h-5 w-2/3" /></TableHead>
+                                <TableHead><Skeleton className="h-5 w-1/3" /></TableHead>
                                 <TableHead className="w-[50px]"></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {[...Array(1)].map((_, i) => (
+                            {[...Array(2)].map((_, i) => (
                                 <TableRow key={i}>
+                                    <TableCell><Skeleton className="h-5 w-full" /></TableCell>
                                     <TableCell><Skeleton className="h-5 w-full" /></TableCell>
                                     <TableCell><Skeleton className="h-8 w-8 rounded-full" /></TableCell>
                                 </TableRow>
@@ -93,13 +96,15 @@ export default function AdminsPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>{t.table.email}</TableHead>
+                <TableHead>{t.table.created}</TableHead>
                 <TableHead className="w-[50px] text-right">{t.table.actions}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {admins.map((admin) => (
-                <TableRow key={admin.id}>
+                <TableRow key={admin.uid}>
                   <TableCell className="font-medium">{admin.email}</TableCell>
+                   <TableCell>{format(new Date(admin.creationTime), "PPP")}</TableCell>
                   <TableCell className="text-right">
                     <Button variant="ghost" size="icon" disabled>
                         <MoreHorizontal className="h-4 w-4" />
