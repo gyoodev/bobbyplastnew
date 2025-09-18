@@ -34,7 +34,7 @@ export type Project = {
   title_bg: string;
   description_en: string;
   description_bg: string;
-  gallery: string[];
+  gallery?: string[];
   image_hint: string;
   technologies: string[];
 };
