@@ -374,15 +374,19 @@ export const translations = {
         },
         actions: {
             view: "View",
-            delete: "Delete",
+            approve: "Approve",
+            delete: "Reject",
         },
         toasts: {
             fetchError: "Error fetching testimonial submissions.",
             deleteError: "Error deleting testimonial submission.",
-            deleteSuccess: "Testimonial submission deleted successfully.",
+            deleteSuccess: "Testimonial submission rejected.",
+            approveSuccess: "Testimonial approved and published.",
+            approveError: "Error approving testimonial.",
         },
         noSubmissions: "No new testimonial submissions.",
-        deleteConfirm: "Are you sure you want to delete this submission?",
+        deleteConfirm: "Are you sure you want to reject this submission? This will permanently delete it.",
+        approveConfirm: "Are you sure you want to approve and publish this testimonial?",
     },
     adminSettings: {
         title: "Site Settings",
@@ -1050,15 +1054,19 @@ export const translations = {
         },
         actions: {
             view: "Преглед",
-            delete: "Изтрий",
+            approve: "Одобри",
+            delete: "Отхвърли",
         },
         toasts: {
             fetchError: "Грешка при извличане на подадените отзиви.",
             deleteError: "Грешка при изтриване на подадения отзив.",
-            deleteSuccess: "Подаденият отзив е изтрит успешно.",
+            deleteSuccess: "Подаденият отзив е отхвърлен.",
+            approveSuccess: "Отзивът е одобрен и публикуван.",
+            approveError: "Грешка при одобряване на отзива.",
         },
         noSubmissions: "Няма нови подадени отзиви.",
-        deleteConfirm: "Сигурни ли сте, че искате да изтриете този отзив?",
+        deleteConfirm: "Сигурни ли сте, че искате да отхвърлите този отзив? Това ще го изтрие перманентно.",
+        approveConfirm: "Сигурни ли сте, че искате да одобрите и публикувате този отзив?",
     },
     adminSettings: {
         title: "Настройки на сайта",
@@ -1354,5 +1362,8 @@ export const translations = {
     }
   },
 };
+
+    
+
 
     

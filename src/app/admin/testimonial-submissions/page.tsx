@@ -7,17 +7,18 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { MoreHorizontal, Trash, Eye, Star } from "lucide-react";
+import { MoreHorizontal, Trash, Eye, Star, Check } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
-import { collection, getDocs, doc, deleteDoc, orderBy, query, Timestamp } from "firebase/firestore";
+import { collection, getDocs, doc, deleteDoc, addDoc, orderBy, query, Timestamp } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { TestimonialSubmission } from "@/lib/types";
 import { useAdmin } from "@/context/admin-context";
 import { format } from "date-fns";
 import { enUS, bg } from 'date-fns/locale';
+import { translateText } from "@/ai/flows/translate-text";
 
 export default function TestimonialSubmissionsPage() {
   const { language } = useLanguage();
@@ -57,6 +58,32 @@ export default function TestimonialSubmissionsPage() {
   useEffect(() => {
     fetchSubmissions();
   }, [fetchSubmissions]);
+
+  const handleApprove = async (submission: TestimonialSubmission) => {
+    if(!window.confirm(t.approveConfirm)) return;
+    try {
+        // 1. Translate the quote to English
+        const { translatedText: quoteEN_raw } = await translateText({ text: submission.message, targetLang: 'EN' });
+        const quoteEN = quoteEN_raw.replace('[EN] ', '');
+
+        // 2. Create a new testimonial in the 'testimonials' collection
+        await addDoc(collection(firestore, "testimonials"), {
+            name: submission.name,
+            company: "", // Or you can add a company field to submission form
+            quote_bg: submission.message,
+            quote_en: quoteEN,
+            rating: submission.rating, // Pass rating
+        });
+        
+        // 3. Delete the submission from 'testimonial_submissions'
+        await deleteDoc(doc(firestore, "testimonial_submissions", submission.id));
+
+        toast({ title: t.toasts.approveSuccess });
+        fetchSubmissions(); // Refresh the list
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: t.toasts.approveError, description: error.message });
+    }
+  };
 
   const handleDelete = async (id: string) => {
     if(!window.confirm(t.deleteConfirm)) return;
@@ -129,7 +156,7 @@ export default function TestimonialSubmissionsPage() {
                 <TableHead>{t.table.email}</TableHead>
                 <TableHead>{t.table.rating}</TableHead>
                 <TableHead>{t.table.date}</TableHead>
-                <TableHead className="w-[50px]"></TableHead>
+                <TableHead className="text-right">{t.table.actions}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -145,23 +172,16 @@ export default function TestimonialSubmissionsPage() {
                         </div>
                    </TableCell>
                   <TableCell>{format(new Date(submission.createdAt), "PPP p", { locale: language === 'BG' ? bg : enUS })}</TableCell>
-                  <TableCell>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                          <span className="sr-only">Open menu</span>
-                          <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => openDialog(submission)}>
-                          <Eye className="mr-2 h-4 w-4" /> {t.actions.view}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleDelete(submission.id)} className="text-destructive">
-                          <Trash className="mr-2 h-4 w-4" /> {t.actions.delete}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                  <TableCell className="text-right space-x-2">
+                     <Button variant="ghost" size="icon" onClick={() => openDialog(submission)}>
+                        <Eye className="h-4 w-4" />
+                     </Button>
+                      <Button variant="ghost" size="icon" className="text-green-600 hover:text-green-700" onClick={() => handleApprove(submission)}>
+                        <Check className="h-4 w-4" />
+                     </Button>
+                      <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive/80" onClick={() => handleDelete(submission.id)}>
+                        <Trash className="h-4 w-4" />
+                     </Button>
                   </TableCell>
                 </TableRow>
               ))}
@@ -219,3 +239,5 @@ const SubmissionDialog = ({ isOpen, setIsOpen, submission }: SubmissionDialogPro
         </Dialog>
     )
 }
+
+    

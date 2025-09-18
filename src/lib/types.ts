@@ -47,6 +47,7 @@ export type Testimonial = {
   company: string;
   quote_en: string;
   quote_bg: string;
+  rating?: number;
 };
 
 export type BlogPost = {
@@ -197,4 +198,6 @@ export type CalculatorSettings = {
         installation: number;
     };
 };
+    
+
     
