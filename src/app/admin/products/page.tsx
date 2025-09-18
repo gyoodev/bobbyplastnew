@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useCallback, ChangeEvent } from "react";
+import { useState, useEffect, useCallback, ChangeEvent, useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,7 +10,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash, Edit, X } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
@@ -178,6 +178,7 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [hint, setHint] = useState("");
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         if(product) {
@@ -189,6 +190,9 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
         }
         setImageFile(null);
         setImagePreview(null);
+        if (fileInputRef.current) {
+            fileInputRef.current.value = "";
+        }
     }, [product, isOpen]);
     
     useEffect(() => {
@@ -200,13 +204,25 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
     }, [imagePreview]);
 
     const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (imagePreview) {
+            URL.revokeObjectURL(imagePreview);
+        }
         if (e.target.files && e.target.files[0]) {
             const file = e.target.files[0];
             setImageFile(file);
-            if (imagePreview) {
-                URL.revokeObjectURL(imagePreview);
-            }
             setImagePreview(URL.createObjectURL(file));
+        } else {
+            setImageFile(null);
+            setImagePreview(null);
+        }
+    }
+
+    const removeImagePreview = () => {
+        if (imagePreview) URL.revokeObjectURL(imagePreview);
+        setImagePreview(null);
+        setImageFile(null);
+        if (fileInputRef.current) {
+            fileInputRef.current.value = "";
         }
     }
 
@@ -272,11 +288,18 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
                      <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="image" className="text-right pt-2">{t.labels.image}</Label>
                         <div className="col-span-3">
-                          <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
-                           {(product?.image_url || imagePreview) && (
+                          <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" ref={fileInputRef} />
+                           {imagePreview ? (
+                              <div className="mt-2 relative w-20 h-20">
+                                <Image src={imagePreview} alt="New Preview" width={80} height={80} className="rounded-md object-cover"/>
+                                <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-6 w-6 rounded-full" onClick={removeImagePreview}>
+                                    <X className="h-4 w-4"/>
+                                </Button>
+                              </div>
+                           ) : product?.image_url && (
                               <div className="mt-2">
-                                <p className="text-sm text-muted-foreground mb-2">{imagePreview ? "New Image Preview" : t.labels.currentImage}</p>
-                                <Image src={imagePreview || product?.image_url || ''} alt="Preview" width={80} height={80} className="rounded-md object-cover"/>
+                                <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
+                                <Image src={product.image_url} alt="Current" width={80} height={80} className="rounded-md object-cover"/>
                               </div>
                            )}
                         </div>
@@ -293,3 +316,5 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
         </Dialog>
     )
 }
+
+    
