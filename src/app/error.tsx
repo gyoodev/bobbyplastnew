@@ -58,12 +58,8 @@ export default function GlobalError({
 }) {
 
   return (
-    <html lang="en">
-      <body>
-        <LanguageProvider>
-            <ErrorPageContent error={error} reset={reset} />
-        </LanguageProvider>
-      </body>
-    </html>
+    <LanguageProvider>
+        <ErrorPageContent error={error} reset={reset} />
+    </LanguageProvider>
   )
 }
