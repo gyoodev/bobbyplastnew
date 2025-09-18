@@ -78,7 +78,7 @@ const LanguageSwitcher = () => {
     }
   
     return (
-      <Button variant="secondary" size="sm" onClick={toggleLanguage} className="font-semibold rounded-full w-12">{language === 'EN' ? 'BG' : 'EN'}</Button>
+      <Button variant="ghost" size="sm" onClick={toggleLanguage} className="font-semibold rounded-full w-12">{language === 'EN' ? 'BG' : 'EN'}</Button>
     );
 }
 
@@ -157,7 +157,7 @@ const Header = () => {
                             <Logo />
                         </SheetTitle>
                         <div className="flex items-center gap-2">
-                            <LanguageSwitcher />
+                           <LanguageSwitcher />
                             <SheetClose asChild>
                                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
                                 <X className="h-4 w-4" />
@@ -317,9 +317,6 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLink
                                 <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
                             </Link>
                         </Button>
-                        <div className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground text-[10px] font-bold px-1.5 py-0.5 rounded-full">
-                            {t.soon}
-                        </div>
                     </div>
                 </div>
             </div>
