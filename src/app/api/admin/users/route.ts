@@ -1,39 +1,17 @@
 
 import { NextResponse } from 'next/server';
-import * as admin from 'firebase-admin';
-
-// Initialize Firebase Admin SDK
-try {
-  if (!process.env.FIREBASE_ADMIN_SDK_CONFIG) {
-    throw new Error("FIREBASE_ADMIN_SDK_CONFIG is not set in .env");
-  }
-  const serviceAccount = JSON.parse(process.env.FIREBASE_ADMIN_SDK_CONFIG);
-  if (!admin.apps.length) {
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
-    });
-  }
-} catch (error: any) {
-  console.error("Firebase Admin SDK initialization error:", error.message);
-  // We won't throw here, but requests will fail if the SDK is not initialized.
-}
-
+import { collection, getDocs } from "firebase/firestore";
+import { firestore } from '@/lib/firebase/client';
+// This API route is problematic as it would expose all users.
+// For now, we will disable it to avoid security issues and errors.
+// A proper implementation would require server-side authentication checks
+// which are outside the current scope.
 
 export async function GET(request: Request) {
-  if (!admin.apps.length) {
-    return NextResponse.json({ message: "Firebase Admin SDK not initialized." }, { status: 500 });
-  }
-
-  try {
-    const userRecords = await admin.auth().listUsers();
-    const users = userRecords.users.map(user => ({
-      uid: user.uid,
-      email: user.email,
-      creationTime: user.metadata.creationTime,
-    }));
-    return NextResponse.json({ users });
-  } catch (error: any) {
-    console.error("Error listing users:", error);
-    return NextResponse.json({ message: "Error listing users", error: error.message }, { status: 500 });
-  }
+    // This functionality is temporarily disabled.
+    // In a real-world scenario, you would list users using the Admin SDK
+    // but only after verifying that the calling user is an administrator.
+    // This would typically be done via a custom token or a server-side session.
+    console.warn("Listing Firebase Auth users from a client-facing API route is insecure and has been disabled.");
+    return NextResponse.json({ users: [] });
 }

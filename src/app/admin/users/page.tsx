@@ -39,6 +39,8 @@ export default function AdminsPage() {
             throw new Error(errorData.message || 'Failed to fetch users');
         }
         const data = await response.json();
+        // Since the API is now disabled, it will return an empty array.
+        // This is expected behavior for now.
         setAdmins(data.users);
     } catch (error: any) {
         toast({
@@ -92,6 +94,9 @@ export default function AdminsPage() {
           <CardDescription>{t.description}</CardDescription>
         </CardHeader>
         <CardContent className="p-0">
+          {admins.length === 0 ? (
+                <div className="text-center p-8 text-muted-foreground">No admins found or API disabled.</div>
+          ) : (
           <Table>
             <TableHeader>
               <TableRow>
@@ -114,6 +119,7 @@ export default function AdminsPage() {
               ))}
             </TableBody>
           </Table>
+          )}
         </CardContent>
       </Card>
     </div>
