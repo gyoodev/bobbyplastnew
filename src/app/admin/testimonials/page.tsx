@@ -71,7 +71,7 @@ export default function TestimonialsPage() {
                             <TableRow>
                                 <TableHead><Skeleton className="h-5 w-1/3" /></TableHead>
                                 <TableHead><Skeleton className="h-5 w-1/3" /></TableHead>
-                                <TableHead className="w-[50px]"></TableHead>
+                                <TableHead className="w-[100px]"></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -102,7 +102,7 @@ export default function TestimonialsPage() {
       <Card>
         <CardContent className="p-0">
            {testimonials.length === 0 ? (
-                <div className="text-center p-8 text-muted-foreground">{t.noData}</div>
+                 <div className="text-center p-8 text-muted-foreground">{t.noData}</div>
             ) : (
           <Table>
             <TableHeader>

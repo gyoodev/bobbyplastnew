@@ -93,14 +93,12 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
 
     const handleGalleryChange = (e: ChangeEvent<HTMLInputElement>) => {
         galleryPreviews.forEach(url => URL.revokeObjectURL(url));
-        setExistingGallery([]); // Clear existing gallery if new files are selected
+        setGalleryFiles([]);
+        setGalleryPreviews([]);
         if (e.target.files) {
             const files = Array.from(e.target.files);
             setGalleryFiles(files);
             setGalleryPreviews(files.map(file => URL.createObjectURL(file)));
-        } else {
-            setGalleryFiles([]);
-            setGalleryPreviews([]);
         }
     }
     
@@ -348,5 +346,3 @@ const MultiSelect = ({ technologies, selected, onChange }: { technologies: {valu
         </Popover>
     )
 }
-
-    
