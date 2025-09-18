@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash, Edit, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
@@ -17,6 +17,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Product } from "@/lib/types";
 import { useAdmin } from "@/context/admin-context";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function ProductsPage() {
   const { language } = useLanguage();
@@ -104,12 +105,20 @@ export default function ProductsPage() {
       </div>
       <Card>
         <CardContent className="p-0">
+           {products.length === 0 ? (
+                <Alert className="m-4">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertDescription>
+                        {t.noData}
+                    </AlertDescription>
+                </Alert>
+            ) : (
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>{t.table.titleBg}</TableHead>
                 <TableHead>{t.table.imageUrl}</TableHead>
-                <TableHead className="w-[50px]"></TableHead>
+                <TableHead className="w-[100px] text-right">{t.table.actions}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -119,7 +128,7 @@ export default function ProductsPage() {
                   <TableCell>
                     {product.image_url && <Image src={product.image_url} alt={product.title_bg} width={40} height={40} className="rounded-md object-cover" />}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" className="h-8 w-8 p-0">
@@ -143,6 +152,7 @@ export default function ProductsPage() {
               ))}
             </TableBody>
           </Table>
+            )}
         </CardContent>
       </Card>
     </div>

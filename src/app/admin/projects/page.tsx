@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash, Edit, AlertCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
 import { useLanguage } from "@/context/language-context";
@@ -18,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAdmin } from "@/context/admin-context";
 import type { Project } from "@/lib/types";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function ProjectsPage() {
   const { language } = useLanguage();
@@ -40,11 +41,11 @@ export default function ProjectsPage() {
         projectsData.sort((a, b) => a.title_bg.localeCompare(b.title_bg));
         setProjects(projectsData);
     } catch (error: any) {
-        toast({ variant: 'destructive', title: 'Error fetching projects', description: error.message });
+        toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
     } finally {
         setLoading(false);
     }
-  }, [toast]);
+  }, [toast, t.toasts.fetchError]);
 
   useEffect(() => {
     fetchProjects();
@@ -54,10 +55,10 @@ export default function ProjectsPage() {
     if(!window.confirm("Are you sure you want to delete this project?")) return;
     try {
         await deleteDoc(doc(firestore, "projects", id));
-        toast({ title: 'Project deleted successfully' });
+        toast({ title: t.toasts.deleteSuccess });
         fetchProjects();
     } catch (error: any) {
-      toast({ variant: 'destructive', title: 'Error deleting project', description: error.message });
+      toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
     }
   };
 
@@ -104,12 +105,20 @@ export default function ProjectsPage() {
       </div>
       <Card>
         <CardContent className="p-0">
+          {projects.length === 0 ? (
+                <Alert className="m-4">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertDescription>
+                        {t.noData}
+                    </AlertDescription>
+                </Alert>
+            ) : (
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>{t.table.titleBg}</TableHead>
                 <TableHead>{t.table.technologies}</TableHead>
-                <TableHead className="w-[50px]"></TableHead>
+                <TableHead className="w-[100px] text-right">{t.table.actions}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -126,7 +135,7 @@ export default function ProjectsPage() {
                         ))}
                     </div>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" className="h-8 w-8 p-0">
@@ -150,6 +159,7 @@ export default function ProjectsPage() {
               ))}
             </TableBody>
           </Table>
+            )}
         </CardContent>
       </Card>
     </div>

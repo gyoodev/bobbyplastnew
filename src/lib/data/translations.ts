@@ -14,6 +14,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -113,6 +114,7 @@ export const translations = {
       table: {
         titleBg: "Title (BG)",
         technologies: "Technologies",
+        actions: "Actions",
       },
       dialog: {
         addTitle: "Add New Project",
@@ -149,7 +151,8 @@ export const translations = {
           deleteSuccess: "Project deleted successfully",
           saveError: "Error saving project",
           saveSuccess: "Project saved successfully",
-      }
+      },
+      noData: "No projects found. Add one to get started.",
     },
      adminProducts: {
       title: "Manage Products",
@@ -157,6 +160,7 @@ export const translations = {
       table: {
         titleBg: "Title (BG)",
         imageUrl: "Image",
+        actions: "Actions",
       },
       dialog: {
         addTitle: "Add New Product",
@@ -172,10 +176,6 @@ export const translations = {
         },
         save: "Save changes",
         saving: "Saving...",
-        toasts: {
-            saveError: "Error saving product",
-            saveSuccess: "Product saved successfully",
-        }
       },
       actions: {
           edit: "Edit",
@@ -187,7 +187,8 @@ export const translations = {
           deleteSuccess: "Product deleted successfully",
           saveError: "Error saving product",
           saveSuccess: "Product saved successfully",
-      }
+      },
+      noData: "No products found. Add one to get started.",
     },
     adminBlog: {
       title: "Manage Blog Posts",
@@ -195,6 +196,7 @@ export const translations = {
       table: {
         titleBg: "Title (BG)",
         published: "Published",
+        actions: "Actions",
       },
       dialog: {
         addTitle: "Add New Post",
@@ -226,13 +228,15 @@ export const translations = {
           deleteSuccess: "Post deleted successfully",
           saveError: "Error saving post",
           saveSuccess: "Post saved successfully",
-      }
+      },
+      noData: "No blog posts found. Add one to get started.",
     },
     adminServices: {
       title: "Manage Services",
       add: "Add Service",
       table: {
         titleBg: "Title (BG)",
+        actions: "Actions",
       },
       dialog: {
         addTitle: "Add New Service",
@@ -264,7 +268,8 @@ export const translations = {
           deleteSuccess: "Service deleted successfully",
           saveError: "Error saving service",
           saveSuccess: "Service saved successfully",
-      }
+      },
+      noData: "No services found. Add one to get started.",
     },
     adminTestimonials: {
       title: "Manage Testimonials",
@@ -272,6 +277,7 @@ export const translations = {
       table: {
         name: "Name",
         company: "Company",
+        actions: "Actions",
       },
       dialog: {
         addTitle: "Add New Testimonial",
@@ -302,7 +308,8 @@ export const translations = {
           deleteSuccess: "Testimonial deleted successfully",
           saveError: "Error saving testimonial",
           saveSuccess: "Testimonial saved successfully",
-      }
+      },
+      noData: "No testimonials found. Add one to get started.",
     },
      adminUsers: {
       title: "Manage Admins",
@@ -323,6 +330,7 @@ export const translations = {
             email: "Email",
             phone: "Phone",
             date: "Date",
+            actions: "Actions",
         },
         dialog: {
             title: "Submission Details",
@@ -567,6 +575,7 @@ export const translations = {
         table: {
           titleBg: "Заглавие (BG)",
           technologies: "Технологии",
+          actions: "Действия",
         },
         dialog: {
           addTitle: "Добавяне на нов проект",
@@ -603,7 +612,8 @@ export const translations = {
             deleteSuccess: "Проектът е изтрит успешно",
             saveError: "Грешка при записване на проекта",
             saveSuccess: "Проектът е записан успешно",
-        }
+        },
+        noData: "Няма намерени проекти. Добавете един, за да започнете.",
     },
      adminProducts: {
       title: "Управление на продукти",
@@ -611,6 +621,7 @@ export const translations = {
       table: {
         titleBg: "Заглавие (BG)",
         imageUrl: "Снимка",
+        actions: "Действия",
       },
       dialog: {
         addTitle: "Добавяне на нов продукт",
@@ -626,10 +637,6 @@ export const translations = {
         },
         save: "Запази промените",
         saving: "Запазване...",
-        toasts: {
-            saveError: "Грешка при записване на продукта",
-            saveSuccess: "Продуктът е записан успешно",
-        }
       },
       actions: {
           edit: "Редактирай",
@@ -641,7 +648,8 @@ export const translations = {
           deleteSuccess: "Продуктът е изтрит успешно",
           saveError: "Грешка при записване на продукта",
           saveSuccess: "Продуктът е записан успешно",
-      }
+      },
+      noData: "Няма намерени продукти. Добавете един, за да започнете.",
     },
     adminBlog: {
       title: "Управление на блог",
@@ -649,6 +657,7 @@ export const translations = {
       table: {
         titleBg: "Заглавие (BG)",
         published: "Публикувано на",
+        actions: "Действия",
       },
       dialog: {
         addTitle: "Добавяне на нова публикация",
@@ -680,13 +689,15 @@ export const translations = {
           deleteSuccess: "Публикацията е изтрита успешно",
           saveError: "Грешка при записване на публикацията",
           saveSuccess: "Публикацията е записана успешно",
-      }
+      },
+      noData: "Няма намерени публикации в блога. Добавете една, за да започнете.",
     },
     adminServices: {
       title: "Управление на услуги",
       add: "Добави услуга",
       table: {
         titleBg: "Заглавие (BG)",
+        actions: "Действия",
       },
       dialog: {
         addTitle: "Добавяне на нова услуга",
@@ -718,7 +729,8 @@ export const translations = {
           deleteSuccess: "Услугата е изтрита успешно",
           saveError: "Грешка при записване на услугата",
           saveSuccess: "Услугата е записана успешно",
-      }
+      },
+      noData: "Няма намерени услуги. Добавете една, за да започнете.",
     },
     adminTestimonials: {
       title: "Управление на отзиви",
@@ -726,6 +738,7 @@ export const translations = {
       table: {
         name: "Име",
         company: "Компания",
+        actions: "Действия",
       },
       dialog: {
         addTitle: "Добавяне на нов отзив",
@@ -756,7 +769,8 @@ export const translations = {
           deleteSuccess: "Отзивът е изтрит успешно",
           saveError: "Грешка при записване на отзива",
           saveSuccess: "Отзивът е записан успешно",
-      }
+      },
+      noData: "Няма намерени отзиви. Добавете един, за да започнете.",
     },
     adminUsers: {
       title: "Управление на админи",
@@ -777,6 +791,7 @@ export const translations = {
             email: "Имейл",
             phone: "Телефон",
             date: "Дата",
+            actions: "Действия",
         },
         dialog: {
             title: "Детайли за запитването",
