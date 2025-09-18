@@ -1,13 +1,11 @@
-import { firestore } from "@/lib/firebase/server";
+
+import { firestore } from "@/lib/firebase/client";
 import type { Service } from "@/lib/types";
+import { collection, getDocs } from "firebase/firestore";
 
 export async function getServices(): Promise<Service[]> {
-    if (!firestore) {
-        console.error("Firestore not initialized on the server.");
-        return [];
-    }
     try {
-        const servicesSnapshot = await firestore.collection("services").get();
+        const servicesSnapshot = await getDocs(collection(firestore, "services"));
         if (servicesSnapshot.empty) {
             return [];
         }

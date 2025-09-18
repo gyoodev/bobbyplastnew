@@ -1,10 +1,9 @@
 
-import { getTestimonials } from "@/lib/data/testimonials";
+
 import { TestimonialsClient } from "./TestimonialsClient";
 
-const Testimonials = async () => {
-  const testimonials = await getTestimonials();
-  return <TestimonialsClient testimonials={testimonials} />;
+const Testimonials = () => {
+  return <TestimonialsClient />;
 };
 
 export default Testimonials;

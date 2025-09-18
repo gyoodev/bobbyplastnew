@@ -1,4 +1,6 @@
 
+"use client";
+
 import Header from '@/components/bobbyplast/Header';
 import Hero from '@/components/bobbyplast/Hero';
 import Services from '@/components/bobbyplast/Services';
@@ -9,31 +11,33 @@ import WhyUs from '@/components/bobbyplast/WhyUs';
 import Testimonials from '@/components/bobbyplast/Testimonials';
 import Blog from '@/components/bobbyplast/Blog';
 import Contact from '@/components/bobbyplast/Contact';
-import Footer from '@/components/bobbyplast/Footer';
 import { LanguageProvider } from '@/context/language-context';
 import CookieBanner from '@/components/bobbyplast/CookieBanner';
-import { firestore } from '@/lib/firebase/server';
+import { firestore } from '@/lib/firebase/client';
 import type { SiteSettings } from '@/lib/types';
+import { getDoc, doc } from 'firebase/firestore';
+import { useEffect, useState } from 'react';
+import Footer from '@/components/bobbyplast/Footer';
 
 
-async function getSiteSettings() {
-    try {
-        if (firestore) {
-            const settingsRef = firestore.collection('site_settings').doc('config');
-            const doc = await settingsRef.get();
-            if (doc.exists) {
-                return doc.data() as SiteSettings;
-            }
+export default function Home() {
+  const [settings, setSettings] = useState<SiteSettings | null>(null);
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const settingsRef = doc(firestore, 'site_settings', 'config');
+        const docSnap = await getDoc(settingsRef);
+        if (docSnap.exists()) {
+            setSettings(docSnap.data() as SiteSettings);
         }
-    } catch (error) {
+      } catch (error) {
         console.error("Failed to fetch site settings:", error);
-    }
-    return null;
-}
+      }
+    };
+    fetchSettings();
+  }, []);
 
-
-export default async function Home() {
-  const settings = await getSiteSettings();
 
   return (
     <LanguageProvider>

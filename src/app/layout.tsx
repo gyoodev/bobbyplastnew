@@ -1,15 +1,15 @@
 
+
 import * as React from 'react';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/bobbyplast/ThemeProvider';
-import { firestore } from '@/lib/firebase/server';
 import type { SiteSettings } from '@/lib/types';
 import DevelopmentBanner from '@/components/bobbyplast/DevelopmentBanner';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const defaultMetadata: Metadata = {
+
+export const metadata: Metadata = {
     title: 'BobbyPlast',
     description: 'High Quality Plastic Solutions',
     authors: [{ name: 'BobbyPlast' }],
@@ -19,44 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
       apple: '/images/favicon/apple-touch-icon.png',
     },
     manifest: '/images/favicon/site.webmanifest',
-  };
+};
 
-  try {
-    if (firestore) {
-      const settingsRef = firestore.collection('site_settings').doc('config');
-      const doc = await settingsRef.get();
-
-      if (doc.exists) {
-        const settings = doc.data() as SiteSettings;
-        return {
-          ...defaultMetadata,
-          title: settings.siteName || defaultMetadata.title,
-          description: settings.metaDescription || defaultMetadata.description,
-          authors: [{ name: settings.metaAuthor || 'BobbyPlast' }],
-        };
-      }
-    }
-  } catch (error) {
-    console.error("Failed to fetch metadata, using default", error);
-  }
-
-  return defaultMetadata;
-}
-
-async function getSiteSettings() {
-    try {
-        if (firestore) {
-            const settingsRef = firestore.collection('site_settings').doc('config');
-            const doc = await settingsRef.get();
-            if (doc.exists) {
-                return doc.data() as SiteSettings;
-            }
-        }
-    } catch (error) {
-        console.error("Failed to fetch site settings for banner:", error);
-    }
-    return null;
-}
 
 
 export default async function RootLayout({
@@ -64,17 +28,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const settings = await getSiteSettings();
+  // Since we are moving to client-side fetching for settings on the homepage,
+  // we can simplify this layout. The dynamic metadata part is removed
+  // to avoid server-side data fetching here.
+  // We can add a client component to handle dynamic title updates if needed.
 
-  const childrenWithProps = React.Children.map(children, child => {
-    if (React.isValidElement(child)) {
-      // This is a bit of a hack to pass props to a server component child.
-      // A cleaner way might involve a different architecture or context, but this works.
-      // @ts-ignore
-      return React.cloneElement(child, { settings });
-    }
-    return child;
-  });
+  // We are also removing the logic to get and pass settings to children,
+  // as components will now fetch their own data on the client side.
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -90,8 +50,10 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
-          {settings?.developmentMode && <DevelopmentBanner />}
-          {childrenWithProps}
+          {/* The DevelopmentBanner can still be rendered based on env var or a simplified fetch */}
+          {/* For now, let's assume it's controlled via an env var for simplicity */}
+          {process.env.NODE_ENV === 'development' && <DevelopmentBanner />}
+          {children}
           <Toaster />
         </ThemeProvider>
       </body>

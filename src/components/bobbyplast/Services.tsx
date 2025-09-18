@@ -1,13 +1,14 @@
 
-import { getLanguage } from "@/lib/get-language";
+
+"use client"
+
+import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { getServices } from "@/lib/data/services";
 import { ServicesClient } from "./ServicesClient";
 
-const Services = async () => {
-  const lang = getLanguage();
-  const t = translations[lang].services;
-  const services = await getServices();
+const Services = () => {
+  const { language } = useLanguage();
+  const t = translations[language].services;
 
   return (
     <section className="py-16 md:py-24 bg-background">
@@ -20,7 +21,7 @@ const Services = async () => {
             {t.subtitle}
           </p>
         </div>
-        <ServicesClient services={services} />
+        <ServicesClient />
       </div>
     </section>
   );

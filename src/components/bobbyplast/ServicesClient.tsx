@@ -1,7 +1,8 @@
 
+
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -14,18 +15,37 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Service } from "@/lib/types";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getDocs } from "firebase/firestore";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const ServicesClient = ({ services }: { services: Service[] }) => {
+export const ServicesClient = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const { language } = useLanguage();
   const t = translations[language].services;
   const container = useRef(null);
+  const [services, setServices] = useState<Service[]>([]);
+
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(firestore, "services"));
+        const servicesData = querySnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        })) as Service[];
+        setServices(servicesData);
+      } catch (error) {
+        console.error("Error fetching services:", error);
+      }
+    };
+    fetchServices();
+  }, []);
 
   useGSAP(() => {
     gsap.fromTo(".service-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".services-grid", start: "top 80%" } });
-  }, { scope: container });
+  }, { scope: container, dependencies: [services] });
 
   return (
     <div className="grid md:grid-cols-2 gap-8 services-grid" ref={container}>

@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import Image from "next/image";
@@ -14,6 +15,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { format } from "date-fns";
 import { bg, enUS } from "date-fns/locale";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,10 +54,32 @@ const BlogPost = ({ post }: { post: BlogPostType }) => {
 }
 
 
-export const BlogClient = ({ posts }: { posts: BlogPostType[] }) => {
+export const BlogClient = () => {
   const { language } = useLanguage();
   const t = translations[language].blog;
   const container = useRef(null);
+  const [posts, setPosts] = useState<BlogPostType[]>([]);
+
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        const q = query(collection(firestore, "blog_posts"), orderBy("published_at", "desc"));
+        const querySnapshot = await getDocs(q);
+        const postsData = querySnapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+                id: doc.id,
+                ...data,
+                published_at: (data.published_at as Timestamp).toDate().toISOString(),
+            } as BlogPostType;
+        });
+        setPosts(postsData);
+      } catch (error) {
+        console.error("Error fetching blog posts:", error);
+      }
+    };
+    fetchPosts();
+  }, []);
 
   useGSAP(() => {
     gsap.fromTo(".blog-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".blog-title", start: "top 80%" } });

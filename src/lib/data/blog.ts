@@ -1,15 +1,13 @@
 
-import { firestore } from "@/lib/firebase/server";
+
+import { firestore } from "@/lib/firebase/client";
 import type { BlogPost } from '@/lib/types';
-import type { Timestamp } from "firebase-admin/firestore";
+import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
 
 export async function getBlogPosts(): Promise<BlogPost[]> {
-    if (!firestore) {
-        console.error("Firestore not initialized on the server.");
-        return [];
-    }
     try {
-        const postsSnapshot = await firestore.collection("blog_posts").orderBy("published_at", "desc").get();
+        const q = query(collection(firestore, "blog_posts"), orderBy("published_at", "desc"));
+        const postsSnapshot = await getDocs(q);
         
         if (postsSnapshot.empty) {
             return [];

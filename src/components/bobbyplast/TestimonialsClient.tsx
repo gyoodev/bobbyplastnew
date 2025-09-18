@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import * as React from "react";
@@ -17,13 +18,29 @@ import { translations } from "@/lib/data/translations";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getDocs } from "firebase/firestore";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const TestimonialsClient = ({ testimonials }: { testimonials: TestimonialType[] }) => {
+export const TestimonialsClient = () => {
   const { language } = useLanguage();
   const t = translations[language].testimonials;
   const container = React.useRef(null);
+  const [testimonials, setTestimonials] = React.useState<TestimonialType[]>([]);
+
+  React.useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(firestore, "testimonials"));
+        const testimonialsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as TestimonialType));
+        setTestimonials(testimonialsData);
+      } catch (error) {
+        console.error("Error fetching testimonials:", error);
+      }
+    };
+    fetchTestimonials();
+  }, []);
 
   useGSAP(() => {
     gsap.fromTo(".testimonials-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-title", start: "top 80%" } });
