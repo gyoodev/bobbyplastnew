@@ -4,7 +4,10 @@ import * as admin from 'firebase-admin';
 
 // Initialize Firebase Admin SDK
 try {
-  const serviceAccount = JSON.parse(process.env.FIREBASE_ADMIN_SDK_CONFIG!);
+  if (!process.env.FIREBASE_ADMIN_SDK_CONFIG) {
+    throw new Error("FIREBASE_ADMIN_SDK_CONFIG is not set in .env");
+  }
+  const serviceAccount = JSON.parse(process.env.FIREBASE_ADMIN_SDK_CONFIG);
   if (!admin.apps.length) {
     admin.initializeApp({
       credential: admin.credential.cert(serviceAccount),
