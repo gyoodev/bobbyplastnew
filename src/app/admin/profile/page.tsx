@@ -39,7 +39,7 @@ export default function ProfilePage() {
                         <Skeleton className="h-8 w-1/3" />
                         <Skeleton className="h-4 w-2/3" />
                     </CardHeader>
-                    <CardContent className="space-y-6">
+                    <CardContent className="space-y-6 pt-6">
                         <div className="space-y-2">
                            <Skeleton className="h-4 w-16" />
                            <Skeleton className="h-10 w-full" />
