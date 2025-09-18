@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useCallback, ChangeEvent } from "react";
+import { useState, useEffect, useCallback, ChangeEvent, useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -195,9 +195,11 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
     
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
+    const mainImageInputRef = useRef<HTMLInputElement>(null);
     
     const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
     const [galleryPreviews, setGalleryPreviews] = useState<string[]>([]);
+    const galleryInputRef = useRef<HTMLInputElement>(null);
 
     const [existingGallery, setExistingGallery] = useState<string[]>([]);
     const [hint, setHint] = useState("");
@@ -222,8 +224,11 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         // Reset file inputs and previews
         setImageFile(null);
         setImagePreview(null);
+        if (mainImageInputRef.current) mainImageInputRef.current.value = "";
+        
         setGalleryFiles([]);
         setGalleryPreviews([]);
+        if (galleryInputRef.current) galleryInputRef.current.value = "";
 
     }, [project, isOpen]);
 
@@ -242,6 +247,15 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
             const file = e.target.files[0];
             setImageFile(file);
             setImagePreview(URL.createObjectURL(file));
+        }
+    }
+
+    const removeImagePreview = () => {
+        if (imagePreview) URL.revokeObjectURL(imagePreview);
+        setImagePreview(null);
+        setImageFile(null);
+        if (mainImageInputRef.current) {
+            mainImageInputRef.current.value = "";
         }
     }
 
@@ -345,19 +359,26 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                      <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="image" className="text-right pt-2">{t.labels.mainImage}</Label>
                          <div className="col-span-3">
-                            <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
-                           {(project?.image_url || imagePreview) && (
-                              <div className="mt-2">
-                                <p className="text-sm text-muted-foreground mb-2">{imagePreview ? t.labels.newImage : t.labels.currentImage}</p>
-                                <Image src={imagePreview || project?.image_url || ''} alt="Preview" width={80} height={80} className="rounded-md object-cover"/>
-                              </div>
+                            <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" ref={mainImageInputRef} />
+                            {imagePreview ? (
+                                <div className="mt-2 relative w-20 h-20">
+                                    <Image src={imagePreview} alt="New main preview" width={80} height={80} className="rounded-md object-cover"/>
+                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-6 w-6 rounded-full" onClick={removeImagePreview}>
+                                        <X className="h-4 w-4"/>
+                                    </Button>
+                                </div>
+                           ) : project?.image_url && (
+                               <div className="mt-2">
+                                    <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
+                                    <Image src={project.image_url} alt="Current main" width={80} height={80} className="rounded-md object-cover"/>
+                               </div>
                            )}
                         </div>
                     </div>
                      <div className="grid grid-cols-4 items-start gap-4">
                         <Label htmlFor="gallery" className="text-right pt-2">{t.labels.gallery}</Label>
                         <div className="col-span-3">
-                            <Input id="gallery" type="file" onChange={handleGalleryChange} accept="image/*" multiple className="col-span-3" />
+                            <Input id="gallery" type="file" onChange={handleGalleryChange} accept="image/*" multiple className="col-span-3" ref={galleryInputRef} />
                             {existingGallery.length > 0 && (
                                 <div className="mt-2">
                                     <p className="text-sm text-muted-foreground mb-2">{t.labels.currentGallery}</p>
@@ -472,3 +493,5 @@ const MultiSelect = ({ technologies, selected, onChange }: { technologies: {valu
         </Popover>
     )
 }
+
+    
