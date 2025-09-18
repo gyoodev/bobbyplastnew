@@ -66,6 +66,7 @@ export const translations = {
         settings: "Settings",
         submissions: "Submissions",
         profile: "Profile",
+        admins: "Admins",
     },
     adminDashboard: {
         title: "Admin Dashboard",
@@ -368,11 +369,45 @@ export const translations = {
         cardDescription: "This is your user account information. You can request a password reset here.",
         emailLabel: "Email",
         uidLabel: "User ID",
+        roleLabel: "Role",
         resetPasswordButton: "Send Password Reset Email",
         toasts: {
             resetEmailSentTitle: "Email Sent",
             resetEmailSentDesc: "A password reset link has been sent to your email address.",
             resetEmailErrorTitle: "Error Sending Email",
+        }
+    },
+    adminAdmins: {
+        title: "Manage Admins",
+        description: "Here you can manage user roles. Only Developers can change roles.",
+        table: {
+            email: "Email",
+            role: "Role",
+            actions: "Actions",
+        },
+        noUsers: "No users found.",
+        loading: "Loading users...",
+        dialog: {
+            title: "Edit Role",
+            description: "Select the new role for the user. This action is irreversible by Admins if you set the role to Developer.",
+            save: "Save Role",
+            saving: "Saving...",
+            role: "Role",
+            roles: {
+                Admin: "Admin",
+                Developer: "Developer",
+                None: "None",
+            },
+            toasts: {
+                success: "Role updated successfully.",
+                error: "Failed to update role.",
+            }
+        },
+        actions: {
+            edit: "Edit Role",
+        },
+        toasts: {
+            fetchError: "Error fetching users.",
         }
     },
     whyUs: {
@@ -559,6 +594,7 @@ export const translations = {
         settings: "Настройки",
         submissions: "Запитвания",
         profile: "Профил",
+        admins: "Админи",
     },
     adminDashboard: {
         title: "Админ табло",
@@ -861,11 +897,45 @@ export const translations = {
         cardDescription: "Това е информацията за вашия потребителски акаунт. Можете да поискате нулиране на паролата си тук.",
         emailLabel: "Имейл",
         uidLabel: "Потребителски идентификатор",
+        roleLabel: "Роля",
         resetPasswordButton: "Изпрати имейл за нулиране на паролата",
         toasts: {
             resetEmailSentTitle: "Имейлът е изпратен",
             resetEmailSentDesc: "На вашия имейл адрес е изпратена връзка за нулиране на паролата.",
             resetEmailErrorTitle: "Грешка при изпращане на имейл",
+        }
+    },
+    adminAdmins: {
+        title: "Управление на админи",
+        description: "Тук можете да управлявате потребителските роли. Само разработчици могат да променят роли.",
+        table: {
+            email: "Имейл",
+            role: "Роля",
+            actions: "Действия",
+        },
+        noUsers: "Няма намерени потребители.",
+        loading: "Зареждане на потребители...",
+        dialog: {
+            title: "Редактиране на роля",
+            description: "Изберете новата роля за потребителя. Тази промяна е необратима от админи, ако зададете ролята на разработчик.",
+            save: "Запази роля",
+            saving: "Запазване...",
+            role: "Роля",
+            roles: {
+                Admin: "Админ",
+                Developer: "Разработчик",
+                None: "Няма",
+            },
+            toasts: {
+                success: "Ролята е актуализирана успешно.",
+                error: "Неуспешно актуализиране на ролята.",
+            }
+        },
+        actions: {
+            edit: "Редактирай роля",
+        },
+        toasts: {
+            fetchError: "Грешка при извличане на потребители.",
         }
     },
     whyUs: {

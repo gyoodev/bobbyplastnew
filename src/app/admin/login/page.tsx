@@ -14,7 +14,7 @@ import { Globe } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { TooltipProvider } from "@radix-ui/react-tooltip";
 import { auth } from "@/lib/firebase/client";
-import { signInWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
+import { signInWithEmailAndPassword, onAuthStateChanged, getIdTokenResult } from "firebase/auth";
 
 const LoginContent = () => {
   const [email, setEmail] = useState("");
@@ -41,7 +41,9 @@ const LoginContent = () => {
     setError("");
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      // Force refresh of the token to get custom claims
+      await getIdTokenResult(userCredential.user, true);
       router.push("/admin/dashboard");
     } catch (err: any) {
       setError(err.message || "Invalid credentials");

@@ -110,3 +110,11 @@ export type SiteSettings = {
         message_bg: string;
     }
 }
+
+export type UserRole = 'Admin' | 'Developer';
+
+export type AdminUser = {
+  uid: string;
+  email?: string;
+  role: UserRole | null;
+}

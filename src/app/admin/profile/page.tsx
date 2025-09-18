@@ -6,19 +6,21 @@ import { useAdmin } from "@/context/admin-context";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { auth } from "@/lib/firebase/client";
-import { onAuthStateChanged, type User, sendPasswordResetEmail } from "firebase/auth";
+import { onAuthStateChanged, type User, sendPasswordResetEmail, getIdTokenResult } from "firebase/auth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import type { UserRole } from "@/lib/types";
 
 export default function ProfilePage() {
     const { setPageTitle } = useAdmin();
     const { language } = useLanguage();
     const t = translations[language].adminProfile;
     const [user, setUser] = useState<User | null>(null);
+    const [userRole, setUserRole] = useState<UserRole | null>(null);
     const [loading, setLoading] = useState(true);
     const { toast } = useToast();
 
@@ -27,8 +29,22 @@ export default function ProfilePage() {
     }, [setPageTitle, language, t.title]);
     
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setUser(currentUser);
+        const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+            if (currentUser) {
+                setUser(currentUser);
+                const tokenResult = await getIdTokenResult(currentUser);
+                const claims = tokenResult.claims;
+                if (claims.developer) {
+                    setUserRole('Developer');
+                } else if (claims.admin) {
+                    setUserRole('Admin');
+                } else {
+                    setUserRole(null);
+                }
+            } else {
+                setUser(null);
+                setUserRole(null);
+            }
             setLoading(false);
         });
         return () => unsubscribe();
@@ -69,6 +85,10 @@ export default function ProfilePage() {
                            <Skeleton className="h-4 w-16" />
                            <Skeleton className="h-10 w-full" />
                         </div>
+                         <div className="space-y-2">
+                           <Skeleton className="h-4 w-16" />
+                           <Skeleton className="h-10 w-full" />
+                        </div>
                     </CardContent>
                     <CardFooter>
                          <Skeleton className="h-10 w-48" />
@@ -89,6 +109,10 @@ export default function ProfilePage() {
                     <div className="space-y-2">
                         <Label htmlFor="email">{t.emailLabel}</Label>
                         <Input id="email" value={user?.email || "N/A"} readOnly />
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="role">{t.roleLabel}</Label>
+                        <Input id="role" value={userRole || "N/A"} readOnly />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="uid">{t.uidLabel}</Label>
