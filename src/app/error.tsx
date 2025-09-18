@@ -2,7 +2,7 @@
 'use client' 
 
 import { useEffect } from 'react'
-import { LanguageProvider, useLanguage } from '@/context/language-context'
+import { useLanguage } from '@/context/language-context'
 import { translations } from '@/lib/data/translations'
 import Header from '@/components/bobbyplast/Header'
 import Footer from '@/components/bobbyplast/Footer'
@@ -58,8 +58,6 @@ export default function GlobalError({
 }) {
 
   return (
-    <LanguageProvider>
-        <ErrorPageContent error={error} reset={reset} />
-    </LanguageProvider>
+    <ErrorPageContent error={error} reset={reset} />
   )
 }

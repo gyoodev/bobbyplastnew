@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
-import { LanguageProvider, useLanguage } from '@/context/language-context';
+import { useLanguage } from '@/context/language-context';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -302,10 +302,6 @@ const CalculatorContent = () => {
 
 export default function CalculatorPage() {
     return (
-        <LanguageProvider>
-            <CalculatorContent />
-        </LanguageProvider>
+        <CalculatorContent />
     )
 }
-
-    

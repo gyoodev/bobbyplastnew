@@ -5,6 +5,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/bobbyplast/ThemeProvider';
 import BannersWrapper from '@/components/bobbyplast/BannersWrapper';
+import { LanguageProvider } from '@/context/language-context';
 
 
 export const metadata: Metadata = {
@@ -48,9 +49,11 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
-          <BannersWrapper />
-          {children}
-          <Toaster />
+          <LanguageProvider>
+            <BannersWrapper />
+            {children}
+            <Toaster />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

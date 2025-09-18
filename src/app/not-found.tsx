@@ -1,7 +1,7 @@
 
 "use client";
 
-import { LanguageProvider, useLanguage } from '@/context/language-context';
+import { useLanguage } from '@/context/language-context';
 import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 import ErrorDisplay from '@/components/bobbyplast/ErrorDisplay';
@@ -31,10 +31,6 @@ function NotFoundContent() {
 
 export default function NotFound() {
   return (
-    <LanguageProvider>
-      <NotFoundContent />
-    </LanguageProvider>
+    <NotFoundContent />
   );
 }
-
-    

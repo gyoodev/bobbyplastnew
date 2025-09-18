@@ -1,6 +1,5 @@
 
 import { notFound } from 'next/navigation';
-import { LanguageProvider } from '@/context/language-context';
 import ServicePageContent from '@/components/bobbyplast/ServicePageContent';
 import { firestore } from '@/lib/firebase/client';
 import { doc, getDoc } from 'firebase/firestore';
@@ -30,8 +29,6 @@ export default async function ServicePage({ params }: { params: { slug: string }
     }
     
     return (
-        <LanguageProvider>
-            <ServicePageContent service={service} />
-        </LanguageProvider>
+        <ServicePageContent service={service} />
     )
 }

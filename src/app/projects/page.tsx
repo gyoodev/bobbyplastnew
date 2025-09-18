@@ -5,7 +5,7 @@ import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
-import { LanguageProvider, useLanguage } from '@/context/language-context';
+import { useLanguage } from '@/context/language-context';
 import { Card, CardContent } from '@/components/ui/card';
 import { translations } from "@/lib/data/translations";
 import { useGSAP } from "@gsap/react";
@@ -218,8 +218,6 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose }: { project: Project; 
 
 export default function ProjectsPage() {
     return (
-        <LanguageProvider>
-            <ProjectsContent />
-        </LanguageProvider>
+        <ProjectsContent />
     );
 }

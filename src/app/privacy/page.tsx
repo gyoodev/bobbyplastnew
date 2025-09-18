@@ -2,7 +2,7 @@
 
 import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
-import { LanguageProvider, useLanguage } from '@/context/language-context';
+import { useLanguage } from '@/context/language-context';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { useRef } from 'react';
@@ -51,8 +51,6 @@ const PrivacyContent = () => {
 
 export default function PrivacyPage() {
   return (
-    <LanguageProvider>
-        <PrivacyContent />
-    </LanguageProvider>
+    <PrivacyContent />
   );
 }

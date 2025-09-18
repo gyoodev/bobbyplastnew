@@ -5,7 +5,7 @@
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader } from "@/components/ui/sidebar";
 import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building, LogOut, Inbox, User, Shield, Send, Calculator } from "lucide-react";
 import Logo from "@/components/bobbyplast/Logo";
-import { LanguageProvider, useLanguage } from "@/context/language-context";
+import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { AdminProvider } from "@/context/admin-context";
 import AdminHeader from "@/components/bobbyplast/AdminHeader";
@@ -105,16 +105,12 @@ export default function AdminLayout({
   // The login page needs the provider, but not the layout
   if (pathname === "/admin/login") {
     return (
-        <LanguageProvider>
-            {children}
-        </LanguageProvider>
+        <>{children}</>
     );
   }
 
   return (
-    <LanguageProvider>
-      <AdminLayoutContent>{children}</AdminLayoutContent>
-    </LanguageProvider>
+    <AdminLayoutContent>{children}</AdminLayoutContent>
   );
 }
 

@@ -1,6 +1,5 @@
 
 import { notFound } from 'next/navigation';
-import { LanguageProvider } from '@/context/language-context';
 import ProductPageContent from '@/components/bobbyplast/ProductPageContent';
 import { firestore } from '@/lib/firebase/client';
 import { doc, getDoc } from 'firebase/firestore';
@@ -39,8 +38,6 @@ export default async function ProductPage({ params }: { params: { slug: string }
     }
     
     return (
-        <LanguageProvider>
-            <ProductPageContent product={product} />
-        </LanguageProvider>
+        <ProductPageContent product={product} />
     )
 }

@@ -11,7 +11,6 @@ import WhyUs from '@/components/bobbyplast/WhyUs';
 import Testimonials from '@/components/bobbyplast/Testimonials';
 import Blog from '@/components/bobbyplast/Blog';
 import Contact from '@/components/bobbyplast/Contact';
-import { LanguageProvider } from '@/context/language-context';
 import CookieBanner from '@/components/bobbyplast/CookieBanner';
 import { firestore } from '@/lib/firebase/client';
 import type { SiteSettings } from '@/lib/types';
@@ -40,7 +39,6 @@ export default function Home() {
 
 
   return (
-    <LanguageProvider>
       <div className="flex flex-col min-h-screen">
         <Header />
         <main>
@@ -57,7 +55,5 @@ export default function Home() {
         <Footer socialLinks={settings?.socialLinks || []} />
         <CookieBanner />
       </div>
-    </LanguageProvider>
   );
 }
-
