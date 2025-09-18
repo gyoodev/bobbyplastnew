@@ -72,6 +72,8 @@ export function ContactForm() {
         description: t.successDescription,
       });
       form.reset();
+      // Keep form values after reset if needed, for example:
+      form.reset({ ...data, message: '', name: '', phone: '', email: '' });
     } catch (error: any) {
       toast({
         variant: "destructive",
