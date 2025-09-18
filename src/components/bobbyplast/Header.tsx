@@ -51,6 +51,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
+import OfferRequestDialog from "./OfferRequestDialog";
 
 const LanguageSwitcher = () => {
     const { language, setLanguage } = useLanguage();
@@ -101,6 +102,7 @@ const ThemeSwitcher = () => {
 
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
+  const [isOfferDialogOpen, setIsOfferDialogOpen] = React.useState(false);
   const [navLinks, setNavLinks] = React.useState<NavLinkType[]>([]);
   const { language } = useLanguage();
 
@@ -145,46 +147,49 @@ const Header = () => {
   }, [])
 
   return (
-    <header className="sticky w-full top-0 z-50 transition-all duration-300 bg-card shadow-sm">
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-20">
-            <Link href="/">
-              <Logo />
-            </Link>
-          
-          <div className="flex items-center gap-1">
-             <ThemeSwitcher />
-             <LanguageSwitcher />
-             <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
-                <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                        <Menu />
-                        <span className="sr-only">Open menu</span>
-                    </Button>
-                </SheetTrigger>
-                <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col" showCloseButton={false}>
-                  <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
-                    <SheetTitle>
-                       <Logo />
-                    </SheetTitle>
-                     <SheetClose asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
-                          <X className="h-4 w-4" />
-                          <span className="sr-only">Close</span>
-                        </Button>
-                      </SheetClose>
-                  </SheetHeader>
-                    <MobileNav navLinks={navLinks} setOpen={setOpenMobileMenu} />
-                </SheetContent>
-            </Sheet>
+    <>
+      <header className="sticky w-full top-0 z-50 transition-all duration-300 bg-card shadow-sm">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between items-center h-20">
+              <Link href="/">
+                <Logo />
+              </Link>
+            
+            <div className="flex items-center gap-1">
+              <ThemeSwitcher />
+              <LanguageSwitcher />
+              <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
+                  <SheetTrigger asChild>
+                      <Button variant="ghost" size="icon">
+                          <Menu />
+                          <span className="sr-only">Open menu</span>
+                      </Button>
+                  </SheetTrigger>
+                  <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col" showCloseButton={false}>
+                    <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
+                      <SheetTitle>
+                        <Logo />
+                      </SheetTitle>
+                      <SheetClose asChild>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
+                            <X className="h-4 w-4" />
+                            <span className="sr-only">Close</span>
+                          </Button>
+                        </SheetClose>
+                    </SheetHeader>
+                      <MobileNav navLinks={navLinks} setOpen={setOpenMobileMenu} onOpenOfferDialog={() => setIsOfferDialogOpen(true)} />
+                  </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <OfferRequestDialog isOpen={isOfferDialogOpen} onOpenChange={setIsOfferDialogOpen} />
+    </>
   );
 };
 
-const MobileNav = ({ navLinks, setOpen }: { navLinks: NavLinkType[], setOpen: (open: boolean) => void }) => {
+const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLinkType[], setOpen: (open: boolean) => void, onOpenOfferDialog: () => void }) => {
     const { language } = useLanguage();
     const pathname = usePathname();
     const t = translations[language].mobileNav;
@@ -243,15 +248,13 @@ const MobileNav = ({ navLinks, setOpen }: { navLinks: NavLinkType[], setOpen: (o
             </div>
             <div className="p-4 border-t bg-secondary">
                 <div className="grid grid-cols-2 gap-4">
-                     <Button variant="outline" size="lg" className="h-auto py-3 flex flex-col items-center justify-center text-center" asChild>
-                         <Link href="#">
-                            <Send size={20} className="mb-1" />
-                            <span className="text-xs font-semibold whitespace-normal">{t.requestOffer}</span>
-                         </Link>
+                     <Button variant="outline" size="lg" className="h-auto py-3 flex flex-col items-center justify-center text-center" onClick={onOpenOfferDialog}>
+                        <Send size={20} className="mb-1" />
+                        <span className="text-xs font-semibold whitespace-normal">{t.requestOffer}</span>
                     </Button>
                     <div className="relative">
                          <Button variant="default" size="lg" className="h-auto py-3 w-full flex flex-col items-center justify-center text-center" asChild>
-                             <Link href="#">
+                             <Link href="/calculator">
                                 <Calculator size={20} className="mb-1" />
                                 <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
                             </Link>
@@ -268,3 +271,5 @@ const MobileNav = ({ navLinks, setOpen }: { navLinks: NavLinkType[], setOpen: (o
 
 
 export default Header;
+
+    

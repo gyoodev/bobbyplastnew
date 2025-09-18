@@ -90,6 +90,26 @@ export type ContactSubmission = {
     language: string;
 }
 
+export type OfferRequestFormData = {
+    name: string;
+    phone: string;
+    email: string;
+    message: string;
+    service: string;
+    language: string;
+};
+
+export type OfferSubmission = {
+    id: string;
+    createdAt: string;
+    name: string;
+    phone: string;
+    email: string;
+    message: string;
+    service: string;
+    language: string;
+}
+
 export type SocialLink = {
     id: string;
     platform: string;
@@ -126,3 +146,5 @@ export type AdminUser = {
   is_admin?: boolean;
   is_developer?: boolean;
 }
+
+    

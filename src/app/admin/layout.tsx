@@ -2,7 +2,7 @@
 "use client";
 
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader } from "@/components/ui/sidebar";
-import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building, LogOut, Inbox, User, Shield } from "lucide-react";
+import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building, LogOut, Inbox, User, Shield, Send } from "lucide-react";
 import Logo from "@/components/bobbyplast/Logo";
 import { LanguageProvider, useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
@@ -41,6 +41,7 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
       { href: "/admin/blog", tooltip: t.blog, icon: Newspaper, label: t.blog },
       { href: "/admin/services", tooltip: t.services, icon: Star, label: t.services },
       { href: "/admin/testimonials", tooltip: t.testimonials, icon: Users, label: t.testimonials },
+      { href: "/admin/offers", tooltip: t.offers, icon: Send, label: t.offers },
       { href: "/admin/submissions", tooltip: t.submissions, icon: Inbox, label: t.submissions },
       { href: "/admin/admins", tooltip: t.admins, icon: Shield, label: t.admins },
       { href: "/admin/profile", tooltip: t.profile, icon: User, label: t.profile },
@@ -114,3 +115,5 @@ export default function AdminLayout({
     </LanguageProvider>
   );
 }
+
+    

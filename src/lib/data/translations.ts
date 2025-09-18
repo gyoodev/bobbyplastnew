@@ -65,6 +65,7 @@ export const translations = {
         testimonials: "Testimonials",
         settings: "Settings",
         submissions: "Submissions",
+        offers: "Offers",
         profile: "Profile",
         admins: "Admins",
         logout: "Log Out",
@@ -321,6 +322,35 @@ export const translations = {
             deleteSuccess: "Submission deleted successfully",
         },
         noSubmissions: "No submissions yet.",
+    },
+    adminOffers: {
+        title: "Offer Requests",
+        table: {
+            name: "Name",
+            email: "Email",
+            phone: "Phone",
+            service: "Service",
+            date: "Date",
+            actions: "Actions",
+        },
+        dialog: {
+            title: "Offer Request Details",
+            from: "From",
+            at: "at",
+            message: "Message",
+            lang: "Language",
+            service: "Requested Service",
+        },
+        actions: {
+            view: "View",
+            delete: "Delete",
+        },
+        toasts: {
+            fetchError: "Error fetching offer requests",
+            deleteError: "Error deleting offer request",
+            deleteSuccess: "Offer request deleted successfully",
+        },
+        noSubmissions: "No offer requests yet.",
     },
     adminSettings: {
         title: "Site Settings",
@@ -621,6 +651,7 @@ export const translations = {
         testimonials: "Отзиви",
         settings: "Настройки",
         submissions: "Запитвания",
+        offers: "Оферти",
         profile: "Профил",
         admins: "Админи",
         logout: "Изход",
@@ -878,6 +909,35 @@ export const translations = {
         },
         noSubmissions: "Все още няма запитвания.",
     },
+    adminOffers: {
+        title: "Запитвания за оферти",
+        table: {
+            name: "Име",
+            email: "Имейл",
+            phone: "Телефон",
+            service: "Услуга",
+            date: "Дата",
+            actions: "Действия",
+        },
+        dialog: {
+            title: "Детайли за запитването",
+            from: "От",
+            at: "в",
+            message: "Съобщение",
+            lang: "Език",
+            service: "Поискана услуга",
+        },
+        actions: {
+            view: "Преглед",
+            delete: "Изтрий",
+        },
+        toasts: {
+            fetchError: "Грешка при извличане на запитванията за оферти",
+            deleteError: "Грешка при изтриване на запитването за оферта",
+            deleteSuccess: "Запитването за оферта е изтрито успешно",
+        },
+        noSubmissions: "Все още няма запитвания за оферти.",
+    },
     adminSettings: {
         title: "Настройки на сайта",
         save: "Запази настройките",
@@ -1113,3 +1173,5 @@ export const translations = {
     }
   },
 };
+
+    
