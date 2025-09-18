@@ -74,11 +74,11 @@ const LanguageSwitcher = () => {
     }
   
     if (!mounted) {
-      return <Button variant="ghost" className="w-12"></Button>;
+      return <Button variant="secondary" size="sm" className="w-12 rounded-full"></Button>;
     }
   
     return (
-      <Button variant="ghost" onClick={toggleLanguage} className="font-semibold">{language === 'EN' ? 'BG' : 'EN'}</Button>
+      <Button variant="secondary" size="sm" onClick={toggleLanguage} className="font-semibold rounded-full w-12">{language === 'EN' ? 'BG' : 'EN'}</Button>
     );
 }
 
@@ -157,13 +157,13 @@ const Header = () => {
                             <Logo />
                         </SheetTitle>
                         <div className="flex items-center gap-2">
-                          <LanguageSwitcher />
-                          <SheetClose asChild>
-                              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
-                              <X className="h-4 w-4" />
-                              <span className="sr-only">Close</span>
-                              </Button>
-                          </SheetClose>
+                            <LanguageSwitcher />
+                            <SheetClose asChild>
+                                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
+                                <X className="h-4 w-4" />
+                                <span className="sr-only">Close</span>
+                                </Button>
+                            </SheetClose>
                         </div>
                     </SheetHeader>
                       <MobileNav navLinks={navLinks} setOpen={setOpenMobileMenu} onOpenOfferDialog={() => setIsOfferDialogOpen(true)} />
