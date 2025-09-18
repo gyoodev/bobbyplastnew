@@ -13,6 +13,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {

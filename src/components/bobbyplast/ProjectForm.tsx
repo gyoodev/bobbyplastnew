@@ -29,7 +29,7 @@ type ProjectFormProps = {
 export const ProjectForm = ({ project = null }: ProjectFormProps) => {
     const router = useRouter();
     const { language } = useLanguage();
-    const t = translations[language].adminProjects.dialog;
+    const t = translations[language].adminProjects;
     const techT = translations[language].technologies;
     const { toast } = useToast();
     const [isSaving, setIsSaving] = useState(false);
@@ -176,26 +176,26 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
         <form onSubmit={handleSubmit} className="grid gap-6">
             <Card>
                 <CardHeader>
-                    <CardTitle>{project ? t.editTitle : t.addTitle}</CardTitle>
+                    <CardTitle>{project ? t.dialog.editTitle : t.dialog.addTitle}</CardTitle>
                     <CardDescription>{project ? "Edit the details of the project." : "Fill in the details of the new project."}</CardDescription>
                 </CardHeader>
                 <CardContent className="grid gap-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                            <Label htmlFor="title-bg">{t.labels.titleBg}</Label>
+                            <Label htmlFor="title-bg">{t.dialog.labels.titleBg}</Label>
                             <Input id="title-bg" value={titleBG} onChange={e => setTitleBG(e.target.value)} required />
                         </div>
                         <div className="space-y-2">
-                             <Label htmlFor="hint">{t.labels.hint}</Label>
-                             <Input id="hint" value={hint} onChange={e => setHint(e.target.value)} placeholder={t.placeholders.hint} />
+                             <Label htmlFor="hint">{t.dialog.labels.hint}</Label>
+                             <Input id="hint" value={hint} onChange={e => setHint(e.target.value)} placeholder={t.dialog.placeholders.hint} />
                         </div>
                     </div>
                     <div className="space-y-2">
-                        <Label htmlFor="desc-bg">{t.labels.descBg}</Label>
+                        <Label htmlFor="desc-bg">{t.dialog.labels.descBg}</Label>
                         <Textarea id="desc-bg" value={descriptionBG} onChange={e => setDescriptionBG(e.target.value)} required />
                     </div>
                     <div className="space-y-2">
-                        <Label>{t.labels.technologies}</Label>
+                        <Label>{t.dialog.labels.technologies}</Label>
                         <MultiSelect technologies={allTechnologies} selected={selectedTechnologies} onChange={setSelectedTechnologies} />
                     </div>
                 </CardContent>
@@ -208,7 +208,7 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
                 </CardHeader>
                  <CardContent className="grid gap-6">
                     <div className="space-y-2">
-                        <Label htmlFor="image">{t.labels.mainImage}</Label>
+                        <Label htmlFor="image">{t.dialog.labels.mainImage}</Label>
                         <Input id="image" type="file" onChange={handleImageChange} accept="image/*" ref={mainImageInputRef} />
                         <div className="flex flex-wrap gap-2 mt-2">
                             {imagePreview ? (
@@ -220,7 +220,7 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
                                 </div>
                            ) : project?.image_url && (
                                <div className="relative w-24 h-24">
-                                    <p className="text-xs text-muted-foreground absolute -top-4 left-0">{t.labels.currentImage}</p>
+                                    <p className="text-xs text-muted-foreground absolute -top-4 left-0">{t.dialog.labels.currentImage}</p>
                                     <Image src={project.image_url} alt="Current main" width={96} height={96} className="rounded-md object-cover"/>
                                </div>
                            )}
@@ -228,46 +228,48 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
                     </div>
 
                     <div className="space-y-2">
-                        <Label htmlFor="gallery">{t.labels.gallery}</Label>
+                        <Label htmlFor="gallery">{t.dialog.labels.gallery}</Label>
                         <Input id="gallery" type="file" onChange={handleGalleryChange} accept="image/*" multiple ref={galleryInputRef} />
                          
-                        {(existingGallery.length > 0 || galleryPreviews.length > 0) && (
-                             <div className="mt-2 space-y-4">
-                                {existingGallery.length > 0 && (
-                                    <div>
-                                        <p className="text-sm text-muted-foreground mb-2">{t.labels.currentGallery}</p>
-                                        <div className="flex flex-wrap gap-2">
-                                            {existingGallery.map(url => (
-                                                <div key={url} className="relative w-24 h-24">
-                                                    <Image src={url} alt="Gallery image" width={96} height={96} className="rounded-md object-cover"/>
-                                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-6 w-6 rounded-full" onClick={() => handleRemoveExistingImage(url)}>
-                                                        <X className="h-4 w-4"/>
-                                                    </Button>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-                                {galleryPreviews.length > 0 && (
-                                    <div>
-                                        <p className="text-sm text-muted-foreground mb-2">{t.labels.newGallery}</p>
-                                        <div className="flex flex-wrap gap-2">
-                                            {galleryPreviews.map((url, i) => (
-                                                <div key={i} className="relative w-24 h-24">
-                                                    <Image src={url} alt={`Preview ${i}`} width={96} height={96} className="rounded-md object-cover"/>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        )}
+                        <div className="flex flex-wrap gap-2 mt-2">
+                           {(existingGallery.length > 0 || galleryPreviews.length > 0) && (
+                                <div className="mt-2 space-y-4 w-full">
+                                   {existingGallery.length > 0 && (
+                                       <div>
+                                           <p className="text-sm text-muted-foreground mb-2">{t.dialog.labels.currentGallery}</p>
+                                           <div className="flex flex-wrap gap-2">
+                                               {existingGallery.map(url => (
+                                                   <div key={url} className="relative w-24 h-24">
+                                                       <Image src={url} alt="Gallery image" width={96} height={96} className="rounded-md object-cover"/>
+                                                       <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-6 w-6 rounded-full" onClick={() => handleRemoveExistingImage(url)}>
+                                                           <X className="h-4 w-4"/>
+                                                       </Button>
+                                                   </div>
+                                               ))}
+                                           </div>
+                                       </div>
+                                   )}
+                                   {galleryPreviews.length > 0 && (
+                                       <div>
+                                           <p className="text-sm text-muted-foreground mb-2">{t.dialog.labels.newGallery}</p>
+                                           <div className="flex flex-wrap gap-2">
+                                               {galleryPreviews.map((url, i) => (
+                                                   <div key={i} className="relative w-24 h-24">
+                                                       <Image src={url} alt={`Preview ${i}`} width={96} height={96} className="rounded-md object-cover"/>
+                                                   </div>
+                                               ))}
+                                           </div>
+                                       </div>
+                                   )}
+                               </div>
+                           )}
+                        </div>
                     </div>
                  </CardContent>
             </Card>
             
             <div className="flex justify-end">
-                <Button type="submit" size="lg" disabled={isSaving}>{isSaving ? t.saving : t.save}</Button>
+                <Button type="submit" size="lg" disabled={isSaving}>{isSaving ? t.dialog.saving : t.dialog.save}</Button>
             </div>
         </form>
     );
