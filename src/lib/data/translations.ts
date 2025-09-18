@@ -66,6 +66,7 @@ export const translations = {
         admins: "Admins",
         settings: "Settings",
         submissions: "Submissions",
+        profile: "Profile",
     },
     adminDashboard: {
         title: "Admin Dashboard",
@@ -376,6 +377,13 @@ export const translations = {
             systemMessageBg: "Message (BG)",
         }
     },
+    adminProfile: {
+        title: "My Profile",
+        cardTitle: "User Information",
+        cardDescription: "This is your user account information.",
+        emailLabel: "Email",
+        uidLabel: "User ID",
+    },
     whyUs: {
       title: "Why BobbyPlast?",
       subtitle: "We combine experience, technology, and a commitment to quality to deliver plastic solutions that exceed expectations.",
@@ -560,6 +568,7 @@ export const translations = {
         admins: "Админи",
         settings: "Настройки",
         submissions: "Запитвания",
+        profile: "Профил",
     },
     adminDashboard: {
         title: "Админ табло",
@@ -869,6 +878,13 @@ export const translations = {
             systemMessageEn: "Съобщение (EN)",
             systemMessageBg: "Съобщение (BG)",
         }
+    },
+    adminProfile: {
+        title: "Моят профил",
+        cardTitle: "Информация за потребителя",
+        cardDescription: "Това е информацията за вашия потребителски акаунт.",
+        emailLabel: "Имейл",
+        uidLabel: "Потребителски идентификатор",
     },
     whyUs: {
       title: "Защо BobbyPlast?",
