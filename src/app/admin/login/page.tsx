@@ -42,7 +42,7 @@ const LoginContent = () => {
 
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      // Force refresh of the token to get custom claims
+      // Force refresh of the token to get custom claims right away
       await getIdTokenResult(userCredential.user, true);
       router.push("/admin/dashboard");
     } catch (err: any) {

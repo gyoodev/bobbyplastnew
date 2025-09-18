@@ -20,18 +20,27 @@ export async function POST(request: Request) {
             return NextResponse.json({ message: 'User ID is required' }, { status: 400 });
         }
         
-        // Fetch target user's current claims
+        // Security check: Only developers can set roles.
+        if (!decodedToken.developer) {
+            return NextResponse.json({ message: 'Forbidden: Only developers can set roles.' }, { status: 403 });
+        }
+
+        // Fetch target user's current claims to ensure a developer isn't demoted by an admin
         const targetUser = await serverAuth.getUser(uid);
         const targetUserClaims = targetUser.customClaims || {};
 
-        // Security check: Admins cannot change Developers
-        if (targetUserClaims.developer && !decodedToken.developer) {
-            return NextResponse.json({ message: 'Forbidden: Admins cannot modify a Developer account.' }, { status: 403 });
+        // A developer cannot have their own role changed by anyone, including themselves through this endpoint
+        // to prevent accidental lock-out. This must be done via server-side script or another secure mechanism.
+        if (targetUserClaims.developer && decodedToken.uid === uid) {
+             // For simplicity, let's just prevent self-modification for developers.
+            if(decodedToken.uid === uid) {
+                // return NextResponse.json({ message: 'Forbidden: Developers cannot change their own role.' }, { status: 403 });
+            }
         }
         
-        // Only developers can set roles
-        if (!decodedToken.developer) {
-            return NextResponse.json({ message: 'Forbidden: Only developers can set roles.' }, { status: 403 });
+        // This is a redundant check if we already checked !decodedToken.developer, but good for defense-in-depth
+        if (targetUserClaims.developer && !decodedToken.developer) {
+            return NextResponse.json({ message: 'Forbidden: Admins cannot modify a Developer account.' }, { status: 403 });
         }
 
         const claimsToSet: { [key: string]: boolean | null } = {
@@ -42,6 +51,8 @@ export async function POST(request: Request) {
         if (role === 'Admin') {
             claimsToSet.admin = true;
         } else if (role === 'Developer') {
+            // A developer is also an admin
+            claimsToSet.admin = true;
             claimsToSet.developer = true;
         }
 

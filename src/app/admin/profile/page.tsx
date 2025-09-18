@@ -32,13 +32,18 @@ export default function ProfilePage() {
         const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
             if (currentUser) {
                 setUser(currentUser);
-                const tokenResult = await getIdTokenResult(currentUser, true); // Force refresh
-                const claims = tokenResult.claims;
-                if (claims.developer) {
-                    setUserRole('Developer');
-                } else if (claims.admin) {
-                    setUserRole('Admin');
-                } else {
+                try {
+                    const tokenResult = await getIdTokenResult(currentUser, true); // Force refresh
+                    const claims = tokenResult.claims;
+                    if (claims.developer) {
+                        setUserRole('Developer');
+                    } else if (claims.admin) {
+                        setUserRole('Admin');
+                    } else {
+                        setUserRole(null);
+                    }
+                } catch (error) {
+                    console.error("Error fetching custom claims:", error);
                     setUserRole(null);
                 }
             } else {
@@ -120,7 +125,7 @@ export default function ProfilePage() {
                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button variant="outline" onClick={handlePasswordReset} disabled={!user?.email}>
+                    <Button onClick={handlePasswordReset} disabled={!user?.email}>
                         {t.resetPasswordButton}
                     </Button>
                 </CardFooter>
