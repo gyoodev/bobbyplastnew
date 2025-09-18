@@ -651,6 +651,7 @@ export const translations = {
         medical: "Medical",
       },
       contactTitle: "Contact",
+      themeTitle: "Theme",
       copyright: "All Rights Reserved.",
     },
     technologies: {
@@ -1331,6 +1332,7 @@ export const translations = {
         medical: "Медицински",
       },
       contactTitle: "Контакти",
+      themeTitle: "Тема",
       copyright: "Всички права запазени.",
     },
     technologies: {

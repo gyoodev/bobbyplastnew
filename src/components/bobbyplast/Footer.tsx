@@ -1,13 +1,15 @@
-
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Code } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Code, Sun, Moon, Laptop } from "lucide-react";
 import Logo from "./Logo";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import type { SocialLink } from "@/lib/types";
+import { useTheme } from "next-themes";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { useMounted } from "@/hooks/use-mounted";
 
 const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -28,6 +30,41 @@ const socialIcons: { [key: string]: React.ComponentType<any> } = {
   X: XIcon,
   LinkedIn: Linkedin
 };
+
+const ThemeSwitcher = () => {
+    const { setTheme } = useTheme();
+    const mounted = useMounted();
+  
+    if (!mounted) {
+      return null;
+    }
+  
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm">
+                    <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                    <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                    <span className="sr-only">Toggle theme</span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => setTheme("light")}>
+                    <Sun className="mr-2 h-4 w-4" />
+                    <span>Light</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("dark")}>
+                    <Moon className="mr-2 h-4 w-4" />
+                    <span>Dark</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("system")}>
+                    <Laptop className="mr-2 h-4 w-4" />
+                    <span>System</span>
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    )
+}
 
 const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
   const { language } = useLanguage();
@@ -118,13 +155,17 @@ const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
             </ul>
           </div>
           
-          {/* Contact */}
+          {/* Contact & Theme */}
           <div>
              <h3 className="text-lg font-semibold mb-4 text-primary">{t.contactTitle}</h3>
              <div className="space-y-2 text-sm text-muted-foreground">
                 <p>ул. Вела Пеева 64, гр. Глоджево, обл. Русе</p>
                 <p>087 697 3770</p>
                 <p>bobby_plast2004@abv.bg</p>
+             </div>
+             <div className="mt-6">
+                <h3 className="text-lg font-semibold mb-4 text-primary">{t.themeTitle || 'Theme'}</h3>
+                <ThemeSwitcher />
              </div>
           </div>
 

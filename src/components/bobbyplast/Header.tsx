@@ -49,10 +49,21 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
 import OfferRequestDialog from "./OfferRequestDialog";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
+import { Skeleton } from "../ui/skeleton";
+
 
 const LanguageSwitcher = () => {
     const { language, setLanguage } = useLanguage();
@@ -71,128 +82,71 @@ const LanguageSwitcher = () => {
     );
 }
 
-const ThemeToggle = () => {
-  const { theme, setTheme } = useTheme()
-  const mounted = useMounted()
-  const [currentIcon, setCurrentIcon] = React.useState<React.ReactNode>(<Sun />);
-
-  React.useEffect(() => {
-    if (mounted) {
-      switch (theme) {
-        case 'light':
-          setCurrentIcon(<Sun />);
-          break;
-        case 'dark':
-          setCurrentIcon(<Moon />);
-          break;
-        case 'system':
-          setCurrentIcon(<Laptop />);
-          break;
-        default:
-          setCurrentIcon(<Sun />);
-      }
-    }
-  }, [theme, mounted]);
-
-  const toggleTheme = () => {
-    if (theme === 'light') {
-      setTheme('dark');
-    } else if (theme === 'dark') {
-      setTheme('system');
-    } else {
-      setTheme('light');
-    }
-  };
-
-  const getTooltipText = () => {
-    if (theme === 'light') return 'Switch to Dark Mode';
-    if (theme === 'dark') return 'Switch to System Mode';
-    return 'Switch to Light Mode';
-  };
-
-  if (!mounted) {
-      return <Button variant="ghost" size="icon" disabled className="w-10 h-10"></Button>
-  }
-
-  return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
-              {currentIcon}
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>{getTooltipText()}</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
-  )
-}
-
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
   const [isOfferDialogOpen, setIsOfferDialogOpen] = React.useState(false);
   const [navLinks, setNavLinks] = React.useState<NavLinkType[]>([]);
-  const { language } = useLanguage();
 
   React.useEffect(() => {
     const fetchNavLinks = async () => {
-        const productSnapshot = await getDocs(collection(firestore, "products"));
-        const products = productSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()})) as Product[];
-        const productSubmenu: NavLinkType[] = products.map(product => ({
-            title: { EN: product.title_en, BG: product.title_bg },
-            href: `/products/${product.id}`
-        }));
+        try {
+            const productSnapshot = await getDocs(collection(firestore, "products"));
+            const products = productSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()})) as Product[];
+            const productSubmenu: NavLinkType[] = products.map(product => ({
+                title: { EN: product.title_en, BG: product.title_bg },
+                href: `/products/${product.id}`
+            }));
 
-        const serviceSnapshot = await getDocs(collection(firestore, "services"));
-        const services = serviceSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()})) as Service[];
-        const serviceSubmenu: NavLinkType[] = services.map(service => ({
-            title: { EN: service.title_en, BG: service.title_bg },
-            href: `/services/${service.id}`
-        }));
+            const serviceSnapshot = await getDocs(collection(firestore, "services"));
+            const services = serviceSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()})) as Service[];
+            const serviceSubmenu: NavLinkType[] = services.map(service => ({
+                title: { EN: service.title_en, BG: service.title_bg },
+                href: `/services/${service.id}`
+            }));
 
-        const staticLinks: NavLinkType[] = [
-          { title: { EN: 'Home', BG: 'Начало' }, href: '/', icon: Home },
-          {
-            title: { EN: 'Products', BG: 'Продукти' },
-            href: '#',
-            icon: LayoutGrid,
-            submenu: productSubmenu
-          },
-          {
-            title: { EN: 'Services', BG: 'Услуги' },
-            href: '#',
-            icon: Wrench,
-            submenu: serviceSubmenu,
-          },
-          { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
-          { title: { EN: 'Blog', BG: 'Блог' }, href: '/blog', icon: Rss },
-          { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '/#why-us', icon: ShieldCheck },
-          { title: { EN: 'Contact', BG: 'Контакти' }, href: '/#contact', icon: Mail },
-        ];
-        setNavLinks(staticLinks);
+            const staticLinks: NavLinkType[] = [
+              { title: { EN: 'Home', BG: 'Начало' }, href: '/', icon: Home },
+              {
+                title: { EN: 'Products', BG: 'Продукти' },
+                href: '#',
+                icon: LayoutGrid,
+                submenu: productSubmenu
+              },
+              {
+                title: { EN: 'Services', BG: 'Услуги' },
+                href: '#',
+                icon: Wrench,
+                submenu: serviceSubmenu,
+              },
+              { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
+              { title: { EN: 'Blog', BG: 'Блог' }, href: '/blog', icon: Rss },
+              { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '/#why-us', icon: ShieldCheck },
+              { title: { EN: 'Contact', BG: 'Контакти' }, href: '/#contact', icon: Mail },
+            ];
+            setNavLinks(staticLinks);
+        } catch (error) {
+            console.error("Error fetching nav links:", error);
+        }
     }
     fetchNavLinks();
   }, [])
 
   return (
     <>
-      <header className="sticky w-full top-0 z-50 transition-all duration-300 bg-card shadow-sm">
+      <header className="sticky top-0 z-50 w-full bg-card shadow-sm transition-all duration-300">
         <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center h-20">
-              <Link href="/">
+          <div className="flex h-20 items-center justify-between">
+            <Link href="/">
                 <Logo />
-              </Link>
-            
-            <div className="flex items-center gap-1">
-              <div className="hidden md:flex items-center gap-1">
-                <ThemeToggle />
-                <LanguageSwitcher />
-              </div>
+            </Link>
+            <div className="hidden items-center gap-1 md:flex">
+              <DesktopNav navLinks={navLinks} />
+               <LanguageSwitcher />
+            </div>
+            <div className="flex items-center gap-1 md:hidden">
               <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
                   <SheetTrigger asChild>
-                      <Button variant="ghost" size="icon" className="md:hidden">
+                      <Button variant="ghost" size="icon">
                           <Menu />
                           <span className="sr-only">Open menu</span>
                       </Button>
@@ -221,6 +175,75 @@ const Header = () => {
   );
 };
 
+
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a">
+>(({ className, title, children, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className
+          )}
+          {...props}
+        >
+          <div className="text-sm font-medium leading-none">{title}</div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  );
+});
+ListItem.displayName = "ListItem";
+
+const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
+    const { language } = useLanguage();
+    const mounted = useMounted();
+  
+    if (!mounted) {
+        return <div style={{width: "450px"}}><Skeleton className="h-10 w-full" /></div>;
+    }
+  
+    return (
+        <NavigationMenu>
+            <NavigationMenuList>
+                {navLinks.map(link => (
+                     <NavigationMenuItem key={link.title.EN}>
+                         {link.submenu ? (
+                            <>
+                                <NavigationMenuTrigger>{link.title[language]}</NavigationMenuTrigger>
+                                <NavigationMenuContent>
+                                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                                    {link.submenu.map((component) => (
+                                        <ListItem
+                                            key={component.title[language]}
+                                            title={component.title[language]}
+                                            href={component.href}
+                                        />
+                                    ))}
+                                    </ul>
+                                </NavigationMenuContent>
+                            </>
+                         ) : (
+                            <Link href={link.href} passHref>
+                                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                                {link.title[language]}
+                                </NavigationMenuLink>
+                            </Link>
+                         )}
+                     </NavigationMenuItem>
+                ))}
+            </NavigationMenuList>
+        </NavigationMenu>
+    );
+}
+
 const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLinkType[], setOpen: (open: boolean) => void, onOpenOfferDialog: () => void }) => {
     const { language } = useLanguage();
     const pathname = usePathname();
@@ -239,7 +262,7 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLink
   
         if (link.submenu && link.submenu.length > 0) {
           return (
-            <AccordionItem key={link.title[language]} value={link.title[language]} className="border-b-0">
+            <AccordionItem key={link.title.EN} value={link.title.EN} className="border-b-0">
               <AccordionTrigger className="py-3 px-4 text-lg justify-start gap-4 font-semibold hover:no-underline hover:bg-muted [&>svg]:h-5 [&>svg]:w-5">
                 {Icon && <Icon />}
                 <span>{link.title[language]}</span>
@@ -253,7 +276,7 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLink
           );
         }
         return (
-          <div key={link.title[language]}>
+          <div key={link.title.EN}>
             <Link
               href={link.href}
               onClick={() => handleLinkClick(link.href)}
@@ -276,7 +299,6 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLink
             <div className="py-4 overflow-y-auto">
                 <div className="flex items-center justify-start px-4 pb-4 border-b gap-2">
                     <LanguageSwitcher />
-                    <ThemeToggle />
                 </div>
                 <Accordion type="multiple" className="w-full flex flex-col pt-2">
                   {renderNavLinks(navLinks)}
