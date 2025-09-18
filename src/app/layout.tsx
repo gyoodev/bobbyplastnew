@@ -1,12 +1,10 @@
 
-
 import * as React from 'react';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/bobbyplast/ThemeProvider';
-import type { SiteSettings } from '@/lib/types';
-import DevelopmentBanner from '@/components/bobbyplast/DevelopmentBanner';
+import BannersWrapper from '@/components/bobbyplast/BannersWrapper';
 
 
 export const metadata: Metadata = {
@@ -50,9 +48,7 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
-          {/* The DevelopmentBanner can still be rendered based on env var or a simplified fetch */}
-          {/* For now, let's assume it's controlled via an env var for simplicity */}
-          {process.env.NODE_ENV === 'development' && <DevelopmentBanner />}
+          <BannersWrapper />
           {children}
           <Toaster />
         </ThemeProvider>
