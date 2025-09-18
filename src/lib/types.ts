@@ -23,6 +23,10 @@ export type Product = {
   image_hint: string;
 };
 
+export type Technology = {
+    name: string;
+}
+
 export type Project = {
   id: string;
   image_url: string; 
@@ -31,7 +35,7 @@ export type Project = {
   description_en: string;
   description_bg: string;
   gallery: string[];
-  hint: string;
+  image_hint: string;
   technologies: string[];
 };
 

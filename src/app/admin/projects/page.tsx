@@ -16,12 +16,14 @@ import { Badge } from "@/components/ui/badge";
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { supabase } from "@/lib/supabase/client";
+import { firestore, storage } from "@/lib/firebase/client";
+import { collection, getDocs, doc, deleteDoc, setDoc, addDoc, updateDoc } from "firebase/firestore";
+import { ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAdmin } from "@/context/admin-context";
 import { translateText } from "@/ai/flows/translate-text";
-import type { Project } from "@/lib/types";
+import type { Project, Technology } from "@/lib/types";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
@@ -44,24 +46,16 @@ export default function ProjectsPage() {
 
   const fetchProjects = useCallback(async () => {
     setLoading(true);
-    const { data: projectsData, error } = await supabase
-      .from('projects')
-      .select(`*, project_technologies ( technologies ( name ) )`)
-      .order('title_bg', { ascending: true });
-
-    if (error) {
-      toast({ variant: 'destructive', title: 'Error fetching projects', description: error.message });
-      setLoading(false);
-      return;
+    try {
+        const querySnapshot = await getDocs(collection(firestore, "projects"));
+        const projectsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Project));
+        projectsData.sort((a, b) => a.title_bg.localeCompare(b.title_bg));
+        setProjects(projectsData);
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: 'Error fetching projects', description: error.message });
+    } finally {
+        setLoading(false);
     }
-    
-    const transformedData = projectsData.map(p => ({
-        ...p,
-        technologies: p.project_technologies.map((pt: any) => pt.technologies)
-    }));
-
-    setProjects(transformedData);
-    setLoading(false);
   }, [toast]);
 
   useEffect(() => {
@@ -70,12 +64,12 @@ export default function ProjectsPage() {
 
 
   const handleDelete = async (id: string) => {
-    const { error } = await supabase.from('projects').delete().eq('id', id);
-    if (error) {
+    try {
+        await deleteDoc(doc(firestore, "projects", id));
+        toast({ title: 'Project deleted successfully' });
+        fetchProjects();
+    } catch (error: any) {
       toast({ variant: 'destructive', title: 'Error deleting project', description: error.message });
-    } else {
-      toast({ title: 'Project deleted successfully' });
-      fetchProjects();
     }
   };
   
@@ -147,10 +141,10 @@ export default function ProjectsPage() {
                   <TableCell className="font-medium">{project.title_bg}</TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-2">
-                        {project.technologies.map(tech => (
-                            <Badge key={tech.name} variant="secondary" className="flex items-center gap-1.5">
-                                <TechIcon tech={tech.name} className="h-4 w-4" />
-                                <span>{techT[tech.name as keyof typeof techT] || tech.name}</span>
+                        {project.technologies?.map(tech => (
+                            <Badge key={tech} variant="secondary" className="flex items-center gap-1.5">
+                                <TechIcon tech={tech} className="h-4 w-4" />
+                                <span>{techT[tech as keyof typeof techT] || tech}</span>
                             </Badge>
                         ))}
                     </div>
@@ -217,8 +211,8 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
             setTitleBG(project.title_bg);
             setDescriptionBG(project.description_bg);
             setExistingGallery(project.gallery || []);
-            setHint(project.hint);
-            setSelectedTechnologies(project.technologies.map(t => t.name));
+            setHint(project.image_hint || "");
+            setSelectedTechnologies(project.technologies || []);
         } else {
             setTitleBG("");
             setDescriptionBG("");
@@ -271,40 +265,27 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
         setIsSaving(true);
         
         try {
-            const { translatedText: titleEN } = await translateText({ text: titleBG, targetLang: 'EN' });
-            const { translatedText: descriptionEN } = await translateText({ text: descriptionBG, targetLang: 'EN' });
+            const { translatedText: titleEN_raw } = await translateText({ text: titleBG, targetLang: 'EN' });
+            const titleEN = titleEN_raw.replace('[EN] ', '');
+            const { translatedText: descriptionEN_raw } = await translateText({ text: descriptionBG, targetLang: 'EN' });
+            const descriptionEN = descriptionEN_raw.replace('[EN] ', '');
 
             let imageUrl = project?.image_url || '';
             if (imageFile) {
-                const fileName = `${Date.now()}_${imageFile.name}`;
-                const { data: uploadData, error: uploadError } = await supabase.storage
-                    .from('site_images')
-                    .upload(fileName, imageFile);
-
-                if (uploadError) throw uploadError;
-
-                const { data: urlData } = supabase.storage
-                    .from('site_images')
-                    .getPublicUrl(uploadData.path);
-                
-                imageUrl = urlData.publicUrl;
+                const fileName = `projects/${Date.now()}_${imageFile.name}`;
+                const storageRef = ref(storage, fileName);
+                const uploadResult = await uploadBytes(storageRef, imageFile);
+                imageUrl = await getDownloadURL(uploadResult.ref);
             }
 
             const newGalleryUrls: string[] = [...existingGallery];
             if (galleryFiles.length > 0) {
-                for(const file of galleryFiles) {
-                    const fileName = `${Date.now()}_${file.name}`;
-                    const { data: uploadData, error: uploadError } = await supabase.storage
-                        .from('site_images')
-                        .upload(fileName, file);
-
-                    if (uploadError) throw uploadError;
-
-                    const { data: urlData } = supabase.storage
-                        .from('site_images')
-                        .getPublicUrl(urlData.path);
-                    
-                    newGalleryUrls.push(urlData.publicUrl);
+                 for(const file of galleryFiles) {
+                    const fileName = `projects/gallery/${Date.now()}_${file.name}`;
+                    const storageRef = ref(storage, fileName);
+                    const uploadResult = await uploadBytes(storageRef, file);
+                    const url = await getDownloadURL(uploadResult.ref);
+                    newGalleryUrls.push(url);
                 }
             }
 
@@ -315,21 +296,15 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                 description_bg: descriptionBG,
                 image_url: imageUrl,
                 gallery: newGalleryUrls,
-                hint,
+                image_hint: hint,
+                technologies: selectedTechnologies
             };
 
-            let savedProject;
             if (project) {
-                const { data, error } = await supabase.from('projects').update(projectData).eq('id', project.id).select().single();
-                if (error) throw error;
-                savedProject = data;
+                await setDoc(doc(firestore, "projects", project.id), projectData);
             } else {
-                const { data, error } = await supabase.from('projects').insert(projectData).select().single();
-                if (error) throw error;
-                savedProject = data;
+                await addDoc(collection(firestore, "projects"), projectData);
             }
-            
-            // Note: Technology linking logic is simplified for this example
             
             onSave();
         } catch(error: any) {
@@ -377,7 +352,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                                     <div className="flex flex-wrap gap-2">
                                         {existingGallery.map(url => (
                                             <div key={url} className="relative w-20 h-20">
-                                                <Image src={url} alt="Gallery image" layout="fill" className="rounded-md object-cover"/>
+                                                <Image src={url} alt="Gallery image" width={80} height={80} className="rounded-md object-cover"/>
                                                 <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-6 w-6 rounded-full" onClick={() => handleRemoveExistingImage(url)}>
                                                     <X className="h-4 w-4"/>
                                                 </Button>
@@ -392,7 +367,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                                     <div className="flex flex-wrap gap-2">
                                         {galleryPreviews.map((url, i) => (
                                             <div key={i} className="relative w-20 h-20">
-                                                <Image src={url} alt={`Preview ${i}`} layout="fill" className="rounded-md object-cover"/>
+                                                <Image src={url} alt={`Preview ${i}`} width={80} height={80} className="rounded-md object-cover"/>
                                             </div>
                                         ))}
                                     </div>
@@ -402,7 +377,7 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
                     </div>
                      <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="hint" className="text-right">{t.labels.hint}</Label>
-                        <Input id="hint" value={hint} onChange={e => setHint(e.target.value)} placeholder={t.placeholders.hint} className="col-span-3" required />
+                        <Input id="hint" value={hint} onChange={e => setHint(e.target.value)} placeholder={t.placeholders.hint} className="col-span-3" />
                     </div>
                     <div className="grid grid-cols-4 items-start gap-4">
                         <Label className="text-right pt-2">{t.labels.technologies}</Label>
@@ -421,7 +396,8 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
 
 const MultiSelect = ({ technologies, selected, onChange }: { technologies: {value: string, label: string}[], selected: string[], onChange: (selected: string[]) => void }) => {
     const [open, setOpen] = useState(false)
-    const t = translations.BG.adminProjects.dialog; // Assuming language context is not needed here
+    const { language } = useLanguage();
+    const t = translations[language].adminProjects.dialog;
     
     const handleSelect = (currentValue: string) => {
         const newSelected = selected.includes(currentValue)
@@ -484,5 +460,3 @@ const MultiSelect = ({ technologies, selected, onChange }: { technologies: {valu
         </Popover>
     )
 }
-
-    
