@@ -110,6 +110,22 @@ export type OfferSubmission = {
     language: string;
 }
 
+export type TestimonialSubmissionFormData = {
+    name: string;
+    email: string;
+    rating: number;
+    message: string;
+}
+
+export type TestimonialSubmission = {
+    id: string;
+    createdAt: string;
+    name: string;
+    email: string;
+    rating: number;
+    message: string;
+}
+
 export type SocialLink = {
     id: string;
     platform: string;

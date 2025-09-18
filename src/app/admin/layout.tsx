@@ -3,7 +3,7 @@
 "use client";
 
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader } from "@/components/ui/sidebar";
-import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building, LogOut, Inbox, User, Shield, Send, Calculator } from "lucide-react";
+import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building, LogOut, Inbox, User, Shield, Send, Calculator, MessageSquareQuote } from "lucide-react";
 import Logo from "@/components/bobbyplast/Logo";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
@@ -44,6 +44,7 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
       { href: "/admin/testimonials", tooltip: t.testimonials, icon: Users, label: t.testimonials },
       { href: "/admin/offers", tooltip: t.offers, icon: Send, label: t.offers },
       { href: "/admin/submissions", tooltip: t.submissions, icon: Inbox, label: t.submissions },
+      { href: "/admin/testimonial-submissions", tooltip: t.testimonialSubmissions, icon: MessageSquareQuote, label: t.testimonialSubmissions },
       { href: "/admin/admins", tooltip: t.admins, icon: Shield, label: t.admins },
       { href: "/admin/profile", tooltip: t.profile, icon: User, label: t.profile },
       { href: "/admin/settings", tooltip: t.settings, icon: Settings, label: t.settings },
@@ -100,14 +101,6 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-
-  // The login page needs the provider, but not the layout
-  if (pathname === "/admin/login") {
-    return (
-        <>{children}</>
-    );
-  }
 
   return (
     <AdminLayoutContent>{children}</AdminLayoutContent>
