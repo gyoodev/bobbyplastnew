@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import { useAdmin } from "@/context/admin-context";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { auth } from "@/lib/firebase/client";
-import { onAuthStateChanged, type User, sendPasswordResetEmail, getIdTokenResult } from "firebase/auth";
+import { auth, firestore } from "@/lib/firebase/client";
+import { onAuthStateChanged, type User, sendPasswordResetEmail } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Label } from "@/components/ui/label";
@@ -33,19 +34,26 @@ export default function ProfilePage() {
             if (currentUser) {
                 setUser(currentUser);
                 try {
-                    const tokenResult = await getIdTokenResult(currentUser, true); // Force refresh
-                    const claims = tokenResult.claims;
-                    
-                    if (claims.developer) {
-                        setUserRole('Developer');
-                    } else if (claims.admin) {
-                        setUserRole('Admin');
+                    // Fetch role from Firestore instead of custom claims
+                    const adminDocRef = doc(firestore, "admins", currentUser.uid);
+                    const adminDocSnap = await getDoc(adminDocRef);
+
+                    if (adminDocSnap.exists()) {
+                        const adminData = adminDocSnap.data();
+                        if (adminData.is_developer) {
+                            setUserRole('Developer');
+                        } else if (adminData.is_admin) {
+                            setUserRole('Admin');
+                        } else {
+                            setUserRole(null);
+                        }
                     } else {
                         setUserRole(null);
                     }
                 } catch (error) {
-                    console.error("Error fetching custom claims:", error);
+                    console.error("Error fetching user role from Firestore:", error);
                     setUserRole(null);
+                    toast({ variant: "destructive", title: "Error", description: "Could not fetch user role." });
                 }
             } else {
                 setUser(null);
@@ -54,7 +62,7 @@ export default function ProfilePage() {
             setLoading(false);
         });
         return () => unsubscribe();
-    }, []);
+    }, [toast]);
 
     const handlePasswordReset = async () => {
         if (user && user.email) {

@@ -1,8 +1,8 @@
 
 import { NextResponse } from 'next/server';
-import { auth as serverAuth } from '@/lib/firebase/server';
+import { auth as serverAuth, firestore as serverFirestore } from '@/lib/firebase/server';
 import { headers } from 'next/headers';
-import type { AdminUser, UserRole } from '@/lib/types';
+import type { AdminUser } from '@/lib/types';
 
 async function verifyTokenAndAdmin(authHeader: string | null) {
     if (!authHeader) {
@@ -13,8 +13,10 @@ async function verifyTokenAndAdmin(authHeader: string | null) {
         throw { message: 'No token found', status: 401 };
     }
     const decodedToken = await serverAuth.verifyIdToken(token);
-    if (!decodedToken.admin && !decodedToken.developer) {
-        throw { message: 'Forbidden: User is not an admin or developer.', status: 403 };
+    
+    const adminDoc = await serverFirestore.collection('admins').doc(decodedToken.uid).get();
+    if (!adminDoc.exists || !adminDoc.data()?.is_developer) {
+        throw { message: 'Forbidden: User is not a developer.', status: 403 };
     }
     return decodedToken;
 }
@@ -24,15 +26,16 @@ export async function GET(request: Request) {
         const authHeader = headers().get('Authorization');
         await verifyTokenAndAdmin(authHeader);
         
-        const listUsersResult = await serverAuth.listUsers();
-        const users = listUsersResult.users.map(userRecord => {
+        const adminsSnapshot = await serverFirestore.collection('admins').get();
+        const users = adminsSnapshot.docs.map(doc => {
+            const data = doc.data();
             let role: AdminUser['role'] = null;
-            if (userRecord.customClaims?.developer) role = 'Developer';
-            else if (userRecord.customClaims?.admin) role = 'Admin';
+            if (data.is_developer) role = 'Developer';
+            else if (data.is_admin) role = 'Admin';
             
             return {
-                uid: userRecord.uid,
-                email: userRecord.email,
+                uid: doc.id,
+                email: data.email,
                 role: role
             } as AdminUser;
         });

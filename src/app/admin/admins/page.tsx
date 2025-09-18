@@ -13,9 +13,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Edit } from "lucide-react";
+import { Edit, PlusCircle, Trash } from "lucide-react";
 import type { AdminUser, UserRole } from "@/lib/types";
-import { auth } from "@/lib/firebase/client";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getDocs, doc, setDoc, deleteDoc } from "firebase/firestore";
+import { Input } from "@/components/ui/input";
+
 
 export default function AdminsPage() {
     const { setPageTitle } = useAdmin();
@@ -25,7 +28,8 @@ export default function AdminsPage() {
     const [users, setUsers] = useState<AdminUser[]>([]);
     const [loading, setLoading] = useState(true);
 
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+    const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
     const [selectedUser, setSelectedUser] = useState<AdminUser | null>(null);
     
     useEffect(() => {
@@ -35,20 +39,20 @@ export default function AdminsPage() {
     const fetchUsers = useCallback(async () => {
         setLoading(true);
         try {
-            const user = auth.currentUser;
-            if (!user) throw new Error("Authentication required");
-            const token = await user.getIdToken();
-
-            const res = await fetch('/api/admin/users', {
-                headers: { 'Authorization': `Bearer ${token}` }
+            const querySnapshot = await getDocs(collection(firestore, "admins"));
+            const usersData = querySnapshot.docs.map(doc => {
+                const data = doc.data();
+                let role: AdminUser['role'] = null;
+                if (data.is_developer) role = 'Developer';
+                else if (data.is_admin) role = 'Admin';
+                
+                return {
+                    uid: doc.id,
+                    email: data.email,
+                    role: role,
+                }
             });
-
-            if (!res.ok) {
-                const errorData = await res.json();
-                throw new Error(errorData.message || 'Failed to fetch users');
-            }
-            const data = await res.json();
-            setUsers(data.users);
+            setUsers(usersData);
         } catch (error: any) {
             toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
         } finally {
@@ -62,8 +66,20 @@ export default function AdminsPage() {
     
     const handleEditRole = (user: AdminUser) => {
         setSelectedUser(user);
-        setIsDialogOpen(true);
+        setIsEditDialogOpen(true);
     };
+
+    const handleDeleteUser = async (uid: string) => {
+        if (!window.confirm("Are you sure you want to delete this user's admin rights? This cannot be undone.")) return;
+        try {
+            await deleteDoc(doc(firestore, "admins", uid));
+            toast({ title: "User role deleted" });
+            fetchUsers();
+        } catch (error: any) {
+            toast({ variant: 'destructive', title: "Error", description: error.message });
+        }
+    }
+
 
     if (loading) {
         return (
@@ -88,6 +104,12 @@ export default function AdminsPage() {
 
     return (
         <div className="p-4 sm:p-6 md:p-8">
+            <div className="flex justify-end mb-4">
+                <Button onClick={() => setIsAddDialogOpen(true)}>
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    {t.add}
+                </Button>
+            </div>
             <Card>
                 <CardHeader>
                     <CardTitle>{t.title}</CardTitle>
@@ -112,10 +134,14 @@ export default function AdminsPage() {
                                     <TableRow key={user.uid}>
                                         <TableCell className="font-medium">{user.email}</TableCell>
                                         <TableCell>{user.role ? t.roles[user.role] : t.roles.None}</TableCell>
-                                        <TableCell className="text-right">
+                                        <TableCell className="text-right space-x-2">
                                             <Button variant="outline" size="sm" onClick={() => handleEditRole(user)}>
                                                 <Edit className="mr-2 h-4 w-4"/>
                                                 {t.actions.edit}
+                                            </Button>
+                                            <Button variant="destructive" size="sm" onClick={() => handleDeleteUser(user.uid)}>
+                                                <Trash className="mr-2 h-4 w-4" />
+                                                {t.actions.delete}
                                             </Button>
                                         </TableCell>
                                     </TableRow>
@@ -129,11 +155,16 @@ export default function AdminsPage() {
             {selectedUser && (
                 <EditRoleDialog 
                     user={selectedUser}
-                    isOpen={isDialogOpen}
-                    setIsOpen={setIsDialogOpen}
+                    isOpen={isEditDialogOpen}
+                    setIsOpen={setIsEditDialogOpen}
                     onRoleChange={fetchUsers}
                 />
             )}
+             <AddAdminDialog
+                isOpen={isAddDialogOpen}
+                setIsOpen={setIsAddDialogOpen}
+                onAdminAdded={fetchUsers}
+             />
         </div>
     );
 }
@@ -156,23 +187,14 @@ const EditRoleDialog = ({ user, isOpen, setIsOpen, onRoleChange }: EditRoleDialo
     const handleSave = async () => {
         setIsSaving(true);
         try {
-            const currentUser = auth.currentUser;
-            if (!currentUser) throw new Error("Authentication required");
-            const token = await currentUser.getIdToken();
+            const adminRef = doc(firestore, "admins", user.uid);
+            const data: { is_admin: boolean; is_developer: boolean; email: string | undefined } = {
+                is_admin: newRole === 'Admin' || newRole === 'Developer',
+                is_developer: newRole === 'Developer',
+                email: user.email,
+            };
 
-            const res = await fetch('/api/admin/users/set-role', {
-                method: 'POST',
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}` 
-                },
-                body: JSON.stringify({ uid: user.uid, role: newRole === 'None' ? null : newRole }),
-            });
-
-            if (!res.ok) {
-                const errorData = await res.json();
-                throw new Error(errorData.message || 'Failed to update role');
-            }
+            await setDoc(adminRef, data, { merge: true });
 
             toast({ title: t.toasts.success });
             onRoleChange();
@@ -208,6 +230,81 @@ const EditRoleDialog = ({ user, isOpen, setIsOpen, onRoleChange }: EditRoleDialo
                     </div>
                 </div>
                 <DialogFooter>
+                    <Button variant="outline" onClick={() => setIsOpen(false)}>{t.cancel}</Button>
+                    <Button onClick={handleSave} disabled={isSaving}>
+                        {isSaving ? t.saving : t.save}
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
+const AddAdminDialog = ({ isOpen, setIsOpen, onAdminAdded }: {isOpen: boolean, setIsOpen: (open: boolean) => void, onAdminAdded: () => void}) => {
+    const t = translations.EN.adminAdmins.addDialog;
+    const { toast } = useToast();
+    const [uid, setUid] = useState('');
+    const [email, setEmail] = useState('');
+    const [role, setRole] = useState<UserRole>('Admin');
+    const [isSaving, setIsSaving] = useState(false);
+
+    const handleSave = async () => {
+        if (!uid || !email) {
+            toast({ variant: 'destructive', title: "Error", description: "UID and Email are required." });
+            return;
+        }
+        setIsSaving(true);
+        try {
+            const adminRef = doc(firestore, "admins", uid);
+            const data = {
+                email: email,
+                is_admin: role === 'Admin' || role === 'Developer',
+                is_developer: role === 'Developer',
+            };
+            await setDoc(adminRef, data);
+            toast({ title: t.success });
+            onAdminAdded();
+            setIsOpen(false);
+            setUid('');
+            setEmail('');
+            setRole('Admin');
+        } catch (error: any) {
+            toast({ variant: 'destructive', title: t.error, description: error.message });
+        } finally {
+            setIsSaving(false);
+        }
+    }
+
+    return (
+        <Dialog open={isOpen} onOpenChange={setIsOpen}>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>{t.title}</DialogTitle>
+                    <DialogDescription>{t.description}</DialogDescription>
+                </DialogHeader>
+                <div className="py-4 space-y-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="uid">{t.uid}</Label>
+                        <Input id="uid" value={uid} onChange={e => setUid(e.target.value)} placeholder="User ID from their profile" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="email">{t.email}</Label>
+                        <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="user@example.com" />
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="role-select-add">{t.role}</Label>
+                         <Select onValueChange={(value) => setRole(value as UserRole)} defaultValue={role}>
+                            <SelectTrigger id="role-select-add">
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="Developer">Developer</SelectItem>
+                                <SelectItem value="Admin">Admin</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+                 <DialogFooter>
                     <Button variant="outline" onClick={() => setIsOpen(false)}>{t.cancel}</Button>
                     <Button onClick={handleSave} disabled={isSaving}>
                         {isSaving ? t.saving : t.save}

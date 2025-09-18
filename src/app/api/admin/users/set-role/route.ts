@@ -1,6 +1,6 @@
 
 import { NextResponse } from 'next/server';
-import { auth as serverAuth } from '@/lib/firebase/server';
+import { auth as serverAuth, firestore as serverFirestore } from '@/lib/firebase/server';
 import { headers } from 'next/headers';
 import type { UserRole } from '@/lib/types';
 
@@ -14,46 +14,45 @@ export async function POST(request: Request) {
         const token = authHeader.split('Bearer ')[1];
         const decodedToken = await serverAuth.verifyIdToken(token);
 
-        const { uid, role } = await request.json() as { uid: string, role: UserRole | null };
+        const adminDoc = await serverFirestore.collection('admins').doc(decodedToken.uid).get();
+        if (!adminDoc.exists || !adminDoc.data()?.is_developer) {
+            return NextResponse.json({ message: 'Forbidden: Only developers can set roles.' }, { status: 403 });
+        }
+        
+        const { uid, role, email } = await request.json() as { uid: string, role: UserRole | 'None', email?: string };
 
         if (!uid) {
             return NextResponse.json({ message: 'User ID is required' }, { status: 400 });
         }
         
-        if (!decodedToken.developer) {
-            return NextResponse.json({ message: 'Forbidden: Only developers can set roles.' }, { status: 403 });
+        const userAdminRef = serverFirestore.collection('admins').doc(uid);
+
+        if (role === 'None') {
+            await userAdminRef.delete();
+            return NextResponse.json({ message: `Admin rights removed for user ${uid}.` });
         }
-        
-        const claimsToSet: { [key: string]: boolean | null } = {
-            admin: null,
-            developer: null,
+
+        const dataToSet: { email?: string; is_admin: boolean; is_developer: boolean } = {
+            is_admin: role === 'Admin' || role === 'Developer',
+            is_developer: role === 'Developer',
         };
 
-        if (role === 'Developer') {
-            claimsToSet.developer = true;
-            claimsToSet.admin = true; 
-        } else if (role === 'Admin') {
-            claimsToSet.admin = true;
-            claimsToSet.developer = null;
+        if (email) {
+            dataToSet.email = email;
         }
 
-        await serverAuth.setCustomUserClaims(uid, claimsToSet);
-        
-        await serverAuth.revokeRefreshTokens(uid);
+        await userAdminRef.set(dataToSet, { merge: true });
 
-        return NextResponse.json({ message: `Role '${role || 'None'}' set successfully for user ${uid}.` });
+        return NextResponse.json({ message: `Role '${role}' set successfully for user ${uid}.` });
 
     } catch (error: any) {
-        console.error("Error setting custom claim:", error);
+        console.error("Error setting user role:", error);
         let status = 500;
         let message = 'Internal Server Error';
 
         if (error.code === 'auth/id-token-expired' || error.code === 'auth/argument-error') {
             status = 401;
             message = 'Unauthorized';
-        } else if (error.code === 'auth/user-not-found') {
-            status = 404;
-            message = 'User not found';
         }
         
         return NextResponse.json({ message, error: error.message }, { status });

@@ -381,6 +381,7 @@ export const translations = {
     adminAdmins: {
         title: "Manage Admins",
         description: "View users and manage their administrative roles. Only Developers can modify roles.",
+        add: "Add Admin",
         table: {
             email: "Email",
             role: "Role",
@@ -389,6 +390,7 @@ export const translations = {
         noUsers: "No users found in the system.",
         actions: {
             edit: "Edit Role",
+            delete: "Delete",
         },
         toasts: {
             fetchError: "Error fetching users list.",
@@ -411,6 +413,18 @@ export const translations = {
                 success: "Role updated successfully.",
                 error: "Failed to update role.",
             }
+        },
+        addDialog: {
+            title: "Add New Admin",
+            description: "Enter the user's UID, email and select a role. You can find the UID in their profile page.",
+            uid: "User ID (UID)",
+            email: "Email",
+            role: "Role",
+            save: "Save Admin",
+            saving: "Saving...",
+            cancel: "Cancel",
+            success: "Admin added successfully.",
+            error: "Failed to add admin.",
         },
         roles: {
             Admin: "Admin",
@@ -917,6 +931,7 @@ export const translations = {
     adminAdmins: {
         title: "Управление на админи",
         description: "Преглеждайте потребители и управлявайте техните административни роли. Само Разработчици могат да променят роли.",
+        add: "Добави админ",
         table: {
             email: "Имейл",
             role: "Роля",
@@ -925,6 +940,7 @@ export const translations = {
         noUsers: "В системата няма намерени потребители.",
         actions: {
             edit: "Редактирай роля",
+            delete: "Изтрий",
         },
         toasts: {
             fetchError: "Грешка при извличане на списъка с потребители.",
@@ -947,6 +963,18 @@ export const translations = {
                 success: "Ролята е актуализирана успешно.",
                 error: "Неуспешно актуализиране на ролята.",
             }
+        },
+         addDialog: {
+            title: "Добавяне на нов админ",
+            description: "Въведете UID, имейл на потребителя и изберете роля. Можете да намерите UID в неговата профилна страница.",
+            uid: "Потребителски идентификатор (UID)",
+            email: "Имейл",
+            role: "Роля",
+            save: "Запази админ",
+            saving: "Запазване...",
+            cancel: "Отказ",
+            success: "Админът е добавен успешно.",
+            error: "Неуспешно добавяне на админ.",
         },
         roles: {
             Admin: "Админ",

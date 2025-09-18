@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -117,4 +118,6 @@ export type AdminUser = {
   uid: string;
   email?: string;
   role: UserRole | null;
+  is_admin?: boolean;
+  is_developer?: boolean;
 }
