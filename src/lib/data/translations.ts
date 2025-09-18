@@ -1,4 +1,5 @@
 
+
 export const translations = {
   EN: {
     hero: {
@@ -64,6 +65,7 @@ export const translations = {
         services: "Services",
         testimonials: "Testimonials",
         settings: "Settings",
+        calculatorSettings: "Calculator Settings",
         submissions: "Submissions",
         offers: "Offers",
         profile: "Profile",
@@ -400,6 +402,46 @@ export const translations = {
             systemMessageBg: "Message (BG)",
         }
     },
+    adminCalculatorSettings: {
+        title: "Calculator Settings",
+        save: "Save Settings",
+        saving: "Saving...",
+        toasts: {
+            fetchError: "Error fetching settings",
+            saveSuccess: "Settings saved successfully",
+            saveError: "Error saving settings",
+        },
+        base: {
+            title: "Base Pricing",
+            description: "Set the fundamental pricing values for the calculation.",
+            pricePerSqMeter: "Base Price per m² (BGN)",
+        },
+        frame: {
+            title: "Frame Type (Price per m²)",
+            pvc: "PVC",
+            aluminum: "Aluminum",
+        },
+        window: {
+            title: "Window Type (Multiplier)",
+            single: "Single-leaf",
+            double: "Double-leaf",
+            triple: "Triple-leaf",
+            door: "Door",
+        },
+        profile: {
+            title: "Profile System (Multiplier)",
+            chamber5: "5-chamber",
+            chamber6: "6-chamber",
+            sliding: "Sliding system",
+        },
+        extras: {
+            title: "Extras (Fixed Price in BGN)",
+            insectScreen: "Insect screen",
+            blinds: "Blinds/Roller system",
+            windowsill: "Windowsill",
+            installation: "Installation",
+        }
+    },
     adminProfile: {
         title: "My Profile",
         cardTitle: "User Information",
@@ -650,6 +692,7 @@ export const translations = {
         services: "Услуги",
         testimonials: "Отзиви",
         settings: "Настройки",
+        calculatorSettings: "Настройки на калкулатор",
         submissions: "Запитвания",
         offers: "Оферти",
         profile: "Профил",
@@ -984,6 +1027,46 @@ export const translations = {
             systemBannerDesc: "Показва банер за съобщение в целия сайт в горната част на страницата.",
             systemMessageEn: "Съобщение (EN)",
             systemMessageBg: "Съобщение (BG)",
+        }
+    },
+    adminCalculatorSettings: {
+        title: "Настройки на калкулатор",
+        save: "Запази настройките",
+        saving: "Запазване...",
+        toasts: {
+            fetchError: "Грешка при извличане на настройките",
+            saveSuccess: "Настройките са запазени успешно",
+            saveError: "Грешка при записване на настройките",
+        },
+        base: {
+            title: "Базови цени",
+            description: "Задайте основните ценови стойности за изчислението.",
+            pricePerSqMeter: "Базова цена на м² (лв.)",
+        },
+        frame: {
+            title: "Тип дограма (Цена на м²)",
+            pvc: "PVC",
+            aluminum: "Алуминий",
+        },
+        window: {
+            title: "Тип прозорец (Множител)",
+            single: "Еднокрил",
+            double: "Двукрил",
+            triple: "Трикрил",
+            door: "Врата",
+        },
+        profile: {
+            title: "Профилна система (Множител)",
+            chamber5: "5-камерна",
+            chamber6: "6-камерна",
+            sliding: "Плъзгаща система",
+        },
+        extras: {
+            title: "Екстри (Фиксирана цена в лв.)",
+            insectScreen: "Комарник",
+            blinds: "Щора/Ролетна система",
+            windowsill: "Подпрозоречен перваз",
+            installation: "Монтаж",
         }
     },
     adminProfile: {

@@ -147,4 +147,38 @@ export type AdminUser = {
   is_developer?: boolean;
 }
 
+export type CalculatorSettings = {
+    id: 'config';
+    basePricePerSqMeter: number;
+    frameType: {
+        pvc: number;
+        aluminum: number;
+    };
+    windowTypeMultiplier: {
+        single: number;
+        double: number;
+        triple: number;
+        door: number;
+    };
+    profileSystem: {
+        '5-chamber': number;
+        '6-chamber': number;
+        'sliding': number;
+    };
+    glazingType: {
+        single: number;
+        double: number;
+        triple: number;
+    };
+    colorMultiplier: {
+        white: number;
+        colored: number;
+    };
+    extras: {
+        insectScreen: number;
+        blinds: number;
+        windowsill: number;
+        installation: number;
+    };
+};
     
