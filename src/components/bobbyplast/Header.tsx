@@ -162,18 +162,10 @@ const Header = () => {
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col">
-                  <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
+                  <SheetHeader className="p-4 border-b">
                     <SheetTitle>
                        <Logo />
                     </SheetTitle>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setOpenMobileMenu(false)}
-                    >
-                      <X />
-                      <span className="sr-only">Close menu</span>
-                    </Button>
                   </SheetHeader>
                     <MobileNav navLinks={navLinks} setOpen={setOpenMobileMenu} />
                 </SheetContent>
