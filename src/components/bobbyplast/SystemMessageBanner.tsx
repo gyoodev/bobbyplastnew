@@ -3,7 +3,7 @@
 
 import { useLanguage } from "@/context/language-context";
 import type { SiteSettings } from "@/lib/types";
-import { Annoyed } from "lucide-react";
+import { Megaphone } from "lucide-react";
 
 type SystemMessageBannerProps = {
     bannerSetting: SiteSettings['systemMessageBanner'];
@@ -17,7 +17,7 @@ export default function SystemMessageBanner({ bannerSetting }: SystemMessageBann
 
     return (
         <div className="bg-primary text-primary-foreground p-2 text-center text-sm font-semibold flex items-center justify-center gap-2 w-full">
-            <Annoyed className="h-4 w-4" />
+            <Megaphone className="h-4 w-4" />
             <span>{message}</span>
         </div>
     );
