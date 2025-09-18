@@ -186,11 +186,13 @@ const Header = () => {
               </Link>
             
             <div className="flex items-center gap-1">
-              <ThemeToggle />
-              <LanguageSwitcher />
+              <div className="hidden md:flex items-center gap-1">
+                <ThemeToggle />
+                <LanguageSwitcher />
+              </div>
               <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
                   <SheetTrigger asChild>
-                      <Button variant="ghost" size="icon">
+                      <Button variant="ghost" size="icon" className="md:hidden">
                           <Menu />
                           <span className="sr-only">Open menu</span>
                       </Button>
@@ -272,7 +274,11 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLink
     return (
         <div className="flex-grow flex flex-col justify-between">
             <div className="py-4 overflow-y-auto">
-                <Accordion type="multiple" className="w-full flex flex-col">
+                <div className="flex items-center justify-between px-4 pb-4 border-b">
+                    <LanguageSwitcher />
+                    <ThemeToggle />
+                </div>
+                <Accordion type="multiple" className="w-full flex flex-col pt-2">
                   {renderNavLinks(navLinks)}
                 </Accordion>
             </div>
