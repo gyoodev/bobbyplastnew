@@ -171,6 +171,7 @@ const ServiceDialog = ({ isOpen, setIsOpen, onSave, service }: { isOpen: boolean
 
     const [formData, setFormData] = useState({ title_bg: "", subtitle_bg: "", image_hint: "" });
     const [imageFile, setImageFile] = useState<File | null>(null);
+    const [imagePreview, setImagePreview] = useState<string | null>(null);
 
 
     useEffect(() => {
@@ -184,7 +185,16 @@ const ServiceDialog = ({ isOpen, setIsOpen, onSave, service }: { isOpen: boolean
             setFormData({ title_bg: "", subtitle_bg: "", image_hint: "" });
         }
         setImageFile(null);
+        setImagePreview(null);
     }, [service, isOpen]);
+
+    useEffect(() => {
+        return () => {
+          if (imagePreview) {
+            URL.revokeObjectURL(imagePreview);
+          }
+        };
+      }, [imagePreview]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { id, value } = e.target;
@@ -193,7 +203,12 @@ const ServiceDialog = ({ isOpen, setIsOpen, onSave, service }: { isOpen: boolean
 
     const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
-            setImageFile(e.target.files[0]);
+            const file = e.target.files[0];
+            setImageFile(file);
+            if (imagePreview) {
+                URL.revokeObjectURL(imagePreview);
+            }
+            setImagePreview(URL.createObjectURL(file));
         }
     }
 
@@ -261,10 +276,10 @@ const ServiceDialog = ({ isOpen, setIsOpen, onSave, service }: { isOpen: boolean
                         <Label htmlFor="image" className="text-right pt-2">{t.labels.image}</Label>
                         <div className="col-span-3">
                           <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
-                           {service?.image_url && !imageFile && (
+                           {(service?.image_url || imagePreview) && (
                               <div className="mt-2">
-                                <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
-                                <Image src={service.image_url} alt="Current" width={80} height={80} className="rounded-md object-cover"/>
+                                <p className="text-sm text-muted-foreground mb-2">{imagePreview ? "New Image Preview" : t.labels.currentImage}</p>
+                                <Image src={imagePreview || service?.image_url || ''} alt="Preview" width={80} height={80} className="rounded-md object-cover"/>
                               </div>
                            )}
                         </div>

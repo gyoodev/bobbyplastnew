@@ -176,6 +176,7 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
 
     const [titleBG, setTitleBG] = useState("");
     const [imageFile, setImageFile] = useState<File | null>(null);
+    const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [hint, setHint] = useState("");
 
     useEffect(() => {
@@ -187,11 +188,25 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
             setHint("");
         }
         setImageFile(null);
+        setImagePreview(null);
     }, [product, isOpen]);
+    
+    useEffect(() => {
+      return () => {
+        if (imagePreview) {
+          URL.revokeObjectURL(imagePreview);
+        }
+      };
+    }, [imagePreview]);
 
     const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
-            setImageFile(e.target.files[0]);
+            const file = e.target.files[0];
+            setImageFile(file);
+            if (imagePreview) {
+                URL.revokeObjectURL(imagePreview);
+            }
+            setImagePreview(URL.createObjectURL(file));
         }
     }
 
@@ -258,10 +273,10 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
                         <Label htmlFor="image" className="text-right pt-2">{t.labels.image}</Label>
                         <div className="col-span-3">
                           <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
-                           {product?.image_url && !imageFile && (
+                           {(product?.image_url || imagePreview) && (
                               <div className="mt-2">
-                                <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
-                                <Image src={product.image_url} alt="Current" width={80} height={80} className="rounded-md object-cover"/>
+                                <p className="text-sm text-muted-foreground mb-2">{imagePreview ? "New Image Preview" : t.labels.currentImage}</p>
+                                <Image src={imagePreview || product?.image_url || ''} alt="Preview" width={80} height={80} className="rounded-md object-cover"/>
                               </div>
                            )}
                         </div>

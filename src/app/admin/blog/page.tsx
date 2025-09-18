@@ -191,6 +191,7 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
         title_bg: "", content_bg: "", image_hint: ""
     });
     const [imageFile, setImageFile] = useState<File | null>(null);
+    const [imagePreview, setImagePreview] = useState<string | null>(null);
 
     useEffect(() => {
         if(post) {
@@ -205,7 +206,16 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
             });
         }
         setImageFile(null);
+        setImagePreview(null);
     }, [post, isOpen]);
+
+    useEffect(() => {
+      return () => {
+        if (imagePreview) {
+          URL.revokeObjectURL(imagePreview);
+        }
+      };
+    }, [imagePreview]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { id, value } = e.target;
@@ -214,7 +224,12 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
 
     const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
-            setImageFile(e.target.files[0]);
+            const file = e.target.files[0];
+            setImageFile(file);
+            if (imagePreview) {
+                URL.revokeObjectURL(imagePreview);
+            }
+            setImagePreview(URL.createObjectURL(file));
         }
     }
 
@@ -292,10 +307,10 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
                         <Label htmlFor="image" className="text-right pt-2">{t.labels.image}</Label>
                         <div className="col-span-3">
                           <Input id="image" type="file" onChange={handleImageChange} accept="image/*" className="col-span-3" />
-                           {post?.image_url && !imageFile && (
+                           {(post?.image_url || imagePreview) && (
                               <div className="mt-2">
-                                <p className="text-sm text-muted-foreground mb-2">{t.labels.currentImage}</p>
-                                <Image src={post.image_url} alt="Current" width={80} height={80} className="rounded-md object-cover"/>
+                                <p className="text-sm text-muted-foreground mb-2">{imagePreview ? "New Image Preview" : t.labels.currentImage}</p>
+                                <Image src={imagePreview || post?.image_url || ''} alt="Preview" width={80} height={80} className="rounded-md object-cover"/>
                               </div>
                            )}
                         </div>
