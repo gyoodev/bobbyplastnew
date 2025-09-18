@@ -1,10 +1,6 @@
 
 import "server-only";
 import * as admin from 'firebase-admin';
-import { config } from 'dotenv';
-
-// Force load .env file
-config();
 
 // Check if the service account key is available
 if (process.env.FIREBASE_SERVICE_ACCOUNT_KEY && !admin.apps.length) {
