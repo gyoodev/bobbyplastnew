@@ -1,6 +1,6 @@
 
 import { NextResponse } from 'next/server';
-import { firestore } from '@/lib/firebase/server';
+import { firestore } from '@/lib/firebase/client';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import type { OfferRequestFormData } from '@/lib/types';
 
