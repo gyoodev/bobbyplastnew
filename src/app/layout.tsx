@@ -9,7 +9,7 @@ import type { SiteSettings } from '@/lib/types';
 import DevelopmentBanner from '@/components/bobbyplast/DevelopmentBanner';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const defaultMetadata = {
+  const defaultMetadata: Metadata = {
     title: 'BobbyPlast',
     description: 'High Quality Plastic Solutions',
     authors: [{ name: 'BobbyPlast' }],
@@ -18,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: '/images/favicon/favicon-16x16.png',
       apple: '/images/favicon/apple-touch-icon.png',
     },
+    manifest: '/images/favicon/site.webmanifest',
   };
 
   try {
