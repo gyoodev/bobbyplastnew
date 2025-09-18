@@ -35,6 +35,7 @@ export default function ProfilePage() {
                 try {
                     const tokenResult = await getIdTokenResult(currentUser, true); // Force refresh
                     const claims = tokenResult.claims;
+                    
                     if (claims.developer) {
                         setUserRole('Developer');
                     } else if (claims.admin) {

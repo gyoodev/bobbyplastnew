@@ -32,12 +32,17 @@ export async function POST(request: Request) {
 
         if (role === 'Developer') {
             claimsToSet.developer = true;
+            claimsToSet.admin = true;
         } else if (role === 'Admin') {
-            claimsToPset.admin = true;
+            claimsToSet.admin = true;
+            claimsToSet.developer = null; // Ensure developer is not set
         }
 
         await serverAuth.setCustomUserClaims(uid, claimsToSet);
         
+        // This forces the client to refresh the token and get the new claims
+        await serverAuth.revokeRefreshTokens(uid);
+
         return NextResponse.json({ message: `Role '${role || 'None'}' set successfully for user ${uid}.` });
 
     } catch (error: any) {
