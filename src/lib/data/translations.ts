@@ -95,6 +95,7 @@ export const translations = {
     adminProjects: {
       title: "Manage Projects",
       add: "Add Project",
+      noData: "No information found in the system.",
       table: {
         titleBg: "Title (BG)",
         technologies: "Technologies",
@@ -124,6 +125,10 @@ export const translations = {
         save: "Save",
         saving: "Saving...",
         noTechFound: "No technology found.",
+        toasts: {
+            saveError: "Error saving project",
+            saveSuccess: "Project saved successfully",
+        },
       },
       actions: {
           edit: "Edit",
@@ -133,14 +138,12 @@ export const translations = {
           fetchError: "Error fetching projects",
           deleteError: "Error deleting project",
           deleteSuccess: "Project deleted successfully",
-          saveError: "Error saving project",
-          saveSuccess: "Project saved successfully",
       },
-      noData: "No projects found. Add one to get started.",
     },
      adminProducts: {
       title: "Manage Products",
       add: "Add Product",
+      noData: "No information found in the system.",
       table: {
         titleBg: "Title (BG)",
         imageUrl: "Image",
@@ -160,6 +163,10 @@ export const translations = {
         },
         save: "Save changes",
         saving: "Saving...",
+        toasts: {
+          saveError: "Error saving product",
+          saveSuccess: "Product saved successfully",
+        },
       },
       actions: {
           edit: "Edit",
@@ -169,14 +176,12 @@ export const translations = {
           fetchError: "Error fetching products",
           deleteError: "Error deleting product",
           deleteSuccess: "Product deleted successfully",
-          saveError: "Error saving product",
-          saveSuccess: "Product saved successfully",
       },
-      noData: "No products found. Add one to get started.",
     },
     adminBlog: {
       title: "Manage Blog Posts",
       add: "Add Post",
+      noData: "No information found in the system.",
       table: {
         titleBg: "Title (BG)",
         published: "Published",
@@ -200,7 +205,7 @@ export const translations = {
          toasts: {
           saveError: "Error saving post",
           saveSuccess: "Post saved successfully",
-      }
+        }
       },
       actions: {
           edit: "Edit",
@@ -210,14 +215,12 @@ export const translations = {
           fetchError: "Error fetching posts",
           deleteError: "Error deleting post",
           deleteSuccess: "Post deleted successfully",
-          saveError: "Error saving post",
-          saveSuccess: "Post saved successfully",
       },
-      noData: "No blog posts found. Add one to get started.",
     },
     adminServices: {
       title: "Manage Services",
       add: "Add Service",
+      noData: "No information found in the system.",
       table: {
         titleBg: "Title (BG)",
         actions: "Actions",
@@ -240,7 +243,7 @@ export const translations = {
          toasts: {
           saveError: "Error saving service",
           saveSuccess: "Service saved successfully",
-      }
+        }
       },
       actions: {
           edit: "Edit",
@@ -250,14 +253,12 @@ export const translations = {
           fetchError: "Error fetching services",
           deleteError: "Error deleting service",
           deleteSuccess: "Service deleted successfully",
-          saveError: "Error saving service",
-          saveSuccess: "Service saved successfully",
       },
-      noData: "No services found. Add one to get started.",
     },
     adminTestimonials: {
       title: "Manage Testimonials",
       add: "Add Testimonial",
+      noData: "No information found in the system.",
       table: {
         name: "Name",
         company: "Company",
@@ -290,10 +291,7 @@ export const translations = {
           fetchError: "Error fetching testimonials",
           deleteError: "Error deleting testimonial",
           deleteSuccess: "Testimonial deleted successfully",
-          saveError: "Error saving testimonial",
-          saveSuccess: "Testimonial saved successfully",
       },
-      noData: "No testimonials found. Add one to get started.",
     },
     adminSubmissions: {
         title: "Contact Form Submissions",
@@ -584,6 +582,7 @@ export const translations = {
     adminProjects: {
         title: "Управление на проекти",
         add: "Добави проект",
+        noData: "В системата не е намерена информация.",
         table: {
           titleBg: "Заглавие (BG)",
           technologies: "Технологии",
@@ -612,7 +611,11 @@ export const translations = {
           },
           save: "Запази",
           saving: "Запазване...",
-          noTechFound: "Няма намерена технология."
+          noTechFound: "Няма намерена технология.",
+          toasts: {
+            saveError: "Грешка при записване на проекта",
+            saveSuccess: "Проектът е записан успешно",
+          },
         },
         actions: {
             edit: "Редактирай",
@@ -622,14 +625,12 @@ export const translations = {
             fetchError: "Грешка при извличане на проектите",
             deleteError: "Грешка при изтриване на проекта",
             deleteSuccess: "Проектът е изтрит успешно",
-            saveError: "Грешка при записване на проекта",
-            saveSuccess: "Проектът е записан успешно",
         },
-        noData: "Няма намерени проекти. Добавете един, за да започнете.",
     },
      adminProducts: {
       title: "Управление на продукти",
       add: "Добави продукт",
+      noData: "В системата не е намерена информация.",
       table: {
         titleBg: "Заглавие (BG)",
         imageUrl: "Снимка",
@@ -649,6 +650,10 @@ export const translations = {
         },
         save: "Запази промените",
         saving: "Запазване...",
+        toasts: {
+          saveError: "Грешка при записване на продукта",
+          saveSuccess: "Продуктът е записан успешно",
+        },
       },
       actions: {
           edit: "Редактирай",
@@ -658,14 +663,12 @@ export const translations = {
           fetchError: "Грешка при извличане на продуктите",
           deleteError: "Грешка при изтриване на продукта",
           deleteSuccess: "Продуктът е изтрит успешно",
-          saveError: "Грешка при записване на продукта",
-          saveSuccess: "Продуктът е записан успешно",
       },
-      noData: "Няма намерени продукти. Добавете един, за да започнете.",
     },
     adminBlog: {
       title: "Управление на блог",
       add: "Добави публикация",
+      noData: "В системата не е намерена информация.",
       table: {
         titleBg: "Заглавие (BG)",
         published: "Публикувано на",
@@ -689,7 +692,7 @@ export const translations = {
         toasts: {
           saveError: "Грешка при записване на публикацията",
           saveSuccess: "Публикацията е записана успешно",
-      }
+        }
       },
       actions: {
           edit: "Редактирай",
@@ -699,14 +702,12 @@ export const translations = {
           fetchError: "Грешка при извличане на публикациите",
           deleteError: "Грешка при изтриване на публикацията",
           deleteSuccess: "Публикацията е изтрита успешно",
-          saveError: "Грешка при записване на публикацията",
-          saveSuccess: "Публикацията е записана успешно",
       },
-      noData: "Няма намерени публикации в блога. Добавете една, за да започнете.",
     },
     adminServices: {
       title: "Управление на услуги",
       add: "Добави услуга",
+      noData: "В системата не е намерена информация.",
       table: {
         titleBg: "Заглавие (BG)",
         actions: "Действия",
@@ -729,7 +730,7 @@ export const translations = {
         toasts: {
           saveError: "Грешка при записване на услугата",
           saveSuccess: "Услугата е записана успешно",
-      }
+        }
       },
       actions: {
           edit: "Редактирай",
@@ -739,14 +740,12 @@ export const translations = {
           fetchError: "Грешка при извличане на услугите",
           deleteError: "Грешка при изтриване на услугата",
           deleteSuccess: "Услугата е изтрита успешно",
-          saveError: "Грешка при записване на услугата",
-          saveSuccess: "Услугата е записана успешно",
       },
-      noData: "Няма намерени услуги. Добавете една, за да започнете.",
     },
     adminTestimonials: {
       title: "Управление на отзиви",
       add: "Добави отзив",
+      noData: "В системата не е намерена информация.",
       table: {
         name: "Име",
         company: "Компания",
@@ -779,10 +778,7 @@ export const translations = {
           fetchError: "Грешка при извличане на отзивите",
           deleteError: "Грешка при изтриване на отзива",
           deleteSuccess: "Отзивът е изтрит успешно",
-          saveError: "Грешка при записване на отзива",
-          saveSuccess: "Отзивът е записан успешно",
       },
-      noData: "Няма намерени отзиви. Добавете един, за да започнете.",
     },
     adminSubmissions: {
         title: "Запитвания от контактната форма",
@@ -979,3 +975,5 @@ export const translations = {
     }
   },
 };
+
+    
