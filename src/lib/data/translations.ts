@@ -63,7 +63,6 @@ export const translations = {
         blog: "Blog",
         services: "Services",
         testimonials: "Testimonials",
-        admins: "Admins",
         settings: "Settings",
         submissions: "Submissions",
         profile: "Profile",
@@ -295,18 +294,6 @@ export const translations = {
           saveSuccess: "Testimonial saved successfully",
       },
       noData: "No testimonials found. Add one to get started.",
-    },
-     adminUsers: {
-      title: "Manage Admins",
-      description: "List of all registered administrators.",
-      table: {
-        email: "Email",
-        created: "Created",
-        actions: "Actions"
-      },
-      toasts: {
-          fetchError: "Error fetching admins",
-      }
     },
     adminSubmissions: {
         title: "Contact Form Submissions",
@@ -565,7 +552,6 @@ export const translations = {
         blog: "Блог",
         services: "Услуги",
         testimonials: "Отзиви",
-        admins: "Админи",
         settings: "Настройки",
         submissions: "Запитвания",
         profile: "Профил",
@@ -797,18 +783,6 @@ export const translations = {
           saveSuccess: "Отзивът е записан успешно",
       },
       noData: "Няма намерени отзиви. Добавете един, за да започнете.",
-    },
-    adminUsers: {
-      title: "Управление на админи",
-      description: "Списък с всички регистрирани администратори.",
-      table: {
-        email: "Имейл",
-        created: "Създаден",
-        actions: "Действия"
-      },
-      toasts: {
-          fetchError: "Грешка при извличане на администратори",
-      }
     },
     adminSubmissions: {
         title: "Запитвания от контактната форма",
