@@ -335,12 +335,45 @@ export const translations = {
         noSubmissions: "No submissions yet.",
     },
     adminSettings: {
-        title: "Settings",
-        account: {
-            title: "Account",
-            description: "Manage your account settings.",
-            email: "Email",
-            logout: "Log Out",
+        title: "Site Settings",
+        save: "Save Settings",
+        saving: "Saving...",
+        toasts: {
+            fetchError: "Error fetching settings",
+            saveSuccess: "Settings saved successfully",
+            saveError: "Error saving settings",
+        },
+        general: {
+            title: "General Settings",
+            description: "Manage general site information and SEO metadata.",
+            siteName: "Site Name",
+            metaDescription: "Meta Description",
+            metaAuthor: "Meta Author",
+        },
+        contact: {
+            title: "Contact Information",
+            description: "Update the public contact details for the site.",
+            email: "Contact Email",
+            phone: "Contact Phone",
+            address: "Address",
+        },
+        socials: {
+            title: "Social Media Links",
+            description: "Manage the social media links displayed in the footer.",
+            platform: "Platform",
+            url: "URL",
+            add: "Add Social Link",
+            delete: "Delete",
+        },
+        banners: {
+            title: "Banners & Announcements",
+            description: "Control site-wide banners and messages.",
+            devBanner: "Developer Banner",
+            devBannerDesc: "Show a banner at the bottom of the site, linking to the developer's portfolio.",
+            systemBanner: "System Message Banner",
+            systemBannerDesc: "Display a site-wide announcement banner at the top of the page.",
+            systemMessageEn: "Message (EN)",
+            systemMessageBg: "Message (BG)",
         }
     },
     whyUs: {
@@ -796,12 +829,45 @@ export const translations = {
         noSubmissions: "Все още няма запитвания.",
     },
     adminSettings: {
-        title: "Настройки",
-        account: {
-            title: "Акаунт",
-            description: "Управлявайте настройките на вашия акаунт.",
-            email: "Имейл",
-            logout: "Изход",
+        title: "Настройки на сайта",
+        save: "Запази настройките",
+        saving: "Запазване...",
+        toasts: {
+            fetchError: "Грешка при извличане на настройките",
+            saveSuccess: "Настройките са запазени успешно",
+            saveError: "Грешка при записване на настройките",
+        },
+        general: {
+            title: "Основни настройки",
+            description: "Управлявайте общата информация за сайта и SEO метаданни.",
+            siteName: "Име на сайта",
+            metaDescription: "Мета описание",
+            metaAuthor: "Мета автор",
+        },
+        contact: {
+            title: "Информация за контакт",
+            description: "Актуализирайте публичните данни за контакт на сайта.",
+            email: "Имейл за контакт",
+            phone: "Телефон за контакт",
+            address: "Адрес",
+        },
+        socials: {
+            title: "Връзки към социални медии",
+            description: "Управлявайте връзките към социални медии, показвани във футъра.",
+            platform: "Платформа",
+            url: "URL",
+            add: "Добави социална мрежа",
+            delete: "Изтрий",
+        },
+        banners: {
+            title: "Банери и съобщения",
+            description: "Контролирайте банерите и съобщенията в целия сайт.",
+            devBanner: "Банер на разработчика",
+            devBannerDesc: "Показва банер в долната част на сайта, водещ към портфолиото на разработчика.",
+            systemBanner: "Банер за системно съобщение",
+            systemBannerDesc: "Показва банер за съобщение в целия сайт в горната част на страницата.",
+            systemMessageEn: "Съобщение (EN)",
+            systemMessageBg: "Съобщение (BG)",
         }
     },
     whyUs: {

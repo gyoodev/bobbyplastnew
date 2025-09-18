@@ -87,3 +87,26 @@ export type ContactSubmission = {
     message: string;
     language: string;
 }
+
+export type SocialLink = {
+    id: string;
+    platform: string;
+    url: string;
+}
+
+export type SiteSettings = {
+    id: 'config';
+    siteName: string;
+    metaDescription: string;
+    metaAuthor: string;
+    contactEmail: string;
+    contactPhone: string;
+    address: string;
+    socialLinks: SocialLink[];
+    devBanner: boolean;
+    systemMessageBanner: {
+        enabled: boolean;
+        message_en: string;
+        message_bg: string;
+    }
+}
