@@ -1,6 +1,7 @@
 
 import { NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase/client';
+import { auth } from '@/lib/firebase/client';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 
 export async function POST(request: Request) {
   try {
@@ -10,40 +11,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: 'Email and password are required' }, { status: 400 });
     }
 
-    const { data: admin, error } = await supabase
-      .from('admins')
-      .select('email, password_hash')
-      .eq('email', email)
-      .single();
+    // This is a client-side sign-in, which is not ideal for a server route.
+    // However, without a backend SDK, this is a way to validate credentials.
+    // A more secure approach would be to use Firebase Admin SDK on a dedicated backend.
+    await signInWithEmailAndPassword(auth, email, password);
 
-    if (error || !admin) {
-      console.error('Supabase error or admin not found:', error);
-      return NextResponse.json({ message: 'Invalid credentials' }, { status: 401 });
-    }
+    // If signInWithEmailAndPassword does not throw, credentials are valid.
+    // The actual session management will be handled on the client-side by Firebase SDK.
+    // This route's purpose is now mainly to validate credentials before redirecting.
     
-    // **IMPORTANT**: Password comparison logic should be added here.
-    // For now, we'll assume the password is correct if the user is found.
-    // A production app should use a library like bcrypt to compare the
-    // plain password with the `admin.password_hash`.
-    if (admin.password_hash !== password) {
-        // This is an insecure comparison. Replace with bcrypt.
-        return NextResponse.json({ message: 'Invalid credentials' }, { status: 401 });
+    // We can't set a server-side cookie in a way that the client-side SDK will understand.
+    // The client-side will observe the auth state change and handle the session.
+    return NextResponse.json({ message: 'Login successful' }, { status: 200 });
+
+  } catch (error: any) {
+    console.error('API login error:', error);
+    let message = 'Invalid credentials';
+    if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+        message = 'Invalid credentials';
+    } else {
+        message = error.message;
     }
-
-    const response = NextResponse.json({ message: 'Login successful' }, { status: 200 });
-    
-    // Using a simple cookie for session management.
-    response.cookies.set('admin_session', email, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        path: '/',
-        maxAge: 60 * 60 * 24 // 1 day
-    });
-
-    return response;
-
-  } catch (err) {
-    console.error('API login error:', err);
-    return NextResponse.json({ message: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ message }, { status: 401 });
   }
 }

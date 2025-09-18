@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader } from "@/components/ui/sidebar";
@@ -12,7 +11,8 @@ import AdminHeader from "@/components/bobbyplast/AdminHeader";
 import { useState }from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { auth } from "@/lib/firebase/client";
+import { signOut } from "firebase/auth";
 
 const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
   const [pageTitle, setPageTitle] = useState("Dashboard");
@@ -22,8 +22,12 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
   const t = translations[language].adminSidebar;
 
    const handleLogout = async () => {
-      document.cookie = "admin_session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-      router.push('/admin/login');
+      try {
+        await signOut(auth);
+        router.push('/admin/login');
+      } catch (error) {
+        console.error("Error signing out: ", error);
+      }
   }
 
   if (pathname === "/admin/login") {
