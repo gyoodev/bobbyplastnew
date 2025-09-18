@@ -3,23 +3,22 @@
 export const translations = {
   EN: {
     hero: {
-      title: "High-Quality Plastic Solutions",
-      subtitle: "Delivering innovative and sustainable plastic products tailored to your needs.",
+      title: "High-Quality Windows & Doors",
+      subtitle: "Delivering innovative and sustainable solutions, tailored to your needs.",
       button: "Discover More",
     },
     mobileNav: {
         requestOffer: "Request an Offer",
         calculator: "Calculator",
-        soon: "SOON",
     },
     services: {
         title: "Highest-Class <span class=\"text-accent\">Solutions</span>",
-        subtitle: "We provide a wide range of plastic solutions, tailored for different needs and applications.",
+        subtitle: "We provide a wide range of PVC and aluminum solutions, tailored for different needs and applications.",
         readMore: "Read More",
     },
     about: {
       title: "Who Are We?",
-      p1: "With years of experience in the plastic industry, BobbyPlast has established itself as a leader in innovation and quality. Our mission is to provide cutting-edge plastic solutions that meet the diverse needs of our clients worldwide.",
+      p1: "With years of experience in the industry, BobbyPlast has established itself as a leader in innovation and quality. Our mission is to provide cutting-edge solutions that meet the diverse needs of our clients worldwide.",
       p2: "We are committed to sustainability, utilizing advanced technologies and recycled materials to minimize our environmental impact. Our dedicated team of experts works tirelessly to ensure every product meets the highest standards of excellence.",
       button: "About BobbyPlast",
     },
@@ -40,6 +39,77 @@ export const translations = {
         category: "Residential",
         gallery: "Project Gallery",
         technologies: "Technologies Used",
+    },
+    calculator: {
+        title: "Price Calculator",
+        description: "Get an approximate price for your desired windows and doors. For an exact quote, please contact us.",
+        frame: {
+            title: "1. Frame Type",
+            pvc: "PVC",
+            aluminum: "Aluminum"
+        },
+        window: {
+            title: "2. Window Type",
+            single: "Single-leaf",
+            double: "Double-leaf",
+            triple: "Triple-leaf",
+            door: "Door"
+        },
+        dimensions: {
+            title: "3. Dimensions (in cm)",
+            width: "Width",
+            height: "Height"
+        },
+        profile: {
+            title: "4. Profile System",
+            chamber5: "5-chamber",
+            chamber6: "6-chamber",
+            sliding: "Sliding system"
+        },
+        glazing: {
+            title: "5. Glazing",
+            single: "Single",
+            double: "Double",
+            triple: "Triple"
+        },
+        color: {
+            title: "6. Color",
+            white: "White",
+            colored: "Colored"
+        },
+        extras: {
+            title: "7. Extras",
+            insectScreen: "Insect screen",
+            blinds: "Blinds/Roller system",
+            windowsill: "Windowsill",
+            installation: "Installation"
+        },
+        quantity: {
+            title: "8. Quantity"
+        },
+        calculate: "Calculate Price",
+        approxPrice: "Approximate Price:",
+        priceSuffix: "BGN",
+        disclaimer: "This price is for estimation purposes only and does not include VAT.",
+        requestOffer: "Request a binding offer",
+        dialog: {
+            title: "Request Offer",
+            description: "Your selection from the calculator will be included. Fill in your contact details and we will get back to you.",
+            name: "Name",
+            phone: "Phone",
+            email: "Email",
+            cancel: "Cancel",
+            submit: "Send Request",
+            submitting: "Sending...",
+            successTitle: "Request Sent!",
+            successDescription: "Thank you! We will contact you shortly.",
+            errorTitle: "Error",
+            errorDescription: "There was a problem sending your request. Please try again."
+        }
+    },
+    blog: {
+      title: "Latest From Our Blog",
+      readMore: "Read More",
     },
     adminLogin: {
         title: "Admin Panel",
@@ -533,7 +603,7 @@ export const translations = {
     },
     whyUs: {
       title: "Why BobbyPlast?",
-      subtitle: "We combine experience, technology, and a commitment to quality to deliver plastic solutions that exceed expectations.",
+      subtitle: "We combine experience, technology, and a commitment to quality to deliver solutions that exceed expectations.",
       features: {
         technology: {
           title: "High Technology",
@@ -545,7 +615,7 @@ export const translations = {
         },
         range: {
           title: "Wide Product Range",
-          description: "A diverse portfolio to meet all your plastic needs.",
+          description: "A diverse portfolio to meet all your needs.",
         },
         eco: {
           title: "Eco-Friendly",
@@ -575,10 +645,6 @@ export const translations = {
           errorDescription: "There was an error submitting your testimonial. Please try again.",
       },
     },
-    blog: {
-      title: "Latest From Our Blog",
-      readMore: "Read More",
-    },
     contact: {
       title: "Contact Us",
       formTitle: "Send us a Message",
@@ -606,7 +672,7 @@ export const translations = {
       readMore: "Read More",
     },
     footer: {
-      aboutText: "Leading the plastic industry with innovation, quality, and a commitment to a sustainable future.",
+      aboutText: "Leading the industry with innovation, quality, and a commitment to a sustainable future.",
       quickLinksTitle: "Quick Links",
       links: {
         about: "About Us",
@@ -622,6 +688,11 @@ export const translations = {
       productsTitle: "Products",
       contactTitle: "Contact Us",
       themeTitle: "Theme",
+      theme: {
+        light: "Light",
+        dark: "Dark",
+        system: "System",
+      },
       copyright: "All Rights Reserved.",
     },
     technologies: {
@@ -654,23 +725,22 @@ export const translations = {
   },
   BG: {
     hero: {
-      title: "Висококачествени пластмасови решения",
-      subtitle: "Доставяме иновативни и устойчиви продукти от пластмаса, съобразени с вашите нужди.",
+      title: "Висококачествена дограма и врати",
+      subtitle: "Доставяме иновативни и устойчиви решения, съобразени с вашите нужди.",
       button: "Научете повече",
     },
     mobileNav: {
         requestOffer: "Направете запитване",
         calculator: "Дограма калкулатор",
-        soon: "СКОРО",
     },
     services: {
         title: "Решения от <span class=\"text-accent\">най-висок клас</span>",
-        subtitle: "Ние предлагаме широка гама от пластмасови решения, съобразени с различни нужди и приложения.",
+        subtitle: "Ние предлагаме широка гама от PVC и алуминиеви решения, съобразени с различни нужди и приложения.",
         readMore: "Прочети повече",
     },
     about: {
       title: "Кои сме ние?",
-      p1: "С дългогодишен опит в пластмасовата индустрия, БобиПласт се утвърди като лидер в иновациите и качеството. Нашата мисия е да предоставяме авангардни пластмасови решения, които отговарят на разнообразните нужди на нашите клиенти в цялата страна.",
+      p1: "С дългогодишен опит в бранша, БобиПласт се утвърди като лидер в иновациите и качеството. Нашата мисия е да предоставяме авангардни решения, които отговарят на разнообразните нужди на нашите клиенти в цялата страна.",
       p2: "Ние сме ангажирани с устойчивостта, като използваме съвременни технологии и рециклирани материали, за да сведем до минимум нашето въздействие върху околната среда. Нашият всеотдаден екип от експерти работи неуморно, за да гарантира, че всеки продукт отговаря на най-високите стандарти за качество.",
       button: "За БобиПласт",
     },
@@ -691,6 +761,73 @@ export const translations = {
         category: "Жилищен",
         gallery: "Галерия на проекта",
         technologies: "Използвани технологии",
+    },
+    calculator: {
+        title: "Ценови калкулатор",
+        description: "Получете приблизителна цена за желаната от вас дограма. За точна оферта, моля свържете се с нас.",
+        frame: {
+            title: "1. Тип дограма",
+            pvc: "PVC",
+            aluminum: "Алуминий"
+        },
+        window: {
+            title: "2. Тип прозорец",
+            single: "Еднокрил",
+            double: "Двукрил",
+            triple: "Трикрил",
+            door: "Врата"
+        },
+        dimensions: {
+            title: "3. Размери (в см)",
+            width: "Ширина",
+            height: "Височина"
+        },
+        profile: {
+            title: "4. Профилна система",
+            chamber5: "5-камерна",
+            chamber6: "6-камерна",
+            sliding: "Плъзгаща система"
+        },
+        glazing: {
+            title: "5. Стъклопакет",
+            single: "Единичен",
+            double: "Двоен",
+            triple: "Троен"
+        },
+        color: {
+            title: "6. Цвят",
+            white: "Бял",
+            colored: "Цветен"
+        },
+        extras: {
+            title: "7. Екстри",
+            insectScreen: "Комарник",
+            blinds: "Щора/Ролетна система",
+            windowsill: "Подпрозоречен перваз",
+            installation: "Монтаж"
+        },
+        quantity: {
+            title: "8. Количество"
+        },
+        calculate: "Изчисли цена",
+        approxPrice: "Приблизителна цена:",
+        priceSuffix: "лв.",
+        disclaimer: "Цената е ориентировъчна и не включва ДДС.",
+        requestOffer: "Поискай обвързваща оферта",
+        dialog: {
+            title: "Запитване за оферта",
+            description: "Вашият избор от калкулатора ще бъде включен. Попълнете данните си за контакт и ще се свържем с вас.",
+            name: "Име",
+            phone: "Телефон",
+            email: "Имейл",
+            cancel: "Отказ",
+            submit: "Изпрати запитване",
+            submitting: "Изпращане...",
+            successTitle: "Запитването е изпратено!",
+            successDescription: "Благодарим ви! Ще се свържем с вас скоро.",
+            errorTitle: "Грешка",
+            errorDescription: "Възникна проблем при изпращането на вашето запитване. Моля, опитайте отново."
+        }
     },
      adminLogin: {
         title: "Административен панел",
@@ -1182,6 +1319,10 @@ export const translations = {
             None: "Няма (премахни права)",
         }
     },
+    blog: {
+      title: "Последно от нашия блог",
+      readMore: "Прочети повече",
+    },
     whyUs: {
       title: "Защо да изберете БобиПласт?",
       subtitle: "Ние съчетаваме опит, технология и ангажимент към качеството, за да доставяме решения, които надхвърлят очакванията.",
@@ -1226,10 +1367,6 @@ export const translations = {
           errorDescription: "Възникна грешка при изпращането на вашия отзив. Моля, опитайте отново.",
       },
     },
-    blog: {
-      title: "Последно от нашия блог",
-      readMore: "Прочети повече",
-    },
     contact: {
       title: "Свържете се с нас",
       formTitle: "Изпратете ни съобщение",
@@ -1257,7 +1394,7 @@ export const translations = {
       readMore: "Научете повече",
     },
     footer: {
-      aboutText: "Водещи в пластмасовата индустрия с иновации, качество и ангажимент към устойчиво бъдеще.",
+      aboutText: "Водещи в бранша с иновации, качество и ангажимент към устойчиво бъдеще.",
       quickLinksTitle: "Бързи връзки",
       links: {
         about: "За нас",
@@ -1273,6 +1410,11 @@ export const translations = {
       productsTitle: "Продукти",
       contactTitle: "Контакти",
       themeTitle: "Тема",
+      theme: {
+          light: "Светла",
+          dark: "Тъмна",
+          system: "Системна",
+      },
       copyright: "Всички права запазени.",
     },
     technologies: {

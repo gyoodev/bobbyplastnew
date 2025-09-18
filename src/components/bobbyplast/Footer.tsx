@@ -35,6 +35,8 @@ const socialIcons: { [key: string]: React.ComponentType<any> } = {
 const ThemeSwitcher = () => {
     const { theme, setTheme } = useTheme();
     const mounted = useMounted();
+    const { language } = useLanguage();
+    const t = translations[language].footer.theme;
   
     if (!mounted) {
       return <div className="h-9 w-40 rounded-full bg-muted animate-pulse" />;
@@ -48,7 +50,7 @@ const ThemeSwitcher = () => {
                 onClick={() => setTheme("light")}
                 className={cn("rounded-full w-auto px-3 h-7 text-sm", theme === "light" && "bg-background text-foreground shadow-sm")}
             >
-                <Sun className="mr-2 h-4 w-4" /> Light
+                <Sun className="mr-2 h-4 w-4" /> {t.light}
             </Button>
             <Button
                 variant="ghost"
@@ -56,7 +58,7 @@ const ThemeSwitcher = () => {
                 onClick={() => setTheme("dark")}
                 className={cn("rounded-full w-auto px-3 h-7 text-sm", theme === "dark" && "bg-background text-foreground shadow-sm")}
             >
-                <Moon className="mr-2 h-4 w-4" /> Dark
+                <Moon className="mr-2 h-4 w-4" /> {t.dark}
             </Button>
             <Button
                 variant="ghost"
@@ -64,7 +66,7 @@ const ThemeSwitcher = () => {
                 onClick={() => setTheme("system")}
                 className={cn("rounded-full w-auto px-3 h-7 text-sm", theme === "system" && "bg-background text-foreground shadow-sm")}
             >
-                <Laptop className="mr-2 h-4 w-4" /> System
+                <Laptop className="mr-2 h-4 w-4" /> {t.system}
             </Button>
         </div>
     )
@@ -78,8 +80,8 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
     { title: t.links.about, href: "#" },
     { title: t.links.products, href: "#" },
     { title: t.links.projects, href: "/projects" },
-    { title: t.links.blog, href: "#" },
-    { title: t.links.contact, href: "#" },
+    { title: t.links.blog, href: "/blog" },
+    { title: t.links.contact, href: "/#contact" },
   ];
 
   const productLinks = [
