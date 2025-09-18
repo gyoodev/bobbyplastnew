@@ -42,7 +42,6 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
       { href: "/admin/services", tooltip: t.services, icon: Star, label: t.services },
       { href: "/admin/testimonials", tooltip: t.testimonials, icon: Users, label: t.testimonials },
       { href: "/admin/submissions", tooltip: t.submissions, icon: Inbox, label: t.submissions },
-      { href: "/admin/users", tooltip: t.admins, icon: Users, label: t.admins },
       { href: "/admin/settings", tooltip: t.settings, icon: Settings, label: t.settings },
   ]
 
