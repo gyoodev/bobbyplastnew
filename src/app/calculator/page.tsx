@@ -18,6 +18,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from '@/hooks/use-toast';
+import { translations } from '@/lib/data/translations';
 
 const offerFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -30,6 +31,7 @@ const CalculatorContent = () => {
     const { language } = useLanguage();
     const isBG = language === 'BG';
     const { toast } = useToast();
+    const t = translations[language].calculator;
 
     // Form state
     const [frameType, setFrameType] = useState('pvc');
@@ -86,117 +88,6 @@ const CalculatorContent = () => {
         setPrice(total);
     };
 
-    const t = isBG ? {
-        title: 'Калкулатор за дограма',
-        description: 'Изчислете приблизителната цена на вашите прозорци.',
-        frameType: '1. Тип дограма',
-        pvc: 'PVC',
-        aluminum: 'Алуминий',
-        windowType: '2. Тип прозорец/врата',
-        singleLeaf: 'Еднокрил',
-        doubleLeaf: 'Двукрил',
-        tripleLeaf: 'Трикрил',
-        door: 'Врата (входна/терасна)',
-        dimensions: '3. Размери',
-        width: 'Ширина (см)',
-        height: 'Височина (см)',
-        profileSystem: '4. Профилна система',
-        chamber5: '5-камерна',
-        chamber6: '6-камерна',
-        sliding: 'Плъзгаща система',
-        glazing: '5. Вид стъклопакет',
-        singleGlazing: 'Еднокамерен',
-        doubleGlazing: 'Двукамерен',
-        tripleGlazing: 'Троен стъклопакет',
-        specialOptions: 'Специални опции',
-        fourSeasons: '4 сезона',
-        kGlass: 'К-стъкло',
-        lowE: 'Нискоемисийно',
-        color: '6. Цвят',
-        white: 'Бял',
-        colored: 'Цветен/Фолио',
-        extras: '7. Допълнителни екстри',
-        insectScreen: 'Комарник',
-        blinds: 'Щора/Ролетна система',
-        windowsill: 'Подпрозоречен перваз',
-        installation: 'Монтаж',
-        quantity: '8. Количество',
-        calculate: 'Изчисли цена',
-        approxPrice: 'Приблизителна цена:',
-        priceSuffix: 'лв.',
-        disclaimer: 'Цената е само за ориентир и не е окончателна оферта.',
-        requestOffer: 'Изпрати запитване за оферта',
-        dialog: {
-            title: 'Изпращане на запитване',
-            description: 'Моля, попълнете данните си за контакт, за да финализираме запитването.',
-            name: 'Име',
-            phone: 'Телефон',
-            email: 'Имейл',
-            submit: 'Изпрати',
-            submitting: 'Изпращане...',
-            cancel: 'Отказ',
-            successTitle: 'Запитването е изпратено!',
-            successDescription: 'Благодарим ви! Ще се свържем с вас скоро.',
-            errorTitle: 'Грешка',
-            errorDescription: 'Възникна проблем. Моля, опитайте отново.',
-        }
-    } : {
-        title: 'Window Calculator',
-        description: 'Calculate the approximate price of your windows.',
-        frameType: '1. Frame Material',
-        pvc: 'PVC',
-        aluminum: 'Aluminum',
-        windowType: '2. Window/Door Type',
-        singleLeaf: 'Single-leaf',
-        doubleLeaf: 'Double-leaf',
-        tripleLeaf: 'Triple-leaf',
-        door: 'Door (Entrance/Balcony)',
-        dimensions: '3. Dimensions',
-        width: 'Width (cm)',
-        height: 'Height (cm)',
-        profileSystem: '4. Profile System',
-        chamber5: '5-chamber',
-        chamber6: '6-chamber',
-        sliding: 'Sliding system',
-        glazing: '5. Glazing Type',
-        singleGlazing: 'Single-chamber',
-        doubleGlazing: 'Double-chamber',
-        tripleGlazing: 'Triple-glazing',
-        specialOptions: 'Special Options',
-        fourSeasons: '4-seasons',
-        kGlass: 'K-glass',
-        lowE: 'Low-emissivity',
-        color: '6. Color',
-        white: 'White',
-        colored: 'Colored/Foil',
-        extras: '7. Additional Extras',
-        insectScreen: 'Insect screen',
-        blinds: 'Blinds/Roller system',
-        windowsill: 'Windowsill',
-        installation: 'Installation',
-        quantity: '8. Quantity',
-        calculate: 'Calculate Price',
-        approxPrice: 'Approximate Price:',
-        priceSuffix: 'BGN',
-        disclaimer: 'The price is for reference only and is not a final offer.',
-        requestOffer: 'Send Offer Request',
-         dialog: {
-            title: 'Send Offer Request',
-            description: 'Please fill in your contact details to finalize the request.',
-            name: 'Name',
-            phone: 'Phone',
-            email: 'Email',
-            submit: 'Submit',
-            submitting: 'Submitting...',
-            cancel: 'Cancel',
-            successTitle: 'Request Sent!',
-            successDescription: 'Thank you! We will get back to you shortly.',
-            errorTitle: 'Error',
-            errorDescription: 'There was a problem. Please try again.',
-        }
-    }
-
-
     const form = useForm<z.infer<typeof offerFormSchema>>({
         resolver: zodResolver(offerFormSchema),
         defaultValues: {
@@ -207,20 +98,20 @@ const CalculatorContent = () => {
     });
 
     const handleOfferSubmit = async (values: z.infer<typeof offerFormSchema>) => {
-         const selectedExtras = Object.entries(extras)
-            .filter(([, value]) => value)
-            .map(([key]) => t[key as keyof typeof t.extras])
+         const selectedExtras = Object.keys(extras)
+            .filter((key) => extras[key as keyof typeof extras])
+            .map((key) => t.extras[key as keyof Omit<typeof t.extras, 'title'>])
             .join(', ');
 
         const message = `
         Запитване от калкулатора:
         ---------------------------------
-        Тип дограма: ${frameType === 'pvc' ? t.pvc : t.aluminum}
+        Тип дограма: ${frameType === 'pvc' ? t.frame.pvc : t.frame.aluminum}
         Тип прозорец: ${windowType}
         Размери (ШxВ): ${width}cm x ${height}cm
         Профилна система: ${profileSystem}
         Стъклопакет: ${glazingType}
-        Цвят: ${color === 'white' ? t.white : t.colored}
+        Цвят: ${color === 'white' ? t.color.white : t.color.colored}
         Количество: ${quantity}
         Екстри: ${selectedExtras || 'Няма'}
         ---------------------------------
@@ -268,45 +159,45 @@ const CalculatorContent = () => {
                         <CardContent className="space-y-8">
                             {/* 1. Frame Type */}
                             <div className="space-y-4">
-                                <Label className="text-lg font-semibold">{t.frameType}</Label>
+                                <Label className="text-lg font-semibold">{t.frame.title}</Label>
                                 <RadioGroup value={frameType} onValueChange={setFrameType} className="flex gap-4">
                                     <div className="flex items-center space-x-2">
                                         <RadioGroupItem value="pvc" id="pvc" />
-                                        <Label htmlFor="pvc">{t.pvc}</Label>
+                                        <Label htmlFor="pvc">{t.frame.pvc}</Label>
                                     </div>
                                     <div className="flex items-center space-x-2">
                                         <RadioGroupItem value="aluminum" id="aluminum" />
-                                        <Label htmlFor="aluminum">{t.aluminum}</Label>
+                                        <Label htmlFor="aluminum">{t.frame.aluminum}</Label>
                                     </div>
                                 </RadioGroup>
                             </div>
 
                              {/* 2. Window Type */}
                             <div className="space-y-4">
-                               <Label className="text-lg font-semibold" htmlFor="window-type-select">{t.windowType}</Label>
+                               <Label className="text-lg font-semibold" htmlFor="window-type-select">{t.window.title}</Label>
                                <Select value={windowType} onValueChange={setWindowType}>
                                    <SelectTrigger id="window-type-select">
                                        <SelectValue />
                                    </SelectTrigger>
                                    <SelectContent>
-                                       <SelectItem value="single">{t.singleLeaf}</SelectItem>
-                                       <SelectItem value="double">{t.doubleLeaf}</SelectItem>
-                                       <SelectItem value="triple">{t.tripleLeaf}</SelectItem>
-                                       <SelectItem value="door">{t.door}</SelectItem>
+                                       <SelectItem value="single">{t.window.single}</SelectItem>
+                                       <SelectItem value="double">{t.window.double}</SelectItem>
+                                       <SelectItem value="triple">{t.window.triple}</SelectItem>
+                                       <SelectItem value="door">{t.window.door}</SelectItem>
                                    </SelectContent>
                                </Select>
                            </div>
 
                             {/* 3. Dimensions */}
                             <div className="space-y-4">
-                                <Label className="text-lg font-semibold">{t.dimensions}</Label>
+                                <Label className="text-lg font-semibold">{t.dimensions.title}</Label>
                                 <div className="grid sm:grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <Label htmlFor="width">{t.width}</Label>
+                                        <Label htmlFor="width">{t.dimensions.width}</Label>
                                         <Input id="width" type="number" value={width} onChange={(e) => setWidth(Number(e.target.value))} />
                                     </div>
                                     <div className="space-y-2">
-                                        <Label htmlFor="height">{t.height}</Label>
+                                        <Label htmlFor="height">{t.dimensions.height}</Label>
                                         <Input id="height" type="number" value={height} onChange={(e) => setHeight(Number(e.target.value))} />
                                     </div>
                                 </div>
@@ -314,75 +205,75 @@ const CalculatorContent = () => {
                             
                             {/* 4. Profile System */}
                              <div className="space-y-4">
-                               <Label className="text-lg font-semibold" htmlFor="profile-system-select">{t.profileSystem}</Label>
+                               <Label className="text-lg font-semibold" htmlFor="profile-system-select">{t.profile.title}</Label>
                                <Select value={profileSystem} onValueChange={setProfileSystem}>
                                    <SelectTrigger id="profile-system-select">
                                        <SelectValue />
                                    </SelectTrigger>
                                    <SelectContent>
-                                       <SelectItem value="5-chamber">{t.chamber5}</SelectItem>
-                                       <SelectItem value="6-chamber">{t.chamber6}</SelectItem>
-                                       <SelectItem value="sliding">{t.sliding}</SelectItem>
+                                       <SelectItem value="5-chamber">{t.profile.chamber5}</SelectItem>
+                                       <SelectItem value="6-chamber">{t.profile.chamber6}</SelectItem>
+                                       <SelectItem value="sliding">{t.profile.sliding}</SelectItem>
                                    </SelectContent>
                                </Select>
                            </div>
                            
                             {/* 5. Glazing */}
                             <div className="space-y-4">
-                                <Label className="text-lg font-semibold">{t.glazing}</Label>
+                                <Label className="text-lg font-semibold">{t.glazing.title}</Label>
                                 <Select value={glazingType} onValueChange={setGlazingType}>
                                    <SelectTrigger>
                                        <SelectValue />
                                    </SelectTrigger>
                                    <SelectContent>
-                                       <SelectItem value="single">{t.singleGlazing}</SelectItem>
-                                       <SelectItem value="double">{t.doubleGlazing}</SelectItem>
-                                       <SelectItem value="triple">{t.tripleGlazing}</SelectItem>
+                                       <SelectItem value="single">{t.glazing.single}</SelectItem>
+                                       <SelectItem value="double">{t.glazing.double}</SelectItem>
+                                       <SelectItem value="triple">{t.glazing.triple}</SelectItem>
                                    </SelectContent>
                                 </Select>
                             </div>
 
                             {/* 6. Color */}
                             <div className="space-y-4">
-                                <Label className="text-lg font-semibold">{t.color}</Label>
+                                <Label className="text-lg font-semibold">{t.color.title}</Label>
                                 <RadioGroup value={color} onValueChange={setColor} className="flex gap-4">
                                     <div className="flex items-center space-x-2">
                                         <RadioGroupItem value="white" id="white" />
-                                        <Label htmlFor="white">{t.white}</Label>
+                                        <Label htmlFor="white">{t.color.white}</Label>
                                     </div>
                                     <div className="flex items-center space-x-2">
                                         <RadioGroupItem value="colored" id="colored" />
-                                        <Label htmlFor="colored">{t.colored}</Label>
+                                        <Label htmlFor="colored">{t.color.colored}</Label>
                                     </div>
                                 </RadioGroup>
                             </div>
                             
                             {/* 7. Extras */}
                             <div className="space-y-4">
-                                <Label className="text-lg font-semibold">{t.extras}</Label>
+                                <Label className="text-lg font-semibold">{t.extras.title}</Label>
                                 <div className="grid sm:grid-cols-2 gap-4">
                                     <div className="flex items-center space-x-2">
                                         <Checkbox id="insectScreen" checked={extras.insectScreen} onCheckedChange={() => handleExtraChange('insectScreen')} />
-                                        <Label htmlFor="insectScreen">{t.insectScreen}</Label>
+                                        <Label htmlFor="insectScreen">{t.extras.insectScreen}</Label>
                                     </div>
                                     <div className="flex items-center space-x-2">
                                         <Checkbox id="blinds" checked={extras.blinds} onCheckedChange={() => handleExtraChange('blinds')} />
-                                        <Label htmlFor="blinds">{t.blinds}</Label>
+                                        <Label htmlFor="blinds">{t.extras.blinds}</Label>
                                     </div>
                                     <div className="flex items-center space-x-2">
                                         <Checkbox id="windowsill" checked={extras.windowsill} onCheckedChange={() => handleExtraChange('windowsill')} />
-                                        <Label htmlFor="windowsill">{t.windowsill}</Label>
+                                        <Label htmlFor="windowsill">{t.extras.windowsill}</Label>
                                     </div>
                                     <div className="flex items-center space-x-2">
                                         <Checkbox id="installation" checked={extras.installation} onCheckedChange={() => handleExtraChange('installation')} />
-                                        <Label htmlFor="installation">{t.installation}</Label>
+                                        <Label htmlFor="installation">{t.extras.installation}</Label>
                                     </div>
                                 </div>
                             </div>
                             
                             {/* 8. Quantity */}
                              <div className="space-y-2">
-                                <Label className="text-lg font-semibold" htmlFor="quantity">{t.quantity}</Label>
+                                <Label className="text-lg font-semibold" htmlFor="quantity">{t.quantity.title}</Label>
                                 <Input id="quantity" type="number" value={quantity} onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))} min="1" />
                             </div>
 
@@ -470,5 +361,3 @@ export default function CalculatorPage() {
         <CalculatorContent />
     )
 }
-
-    
