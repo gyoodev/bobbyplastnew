@@ -3,26 +3,57 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // --- Helper Functions ---
+    // Function to check if the user is an admin by verifying their document
+    // in the 'admins' collection has the field 'isAdmin' set to true.
     function is_admin() {
-      // Corrected from .data.isAdmin to .data.is_admin to match Firestore document structure.
+      // This check is now possible because we allow users to read their own admin document.
       return request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
     }
 
-    // --- Publicly Readable, Admin Writable Collections ---
-    match /products/{docId}      { allow read: if true; allow write: if is_admin(); }
-    match /projects/{docId}     { allow read: if true; allow write: if is_admin(); }
-    match /services/{docId}     { allow read: if true; allow write: if is_admin(); }
-    match /testimonials/{docId} { allow read: if true; allow write: if is_admin(); }
-    match /blog_posts/{docId}   { allow read: if true; allow write: if is_admin(); }
-    match /site_settings/config { allow read: if true; allow write: if is_admin(); }
-    match /calculator_settings/config { allow read: if true; allow write: if is_admin(); }
+    // --- Admin-managed Collections ---
+    // Anyone can read the data.
+    // Only admins can create, update, or delete data.
+    match /products/{docId} {
+      allow read: if true;
+      allow write: if is_admin();
+    }
 
-    // --- Submission Collections ---
+    match /projects/{docId} {
+      allow read: if true;
+      allow write: if is_admin();
+    }
+
+    match /services/{docId} {
+      allow read: if true;
+      allow write: if is_admin();
+    }
+
+    match /testimonials/{docId} {
+      allow read: if true;
+      allow write: if is_admin();
+    }
+
+    match /blog_posts/{docId} {
+      allow read: if true;
+      allow write: if is_admin();
+    }
+
+    match /site_settings/config {
+      allow read: if true;
+      allow write: if is_admin();
+    }
+    
+    match /calculator_settings/config {
+      allow read: if true;
+      allow write: if is_admin();
+    }
+
+    // --- Contact Submissions ---
+    // Public can create, only admins can read/delete.
     match /contact_submissions/{submissionId} {
       allow create: if true;
       allow read, delete: if is_admin();
-      allow update: if false;
+      allow update: if false; // No one can update
     }
     
     match /offer_submissions/{submissionId} {
@@ -30,18 +61,19 @@ service cloud.firestore {
       allow read, delete: if is_admin();
       allow update: if false;
     }
-
+    
     match /testimonial_submissions/{submissionId} {
       allow create: if true;
       allow read, delete: if is_admin();
       allow update: if false;
     }
+    
 
     // --- Admins Collection ---
+    // A user can read their own admin status document.
+    // Only existing admins can read all documents or write to the collection.
     match /admins/{userId} {
-        // A user can read their own admin status document. This is required for the is_admin() function to work.
-        allow get: if request.auth != null && request.auth.uid == userId;
-        // Only admins can see who else is an admin or change roles.
+        allow get: if request.auth != null && request.auth.uid == userId; // Allows the is_admin() function to work
         allow list, write, delete: if is_admin();
     }
   }
