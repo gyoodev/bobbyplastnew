@@ -10,7 +10,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { MoreHorizontal, Trash, Eye } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { supabase } from "@/lib/supabase/client";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getDocs, doc, deleteDoc, orderBy, query, Timestamp } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ContactSubmission } from "@/lib/types";
@@ -34,19 +35,24 @@ export default function SubmissionsPage() {
 
   const fetchSubmissions = useCallback(async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('contact_submissions')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
-      setLoading(false);
-      return;
+    try {
+        const q = query(collection(firestore, "contact_submissions"), orderBy("createdAt", "desc"));
+        const querySnapshot = await getDocs(q);
+        const submissionsData = querySnapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+                id: doc.id,
+                ...data,
+                // Convert Firestore Timestamp to Date, then to string
+                createdAt: (data.createdAt as Timestamp)?.toDate().toISOString() || new Date().toISOString(),
+            } as ContactSubmission;
+        });
+        setSubmissions(submissionsData);
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
+    } finally {
+        setLoading(false);
     }
-    
-    setSubmissions(data as ContactSubmission[]);
-    setLoading(false);
   }, [toast, t]);
 
   useEffect(() => {
@@ -54,12 +60,12 @@ export default function SubmissionsPage() {
   }, [fetchSubmissions]);
 
   const handleDelete = async (id: string) => {
-    const { error } = await supabase.from('contact_submissions').delete().eq('id', id);
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
-    } else {
-      toast({ title: t.toasts.deleteSuccess });
-      fetchSubmissions();
+    try {
+        await deleteDoc(doc(firestore, "contact_submissions", id));
+        toast({ title: t.toasts.deleteSuccess });
+        fetchSubmissions();
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
     }
   };
 
@@ -124,7 +130,7 @@ export default function SubmissionsPage() {
                   <TableCell className="font-medium">{submission.name}</TableCell>
                   <TableCell>{submission.email}</TableCell>
                   <TableCell>{submission.phone}</TableCell>
-                  <TableCell>{format(new Date(submission.created_at), "PPP p", { locale: language === 'BG' ? bg : enUS })}</TableCell>
+                  <TableCell>{format(new Date(submission.createdAt), "PPP p", { locale: language === 'BG' ? bg : enUS })}</TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -178,7 +184,7 @@ const SubmissionDialog = ({ isOpen, setIsOpen, submission }: SubmissionDialogPro
                 <DialogHeader>
                     <DialogTitle>{t.title}</DialogTitle>
                     <DialogDescription>
-                        {t.from} <span className="font-semibold">{submission.name}</span> ({submission.email}) {t.at} {format(new Date(submission.created_at), "PPP p", { locale: language === 'BG' ? bg : enUS })}
+                        {t.from} <span className="font-semibold">{submission.name}</span> ({submission.email}) {t.at} {format(new Date(submission.createdAt), "PPP p", { locale: language === 'BG' ? bg : enUS })}
                     </DialogDescription>
                 </DialogHeader>
                 <div className="py-4 space-y-4">

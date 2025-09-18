@@ -5,7 +5,8 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Newspaper, ShoppingBag, Star, Users, Briefcase, PlusCircle } from "lucide-react";
-import { supabase } from "@/lib/supabase/client";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getCountFromServer } from "firebase/firestore";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -34,24 +35,27 @@ export default function DashboardPage() {
   const { setPageTitle } = useAdmin();
 
   const fetchCounts = useCallback(async () => {
-    const { count: products_count } = await supabase.from('products').select('id', { count: 'exact', head: true });
-    const { count: blog_posts_count } = await supabase.from('blog_posts').select('id', { count: 'exact', head: true });
-    const { count: services_count } = await supabase.from('services').select('id', { count: 'exact', head: true });
-    const { count: testimonials_count } = await supabase.from('testimonials').select('id', { count: 'exact', head: true });
-    const { count: projects_count } = await supabase.from('projects').select('id', { count: 'exact', head: true });
+    try {
+        const products_snapshot = await getCountFromServer(collection(firestore, 'products'));
+        const blog_posts_snapshot = await getCountFromServer(collection(firestore, 'blog_posts'));
+        const services_snapshot = await getCountFromServer(collection(firestore, 'services'));
+        const testimonials_snapshot = await getCountFromServer(collection(firestore, 'testimonials'));
+        const projects_snapshot = await getCountFromServer(collection(firestore, 'projects'));
 
-    setCounts({
-        products: products_count ?? 0,
-        blog_posts: blog_posts_count ?? 0,
-        services: services_count ?? 0,
-        testimonials: testimonials_count ?? 0,
-        projects: projects_count ?? 0,
-    });
+        setCounts({
+            products: products_snapshot.data().count,
+            blog_posts: blog_posts_snapshot.data().count,
+            services: services_snapshot.data().count,
+            testimonials: testimonials_snapshot.data().count,
+            projects: projects_snapshot.data().count,
+        });
+    } catch (error) {
+        console.error("Error fetching counts:", error);
+    }
   }, []);
 
   useEffect(() => {
     setPageTitle(t.title);
-    // Removed auth check from here as it should be handled by a middleware or layout
     fetchCounts();
     setLoading(false);
   }, [language, setPageTitle, t.title, fetchCounts]);

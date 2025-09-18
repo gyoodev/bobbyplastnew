@@ -13,7 +13,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { supabase } from "@/lib/supabase/client";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getDocs, doc, deleteDoc, setDoc, addDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Testimonial } from "@/lib/types";
@@ -36,19 +37,16 @@ export default function TestimonialsPage() {
 
   const fetchTestimonials = useCallback(async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('testimonials')
-      .select('*')
-      .order('name', { ascending: true });
-
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
-      setLoading(false);
-      return;
+    try {
+        const querySnapshot = await getDocs(collection(firestore, "testimonials"));
+        const testimonialsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Testimonial[];
+        testimonialsData.sort((a,b) => a.name.localeCompare(b.name));
+        setTestimonials(testimonialsData);
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
+    } finally {
+        setLoading(false);
     }
-    
-    setTestimonials(data as Testimonial[]);
-    setLoading(false);
   }, [toast, t]);
 
   useEffect(() => {
@@ -56,12 +54,12 @@ export default function TestimonialsPage() {
   }, [fetchTestimonials]);
 
   const handleDelete = async (id: string) => {
-    const { error } = await supabase.from('testimonials').delete().eq('id', id);
-    if (error) {
+    try {
+        await deleteDoc(doc(firestore, "testimonials", id));
+        toast({ title: t.toasts.deleteSuccess });
+        fetchTestimonials();
+    } catch (error: any) {
       toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
-    } else {
-      toast({ title: t.toasts.deleteSuccess });
-      fetchTestimonials();
     }
   };
   
@@ -200,16 +198,15 @@ const TestimonialDialog = ({ isOpen, setIsOpen, onSave, testimonial }: { isOpen:
             const dataToSave = {
                 name: formData.name,
                 company: formData.company,
-                quote_en: quoteEN,
+                quote_en: quoteEN.replace('[EN] ', ''),
                 quote_bg: formData.quote_bg,
             };
 
-            const query = testimonial
-                ? supabase.from('testimonials').update(dataToSave).eq('id', testimonial.id)
-                : supabase.from('testimonials').insert(dataToSave);
-            
-            const { error } = await query;
-            if (error) throw error;
+            if (testimonial) {
+                await setDoc(doc(firestore, "testimonials", testimonial.id), dataToSave);
+            } else {
+                await addDoc(collection(firestore, "testimonials"), dataToSave);
+            }
             
             onSave();
         } catch (error: any) {

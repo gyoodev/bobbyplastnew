@@ -13,7 +13,9 @@ import { Label } from "@/components/ui/label";
 import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { supabase } from "@/lib/supabase/client";
+import { firestore, storage } from "@/lib/firebase/client";
+import { collection, getDocs, doc, deleteDoc, setDoc, addDoc } from "firebase/firestore";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Product } from "@/lib/types";
@@ -36,19 +38,16 @@ export default function ProductsPage() {
 
   const fetchProducts = useCallback(async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('products')
-      .select('*')
-      .order('title_bg', { ascending: true });
-
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
-      setLoading(false);
-      return;
+    try {
+        const querySnapshot = await getDocs(collection(firestore, "products"));
+        const productsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Product[];
+        productsData.sort((a, b) => a.title_bg.localeCompare(b.title_bg));
+        setProducts(productsData);
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
+    } finally {
+        setLoading(false);
     }
-    
-    setProducts(data as Product[]);
-    setLoading(false);
   }, [toast, t]);
 
   useEffect(() => {
@@ -56,12 +55,12 @@ export default function ProductsPage() {
   }, [fetchProducts]);
 
   const handleDelete = async (id: string) => {
-    const { error } = await supabase.from('products').delete().eq('id', id);
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
-    } else {
-      toast({ title: t.toasts.deleteSuccess });
-      fetchProducts();
+    try {
+        await deleteDoc(doc(firestore, "products", id));
+        toast({ title: t.toasts.deleteSuccess });
+        fetchProducts();
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
     }
   };
   
@@ -199,7 +198,12 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!titleBG) {
+            toast({ variant: 'destructive', title: "Validation Error", description: "Title is required." });
+            return;
+        }
         setIsSaving(true);
+
         try {
             const { translatedText: titleEN } = await translateText({ text: titleBG, targetLang: 'EN' });
             
@@ -207,32 +211,23 @@ const ProductDialog = ({ isOpen, setIsOpen, onSave, product }: { isOpen: boolean
 
             if (imageFile) {
                 const fileName = `${Date.now()}_${imageFile.name}`;
-                const { data: uploadData, error: uploadError } = await supabase.storage
-                    .from('site_images')
-                    .upload(fileName, imageFile);
-
-                if (uploadError) throw uploadError;
-
-                const { data: urlData } = supabase.storage
-                    .from('site_images')
-                    .getPublicUrl(uploadData.path);
-                
-                imageUrl = urlData.publicUrl;
+                const storageRef = ref(storage, `site_images/${fileName}`);
+                const uploadResult = await uploadBytes(storageRef, imageFile);
+                imageUrl = await getDownloadURL(uploadResult.ref);
             }
             
             const productData = {
-                title_en: titleEN,
+                title_en: titleEN.replace('[EN] ', ''),
                 title_bg: titleBG,
                 image_url: imageUrl,
                 image_hint: hint,
             };
 
-            const query = product
-              ? supabase.from('products').update(productData).eq('id', product.id)
-              : supabase.from('products').insert(productData);
-
-            const { error } = await query;
-            if (error) throw error;
+            if (product) {
+              await setDoc(doc(firestore, "products", product.id), productData);
+            } else {
+              await addDoc(collection(firestore, "products"), productData);
+            }
             
             onSave();
         } catch (error: any) {

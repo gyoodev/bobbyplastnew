@@ -1,6 +1,3 @@
-
-
-
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -35,7 +32,7 @@ export type Project = {
   description_bg: string;
   gallery: string[];
   hint: string;
-  technologies: { name: string }[];
+  technologies: string[];
 };
 
 export type Testimonial = {
@@ -56,7 +53,7 @@ export type BlogPost = {
   preview_bg: string;
   image_url: string;
   image_hint: string;
-  published_at: string;
+  published_at: string; // ISO string
 };
 
 export type Service = {
@@ -79,7 +76,7 @@ export type ContactFormData = {
 
 export type ContactSubmission = {
     id: string;
-    created_at: string;
+    createdAt: string; // ISO string
     name: string;
     phone: string;
     email: string;

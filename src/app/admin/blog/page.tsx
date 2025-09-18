@@ -14,7 +14,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { supabase } from "@/lib/supabase/client";
+import { firestore, storage } from "@/lib/firebase/client";
+import { collection, getDocs, doc, deleteDoc, setDoc, addDoc, serverTimestamp, orderBy, query, Timestamp } from "firebase/firestore";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { BlogPost } from "@/lib/types";
@@ -39,19 +41,23 @@ export default function BlogPage() {
 
   const fetchPosts = useCallback(async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select('*')
-      .order('published_at', { ascending: false });
-
-    if (error) {
+    try {
+        const q = query(collection(firestore, "blog_posts"), orderBy("published_at", "desc"));
+        const querySnapshot = await getDocs(q);
+        const postsData = querySnapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+                id: doc.id,
+                ...data,
+                published_at: (data.published_at as Timestamp).toDate().toISOString(),
+            } as BlogPost;
+        });
+        setPosts(postsData);
+    } catch (error: any) {
       toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
-      setLoading(false);
-      return;
+    } finally {
+        setLoading(false);
     }
-    
-    setPosts(data as BlogPost[]);
-    setLoading(false);
   }, [toast, t]);
 
   useEffect(() => {
@@ -59,12 +65,12 @@ export default function BlogPage() {
   }, [fetchPosts]);
 
   const handleDelete = async (id: string) => {
-    const { error } = await supabase.from('blog_posts').delete().eq('id', id);
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
-    } else {
-      toast({ title: t.toasts.deleteSuccess });
-      fetchPosts();
+    try {
+        await deleteDoc(doc(firestore, "blog_posts", id));
+        toast({ title: t.toasts.deleteSuccess });
+        fetchPosts();
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
     }
   };
   
@@ -218,8 +224,10 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
         setIsSaving(true);
         try {
             // Translations
-            const { translatedText: titleEN } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
-            const { translatedText: contentEN } = await translateText({ text: formData.content_bg, targetLang: 'EN' });
+            const { translatedText: titleEN_raw } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
+            const titleEN = titleEN_raw.replace('[EN] ', '');
+            const { translatedText: contentEN_raw } = await translateText({ text: formData.content_bg, targetLang: 'EN' });
+            const contentEN = contentEN_raw.replace('[EN] ', '');
 
             // Previews
             const { previewText: previewBG } = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
@@ -228,10 +236,9 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
             let imageUrl = post?.image_url || '';
             if (imageFile) {
                 const fileName = `${Date.now()}_${imageFile.name}`;
-                const { data: uploadData, error: uploadError } = await supabase.storage.from('site_images').upload(fileName, imageFile);
-                if (uploadError) throw uploadError;
-                const { data: urlData } = supabase.storage.from('site_images').getPublicUrl(uploadData.path);
-                imageUrl = urlData.publicUrl;
+                const storageRef = ref(storage, `site_images/${fileName}`);
+                const uploadResult = await uploadBytes(storageRef, imageFile);
+                imageUrl = await getDownloadURL(uploadResult.ref);
             }
 
             const dataToSave = {
@@ -243,15 +250,15 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
                 preview_bg: previewBG,
                 image_url: imageUrl,
                 image_hint: formData.image_hint,
-                published_at: post ? post.published_at : new Date().toISOString(),
+                published_at: post ? new Date(post.published_at) : serverTimestamp(),
             }
 
-            const { error } = post
-              ? await supabase.from('blog_posts').update(dataToSave).eq('id', post.id)
-              : await supabase.from('blog_posts').insert(dataToSave);
+            if (post) {
+                await setDoc(doc(firestore, "blog_posts", post.id), dataToSave);
+            } else {
+                await addDoc(collection(firestore, "blog_posts"), dataToSave);
+            }
             
-            if (error) throw error;
-
             onSave();
         } catch (error: any) {
              toast({ variant: 'destructive', title: t.toasts.saveError, description: error.message });

@@ -14,7 +14,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { supabase } from "@/lib/supabase/client";
+import { firestore, storage } from "@/lib/firebase/client";
+import { collection, getDocs, doc, deleteDoc, setDoc, addDoc } from "firebase/firestore";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Service } from "@/lib/types";
@@ -37,19 +39,16 @@ export default function ServicesPage() {
 
   const fetchServices = useCallback(async () => {
     setLoading(true);
-    const { data, error } = await supabase
-      .from('services')
-      .select('*')
-      .order('title_bg', { ascending: true });
-
-    if (error) {
-      toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
-      setLoading(false);
-      return;
+    try {
+        const querySnapshot = await getDocs(collection(firestore, "services"));
+        const servicesData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Service[];
+        servicesData.sort((a,b) => a.title_bg.localeCompare(b.title_bg));
+        setServices(servicesData);
+    } catch (error: any) {
+        toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
+    } finally {
+        setLoading(false);
     }
-    
-    setServices(data as Service[]);
-    setLoading(false);
   }, [toast, t]);
 
   useEffect(() => {
@@ -58,12 +57,12 @@ export default function ServicesPage() {
 
 
   const handleDelete = async (id: string) => {
-    const { error } = await supabase.from('services').delete().eq('id', id);
-    if (error) {
+    try {
+        await deleteDoc(doc(firestore, "services", id));
+        toast({ title: t.toasts.deleteSuccess });
+        fetchServices();
+    } catch (error: any) {
       toast({ variant: 'destructive', title: t.toasts.deleteError, description: error.message });
-    } else {
-      toast({ title: t.toasts.deleteSuccess });
-      fetchServices();
     }
   };
   
@@ -209,27 +208,25 @@ const ServiceDialog = ({ isOpen, setIsOpen, onSave, service }: { isOpen: boolean
             let imageUrl = service?.image_url || '';
             if (imageFile) {
                 const fileName = `${Date.now()}_${imageFile.name}`;
-                const { data: uploadData, error: uploadError } = await supabase.storage.from('site_images').upload(fileName, imageFile);
-                if (uploadError) throw uploadError;
-                const { data: urlData } = supabase.storage.from('site_images').getPublicUrl(uploadData.path);
-                imageUrl = urlData.publicUrl;
+                const storageRef = ref(storage, `site_images/${fileName}`);
+                const uploadResult = await uploadBytes(storageRef, imageFile);
+                imageUrl = await getDownloadURL(uploadResult.ref);
             }
 
             const dataToSave = {
-                title_en: titleEN,
+                title_en: titleEN.replace('[EN] ', ''),
                 title_bg: formData.title_bg,
-                subtitle_en: subtitleEN,
+                subtitle_en: subtitleEN.replace('[EN] ', ''),
                 subtitle_bg: formData.subtitle_bg,
                 image_url: imageUrl,
                 image_hint: formData.image_hint,
             };
 
-            const query = service
-              ? supabase.from('services').update(dataToSave).eq('id', service.id)
-              : supabase.from('services').insert(dataToSave);
-            
-            const { error } = await query;
-            if (error) throw error;
+            if (service) {
+                await setDoc(doc(firestore, "services", service.id), dataToSave);
+            } else {
+                await addDoc(collection(firestore, "services"), dataToSave);
+            }
             
             onSave();
         } catch (error: any) {

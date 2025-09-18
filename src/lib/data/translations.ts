@@ -11,6 +11,7 @@
 
 
 
+
 export const translations = {
   EN: {
     hero: {
@@ -74,7 +75,7 @@ export const translations = {
         products: "Products",
         blog: "Blog",
         services: "Services",
-        testimonials: "Отзиви",
+        testimonials: "Testimonials",
         admins: "Admins",
         settings: "Settings",
         submissions: "Submissions",
@@ -303,9 +304,11 @@ export const translations = {
     },
      adminUsers: {
       title: "Manage Admins",
+      description: "User management must be done through the Firebase Console for security reasons.",
       add: "Add Admin",
       table: {
         email: "Email",
+        actions: "Actions"
       },
       dialog: {
         addTitle: "Add New Admin",
@@ -776,9 +779,11 @@ export const translations = {
     },
     adminUsers: {
       title: "Управление на админи",
+      description: "Управлението на потребителите трябва да се извършва през Firebase конзолата от съображения за сигурност.",
       add: "Добави админ",
       table: {
         email: "Имейл",
+        actions: "Действия"
       },
       dialog: {
         addTitle: "Добавяне на нов админ",
@@ -959,11 +964,3 @@ export const translations = {
     }
   },
 };
-
-    
-
-    
-
-    
-
-    
