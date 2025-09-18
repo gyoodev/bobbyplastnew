@@ -27,7 +27,7 @@ const initialSettingsState: SiteSettings = {
     contactPhone: '',
     address: '',
     socialLinks: [],
-    devBanner: true,
+    developmentMode: true,
     systemMessageBanner: {
         enabled: false,
         message_en: '',
@@ -209,10 +209,10 @@ export default function SettingsPage() {
             <CardContent className="space-y-6">
                 <div className="flex items-center justify-between p-4 border rounded-md">
                     <div>
-                        <Label htmlFor="devBanner" className="font-medium">{t.banners.devBanner}</Label>
-                        <p className="text-sm text-muted-foreground">{t.banners.devBannerDesc}</p>
+                        <Label htmlFor="developmentMode" className="font-medium">{t.banners.developmentMode}</Label>
+                        <p className="text-sm text-muted-foreground">{t.banners.developmentModeDesc}</p>
                     </div>
-                    <Switch id="devBanner" checked={state.devBanner} onCheckedChange={checked => handleFieldChange('devBanner', checked)} />
+                    <Switch id="developmentMode" checked={state.developmentMode} onCheckedChange={checked => handleFieldChange('developmentMode', checked)} />
                 </div>
                  <div className="space-y-4 p-4 border rounded-md">
                     <div className="flex items-center justify-between">

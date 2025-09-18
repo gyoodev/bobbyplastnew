@@ -356,8 +356,8 @@ export const translations = {
         banners: {
             title: "Banners & Announcements",
             description: "Control site-wide banners and messages.",
-            devBanner: "Developer Banner",
-            devBannerDesc: "Show a banner at the bottom of the site, linking to the developer's portfolio.",
+            developmentMode: "Development Mode",
+            developmentModeDesc: "Shows a banner on the site indicating it's under development.",
             systemBanner: "System Message Banner",
             systemBannerDesc: "Display a site-wide announcement banner at the top of the page.",
             systemMessageEn: "Message (EN)",
@@ -906,8 +906,8 @@ export const translations = {
         banners: {
             title: "Банери и съобщения",
             description: "Контролирайте банерите и съобщенията в целия сайт.",
-            devBanner: "Банер на разработчика",
-            devBannerDesc: "Показва банер в долната част на сайта, водещ към портфолиото на разработчика.",
+            developmentMode: "Режим 'В разработка'",
+            developmentModeDesc: "Показва банер на сайта, указващ, че е в процес на разработка.",
             systemBanner: "Банер за системно съобщение",
             systemBannerDesc: "Показва банер за съобщение в целия сайт в горната част на страницата.",
             systemMessageEn: "Съобщение (EN)",

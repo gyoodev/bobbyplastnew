@@ -104,7 +104,7 @@ export type SiteSettings = {
     contactPhone: string;
     address: string;
     socialLinks: SocialLink[];
-    devBanner: boolean;
+    developmentMode: boolean;
     systemMessageBanner: {
         enabled: boolean;
         message_en: string;

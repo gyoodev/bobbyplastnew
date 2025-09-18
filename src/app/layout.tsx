@@ -4,11 +4,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/bobbyplast/ThemeProvider';
 import { firestore } from '@/lib/firebase/server';
 import type { SiteSettings } from '@/lib/types';
+import DevelopmentBanner from '@/components/bobbyplast/DevelopmentBanner';
 
-// This function dynamically generates metadata for the site
 export async function generateMetadata(): Promise<Metadata> {
   try {
-    // Ensure firestore is initialized before trying to use it
     if (firestore) {
       const settingsRef = firestore.collection('site_settings').doc('config');
       const doc = await settingsRef.get();
@@ -26,19 +25,35 @@ export async function generateMetadata(): Promise<Metadata> {
     console.error("Failed to fetch metadata, using default", error);
   }
 
-  // Default metadata if fetch fails or firestore is not available
   return {
     title: 'BobbyPlast',
     description: 'High Quality Plastic Solutions',
   };
 }
 
+async function getSiteSettings() {
+    try {
+        if (firestore) {
+            const settingsRef = firestore.collection('site_settings').doc('config');
+            const doc = await settingsRef.get();
+            if (doc.exists) {
+                return doc.data() as SiteSettings;
+            }
+        }
+    } catch (error) {
+        console.error("Failed to fetch site settings for banner:", error);
+    }
+    return null;
+}
 
-export default function RootLayout({
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getSiteSettings();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -53,6 +68,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
+          {settings?.developmentMode && <DevelopmentBanner />}
           {children}
           <Toaster />
         </ThemeProvider>
