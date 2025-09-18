@@ -74,9 +74,9 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
           <SidebarHeader>
              <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={handleLogout} tooltip="Log Out">
+                  <SidebarMenuButton onClick={handleLogout} tooltip={t.logout}>
                     <LogOut />
-                    <span>Log Out</span>
+                    <span>{t.logout}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>

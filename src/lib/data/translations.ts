@@ -67,6 +67,7 @@ export const translations = {
         submissions: "Submissions",
         profile: "Profile",
         admins: "Admins",
+        logout: "Log Out",
     },
     adminDashboard: {
         title: "Admin Dashboard",
@@ -96,7 +97,7 @@ export const translations = {
     adminProjects: {
       title: "Manage Projects",
       add: "Add Project",
-      noData: "No information found in the system.",
+      noData: "No projects found in the system.",
       table: {
         titleBg: "Title (BG)",
         technologies: "Technologies",
@@ -144,7 +145,7 @@ export const translations = {
      adminProducts: {
       title: "Manage Products",
       add: "Add Product",
-      noData: "No information found in the system.",
+      noData: "No products found in the system.",
       table: {
         titleBg: "Title (BG)",
         imageUrl: "Image",
@@ -182,7 +183,7 @@ export const translations = {
     adminBlog: {
       title: "Manage Blog Posts",
       add: "Add Post",
-      noData: "No information found in the system.",
+      noData: "No blog posts found in the system.",
       table: {
         titleBg: "Title (BG)",
         published: "Published",
@@ -221,7 +222,7 @@ export const translations = {
     adminServices: {
       title: "Manage Services",
       add: "Add Service",
-      noData: "No information found in the system.",
+      noData: "No services found in the system.",
       table: {
         titleBg: "Title (BG)",
         actions: "Actions",
@@ -259,7 +260,7 @@ export const translations = {
     adminTestimonials: {
       title: "Manage Testimonials",
       add: "Add Testimonial",
-      noData: "No information found in the system.",
+      noData: "No testimonials found in the system.",
       table: {
         name: "Name",
         company: "Company",
@@ -379,20 +380,28 @@ export const translations = {
     },
     adminAdmins: {
         title: "Manage Admins",
-        description: "Here you can manage user roles. Only Developers can change roles.",
+        description: "View users and manage their administrative roles. Only Developers can modify roles.",
         table: {
             email: "Email",
             role: "Role",
             actions: "Actions",
         },
-        noUsers: "No users found.",
-        loading: "Loading users...",
+        noUsers: "No users found in the system.",
+        actions: {
+            edit: "Edit Role",
+        },
+        toasts: {
+            fetchError: "Error fetching users list.",
+        },
         dialog: {
-            title: "Edit Role",
-            description: "Select the new role for the user. This action is irreversible by Admins if you set the role to Developer.",
+            title: "Edit User Role",
+            description: "Select the new role for the user. Admins cannot modify Developer accounts.",
+            email: "Email",
+            role: "Role",
+            selectRolePlaceholder: "Select a role",
             save: "Save Role",
             saving: "Saving...",
-            role: "Role",
+            cancel: "Cancel",
             roles: {
                 Admin: "Admin",
                 Developer: "Developer",
@@ -403,11 +412,10 @@ export const translations = {
                 error: "Failed to update role.",
             }
         },
-        actions: {
-            edit: "Edit Role",
-        },
-        toasts: {
-            fetchError: "Error fetching users.",
+        roles: {
+            Admin: "Admin",
+            Developer: "Developer",
+            None: "None",
         }
     },
     whyUs: {
@@ -595,6 +603,7 @@ export const translations = {
         submissions: "Запитвания",
         profile: "Профил",
         admins: "Админи",
+        logout: "Изход",
     },
     adminDashboard: {
         title: "Админ табло",
@@ -624,7 +633,7 @@ export const translations = {
     adminProjects: {
         title: "Управление на проекти",
         add: "Добави проект",
-        noData: "В системата не е намерена информация.",
+        noData: "В системата няма намерени проекти.",
         table: {
           titleBg: "Заглавие (BG)",
           technologies: "Технологии",
@@ -672,7 +681,7 @@ export const translations = {
      adminProducts: {
       title: "Управление на продукти",
       add: "Добави продукт",
-      noData: "В системата не е намерена информация.",
+      noData: "В системата няма намерени продукти.",
       table: {
         titleBg: "Заглавие (BG)",
         imageUrl: "Снимка",
@@ -710,7 +719,7 @@ export const translations = {
     adminBlog: {
       title: "Управление на блог",
       add: "Добави публикация",
-      noData: "В системата не е намерена информация.",
+      noData: "В системата няма намерени публикации.",
       table: {
         titleBg: "Заглавие (BG)",
         published: "Публикувано на",
@@ -749,7 +758,7 @@ export const translations = {
     adminServices: {
       title: "Управление на услуги",
       add: "Добави услуга",
-      noData: "В системата не е намерена информация.",
+      noData: "В системата няма намерени услуги.",
       table: {
         titleBg: "Заглавие (BG)",
         actions: "Действия",
@@ -787,7 +796,7 @@ export const translations = {
     adminTestimonials: {
       title: "Управление на отзиви",
       add: "Добави отзив",
-      noData: "В системата не е намерена информация.",
+      noData: "В системата няма намерени отзиви.",
       table: {
         name: "Име",
         company: "Компания",
@@ -907,20 +916,28 @@ export const translations = {
     },
     adminAdmins: {
         title: "Управление на админи",
-        description: "Тук можете да управлявате потребителските роли. Само разработчици могат да променят роли.",
+        description: "Преглеждайте потребители и управлявайте техните административни роли. Само Разработчици могат да променят роли.",
         table: {
             email: "Имейл",
             role: "Роля",
             actions: "Действия",
         },
-        noUsers: "Няма намерени потребители.",
-        loading: "Зареждане на потребители...",
+        noUsers: "В системата няма намерени потребители.",
+        actions: {
+            edit: "Редактирай роля",
+        },
+        toasts: {
+            fetchError: "Грешка при извличане на списъка с потребители.",
+        },
         dialog: {
-            title: "Редактиране на роля",
-            description: "Изберете новата роля за потребителя. Тази промяна е необратима от админи, ако зададете ролята на разработчик.",
+            title: "Редактиране на потребителска роля",
+            description: "Изберете новата роля за потребителя. Администратори не могат да променят акаунти на Разработчици.",
+            email: "Имейл",
+            role: "Роля",
+            selectRolePlaceholder: "Изберете роля",
             save: "Запази роля",
             saving: "Запазване...",
-            role: "Роля",
+            cancel: "Отказ",
             roles: {
                 Admin: "Админ",
                 Developer: "Разработчик",
@@ -931,11 +948,10 @@ export const translations = {
                 error: "Неуспешно актуализиране на ролята.",
             }
         },
-        actions: {
-            edit: "Редактирай роля",
-        },
-        toasts: {
-            fetchError: "Грешка при извличане на потребители.",
+        roles: {
+            Admin: "Админ",
+            Developer: "Разработчик",
+            None: "Няма",
         }
     },
     whyUs: {

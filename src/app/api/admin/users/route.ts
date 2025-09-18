@@ -2,27 +2,27 @@
 import { NextResponse } from 'next/server';
 import { auth as serverAuth } from '@/lib/firebase/server';
 import { headers } from 'next/headers';
-import type { AdminUser } from '@/lib/types';
+import type { AdminUser, UserRole } from '@/lib/types';
 
-async function verifyToken(authHeader: string | null) {
+async function verifyTokenAndAdmin(authHeader: string | null) {
     if (!authHeader) {
-        throw new Error('No authorization header');
+        throw { message: 'No authorization header', status: 401 };
     }
     const token = authHeader.split('Bearer ')[1];
     if (!token) {
-        throw new Error('No token found');
+        throw { message: 'No token found', status: 401 };
     }
-    return await serverAuth.verifyIdToken(token);
+    const decodedToken = await serverAuth.verifyIdToken(token);
+    if (!decodedToken.admin && !decodedToken.developer) {
+        throw { message: 'Forbidden: User is not an admin or developer.', status: 403 };
+    }
+    return decodedToken;
 }
 
 export async function GET(request: Request) {
     try {
         const authHeader = headers().get('Authorization');
-        const decodedToken = await verifyToken(authHeader);
-
-        if (!decodedToken.developer && !decodedToken.admin) {
-            return NextResponse.json({ message: 'Forbidden' }, { status: 403 });
-        }
+        await verifyTokenAndAdmin(authHeader);
         
         const listUsersResult = await serverAuth.listUsers();
         const users = listUsersResult.users.map(userRecord => {
@@ -41,6 +41,8 @@ export async function GET(request: Request) {
 
     } catch (error: any) {
         console.error("Error fetching users:", error);
-        return NextResponse.json({ message: 'Internal Server Error', error: error.message }, { status: 500 });
+        const status = error.status || 500;
+        const message = error.message || 'Internal Server Error';
+        return NextResponse.json({ message, error: error.message || error }, { status });
     }
 }

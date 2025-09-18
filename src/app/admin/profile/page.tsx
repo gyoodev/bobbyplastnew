@@ -32,7 +32,7 @@ export default function ProfilePage() {
         const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
             if (currentUser) {
                 setUser(currentUser);
-                const tokenResult = await getIdTokenResult(currentUser);
+                const tokenResult = await getIdTokenResult(currentUser, true); // Force refresh
                 const claims = tokenResult.claims;
                 if (claims.developer) {
                     setUserRole('Developer');
@@ -112,7 +112,7 @@ export default function ProfilePage() {
                     </div>
                      <div className="space-y-2">
                         <Label htmlFor="role">{t.roleLabel}</Label>
-                        <Input id="role" value={userRole || "N/A"} readOnly />
+                        <Input id="role" value={userRole ? translations[language].adminAdmins.roles[userRole] : translations[language].adminAdmins.roles.None} readOnly />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="uid">{t.uidLabel}</Label>

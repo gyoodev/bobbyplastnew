@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from "@/components/ui/label";
 import { Edit } from "lucide-react";
 import type { AdminUser, UserRole } from "@/lib/types";
+import { auth } from "@/lib/firebase/client";
 
 export default function AdminsPage() {
     const { setPageTitle } = useAdmin();
@@ -34,9 +35,17 @@ export default function AdminsPage() {
     const fetchUsers = useCallback(async () => {
         setLoading(true);
         try {
-            const res = await fetch('/api/admin/users');
+            const user = auth.currentUser;
+            if (!user) throw new Error("Authentication required");
+            const token = await user.getIdToken();
+
+            const res = await fetch('/api/admin/users', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+
             if (!res.ok) {
-                throw new Error('Failed to fetch users');
+                const errorData = await res.json();
+                throw new Error(errorData.message || 'Failed to fetch users');
             }
             const data = await res.json();
             setUsers(data.users);
@@ -102,7 +111,7 @@ export default function AdminsPage() {
                                 users.map(user => (
                                     <TableRow key={user.uid}>
                                         <TableCell className="font-medium">{user.email}</TableCell>
-                                        <TableCell>{user.role || 'N/A'}</TableCell>
+                                        <TableCell>{user.role ? t.roles[user.role] : t.roles.None}</TableCell>
                                         <TableCell className="text-right">
                                             <Button variant="outline" size="sm" onClick={() => handleEditRole(user)}>
                                                 <Edit className="mr-2 h-4 w-4"/>
@@ -147,9 +156,16 @@ const EditRoleDialog = ({ user, isOpen, setIsOpen, onRoleChange }: EditRoleDialo
     const handleSave = async () => {
         setIsSaving(true);
         try {
+            const currentUser = auth.currentUser;
+            if (!currentUser) throw new Error("Authentication required");
+            const token = await currentUser.getIdToken();
+
             const res = await fetch('/api/admin/users/set-role', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}` 
+                },
                 body: JSON.stringify({ uid: user.uid, role: newRole === 'None' ? null : newRole }),
             });
 
@@ -176,12 +192,12 @@ const EditRoleDialog = ({ user, isOpen, setIsOpen, onRoleChange }: EditRoleDialo
                     <DialogDescription>{t.description}</DialogDescription>
                 </DialogHeader>
                 <div className="py-4 space-y-4">
-                    <p><strong>Email:</strong> {user.email}</p>
+                    <p><strong>{t.email}:</strong> {user.email}</p>
                     <div className="space-y-2">
                         <Label htmlFor="role-select">{t.role}</Label>
                          <Select onValueChange={(value) => setNewRole(value as UserRole | 'None')} defaultValue={newRole}>
                             <SelectTrigger id="role-select">
-                                <SelectValue placeholder="Select a role" />
+                                <SelectValue placeholder={t.selectRolePlaceholder} />
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="Developer">{t.roles.Developer}</SelectItem>
@@ -192,7 +208,7 @@ const EditRoleDialog = ({ user, isOpen, setIsOpen, onRoleChange }: EditRoleDialo
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button variant="outline" onClick={() => setIsOpen(false)}>Cancel</Button>
+                    <Button variant="outline" onClick={() => setIsOpen(false)}>{t.cancel}</Button>
                     <Button onClick={handleSave} disabled={isSaving}>
                         {isSaving ? t.saving : t.save}
                     </Button>
@@ -201,4 +217,3 @@ const EditRoleDialog = ({ user, isOpen, setIsOpen, onRoleChange }: EditRoleDialo
         </Dialog>
     )
 }
-
