@@ -20,11 +20,21 @@ import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firesto
 
 gsap.registerPlugin(ScrollTrigger);
 
+const slugify = (text: string) => {
+    return text.toString().toLowerCase()
+        .replace(/\s+/g, '-')           // Replace spaces with -
+        .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+        .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+        .replace(/^-+/, '')             // Trim - from start of text
+        .replace(/-+$/, '');            // Trim - from end of text
+}
+
 const BlogPost = ({ post }: { post: BlogPostType }) => {
   const { language } = useLanguage();
   const t = translations[language].blog;
   
   const title = language === 'BG' ? post.title_bg : post.title_en;
+  const slug = slugify(post.title_en);
   const preview = language === 'BG' ? post.preview_bg : post.preview_en;
   const dateLocale = language === 'BG' ? bg : enUS;
 
@@ -46,7 +56,7 @@ const BlogPost = ({ post }: { post: BlogPostType }) => {
         <h3 className="text-xl font-bold text-primary mb-3 h-14 overflow-hidden">{title}</h3>
         <p className="text-muted-foreground mb-4 h-24 overflow-hidden">{preview}</p>
         <Button asChild variant="link" className="p-0 text-accent font-semibold">
-          <Link href={`/blog/${post.id}`}>{t.readMore}</Link>
+          <Link href={`/blog/${slug}`}>{t.readMore}</Link>
         </Button>
       </CardContent>
     </Card>
