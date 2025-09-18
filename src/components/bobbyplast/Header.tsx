@@ -167,9 +167,9 @@ const Header = () => {
             submenu: serviceSubmenu,
           },
           { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
-          { title: { EN: 'Blog', BG: 'Блог' }, href: '#', icon: Rss },
-          { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '#', icon: ShieldCheck },
-          { title: { EN: 'Contact', BG: 'Контакти' }, href: '#', icon: Mail },
+          { title: { EN: 'Blog', BG: 'Блог' }, href: '/blog', icon: Rss },
+          { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '/#why-us', icon: ShieldCheck },
+          { title: { EN: 'Contact', BG: 'Контакти' }, href: '/#contact', icon: Mail },
         ];
         setNavLinks(staticLinks);
     }
