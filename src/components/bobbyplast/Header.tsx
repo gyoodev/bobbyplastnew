@@ -82,6 +82,44 @@ const LanguageSwitcher = () => {
     );
 }
 
+const ThemeSwitcher = () => {
+    const { theme, setTheme } = useTheme();
+    const mounted = useMounted();
+  
+    if (!mounted) {
+      return <div className="h-9 w-40 rounded-full bg-muted animate-pulse" />;
+    }
+  
+    return (
+        <div className="inline-flex h-9 items-center justify-center rounded-full bg-muted p-1 text-muted-foreground">
+            <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setTheme("light")}
+                className={cn("rounded-full w-auto px-3 h-7 text-sm", theme === "light" && "bg-background text-foreground shadow-sm")}
+            >
+                <Sun className="mr-2 h-4 w-4" /> Light
+            </Button>
+            <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setTheme("dark")}
+                className={cn("rounded-full w-auto px-3 h-7 text-sm", theme === "dark" && "bg-background text-foreground shadow-sm")}
+            >
+                <Moon className="mr-2 h-4 w-4" /> Dark
+            </Button>
+            <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setTheme("system")}
+                className={cn("rounded-full w-auto px-3 h-7 text-sm", theme === "system" && "bg-background text-foreground shadow-sm")}
+            >
+                <Laptop className="mr-2 h-4 w-4" /> System
+            </Button>
+        </div>
+    )
+}
+
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
   const [isOfferDialogOpen, setIsOfferDialogOpen] = React.useState(false);
@@ -222,7 +260,7 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
                                     <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
                                     {link.submenu.map((component) => (
                                         <ListItem
-                                            key={component.title[language]}
+                                            key={component.title.EN}
                                             title={component.title[language]}
                                             href={component.href}
                                         />
@@ -231,9 +269,9 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
                                 </NavigationMenuContent>
                             </>
                          ) : (
-                            <Link href={link.href} passHref>
-                                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                                {link.title[language]}
+                            <Link href={link.href} legacyBehavior passHref>
+                                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                                    <a>{link.title[language]}</a>
                                 </NavigationMenuLink>
                             </Link>
                          )}
