@@ -2,33 +2,28 @@
 import { notFound } from 'next/navigation';
 import BlogPostPageContent from '@/components/bobbyplast/BlogPostPageContent';
 import { firestore } from '@/lib/firebase/client';
-import { collection, getDocs, Timestamp, query, orderBy } from 'firebase/firestore';
+import { collection, getDocs, Timestamp, query, where } from 'firebase/firestore';
 import type { BlogPost } from '@/lib/types';
-import { slugify } from '@/lib/utils';
-
 
 async function getPost(slug: string): Promise<BlogPost | null> {
     try {
-        const q = query(collection(firestore, "blog_posts"), orderBy("published_at", "desc"));
+        const postsRef = collection(firestore, "blog_posts");
+        const q = query(postsRef, where("slug", "==", slug));
         const querySnapshot = await getDocs(q);
 
         if (querySnapshot.empty) {
             return null;
         }
 
-        for (const doc of querySnapshot.docs) {
-            const data = doc.data();
-            const postSlug = slugify(data.title_en);
-            
-            if (postSlug === slug) {
-                 return { 
-                    id: doc.id, 
-                    ...data,
-                    published_at: (data.published_at as Timestamp).toDate().toISOString()
-                } as BlogPost;
-            }
-        }
-        return null;
+        const doc = querySnapshot.docs[0];
+        const data = doc.data();
+
+        return { 
+            id: doc.id, 
+            ...data,
+            published_at: (data.published_at as Timestamp).toDate().toISOString()
+        } as BlogPost;
+
     } catch (error) {
         console.error("Error fetching blog post:", error);
         return null;

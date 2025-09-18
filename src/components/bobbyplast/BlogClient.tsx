@@ -17,7 +17,6 @@ import { format } from "date-fns";
 import { bg, enUS } from "date-fns/locale";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
-import { slugify } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +25,7 @@ const BlogPost = ({ post }: { post: BlogPostType }) => {
   const t = translations[language].blog;
   
   const title = language === 'BG' ? post.title_bg : post.title_en;
-  const slug = slugify(post.title_en);
+  const slug = post.slug;
   const preview = language === 'BG' ? post.preview_bg : post.preview_en;
   const dateLocale = language === 'BG' ? bg : enUS;
 

@@ -52,6 +52,7 @@ export type Testimonial = {
 
 export type BlogPost = {
   id: string;
+  slug: string;
   title_en: string;
   title_bg: string;
   content_en: string;

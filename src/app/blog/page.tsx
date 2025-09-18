@@ -19,7 +19,6 @@ import { format } from "date-fns";
 import { bg, enUS } from "date-fns/locale";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { slugify } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -80,7 +79,7 @@ const BlogPageContent = () => {
     }, { scope: container, dependencies: [loading] });
 
     return (
-        <div className="flex flex-col min-h-screen" ref={container}>
+        <div className="flex flex-col min-h-screen overflow-hidden" ref={container}>
             <Header />
             <main className="flex-grow">
                 <section className="py-16 md:py-24 bg-secondary">
@@ -100,7 +99,7 @@ const BlogPageContent = () => {
                             ) : (
                                 posts.map((post) => {
                                     const title = language === 'BG' ? post.title_bg : post.title_en;
-                                    const slug = slugify(post.title_en);
+                                    const slug = post.slug;
                                     const preview = language === 'BG' ? post.preview_bg : post.preview_en;
                                     const dateLocale = language === 'BG' ? bg : enUS;
 

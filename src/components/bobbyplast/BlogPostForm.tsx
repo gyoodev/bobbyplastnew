@@ -16,9 +16,9 @@ import { firestore } from "@/lib/firebase/client";
 import { doc, setDoc, addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { translateText } from "@/ai/flows/translate-text";
-import { generateBlogPreviews } from "@/ai/flows/generate-blog-previews";
 import type { BlogPost } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { slugify } from "@/lib/utils";
 
 type BlogPostFormProps = {
   post?: BlogPost | null;
@@ -111,7 +111,10 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 imageUrl = result.imageUrl;
             }
 
+            const slug = slugify(titleEN);
+
             const dataToSave = {
+                slug: slug,
                 title_en: titleEN,
                 title_bg: formData.title_bg,
                 content_en: contentEN,
