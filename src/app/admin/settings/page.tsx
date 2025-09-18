@@ -18,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { SiteSettings, SocialLink } from "@/lib/types";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { translateText } from "@/ai/flows/translate-text";
 
 
 const initialSettingsState: SiteSettings = {
@@ -34,7 +35,11 @@ const initialSettingsState: SiteSettings = {
         enabled: false,
         message_en: '',
         message_bg: '',
-    }
+    },
+    about_p1_bg: '',
+    about_p1_en: '',
+    about_p2_bg: '',
+    about_p2_en: '',
 };
 
 function settingsReducer(state: SiteSettings, action: { type: string, payload: any }): SiteSettings {
@@ -75,7 +80,10 @@ export default function SettingsPage() {
             const docRef = doc(firestore, "site_settings", "config");
             const docSnap = await getDoc(docRef);
             if(docSnap.exists()) {
-                dispatch({ type: 'SET_SETTINGS', payload: docSnap.data() });
+                const settingsData = docSnap.data();
+                // Ensure all fields from initial state are present
+                const completeSettings = { ...initialSettingsState, ...settingsData };
+                dispatch({ type: 'SET_SETTINGS', payload: completeSettings });
             }
         } catch(error: any) {
             toast({ variant: "destructive", title: t.toasts.fetchError, description: error.message });
@@ -109,8 +117,20 @@ export default function SettingsPage() {
   const handleSave = async () => {
     setIsSaving(true);
     try {
+        let dataToSave = { ...state };
+        
+        // Translate about texts
+        if (state.about_p1_bg) {
+            const { translatedText } = await translateText({ text: state.about_p1_bg, targetLang: 'EN' });
+            dataToSave.about_p1_en = translatedText.replace('[EN] ', '');
+        }
+         if (state.about_p2_bg) {
+            const { translatedText } = await translateText({ text: state.about_p2_bg, targetLang: 'EN' });
+            dataToSave.about_p2_en = translatedText.replace('[EN] ', '');
+        }
+
         const settingsRef = doc(firestore, "site_settings", "config");
-        await setDoc(settingsRef, state);
+        await setDoc(settingsRef, dataToSave);
         toast({ title: t.toasts.saveSuccess });
     } catch(error: any) {
         toast({ variant: "destructive", title: t.toasts.saveError, description: error.message });
@@ -121,10 +141,10 @@ export default function SettingsPage() {
   
   if (loading) {
       return (
-          <div className="p-4 sm:p-6 md:p-8 grid gap-6">
-              <Skeleton className="h-64 w-full max-w-4xl" />
-              <Skeleton className="h-64 w-full max-w-4xl" />
-              <Skeleton className="h-80 w-full max-w-4xl" />
+          <div className="p-4 sm:p-6 md:p-8 grid gap-6 max-w-4xl mx-auto">
+              <Skeleton className="h-64 w-full" />
+              <Skeleton className="h-64 w-full" />
+              <Skeleton className="h-80 w-full" />
               <div className="flex justify-start">
                 <Skeleton className="h-12 w-32" />
               </div>
@@ -152,6 +172,23 @@ export default function SettingsPage() {
                  <div className="space-y-2">
                     <Label htmlFor="metaAuthor">{t.general.metaAuthor}</Label>
                     <Input id="metaAuthor" value={state.metaAuthor} onChange={e => handleFieldChange('metaAuthor', e.target.value)} />
+                </div>
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>{t.homepage.title}</CardTitle>
+                <CardDescription>{t.homepage.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                 <div className="space-y-2">
+                    <Label htmlFor="about_p1_bg">{t.homepage.about_p1}</Label>
+                    <Textarea id="about_p1_bg" value={state.about_p1_bg} onChange={e => handleFieldChange('about_p1_bg', e.target.value)} rows={4} />
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="about_p2_bg">{t.homepage.about_p2}</Label>
+                    <Textarea id="about_p2_bg" value={state.about_p2_bg} onChange={e => handleFieldChange('about_p2_bg', e.target.value)} rows={4} />
                 </div>
             </CardContent>
         </Card>
@@ -259,5 +296,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
-    

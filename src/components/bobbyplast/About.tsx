@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -10,14 +11,18 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
+import type { SiteSettings } from "@/lib/types";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const About = () => {
+const About = ({ settings }: { settings: SiteSettings | null }) => {
   const aboutImage = PlaceHolderImages.find(p => p.id === 'about-us-image');
   const { language } = useLanguage();
   const t = translations[language].about;
   const container = useRef(null);
+
+  const p1 = language === 'BG' ? settings?.about_p1_bg : settings?.about_p1_en;
+  const p2 = language === 'BG' ? settings?.about_p2_bg : settings?.about_p2_en;
 
   useGSAP(() => {
     const tl = gsap.timeline({
@@ -51,10 +56,10 @@ const About = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
             <div className="w-16 h-1.5 bg-accent mb-6"></div>
             <p className="text-muted-foreground text-lg mb-4">
-              {t.p1}
+              {p1 || t.p1}
             </p>
             <p className="text-muted-foreground mb-8">
-              {t.p2}
+              {p2 || t.p2}
             </p>
             <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
               <Link href="#">{t.button}</Link>

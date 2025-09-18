@@ -109,7 +109,11 @@ export type SiteSettings = {
         enabled: boolean;
         message_en: string;
         message_bg: string;
-    }
+    },
+    about_p1_bg: string;
+    about_p1_en: string;
+    about_p2_bg: string;
+    about_p2_en: string;
 }
 
 export type UserRole = 'Admin' | 'Developer';

@@ -338,6 +338,12 @@ export const translations = {
             metaDescription: "Meta Description",
             metaAuthor: "Meta Author",
         },
+        homepage: {
+            title: "Homepage Content",
+            description: "Manage the content of the homepage sections.",
+            about_p1: "About Us - Paragraph 1 (BG)",
+            about_p2: "About Us - Paragraph 2 (BG)",
+        },
         contact: {
             title: "Contact Information",
             description: "Update the public contact details for the site.",
@@ -887,6 +893,12 @@ export const translations = {
             siteName: "Име на сайта",
             metaDescription: "Мета описание",
             metaAuthor: "Мета автор",
+        },
+        homepage: {
+            title: "Съдържание на началната страница",
+            description: "Управлявайте съдържанието на секциите на началната страница.",
+            about_p1: "За нас - Параграф 1 (BG)",
+            about_p2: "За нас - Параграф 2 (BG)",
         },
         contact: {
             title: "Информация за контакт",

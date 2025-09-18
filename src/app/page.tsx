@@ -42,7 +42,7 @@ export default async function Home() {
         <main>
           <Hero />
           <Services />
-          <About />
+          <About settings={settings} />
           <Stats />
           <HomeProducts />
           <WhyUs />
@@ -56,5 +56,3 @@ export default async function Home() {
     </LanguageProvider>
   );
 }
-
-    
