@@ -1,3 +1,5 @@
+
+import * as React from 'react';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
@@ -7,6 +9,17 @@ import type { SiteSettings } from '@/lib/types';
 import DevelopmentBanner from '@/components/bobbyplast/DevelopmentBanner';
 
 export async function generateMetadata(): Promise<Metadata> {
+  const defaultMetadata = {
+    title: 'BobbyPlast',
+    description: 'High Quality Plastic Solutions',
+    authors: [{ name: 'BobbyPlast' }],
+    icons: {
+      icon: '/images/favicon/favicon.ico',
+      shortcut: '/images/favicon/favicon-16x16.png',
+      apple: '/images/favicon/apple-touch-icon.png',
+    },
+  };
+
   try {
     if (firestore) {
       const settingsRef = firestore.collection('site_settings').doc('config');
@@ -15,8 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
       if (doc.exists) {
         const settings = doc.data() as SiteSettings;
         return {
-          title: settings.siteName || 'BobbyPlast',
-          description: settings.metaDescription || 'High Quality Plastic Solutions',
+          ...defaultMetadata,
+          title: settings.siteName || defaultMetadata.title,
+          description: settings.metaDescription || defaultMetadata.description,
           authors: [{ name: settings.metaAuthor || 'BobbyPlast' }],
         };
       }
@@ -25,10 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
     console.error("Failed to fetch metadata, using default", error);
   }
 
-  return {
-    title: 'BobbyPlast',
-    description: 'High Quality Plastic Solutions',
-  };
+  return defaultMetadata;
 }
 
 async function getSiteSettings() {
@@ -54,6 +65,16 @@ export default async function RootLayout({
 }>) {
   const settings = await getSiteSettings();
 
+  const childrenWithProps = React.Children.map(children, child => {
+    if (React.isValidElement(child)) {
+      // This is a bit of a hack to pass props to a server component child.
+      // A cleaner way might involve a different architecture or context, but this works.
+      // @ts-ignore
+      return React.cloneElement(child, { settings });
+    }
+    return child;
+  });
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -69,7 +90,7 @@ export default async function RootLayout({
             disableTransitionOnChange
         >
           {settings?.developmentMode && <DevelopmentBanner />}
-          {children}
+          {childrenWithProps}
           <Toaster />
         </ThemeProvider>
       </body>

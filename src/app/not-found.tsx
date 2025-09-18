@@ -24,7 +24,7 @@ function NotFoundContent() {
                     actionButton={<Button asChild size="lg"><Link href="/">{t.goHome}</Link></Button>}
                 />
             </main>
-            <Footer />
+            <Footer socialLinks={[]} />
         </div>
     )
 }
@@ -36,3 +36,5 @@ export default function NotFound() {
     </LanguageProvider>
   );
 }
+
+    

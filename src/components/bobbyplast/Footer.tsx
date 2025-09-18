@@ -7,8 +7,29 @@ import Logo from "./Logo";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import type { SocialLink } from "@/lib/types";
 
-const Footer = () => {
+const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L114.011 38.3179H318.639L602.114 558.561L649.582 626.455L1099.11 1195.26H894.48L569.165 687.854V687.828Z" fill="currentColor"/>
+    </svg>
+)
+
+const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <path d="M19.589 6.687a4.102 4.102 0 0 1-3.43-2.032c-.07-.123-.139-.248-.206-.374a.5.5 0 0 0-.898.448c.07.13.14.257.21.385a3.102 3.102 0 0 0 2.623 1.556c.163.01.326.016.488.02a.5.5 0 0 0 .5-.5v-1.5a.5.5 0 0 0-.294-.453Zm-3.43-2.032a4.102 4.102 0 0 1-3.43-2.032A.5.5 0 0 0 12.436 2a.5.5 0 0 0-.294.453v11.517a3.53 3.53 0 1 1-3.53-3.53a.5.5 0 0 0 .5-.5V8.953a.5.5 0 0 0-.854-.353a6.53 6.53 0 1 0 6.53 6.53V2.453a.5.5 0 0 0-.294-.453Z" fill="currentColor"/>
+    </svg>
+)
+
+const socialIcons: { [key: string]: React.ComponentType<any> } = {
+  facebook: Facebook,
+  instagram: Instagram,
+  tiktok: TikTokIcon,
+  x: XIcon,
+  linkedin: Linkedin
+};
+
+const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
   const { language } = useLanguage();
   const t = translations[language].footer;
 
@@ -48,12 +69,17 @@ const Footer = () => {
               {t.aboutText}
             </p>
             <div className="flex items-center gap-3 pt-2">
-              <Button asChild variant="ghost" size="icon" className="bg-background hover:bg-muted text-foreground">
-                <Link href="#" aria-label="Facebook"><Facebook size={20} /></Link>
-              </Button>
-               <Button asChild variant="ghost" size="icon" className="bg-background hover:bg-muted text-foreground">
-                <Link href="https://instagram.com/bobby_windows_production" target="_blank" aria-label="Instagram"><Instagram size={20} /></Link>
-              </Button>
+               {socialLinks.map(link => {
+                  const Icon = socialIcons[link.platform.toLowerCase()];
+                  if (!Icon) return null;
+                  return (
+                    <Button asChild key={link.id} variant="ghost" size="icon" className="bg-background hover:bg-muted text-foreground">
+                      <Link href={link.url} target="_blank" aria-label={link.platform}>
+                          <Icon className={link.platform.toLowerCase() === 'x' ? 'h-4 w-4' : 'h-5 w-5'} />
+                      </Link>
+                    </Button>
+                  )
+               })}
             </div>
           </div>
 
@@ -123,3 +149,5 @@ const Footer = () => {
 };
 
 export default Footer;
+
+    

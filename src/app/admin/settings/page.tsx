@@ -17,6 +17,8 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { SiteSettings, SocialLink } from "@/lib/types";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
 
 const initialSettingsState: SiteSettings = {
     id: 'config',
@@ -44,7 +46,7 @@ function settingsReducer(state: SiteSettings, action: { type: string, payload: a
         case 'UPDATE_SYSTEM_MESSAGE':
             return { ...state, systemMessageBanner: { ...state.systemMessageBanner, [action.payload.field]: action.payload.value }};
         case 'ADD_SOCIAL_LINK':
-            return { ...state, socialLinks: [...state.socialLinks, {id: Date.now().toString(), platform: '', url: ''}] };
+            return { ...state, socialLinks: [...state.socialLinks, {id: Date.now().toString(), platform: 'Facebook', url: ''}] };
         case 'UPDATE_SOCIAL_LINK':
             return { ...state, socialLinks: state.socialLinks.map(link => link.id === action.payload.id ? {...link, [action.payload.field]: action.payload.value} : link)};
         case 'REMOVE_SOCIAL_LINK':
@@ -185,7 +187,17 @@ export default function SettingsPage() {
                     <div key={link.id} className="flex items-end gap-4 p-4 border rounded-md">
                         <div className="flex-1 space-y-2">
                             <Label htmlFor={`social-platform-${index}`}>{t.socials.platform}</Label>
-                            <Input id={`social-platform-${index}`} value={link.platform} onChange={e => handleSocialLinkChange(link.id, 'platform', e.target.value)} placeholder="e.g. Facebook" />
+                            <Select onValueChange={(value) => handleSocialLinkChange(link.id, 'platform', value)} defaultValue={link.platform}>
+                                <SelectTrigger id={`social-platform-${index}`}>
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="Facebook">Facebook</SelectItem>
+                                    <SelectItem value="Instagram">Instagram</SelectItem>
+                                    <SelectItem value="TikTok">TikTok</SelectItem>
+                                    <SelectItem value="X">X (Twitter)</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
                          <div className="flex-1 space-y-2">
                             <Label htmlFor={`social-url-${index}`}>{t.socials.url}</Label>
@@ -247,3 +259,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+    
