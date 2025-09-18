@@ -1,11 +1,10 @@
+
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { products } from "@/lib/data/products";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card } from "@/components/ui/card";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "../ui/button";
@@ -14,6 +13,9 @@ import { translations } from "@/lib/data/translations";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { Product } from "@/lib/types";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getDocs } from "firebase/firestore";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,17 +25,36 @@ const HomeProducts = () => {
   const t = translations[language].products;
   const servicesT = translations[language].services;
   const container = useRef(null);
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(firestore, "products"));
+        const productsData = querySnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        })) as Product[];
+        setProducts(productsData);
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      }
+    };
+    fetchProducts();
+  }, []);
 
   useGSAP(() => {
     gsap.fromTo(".products-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".products-title", start: "top 80%" } });
-    gsap.fromTo(".product-card", { opacity: 0, y: 50 }, {
-      opacity: 1, y: 0, stagger: 0.1, duration: 0.5, ease: "power3.out",
-      scrollTrigger: {
-        trigger: ".products-grid",
-        start: "top 80%"
-      }
-    });
-  }, { scope: container });
+    if (products.length > 0) {
+      gsap.fromTo(".product-card", { opacity: 0, y: 50 }, {
+        opacity: 1, y: 0, stagger: 0.1, duration: 0.5, ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".products-grid",
+          start: "top 80%"
+        }
+      });
+    }
+  }, { scope: container, dependencies: [products] });
 
   return (
     <section className="py-16 md:py-24 bg-card" ref={container}>
@@ -46,11 +67,7 @@ const HomeProducts = () => {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 products-grid">
           {products.map((product) => {
-            const productImage = PlaceHolderImages.find(
-              (p) => p.id === product.image
-            );
             const isSelected = selectedId === product.id;
-            const slug = product.title.EN.toLowerCase().replace(/\s+/g, "-");
 
             return (
               <motion.div
@@ -61,13 +78,13 @@ const HomeProducts = () => {
               >
                 <Card className="overflow-hidden border-none">
                   <div className="relative h-80">
-                    {productImage && (
+                    {product.image_url && (
                       <Image
-                        src={productImage.imageUrl}
-                        alt={product.title[language]}
+                        src={product.image_url}
+                        alt={product[language === 'BG' ? 'title_bg' : 'title_en']}
                         fill
                         className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                        data-ai-hint={product.imageHint}
+                        data-ai-hint={product.image_hint}
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
@@ -82,7 +99,7 @@ const HomeProducts = () => {
                           transition={{ duration: 0.3 }}
                         >
                           <h3 className="text-2xl font-bold">
-                            {product.title[language]}
+                            {product[language === 'BG' ? 'title_bg' : 'title_en']}
                           </h3>
                         </motion.div>
                       )}
@@ -101,10 +118,10 @@ const HomeProducts = () => {
                           }}
                         >
                           <h3 className="text-2xl font-bold mb-2">
-                            {product.title[language]}
+                             {product[language === 'BG' ? 'title_bg' : 'title_en']}
                           </h3>
                           <Button asChild variant="secondary" size="sm">
-                            <Link href={`/products/${slug}`}>
+                            <Link href={`/products/${product.id}`}>
                               {servicesT.readMore}{" "}
                               <ArrowRight className="ml-2 h-4 w-4" />
                             </Link>
