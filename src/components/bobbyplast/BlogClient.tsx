@@ -46,7 +46,7 @@ const BlogPost = ({ post }: { post: BlogPostType }) => {
         <h3 className="text-xl font-bold text-primary mb-3 h-14 overflow-hidden">{title}</h3>
         <p className="text-muted-foreground mb-4 h-24 overflow-hidden">{preview}</p>
         <Button asChild variant="link" className="p-0 text-accent font-semibold">
-          <Link href="#">{t.readMore}</Link>
+          <Link href={`/blog/${post.id}`}>{t.readMore}</Link>
         </Button>
       </CardContent>
     </Card>
