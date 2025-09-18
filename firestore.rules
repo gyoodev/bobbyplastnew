@@ -4,26 +4,31 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // --- Helper Functions ---
+    // Checks if the requesting user is an admin.
     function is_admin() {
-      // Check if the user is authenticated and if their document in the 'admins' collection has `is_admin` set to true.
+      // request.auth is only non-null for authenticated users.
+      // We check the 'admins' collection for a document with the user's UID.
+      // The `is_admin` field inside that document must be true.
       return request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
     }
 
     // --- Publicly Readable, Admin Writable Collections ---
-    // Anyone can read this data, but only admins can modify it.
+    // These collections contain the main content of the site.
+    // Anyone can view this content, but only admins can modify it.
     match /products/{docId}      { allow read: if true; allow write: if is_admin(); }
     match /projects/{docId}     { allow read: if true; allow write: if is_admin(); }
     match /services/{docId}     { allow read: if true; allow write: if is_admin(); }
     match /testimonials/{docId} { allow read: if true; allow write: if is_admin(); }
     match /blog_posts/{docId}   { allow read: if true; allow write: if is_admin(); }
     
-    // Site-wide settings are publicly readable but only admin-writable.
+    // Configuration documents. Publicly readable, admin writable.
     match /site_settings/config { allow read: if true; allow write: if is_admin(); }
     match /calculator_settings/config { allow read: if true; allow write: if is_admin(); }
 
     // --- Submission Collections ---
+    // These collections are for forms submitted by users.
     // Anyone can create (submit a form), but only admins can read or delete submissions.
-    // Updates are disallowed to maintain record integrity.
+    // Updates are disallowed to maintain the integrity of the original submission.
     match /contact_submissions/{submissionId} {
       allow create: if true;
       allow read, delete: if is_admin();
@@ -43,13 +48,13 @@ service cloud.firestore {
     }
 
     // --- Admins Collection ---
-    // This collection manages user roles.
+    // This collection is highly restricted.
     match /admins/{userId} {
-        // A user can read their own admin status document. This is required for the is_admin() function to work.
-        allow get: if request.auth != null && request.auth.uid == userId;
-        
-        // Only admins can see who else is an admin or change roles.
-        allow list, write, delete: if is_admin();
+      // A user can read their own admin status document. This is required for the is_admin() function to work.
+      allow get: if request.auth != null && request.auth.uid == userId;
+      
+      // Only admins can see who else is an admin or change roles.
+      allow list, write, delete: if is_admin();
     }
   }
 }
