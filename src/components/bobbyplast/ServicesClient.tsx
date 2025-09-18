@@ -100,7 +100,7 @@ export const ServicesClient = () => {
                     </h3>
                     <p className="mb-4">{subtitle}</p>
                     <Button asChild variant="secondary">
-                        <Link href="#">
+                        <Link href={`/services/${service.id}`}>
                         {t.readMore} <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
                     </Button>
