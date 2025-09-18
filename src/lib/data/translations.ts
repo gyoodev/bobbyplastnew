@@ -15,14 +15,6 @@ export const translations = {
     services: {
         title: "Highest-Class <span class=\"text-accent\">Solutions</span>",
         subtitle: "We provide a wide range of plastic solutions, tailored for different needs and applications.",
-        windows: {
-            title: "Windows",
-            subtitle: "PVC and Aluminum frames to order",
-        },
-        slidingSystems: {
-            title: "Sliding Systems",
-            subtitle: "Modern and efficient sliding solutions",
-        },
         readMore: "Read More",
     },
     about: {
@@ -34,7 +26,7 @@ export const translations = {
     stats: {
       experience: "YEARS OF EXPERIENCE",
       clients: "HAPPY CLIENTS",
-      production: "PRODUCTION (m²)",
+      production: "SQUARE METERS PRODUCED",
       awards: "AWARDS WON",
     },
     products: {
@@ -64,10 +56,10 @@ export const translations = {
         blog: "Blog",
         services: "Services",
         testimonials: "Testimonials",
-        settings: "Settings",
+        settings: "Site Settings",
         calculatorSettings: "Calculator Settings",
-        submissions: "Submissions",
-        offers: "Offers",
+        submissions: "Contact Submissions",
+        offers: "Offer Requests",
         testimonialSubmissions: "Testimonial Submissions",
         profile: "Profile",
         admins: "Admins",
@@ -92,7 +84,7 @@ export const translations = {
         recentActivity: "Recent Activity",
         noRecentActivity: "No recent activity to display.",
         quickTools: {
-            title: "Quick Tools",
+            title: "Quick Access",
             projects: "Manage Projects",
             products: "Manage Products",
             blog: "Manage Blog",
@@ -101,7 +93,7 @@ export const translations = {
     adminProjects: {
       title: "Manage Projects",
       add: "Add Project",
-      noData: "No projects found in the system.",
+      noData: "No projects found. Add your first one!",
       table: {
         titleBg: "Title (BG)",
         technologies: "Technologies",
@@ -149,7 +141,7 @@ export const translations = {
      adminProducts: {
       title: "Manage Products",
       add: "Add Product",
-      noData: "No products found in the system.",
+      noData: "No products found. Add your first one!",
       table: {
         titleBg: "Title (BG)",
         imageUrl: "Image",
@@ -187,7 +179,7 @@ export const translations = {
     adminBlog: {
       title: "Manage Blog Posts",
       add: "Add Post",
-      noData: "No blog posts found in the system.",
+      noData: "No blog posts found. Add your first one!",
       table: {
         titleBg: "Title (BG)",
         published: "Published",
@@ -226,7 +218,7 @@ export const translations = {
     adminServices: {
       title: "Manage Services",
       add: "Add Service",
-      noData: "No services found in the system.",
+      noData: "No services found. Add your first one!",
       table: {
         titleBg: "Title (BG)",
         actions: "Actions",
@@ -264,7 +256,7 @@ export const translations = {
     adminTestimonials: {
       title: "Manage Testimonials",
       add: "Add Testimonial",
-      noData: "No testimonials found in the system.",
+      noData: "No testimonials found. You can add them manually or approve them from the 'Testimonial Submissions' page.",
       table: {
         name: "Name",
         company: "Company",
@@ -313,7 +305,7 @@ export const translations = {
             from: "From",
             at: "at",
             message: "Message",
-            lang: "Language",
+            lang: "Submission Language",
         },
         actions: {
             view: "View",
@@ -324,7 +316,7 @@ export const translations = {
             deleteError: "Error deleting submission",
             deleteSuccess: "Submission deleted successfully",
         },
-        noSubmissions: "No submissions yet.",
+        noSubmissions: "No new submissions.",
     },
     adminOffers: {
         title: "Offer Requests",
@@ -341,7 +333,7 @@ export const translations = {
             from: "From",
             at: "at",
             message: "Message",
-            lang: "Language",
+            lang: "Submission Language",
             service: "Requested Service",
         },
         actions: {
@@ -353,7 +345,7 @@ export const translations = {
             deleteError: "Error deleting offer request",
             deleteSuccess: "Offer request deleted successfully",
         },
-        noSubmissions: "No offer requests yet.",
+        noSubmissions: "No new offer requests.",
     },
     adminTestimonialSubmissions: {
         title: "Testimonial Submissions",
@@ -373,13 +365,13 @@ export const translations = {
             rating: "Rating",
         },
         actions: {
-            view: "View",
+            view: "View Details",
             approve: "Approve",
             delete: "Reject",
         },
         toasts: {
             fetchError: "Error fetching testimonial submissions.",
-            deleteError: "Error deleting testimonial submission.",
+            deleteError: "Error rejecting submission.",
             deleteSuccess: "Testimonial submission rejected.",
             approveSuccess: "Testimonial approved and published.",
             approveError: "Error approving testimonial.",
@@ -406,7 +398,7 @@ export const translations = {
         },
         homepage: {
             title: "Homepage Content",
-            description: "Manage the content of the homepage sections.",
+            description: "Manage the content of the 'About Us' section on the homepage.",
             about_p1: "About Us - Paragraph 1 (BG)",
             about_p2: "About Us - Paragraph 2 (BG)",
         },
@@ -428,10 +420,10 @@ export const translations = {
         banners: {
             title: "Banners & Announcements",
             description: "Control site-wide banners and messages.",
-            developmentMode: "Development Mode",
-            developmentModeDesc: "Shows a banner on the site indicating it's under development.",
+            developmentMode: "Development Mode Banner",
+            developmentModeDesc: "Shows a banner indicating the site is under development.",
             systemBanner: "System Message Banner",
-            systemBannerDesc: "Display a site-wide announcement banner at the top of the page.",
+            systemBannerDesc: "Display a site-wide announcement at the top of the page.",
             systemMessageEn: "Message (EN)",
             systemMessageBg: "Message (BG)",
         }
@@ -499,7 +491,7 @@ export const translations = {
             role: "Role",
             actions: "Actions",
         },
-        noUsers: "No users found in the system.",
+        noUsers: "No admin users found.",
         actions: {
             edit: "Edit Role",
             delete: "Delete",
@@ -516,11 +508,6 @@ export const translations = {
             save: "Save Role",
             saving: "Saving...",
             cancel: "Cancel",
-            roles: {
-                Admin: "Admin",
-                Developer: "Developer",
-                None: "None",
-            },
             toasts: {
                 success: "Role updated successfully.",
                 error: "Failed to update role.",
@@ -541,7 +528,7 @@ export const translations = {
         roles: {
             Admin: "Admin",
             Developer: "Developer",
-            None: "None",
+            None: "None (remove admin rights)",
         }
     },
     whyUs: {
@@ -566,19 +553,8 @@ export const translations = {
         },
       },
     },
-    services2: {
-        windows: {
-            title: "Windows",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
-        slidingSystems: {
-            title: "Sliding Systems",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        }
-    },
     testimonials: {
-      title: "What Our Customers Say?",
-      loading: "Loading testimonials...",
+      title: "What Our Customers Say",
       addTestimonial: "Add Your Testimonial",
       noTestimonials: "No testimonials yet. Be the first to leave a review!",
       dialog: {
@@ -644,13 +620,7 @@ export const translations = {
         faq: "FAQ",
       },
       productsTitle: "Products",
-      productLinks: {
-        food: "Food Packaging",
-        industrial: "Industrial",
-        automotive: "Automotive",
-        medical: "Medical",
-      },
-      contactTitle: "Contact",
+      contactTitle: "Contact Us",
       themeTitle: "Theme",
       copyright: "All Rights Reserved.",
     },
@@ -685,7 +655,7 @@ export const translations = {
   BG: {
     hero: {
       title: "Висококачествени пластмасови решения",
-      subtitle: "Предоставяне на иновативни и устойчиви пластмасови продукти, съобразени с вашите нужди.",
+      subtitle: "Доставяме иновативни и устойчиви продукти от пластмаса, съобразени с вашите нужди.",
       button: "Научете повече",
     },
     mobileNav: {
@@ -694,28 +664,20 @@ export const translations = {
         soon: "СКОРО",
     },
     services: {
-        title: "Най-висок клас <span class=\"text-accent\">решения</span>",
+        title: "Решения от <span class=\"text-accent\">най-висок клас</span>",
         subtitle: "Ние предлагаме широка гама от пластмасови решения, съобразени с различни нужди и приложения.",
-        windows: {
-            title: "Прозорци",
-            subtitle: "PVC и алуминиеви рамки по поръчка",
-        },
-        slidingSystems: {
-            title: "Плъзгащи системи",
-            subtitle: "Модерни и ефективни плъзгащи решения",
-        },
         readMore: "Прочети повече",
     },
     about: {
       title: "Кои сме ние?",
-      p1: "С дългогодишен опит в пластмасовата индустрия, BobbyPlast се утвърди като лидер в иновациите и качеството. Нашата мисия е да предоставяме авангардни пластмасови решения, които отговарят на разнообразните нужди на нашите клиенти по целия свят.",
-      p2: "Ние сме ангажирани с устойчивостта, като използваме съвременни технологии и рециклирани материали, за да сведем до минимум нашето въздействие върху околната среда. Нашият всеотдаден екип от експерти работи неуморно, за да гарантира, че всеки продукт отговаря на най-високите стандарти за съвършенство.",
-      button: "За BobbyPlast",
+      p1: "С дългогодишен опит в пластмасовата индустрия, БобиПласт се утвърди като лидер в иновациите и качеството. Нашата мисия е да предоставяме авангардни пластмасови решения, които отговарят на разнообразните нужди на нашите клиенти в цялата страна.",
+      p2: "Ние сме ангажирани с устойчивостта, като използваме съвременни технологии и рециклирани материали, за да сведем до минимум нашето въздействие върху околната среда. Нашият всеотдаден екип от експерти работи неуморно, за да гарантира, че всеки продукт отговаря на най-високите стандарти за качество.",
+      button: "За БобиПласт",
     },
     stats: {
       experience: "ГОДИНИ ОПИТ",
       clients: "ДОВОЛНИ КЛИЕНТИ",
-      production: "Произведени изделия",
+      production: "ПРОИЗВЕДЕНИ КВ. М.",
       awards: "СПЕЧЕЛЕНИ НАГРАДИ",
     },
     products: {
@@ -731,8 +693,8 @@ export const translations = {
         technologies: "Използвани технологии",
     },
      adminLogin: {
-        title: "Админ панел",
-        description: "Въведете вашите данни за достъп до таблото за управление",
+        title: "Административен панел",
+        description: "Въведете вашите данни за достъп до таблото за управление.",
         emailLabel: "Имейл",
         passwordLabel: "Парола",
         loginButton: "Вход",
@@ -745,20 +707,20 @@ export const translations = {
         blog: "Блог",
         services: "Услуги",
         testimonials: "Отзиви",
-        settings: "Настройки",
+        settings: "Настройки на сайта",
         calculatorSettings: "Настройки на калкулатор",
-        submissions: "Запитвания",
-        offers: "Оферти",
+        submissions: "Запитвания (Контакти)",
+        offers: "Запитвания (Оферти)",
         testimonialSubmissions: "Подадени отзиви",
         profile: "Профил",
-        admins: "Админи",
+        admins: "Администратори",
         logout: "Изход",
     },
     adminDashboard: {
-        title: "Админ табло",
+        title: "Административно табло",
         welcome: {
             title: "Добре дошли отново",
-            subtitle: "Това е вашият централен хъб за управление на цялото съдържание на уебсайта на BobbyPlast."
+            subtitle: "Това е вашият централен хъб за управление на цялото съдържание на уебсайта на БобиПласт."
         },
         projects: "Проекти",
         totalProjects: "Общо проекти",
@@ -773,16 +735,16 @@ export const translations = {
         recentActivity: "Последна дейност",
         noRecentActivity: "Няма скорошна дейност за показване.",
          quickTools: {
-            title: "Бързи инструменти",
-            projects: "Упр. на проекти",
-            products: "Упр. на продукти",
-            blog: "Упр. на блог",
+            title: "Бърз достъп",
+            projects: "Управление на проекти",
+            products: "Управление на продукти",
+            blog: "Управление на блог",
         }
     },
     adminProjects: {
         title: "Управление на проекти",
         add: "Добави проект",
-        noData: "В системата няма намерени проекти.",
+        noData: "Няма намерени проекти. Добавете първия!",
         table: {
           titleBg: "Заглавие (BG)",
           technologies: "Технологии",
@@ -800,7 +762,7 @@ export const translations = {
               gallery: "Снимки за галерия",
               currentGallery: "Текущи снимки в галерията",
               newGallery: "Превю на нови снимки",
-              hint: "Hint за снимка",
+              hint: "Подсказка за снимка (AI)",
               technologies: "Технологии",
           },
           placeholders: {
@@ -830,7 +792,7 @@ export const translations = {
      adminProducts: {
       title: "Управление на продукти",
       add: "Добави продукт",
-      noData: "В системата няма намерени продукти.",
+      noData: "Няма намерени продукти. Добавете първия!",
       table: {
         titleBg: "Заглавие (BG)",
         imageUrl: "Снимка",
@@ -843,10 +805,10 @@ export const translations = {
             titleBg: "Заглавие (BG)",
             image: "Снимка",
             currentImage: "Текуща снимка",
-            hint: "Hint за снимка",
+            hint: "Подсказка за снимка (AI)",
         },
         placeholders: {
-            hint: "напр. pvc профили",
+            hint: "напр. пвц профили",
         },
         save: "Запази промените",
         saving: "Запазване...",
@@ -868,7 +830,7 @@ export const translations = {
     adminBlog: {
       title: "Управление на блог",
       add: "Добави публикация",
-      noData: "В системата няма намерени публикации.",
+      noData: "Няма намерени публикации. Добавете първата!",
       table: {
         titleBg: "Заглавие (BG)",
         published: "Публикувано на",
@@ -882,7 +844,7 @@ export const translations = {
             contentBg: "Съдържание (BG)",
             image: "Снимка",
             currentImage: "Текуща снимка",
-            hint: "Hint за снимка",
+            hint: "Подсказка за снимка (AI)",
         },
         placeholders: {
             hint: "напр. модерна сграда",
@@ -907,7 +869,7 @@ export const translations = {
     adminServices: {
       title: "Управление на услуги",
       add: "Добави услуга",
-      noData: "В системата няма намерени услуги.",
+      noData: "Няма намерени услуги. Добавете първата!",
       table: {
         titleBg: "Заглавие (BG)",
         actions: "Действия",
@@ -920,7 +882,7 @@ export const translations = {
             subtitleBg: "Подзаглавие (BG)",
             image: "Снимка",
             currentImage: "Текуща снимка",
-            hint: "Hint за снимка",
+            hint: "Подсказка за снимка (AI)",
         },
         placeholders: {
             hint: "напр. модерни къщи с прозорци",
@@ -945,7 +907,7 @@ export const translations = {
     adminTestimonials: {
       title: "Управление на отзиви",
       add: "Добави отзив",
-      noData: "В системата няма намерени отзиви.",
+      noData: "Няма намерени отзиви. Можете да добавите ръчно или да одобрите от страницата 'Подадени отзиви'.",
       table: {
         name: "Име",
         company: "Компания",
@@ -994,7 +956,7 @@ export const translations = {
             from: "От",
             at: "в",
             message: "Съобщение",
-            lang: "Език",
+            lang: "Език на запитването",
         },
         actions: {
             view: "Преглед",
@@ -1005,7 +967,7 @@ export const translations = {
             deleteError: "Грешка при изтриване на запитването",
             deleteSuccess: "Запитването е изтрито успешно",
         },
-        noSubmissions: "Все още няма запитвания.",
+        noSubmissions: "Няма нови запитвания.",
     },
     adminOffers: {
         title: "Запитвания за оферти",
@@ -1022,7 +984,7 @@ export const translations = {
             from: "От",
             at: "в",
             message: "Съобщение",
-            lang: "Език",
+            lang: "Език на запитването",
             service: "Поискана услуга",
         },
         actions: {
@@ -1034,7 +996,7 @@ export const translations = {
             deleteError: "Грешка при изтриване на запитването за оферта",
             deleteSuccess: "Запитването за оферта е изтрито успешно",
         },
-        noSubmissions: "Все още няма запитвания за оферти.",
+        noSubmissions: "Няма нови запитвания за оферти.",
     },
     adminTestimonialSubmissions: {
         title: "Подадени отзиви",
@@ -1054,13 +1016,13 @@ export const translations = {
             rating: "Оценка",
         },
         actions: {
-            view: "Преглед",
+            view: "Виж детайли",
             approve: "Одобри",
             delete: "Отхвърли",
         },
         toasts: {
             fetchError: "Грешка при извличане на подадените отзиви.",
-            deleteError: "Грешка при изтриване на подадения отзив.",
+            deleteError: "Грешка при отхвърляне на отзива.",
             deleteSuccess: "Подаденият отзив е отхвърлен.",
             approveSuccess: "Отзивът е одобрен и публикуван.",
             approveError: "Грешка при одобряване на отзива.",
@@ -1087,7 +1049,7 @@ export const translations = {
         },
         homepage: {
             title: "Съдържание на началната страница",
-            description: "Управлявайте съдържанието на секциите на началната страница.",
+            description: "Управлявайте съдържанието на секция 'За нас' на началната страница.",
             about_p1: "За нас - Параграф 1 (BG)",
             about_p2: "За нас - Параграф 2 (BG)",
         },
@@ -1109,8 +1071,8 @@ export const translations = {
         banners: {
             title: "Банери и съобщения",
             description: "Контролирайте банерите и съобщенията в целия сайт.",
-            developmentMode: "Режим 'В разработка'",
-            developmentModeDesc: "Показва банер на сайта, указващ, че е в процес на разработка.",
+            developmentMode: "Банер 'В разработка'",
+            developmentModeDesc: "Показва банер, указващ, че сайтът е в процес на разработка.",
             systemBanner: "Банер за системно съобщение",
             systemBannerDesc: "Показва банер за съобщение в целия сайт в горната част на страницата.",
             systemMessageEn: "Съобщение (EN)",
@@ -1172,7 +1134,7 @@ export const translations = {
         }
     },
     adminAdmins: {
-        title: "Управление на админи",
+        title: "Управление на администратори",
         description: "Преглеждайте потребители и управлявайте техните административни роли. Само Разработчици могат да променят роли.",
         add: "Добави админ",
         table: {
@@ -1180,7 +1142,7 @@ export const translations = {
             role: "Роля",
             actions: "Действия",
         },
-        noUsers: "В системата няма намерени потребители.",
+        noUsers: "Няма намерени администратори.",
         actions: {
             edit: "Редактирай роля",
             delete: "Изтрий",
@@ -1197,11 +1159,6 @@ export const translations = {
             save: "Запази роля",
             saving: "Запазване...",
             cancel: "Отказ",
-            roles: {
-                Admin: "Админ",
-                Developer: "Разработчик",
-                None: "Няма",
-            },
             toasts: {
                 success: "Ролята е актуализирана успешно.",
                 error: "Неуспешно актуализиране на ролята.",
@@ -1220,46 +1177,35 @@ export const translations = {
             error: "Неуспешно добавяне на админ.",
         },
         roles: {
-            Admin: "Админ",
+            Admin: "Администратор",
             Developer: "Разработчик",
-            None: "Няма",
+            None: "Няма (премахни права)",
         }
     },
     whyUs: {
-      title: "Защо BobbyPlast?",
-      subtitle: "Ние съчетаваме опит, технология и ангажимент към качеството, за да доставяме пластмасови решения, които надхвърлят очакванията.",
+      title: "Защо да изберете БобиПласт?",
+      subtitle: "Ние съчетаваме опит, технология и ангажимент към качеството, за да доставяме решения, които надхвърлят очакванията.",
       features: {
         technology: {
           title: "Високи технологии",
           description: "Използване на най-съвременно оборудване за превъзходни продукти.",
         },
         quality: {
-          title: "Гарантиране на качеството",
+          title: "Гарантирано качество",
           description: "Строги тестове за осигуряване на най-високите стандарти за качество.",
         },
         range: {
           title: "Широка гама продукти",
-          description: "Разнообразно портфолио, което да отговори на всички ваши нужди от пластмаса.",
+          description: "Разнообразно портфолио, което да отговори на всички ваши нужди.",
         },
         eco: {
-          title: "Екологично чисти",
+          title: "Екологичност",
           description: "Ангажимент към устойчиви и екологично отговорни практики.",
         },
       },
     },
-    services2: {
-        windows: {
-            title: "Прозорци",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
-        slidingSystems: {
-            title: "Плъзгащи системи",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-        },
-    },
     testimonials: {
       title: "Какво казват нашите клиенти?",
-      loading: "Зареждане на отзиви...",
       addTestimonial: "Добавете вашия отзив",
       noTestimonials: "Все още няма отзиви. Бъдете първи!",
       dialog: {
@@ -1281,7 +1227,7 @@ export const translations = {
       },
     },
     blog: {
-      title: "Последни новини от нашия блог",
+      title: "Последно от нашия блог",
       readMore: "Прочети повече",
     },
     contact: {
@@ -1325,12 +1271,6 @@ export const translations = {
         faq: "Често задавани въпроси",
       },
       productsTitle: "Продукти",
-      productLinks: {
-        food: "Опаковки за храни",
-        industrial: "Индустриални",
-        automotive: "Автомобилни",
-        medical: "Медицински",
-      },
       contactTitle: "Контакти",
       themeTitle: "Тема",
       copyright: "Всички права запазени.",
@@ -1364,8 +1304,3 @@ export const translations = {
     }
   },
 };
-
-    
-
-
-    
