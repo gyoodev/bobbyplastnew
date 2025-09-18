@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -13,10 +14,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { Testimonial as TestimonialType } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { testimonials as staticTestimonials } from "@/lib/data/testimonials";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { firestore } from "@/lib/firebase/client";
+import { collection, getDocs } from "firebase/firestore";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,16 +29,27 @@ const Testimonials = () => {
   const t = translations[language].testimonials;
   const container = React.useRef(null);
 
+  React.useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(firestore, "testimonials"));
+        const testimonialsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as TestimonialType));
+        setTestimonials(testimonialsData);
+      } catch (error) {
+        console.error("Error fetching testimonials:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchTestimonials();
+  }, []);
+
   useGSAP(() => {
     gsap.fromTo(".testimonials-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-title", start: "top 80%" } });
-    gsap.fromTo(".testimonials-carousel", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-carousel", start: "top 80%" } });
+    if (!isLoading) {
+      gsap.fromTo(".testimonials-carousel", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-carousel", start: "top 80%" } });
+    }
   }, { scope: container, dependencies: [isLoading] });
-
-  React.useEffect(() => {
-    // Simulate fetching data
-    setTestimonials(staticTestimonials);
-    setIsLoading(false);
-  }, []);
 
   return (
     <section className="py-16 md:py-24 bg-card" ref={container}>
@@ -64,7 +77,7 @@ const Testimonials = () => {
                       <CardContent className="flex flex-col items-center justify-center p-6 text-center">
                         <Quote className="h-12 w-12 text-accent mb-4" />
                         <p className="text-lg italic text-muted-foreground mb-6">
-                          "{testimonial.quote[language]}"
+                          "{testimonial[language === 'BG' ? 'quote_bg' : 'quote_en']}"
                         </p>
                         <h3 className="text-xl font-bold text-primary">{testimonial.name}</h3>
                         <p className="text-sm text-muted-foreground">{testimonial.company}</p>
