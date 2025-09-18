@@ -44,7 +44,7 @@ function ErrorPageContent({
                     }
                 />
             </main>
-            <Footer />
+            <Footer socialLinks={[]} />
         </div>
     )
 }
@@ -61,3 +61,5 @@ export default function GlobalError({
     <ErrorPageContent error={error} reset={reset} />
   )
 }
+
+    

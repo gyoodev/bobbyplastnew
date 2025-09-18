@@ -134,7 +134,7 @@ const BlogPageContent = () => {
                     </div>
                 </section>
             </main>
-            <Footer socialLinks={[]} />
+            <Footer />
         </div>
     );
 }
@@ -145,3 +145,5 @@ export default function BlogPage() {
         <BlogPageContent />
     );
 }
+
+    

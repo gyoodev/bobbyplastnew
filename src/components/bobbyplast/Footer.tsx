@@ -70,7 +70,7 @@ const ThemeSwitcher = () => {
     )
 }
 
-const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
+const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
   const { language } = useLanguage();
   const t = translations[language].footer;
 
@@ -194,3 +194,5 @@ const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
 };
 
 export default Footer;
+
+    
