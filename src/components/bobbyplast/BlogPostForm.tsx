@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect, ChangeEvent, useRef } from "react";
@@ -120,6 +121,8 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 image_url: imageUrl,
                 image_hint: formData.image_hint,
                 published_at: post ? new Date(post.published_at) : serverTimestamp(),
+                view_count: post?.view_count || 0,
+                like_count: post?.like_count || 0,
             }
 
             if (post) {

@@ -61,6 +61,8 @@ export type BlogPost = {
   image_url: string;
   image_hint: string;
   published_at: string; // ISO string
+  view_count?: number;
+  like_count?: number;
 };
 
 export type Service = {
@@ -198,6 +200,4 @@ export type CalculatorSettings = {
         installation: number;
     };
 };
-    
-
     
