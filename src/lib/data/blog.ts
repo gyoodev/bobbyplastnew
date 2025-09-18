@@ -3,9 +3,6 @@ import { firestore } from "@/lib/firebase/server";
 import type { BlogPost } from '@/lib/types';
 import type { Timestamp } from "firebase-admin/firestore";
 
-// This data is now fetched from Firestore. This file can be kept for reference or removed.
-export const blogPosts: BlogPost[] = [];
-
 export async function getBlogPosts(): Promise<BlogPost[]> {
     if (!firestore) {
         console.error("Firestore not initialized on the server.");

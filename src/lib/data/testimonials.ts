@@ -1,5 +1,5 @@
-import type { Testimonial } from '@/lib/types';
 import { firestore } from "@/lib/firebase/server";
+import type { Testimonial } from '@/lib/types';
 
 export async function getTestimonials(): Promise<Testimonial[]> {
     if (!firestore) {
