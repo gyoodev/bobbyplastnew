@@ -16,9 +16,8 @@ import { Badge } from "@/components/ui/badge";
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { firestore, storage } from "@/lib/firebase/client";
+import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, doc, deleteDoc, setDoc, addDoc, updateDoc } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAdmin } from "@/context/admin-context";
@@ -272,20 +271,33 @@ const ProjectDialog = ({ isOpen, setIsOpen, onSave, project }: { isOpen: boolean
 
             let imageUrl = project?.image_url || '';
             if (imageFile) {
-                const fileName = `projects/${Date.now()}_${imageFile.name}`;
-                const storageRef = ref(storage, fileName);
-                const uploadResult = await uploadBytes(storageRef, imageFile);
-                imageUrl = await getDownloadURL(uploadResult.ref);
+                const uploadFormData = new FormData();
+                uploadFormData.append('image', imageFile);
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: uploadFormData,
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.message || 'Image upload failed');
+                }
+                imageUrl = result.imageUrl;
             }
 
             const newGalleryUrls: string[] = [...existingGallery];
             if (galleryFiles.length > 0) {
-                 for(const file of galleryFiles) {
-                    const fileName = `projects/gallery/${Date.now()}_${file.name}`;
-                    const storageRef = ref(storage, fileName);
-                    const uploadResult = await uploadBytes(storageRef, file);
-                    const url = await getDownloadURL(uploadResult.ref);
-                    newGalleryUrls.push(url);
+                for (const file of galleryFiles) {
+                    const uploadFormData = new FormData();
+                    uploadFormData.append('image', file);
+                    const response = await fetch('/api/upload', {
+                        method: 'POST',
+                        body: uploadFormData,
+                    });
+                    const result = await response.json();
+                    if (!response.ok) {
+                        throw new Error(result.message || `Failed to upload image ${file.name}`);
+                    }
+                    newGalleryUrls.push(result.imageUrl);
                 }
             }
 

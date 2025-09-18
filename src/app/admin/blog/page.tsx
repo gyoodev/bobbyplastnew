@@ -14,9 +14,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { firestore, storage } from "@/lib/firebase/client";
+import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, doc, deleteDoc, setDoc, addDoc, serverTimestamp, orderBy, query, Timestamp } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { BlogPost } from "@/lib/types";
@@ -235,10 +234,17 @@ const PostDialog = ({ isOpen, setIsOpen, onSave, post }: PostDialogProps) => {
 
             let imageUrl = post?.image_url || '';
             if (imageFile) {
-                const fileName = `${Date.now()}_${imageFile.name}`;
-                const storageRef = ref(storage, `site_images/${fileName}`);
-                const uploadResult = await uploadBytes(storageRef, imageFile);
-                imageUrl = await getDownloadURL(uploadResult.ref);
+                const uploadFormData = new FormData();
+                uploadFormData.append('image', imageFile);
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: uploadFormData,
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.message || 'Image upload failed');
+                }
+                imageUrl = result.imageUrl;
             }
 
             const dataToSave = {
