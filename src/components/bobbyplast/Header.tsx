@@ -82,44 +82,6 @@ const LanguageSwitcher = () => {
     );
 }
 
-const ThemeSwitcher = () => {
-    const { theme, setTheme } = useTheme();
-    const mounted = useMounted();
-  
-    if (!mounted) {
-      return <div className="h-9 w-40 rounded-full bg-muted animate-pulse" />;
-    }
-  
-    return (
-        <div className="inline-flex h-9 items-center justify-center rounded-full bg-muted p-1 text-muted-foreground">
-            <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setTheme("light")}
-                className={cn("rounded-full w-auto px-3 h-7 text-sm", theme === "light" && "bg-background text-foreground shadow-sm")}
-            >
-                <Sun className="mr-2 h-4 w-4" /> Light
-            </Button>
-            <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setTheme("dark")}
-                className={cn("rounded-full w-auto px-3 h-7 text-sm", theme === "dark" && "bg-background text-foreground shadow-sm")}
-            >
-                <Moon className="mr-2 h-4 w-4" /> Dark
-            </Button>
-            <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setTheme("system")}
-                className={cn("rounded-full w-auto px-3 h-7 text-sm", theme === "system" && "bg-background text-foreground shadow-sm")}
-            >
-                <Laptop className="mr-2 h-4 w-4" /> System
-            </Button>
-        </div>
-    )
-}
-
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
   const [isOfferDialogOpen, setIsOfferDialogOpen] = React.useState(false);
@@ -194,12 +156,15 @@ const Header = () => {
                       <SheetTitle>
                         <Logo />
                       </SheetTitle>
-                      <SheetClose asChild>
-                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
-                            <X className="h-4 w-4" />
-                            <span className="sr-only">Close</span>
-                          </Button>
-                        </SheetClose>
+                      <div className="flex items-center">
+                        <LanguageSwitcher />
+                        <SheetClose asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
+                              <X className="h-4 w-4" />
+                              <span className="sr-only">Close</span>
+                            </Button>
+                          </SheetClose>
+                      </div>
                     </SheetHeader>
                       <MobileNav navLinks={navLinks} setOpen={setOpenMobileMenu} onOpenOfferDialog={() => setIsOfferDialogOpen(true)} />
                   </SheetContent>
@@ -335,9 +300,6 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLink
     return (
         <div className="flex-grow flex flex-col justify-between">
             <div className="py-4 overflow-y-auto">
-                <div className="flex items-center justify-start px-4 pb-4 border-b gap-2">
-                    <LanguageSwitcher />
-                </div>
                 <Accordion type="multiple" className="w-full flex flex-col pt-2">
                   {renderNavLinks(navLinks)}
                 </Accordion>
