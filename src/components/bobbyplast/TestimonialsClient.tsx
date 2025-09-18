@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import * as React from "react";
@@ -166,7 +165,6 @@ const StarRating = ({ rating, onRatingChange }: { rating: number, onRatingChange
 export const TestimonialsClient = () => {
   const { language } = useLanguage();
   const t = translations[language].testimonials;
-  const container = React.useRef(null);
   const [testimonials, setTestimonials] = React.useState<TestimonialType[]>([]);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
 
@@ -188,10 +186,10 @@ export const TestimonialsClient = () => {
     if (testimonials.length > 0) {
       gsap.fromTo(".testimonials-carousel", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-carousel", start: "top 80%" } });
     }
-  }, { scope: container, dependencies: [testimonials] });
+  }, { dependencies: [testimonials] });
 
   return (
-    <section className="py-16 md:py-24 bg-card" ref={container}>
+    <section className="py-16 md:py-24 bg-card">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 testimonials-title">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
