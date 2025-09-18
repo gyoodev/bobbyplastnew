@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { MoreHorizontal, PlusCircle, Trash, Edit, AlertCircle } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
 import { useLanguage } from "@/context/language-context";
@@ -18,7 +18,6 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAdmin } from "@/context/admin-context";
 import type { Project } from "@/lib/types";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function ProjectsPage() {
   const { language } = useLanguage();
@@ -106,12 +105,7 @@ export default function ProjectsPage() {
       <Card>
         <CardContent className="p-0">
           {projects.length === 0 ? (
-                <Alert className="m-4">
-                    <AlertCircle className="h-4 w-4" />
-                    <AlertDescription>
-                        {t.noData}
-                    </AlertDescription>
-                </Alert>
+                <div className="text-center p-8 text-muted-foreground">{t.noData}</div>
             ) : (
           <Table>
             <TableHeader>

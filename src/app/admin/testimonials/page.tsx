@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { MoreHorizontal, PlusCircle, Trash, Edit, AlertCircle } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
@@ -16,7 +16,6 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Testimonial } from "@/lib/types";
 import { useAdmin } from "@/context/admin-context";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function TestimonialsPage() {
   const { language } = useLanguage();
@@ -103,12 +102,7 @@ export default function TestimonialsPage() {
       <Card>
         <CardContent className="p-0">
            {testimonials.length === 0 ? (
-                <Alert className="m-4">
-                    <AlertCircle className="h-4 w-4" />
-                    <AlertDescription>
-                        {t.noData}
-                    </AlertDescription>
-                </Alert>
+                <div className="text-center p-8 text-muted-foreground">{t.noData}</div>
             ) : (
           <Table>
             <TableHeader>
