@@ -46,10 +46,28 @@ const Testimonials = () => {
 
   useGSAP(() => {
     gsap.fromTo(".testimonials-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-title", start: "top 80%" } });
-    if (!isLoading) {
+    if (!isLoading && testimonials.length > 0) {
       gsap.fromTo(".testimonials-carousel", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-carousel", start: "top 80%" } });
     }
-  }, { scope: container, dependencies: [isLoading] });
+  }, { scope: container, dependencies: [isLoading, testimonials] });
+
+  if (isLoading) {
+    return (
+      <section className="py-16 md:py-24 bg-card" ref={container}>
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12 testimonials-title">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
+            <div className="w-16 h-1.5 bg-accent mx-auto"></div>
+          </div>
+          <div className="text-center">{t.loading}</div>
+        </div>
+      </section>
+    );
+  }
+
+  if (testimonials.length === 0) {
+    return null; // Don't render the section if there are no testimonials
+  }
 
   return (
     <section className="py-16 md:py-24 bg-card" ref={container}>
@@ -58,39 +76,34 @@ const Testimonials = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
         </div>
-
-        {isLoading ? (
-          <div className="text-center">{t.loading}</div>
-        ) : (
-          <Carousel
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full max-w-4xl mx-auto testimonials-carousel"
-          >
-            <CarouselContent>
-              {testimonials.map((testimonial) => (
-                <CarouselItem key={testimonial.id}>
-                  <div className="p-1">
-                    <Card className="border-none shadow-none">
-                      <CardContent className="flex flex-col items-center justify-center p-6 text-center">
-                        <Quote className="h-12 w-12 text-accent mb-4" />
-                        <p className="text-lg italic text-muted-foreground mb-6">
-                          "{testimonial[language === 'BG' ? 'quote_bg' : 'quote_en']}"
-                        </p>
-                        <h3 className="text-xl font-bold text-primary">{testimonial.name}</h3>
-                        <p className="text-sm text-muted-foreground">{testimonial.company}</p>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="hidden sm:flex"/>
-            <CarouselNext className="hidden sm:flex"/>
-          </Carousel>
-        )}
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full max-w-4xl mx-auto testimonials-carousel"
+        >
+          <CarouselContent>
+            {testimonials.map((testimonial) => (
+              <CarouselItem key={testimonial.id}>
+                <div className="p-1">
+                  <Card className="border-none shadow-none">
+                    <CardContent className="flex flex-col items-center justify-center p-6 text-center">
+                      <Quote className="h-12 w-12 text-accent mb-4" />
+                      <p className="text-lg italic text-muted-foreground mb-6">
+                        "{testimonial[language === 'BG' ? 'quote_bg' : 'quote_en']}"
+                      </p>
+                      <h3 className="text-xl font-bold text-primary">{testimonial.name}</h3>
+                      <p className="text-sm text-muted-foreground">{testimonial.company}</p>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="hidden sm:flex"/>
+          <CarouselNext className="hidden sm:flex"/>
+        </Carousel>
       </div>
     </section>
   );

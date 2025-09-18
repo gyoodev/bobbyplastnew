@@ -1,32 +1,8 @@
 
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Button } from "../ui/button";
 import { getLanguage } from "@/lib/get-language";
 import { translations } from "@/lib/data/translations";
-import { firestore } from "@/lib/firebase/server";
-import type { Service } from "@/lib/types";
+import { getServices } from "@/lib/data/services";
 import { ServicesClient } from "./ServicesClient";
-
-async function getServices() {
-    if (!firestore) {
-        return [];
-    }
-    try {
-        const servicesSnapshot = await firestore.collection("services").get();
-        const services = servicesSnapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-        })) as Service[];
-        return services;
-    } catch (error) {
-        console.error("Error fetching services:", error);
-        return [];
-    }
-}
-
 
 const Services = async () => {
   const lang = getLanguage();
