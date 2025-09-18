@@ -365,9 +365,15 @@ export const translations = {
     adminProfile: {
         title: "My Profile",
         cardTitle: "User Information",
-        cardDescription: "This is your user account information.",
+        cardDescription: "This is your user account information. You can request a password reset here.",
         emailLabel: "Email",
         uidLabel: "User ID",
+        resetPasswordButton: "Send Password Reset Email",
+        toasts: {
+            resetEmailSentTitle: "Email Sent",
+            resetEmailSentDesc: "A password reset link has been sent to your email address.",
+            resetEmailErrorTitle: "Error Sending Email",
+        }
     },
     whyUs: {
       title: "Why BobbyPlast?",
@@ -852,9 +858,15 @@ export const translations = {
     adminProfile: {
         title: "Моят профил",
         cardTitle: "Информация за потребителя",
-        cardDescription: "Това е информацията за вашия потребителски акаунт.",
+        cardDescription: "Това е информацията за вашия потребителски акаунт. Можете да поискате нулиране на паролата си тук.",
         emailLabel: "Имейл",
         uidLabel: "Потребителски идентификатор",
+        resetPasswordButton: "Изпрати имейл за нулиране на паролата",
+        toasts: {
+            resetEmailSentTitle: "Имейлът е изпратен",
+            resetEmailSentDesc: "На вашия имейл адрес е изпратена връзка за нулиране на паролата.",
+            resetEmailErrorTitle: "Грешка при изпращане на имейл",
+        }
     },
     whyUs: {
       title: "Защо BobbyPlast?",
@@ -975,5 +987,3 @@ export const translations = {
     }
   },
 };
-
-    

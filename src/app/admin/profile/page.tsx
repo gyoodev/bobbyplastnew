@@ -6,11 +6,13 @@ import { useAdmin } from "@/context/admin-context";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { auth } from "@/lib/firebase/client";
-import { onAuthStateChanged, type User } from "firebase/auth";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { onAuthStateChanged, type User, sendPasswordResetEmail } from "firebase/auth";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ProfilePage() {
     const { setPageTitle } = useAdmin();
@@ -18,6 +20,7 @@ export default function ProfilePage() {
     const t = translations[language].adminProfile;
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
+    const { toast } = useToast();
 
     useEffect(() => {
         setPageTitle(t.title);
@@ -30,6 +33,24 @@ export default function ProfilePage() {
         });
         return () => unsubscribe();
     }, []);
+
+    const handlePasswordReset = async () => {
+        if (user && user.email) {
+            try {
+                await sendPasswordResetEmail(auth, user.email);
+                toast({
+                    title: t.toasts.resetEmailSentTitle,
+                    description: t.toasts.resetEmailSentDesc,
+                });
+            } catch (error: any) {
+                 toast({
+                    variant: "destructive",
+                    title: t.toasts.resetEmailErrorTitle,
+                    description: error.message,
+                });
+            }
+        }
+    };
 
     if (loading) {
         return (
@@ -49,6 +70,9 @@ export default function ProfilePage() {
                            <Skeleton className="h-10 w-full" />
                         </div>
                     </CardContent>
+                    <CardFooter>
+                         <Skeleton className="h-10 w-48" />
+                    </CardFooter>
                 </Card>
             </div>
         )
@@ -71,6 +95,11 @@ export default function ProfilePage() {
                         <Input id="uid" value={user?.uid || "N/A"} readOnly />
                     </div>
                 </CardContent>
+                <CardFooter>
+                    <Button variant="outline" onClick={handlePasswordReset} disabled={!user?.email}>
+                        {t.resetPasswordButton}
+                    </Button>
+                </CardFooter>
             </Card>
         </div>
     );
