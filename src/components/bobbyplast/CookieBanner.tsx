@@ -15,7 +15,6 @@ const CookieBanner = () => {
   useEffect(() => {
     const consent = localStorage.getItem("cookie_consent");
     if (consent !== "true") {
-      // Add a small delay to allow the page to render first
       const timer = setTimeout(() => {
         setIsVisible(true);
       }, 500);
@@ -30,8 +29,8 @@ const CookieBanner = () => {
 
   return (
     <div className={cn(
-        "fixed bottom-4 left-4 z-50 transition-opacity duration-500",
-        isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
+        "fixed bottom-4 left-4 z-50 transition-all duration-500",
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
     )}>
       <div className="bg-background border border-border shadow-2xl rounded-lg p-6 max-w-sm">
         <p className="text-sm text-muted-foreground mb-4">
