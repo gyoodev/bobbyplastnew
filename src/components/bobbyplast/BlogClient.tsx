@@ -84,8 +84,8 @@ export const BlogClient = () => {
   }, []);
 
   useGSAP(() => {
-    gsap.fromTo(".blog-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".blog-title", start: "top 80%" } });
-    if(posts && posts.length > 0) {
+    gsap.fromTo(".testimonials-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-title", start: "top 80%" } });
+    if (posts.length > 0) {
       gsap.fromTo(".blog-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".blog-grid", start: "top 80%" } });
     }
   }, { scope: container, dependencies: [posts] });
@@ -97,7 +97,7 @@ export const BlogClient = () => {
   return (
     <section className="py-16 md:py-24 bg-secondary" ref={container}>
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12 blog-title">
+        <div className="text-center mb-12 testimonials-title">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
         </div>
