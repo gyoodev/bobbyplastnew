@@ -49,7 +49,7 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
     const [hint, setHint] = useState("");
     const [selectedTechnologies, setSelectedTechnologies] = useState<string[]>([]);
 
-    const allTechnologies = Object.entries(techT).map(([key, value]) => ({ value: key, label: value }));
+    const allTechnologies = Object.entries(techT).map(([key, value]) => ({ value: key, label: value as string }));
     
     useEffect(() => {
         if(project) {
@@ -76,6 +76,9 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
             const file = e.target.files[0];
             setImageFile(file);
             setImagePreview(URL.createObjectURL(file));
+        } else {
+            setImageFile(null);
+            setImagePreview(null);
         }
     }
 
@@ -90,10 +93,14 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
 
     const handleGalleryChange = (e: ChangeEvent<HTMLInputElement>) => {
         galleryPreviews.forEach(url => URL.revokeObjectURL(url));
+        setExistingGallery([]); // Clear existing gallery if new files are selected
         if (e.target.files) {
             const files = Array.from(e.target.files);
             setGalleryFiles(files);
             setGalleryPreviews(files.map(file => URL.createObjectURL(file)));
+        } else {
+            setGalleryFiles([]);
+            setGalleryPreviews([]);
         }
     }
     
@@ -212,16 +219,16 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
                         <Input id="image" type="file" onChange={handleImageChange} accept="image/*" ref={mainImageInputRef} />
                         <div className="flex flex-wrap gap-2 mt-2">
                             {imagePreview ? (
-                                <div className="relative w-24 h-24">
-                                    <Image src={imagePreview} alt="New main preview" width={96} height={96} className="rounded-md object-cover"/>
+                                <div className="relative w-32 h-32">
+                                    <Image src={imagePreview} alt="New main preview" layout="fill" className="rounded-md object-cover"/>
                                     <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-6 w-6 rounded-full" onClick={removeImagePreview}>
                                         <X className="h-4 w-4"/>
                                     </Button>
                                 </div>
                            ) : project?.image_url && (
-                               <div className="relative w-24 h-24">
+                               <div className="relative w-32 h-32">
                                     <p className="text-xs text-muted-foreground absolute -top-4 left-0">{t.dialog.labels.currentImage}</p>
-                                    <Image src={project.image_url} alt="Current main" width={96} height={96} className="rounded-md object-cover"/>
+                                    <Image src={project.image_url} alt="Current main" layout="fill" className="rounded-md object-cover"/>
                                </div>
                            )}
                         </div>
@@ -341,3 +348,5 @@ const MultiSelect = ({ technologies, selected, onChange }: { technologies: {valu
         </Popover>
     )
 }
+
+    
