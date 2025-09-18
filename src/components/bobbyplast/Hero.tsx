@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef } from "react";
@@ -9,6 +10,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import { ArrowRight } from "lucide-react";
 
 const Hero = () => {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
@@ -63,8 +65,11 @@ const Hero = () => {
               {t.subtitle}
             </p>
             <div>
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 rounded-none hero-button">
-                <Link href="#">{t.button}</Link>
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 rounded-none hero-button group">
+                <Link href="#">
+                  <span>{t.button}</span>
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
+                </Link>
               </Button>
             </div>
           </div>
