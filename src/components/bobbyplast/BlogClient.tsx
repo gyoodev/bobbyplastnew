@@ -17,17 +17,9 @@ import { format } from "date-fns";
 import { bg, enUS } from "date-fns/locale";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
+import { slugify } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const slugify = (text: string) => {
-    return text.toString().toLowerCase()
-        .replace(/\s+/g, '-')           // Replace spaces with -
-        .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
-        .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-        .replace(/^-+/, '')             // Trim - from start of text
-        .replace(/-+$/, '');            // Trim - from end of text
-}
 
 const BlogPost = ({ post }: { post: BlogPostType }) => {
   const { language } = useLanguage();

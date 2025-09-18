@@ -4,15 +4,8 @@ import BlogPostPageContent from '@/components/bobbyplast/BlogPostPageContent';
 import { firestore } from '@/lib/firebase/client';
 import { collection, getDocs, Timestamp, query, orderBy } from 'firebase/firestore';
 import type { BlogPost } from '@/lib/types';
+import { slugify } from '@/lib/utils';
 
-const slugify = (text: string) => {
-    return text.toString().toLowerCase()
-        .replace(/\s+/g, '-')           // Replace spaces with -
-        .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
-        .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-        .replace(/^-+/, '')             // Trim - from start of text
-        .replace(/-+$/, '');            // Trim - from end of text
-}
 
 async function getPost(slug: string): Promise<BlogPost | null> {
     try {

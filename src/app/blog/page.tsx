@@ -19,17 +19,9 @@ import { format } from "date-fns";
 import { bg, enUS } from "date-fns/locale";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { slugify } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const slugify = (text: string) => {
-    return text.toString().toLowerCase()
-        .replace(/\s+/g, '-')           // Replace spaces with -
-        .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
-        .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-        .replace(/^-+/, '')             // Trim - from start of text
-        .replace(/-+$/, '');            // Trim - from end of text
-}
 
 const BlogPageContent = () => {
     const { language } = useLanguage();
