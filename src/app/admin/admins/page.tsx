@@ -188,13 +188,17 @@ const EditRoleDialog = ({ user, isOpen, setIsOpen, onRoleChange }: EditRoleDialo
         setIsSaving(true);
         try {
             const adminRef = doc(firestore, "admins", user.uid);
-            const data: { is_admin: boolean; is_developer: boolean; email: string | undefined } = {
-                is_admin: newRole === 'Admin' || newRole === 'Developer',
-                is_developer: newRole === 'Developer',
-                email: user.email,
-            };
 
-            await setDoc(adminRef, data, { merge: true });
+            if (newRole === 'None') {
+                await deleteDoc(adminRef);
+            } else {
+                const data: { is_admin: boolean; is_developer: boolean; email: string | undefined } = {
+                    is_admin: newRole === 'Admin' || newRole === 'Developer',
+                    is_developer: newRole === 'Developer',
+                    email: user.email,
+                };
+                await setDoc(adminRef, data, { merge: true });
+            }
 
             toast({ title: t.toasts.success });
             onRoleChange();
