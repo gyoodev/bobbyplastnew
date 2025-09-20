@@ -1,80 +1,86 @@
+
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Function to check if the user is an admin by verifying their document
-    // in the 'admins' collection has the field 'isAdmin' set to true.
-    function is_admin() {
-      // This check is now possible because we allow users to read their own admin document.
-      return request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
+    // --- Helper Functions ---
+    // Checks if the user is authenticated and is either an admin or a developer.
+    function is_authorized() {
+      let user_doc = get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
+      return request.auth != null && (user_doc.is_admin == true || user_doc.is_developer == true);
     }
-
+    
     // --- Admin-managed Collections ---
     // Anyone can read the data.
-    // Only admins can create, update, or delete data.
+    // Only authorized users (admins/developers) can create, update, or delete data.
     match /products/{docId} {
       allow read: if true;
-      allow write: if is_admin();
+      allow write: if is_authorized();
     }
 
     match /projects/{docId} {
       allow read: if true;
-      allow write: if is_admin();
+      allow write: if is_authorized();
     }
 
     match /services/{docId} {
       allow read: if true;
-      allow write: if is_admin();
+      allow write: if is_authorized();
     }
 
     match /testimonials/{docId} {
       allow read: if true;
-      allow write: if is_admin();
+      allow write: if is_authorized();
     }
 
     match /blog_posts/{docId} {
       allow read: if true;
-      allow write: if is_admin();
+      allow write: if is_authorized();
     }
 
     match /site_settings/config {
       allow read: if true;
-      allow write: if is_admin();
+      allow write: if is_authorized();
     }
     
     match /calculator_settings/config {
       allow read: if true;
-      allow write: if is_admin();
+      allow write: if is_authorized();
     }
 
-    // --- Contact Submissions ---
-    // Public can create, only admins can read/delete.
-    match /contact_submissions/{submissionId} {
-      allow create: if true;
-      allow read, delete: if is_admin();
-      allow update: if false; // No one can update
-    }
-    
+    // --- Public Submission Collections ---
+    // Anyone can create submissions.
+    // Only authorized users can read or delete them.
     match /offer_submissions/{submissionId} {
       allow create: if true;
-      allow read, delete: if is_admin();
+      allow read, delete: if is_authorized();
       allow update: if false;
     }
-    
+
     match /testimonial_submissions/{submissionId} {
       allow create: if true;
-      allow read, delete: if is_admin();
+      allow read, delete: if is_authorized();
+      allow update: if false;
+    }
+
+    match /contact_submissions/{submissionId} {
+      allow create: if true;
+      allow read, delete: if is_authorized();
       allow update: if false;
     }
     
-
     // --- Admins Collection ---
     // A user can read their own admin status document.
-    // Only existing admins can read all documents or write to the collection.
+    // Only developers can list, create, update, or delete roles.
+    function is_developer() {
+      return request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_developer == true;
+    }
+
     match /admins/{userId} {
-        allow get: if request.auth != null && request.auth.uid == userId; // Allows the is_admin() function to work
-        allow list, write, delete: if is_admin();
+      allow get: if request.auth != null && request.auth.uid == userId;
+      allow list: if is_authorized();
+      allow write, delete: if is_developer(); // Only developers can change roles
     }
   }
 }
