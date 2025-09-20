@@ -135,11 +135,11 @@ export default function AdminsPage() {
                                         <TableCell className="font-medium">{user.email}</TableCell>
                                         <TableCell>{user.role ? t.roles[user.role] : t.roles.None}</TableCell>
                                         <TableCell className="text-right space-x-2">
-                                            <Button variant="outline" size="sm" onClick={() => handleEditRole(user)}>
+                                            <Button variant="outline" size="sm" onClick={() => handleEditRole(user)} disabled={user.role === 'Developer'}>
                                                 <Edit className="mr-2 h-4 w-4"/>
                                                 {t.actions.edit}
                                             </Button>
-                                            <Button variant="destructive" size="sm" onClick={() => handleDeleteUser(user.uid)}>
+                                            <Button variant="destructive" size="sm" onClick={() => handleDeleteUser(user.uid)} disabled={user.role === 'Developer'}>
                                                 <Trash className="mr-2 h-4 w-4" />
                                                 {t.actions.delete}
                                             </Button>
