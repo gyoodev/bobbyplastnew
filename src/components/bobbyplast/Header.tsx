@@ -153,7 +153,7 @@ const Header = () => {
             </Link>
             <div className="hidden items-center gap-1 md:flex">
               <DesktopNav navLinks={navLinks} />
-                <div className="flex items-center gap-2 pl-4">
+                <div className={cn("grid gap-2 pl-4", settings?.calculatorEnabled ? "grid-cols-2" : "grid-cols-1 justify-center")}>
                     <Button variant="outline" size="sm" onClick={() => setIsOfferDialogOpen(true)}>
                         <Send className="mr-2 h-4 w-4" />
                         {t.requestOffer}
@@ -342,14 +342,12 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
                         <span className="text-xs font-semibold whitespace-normal">{t.requestOffer}</span>
                     </Button>
                     {calculatorEnabled && (
-                        <div className="relative">
-                            <Button variant="default" size="lg" className="h-auto py-3 w-full flex flex-col items-center justify-center text-center" asChild>
-                                <Link href="/calculator">
-                                    <Calculator size={20} className="mb-1" />
-                                    <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
-                                </Link>
-                            </Button>
-                        </div>
+                        <Button variant="default" size="lg" className="h-auto py-3 w-full flex flex-col items-center justify-center text-center" asChild>
+                            <Link href="/calculator">
+                                <Calculator size={20} className="mb-1" />
+                                <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
+                            </Link>
+                        </Button>
                     )}
                 </div>
             </div>
