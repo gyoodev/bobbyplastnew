@@ -55,7 +55,7 @@ const Hero = () => {
         />
       )}
       <div className="absolute inset-0 bg-neutral-800/70" />
-      <div className="relative h-full flex items-center">
+      <div className="relative h-full flex flex-col justify-between py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl text-left">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 hero-title">
@@ -64,15 +64,17 @@ const Hero = () => {
             <p className="text-lg md:text-xl mb-8 hero-subtitle">
               {t.subtitle}
             </p>
-            <div>
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 rounded-none hero-button group">
-                <Link href="#">
-                  <span>{t.button}</span>
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
-                </Link>
-              </Button>
-            </div>
           </div>
+        </div>
+        <div className="container mx-auto px-4">
+            <div className="text-center">
+                <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 rounded-none hero-button group">
+                    <Link href="#">
+                    <span>{t.button}</span>
+                    <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
+                    </Link>
+                </Button>
+            </div>
         </div>
       </div>
     </section>
