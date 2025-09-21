@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useEffect, useState, useReducer } from "react";
@@ -31,6 +32,7 @@ const initialSettingsState: SiteSettings = {
     address: '',
     socialLinks: [],
     developmentMode: true,
+    calculatorEnabled: true,
     systemMessageBanner: {
         enabled: false,
         message_en: '',
@@ -262,6 +264,13 @@ export default function SettingsPage() {
                         <p className="text-sm text-muted-foreground">{t.banners.developmentModeDesc}</p>
                     </div>
                     <Switch id="developmentMode" checked={state.developmentMode} onCheckedChange={checked => handleFieldChange('developmentMode', checked)} />
+                </div>
+                 <div className="flex items-center justify-between p-4 border rounded-md">
+                    <div>
+                        <Label htmlFor="calculatorEnabled" className="font-medium">{t.banners.calculator}</Label>
+                        <p className="text-sm text-muted-foreground">{t.banners.calculatorDesc}</p>
+                    </div>
+                    <Switch id="calculatorEnabled" checked={state.calculatorEnabled} onCheckedChange={checked => handleFieldChange('calculatorEnabled', checked)} />
                 </div>
                  <div className="space-y-4 p-4 border rounded-md">
                     <div className="flex items-center justify-between">

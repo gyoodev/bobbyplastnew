@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import * as React from "react";
@@ -22,7 +23,7 @@ import {
 import { usePathname } from 'next/navigation';
 import { useTheme } from "next-themes";
 
-import type { NavLink as NavLinkType, Product, Service } from "@/lib/types";
+import type { NavLink as NavLinkType, Product, Service, SiteSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/bobbyplast/Logo";
@@ -59,7 +60,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { firestore } from "@/lib/firebase/client";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import OfferRequestDialog from "./OfferRequestDialog";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { Skeleton } from "../ui/skeleton";
@@ -86,6 +87,7 @@ const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
   const [isOfferDialogOpen, setIsOfferDialogOpen] = React.useState(false);
   const [navLinks, setNavLinks] = React.useState<NavLinkType[]>([]);
+  const [settings, setSettings] = React.useState<SiteSettings | null>(null);
   const { language } = useLanguage();
   const t = translations[language].mobileNav;
 
@@ -130,7 +132,15 @@ const Header = () => {
             console.error("Error fetching nav links:", error);
         }
     }
+    const fetchSettings = async () => {
+        const settingsRef = doc(firestore, 'site_settings', 'config');
+        const docSnap = await getDoc(settingsRef);
+        if (docSnap.exists()) {
+            setSettings(docSnap.data() as SiteSettings);
+        }
+    }
     fetchNavLinks();
+    fetchSettings();
   }, [])
 
   return (
@@ -148,12 +158,14 @@ const Header = () => {
                         <Send className="mr-2 h-4 w-4" />
                         {t.requestOffer}
                     </Button>
-                    <Button size="sm" asChild>
-                         <Link href="/calculator">
-                            <Calculator className="mr-2 h-4 w-4" />
-                           {t.calculator}
-                        </Link>
-                    </Button>
+                    {settings?.calculatorEnabled && (
+                        <Button size="sm" asChild>
+                            <Link href="/calculator">
+                                <Calculator className="mr-2 h-4 w-4" />
+                            {t.calculator}
+                            </Link>
+                        </Button>
+                    )}
                 </div>
                <LanguageSwitcher />
             </div>
@@ -180,7 +192,12 @@ const Header = () => {
                             </SheetClose>
                         </div>
                     </SheetHeader>
-                      <MobileNav navLinks={navLinks} setOpen={setOpenMobileMenu} onOpenOfferDialog={() => setIsOfferDialogOpen(true)} />
+                      <MobileNav 
+                        navLinks={navLinks} 
+                        setOpen={setOpenMobileMenu} 
+                        onOpenOfferDialog={() => setIsOfferDialogOpen(true)}
+                        calculatorEnabled={settings?.calculatorEnabled ?? false}
+                      />
                   </SheetContent>
               </Sheet>
             </div>
@@ -261,7 +278,7 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
     );
 }
 
-const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLinkType[], setOpen: (open: boolean) => void, onOpenOfferDialog: () => void }) => {
+const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: { navLinks: NavLinkType[], setOpen: (open: boolean) => void, onOpenOfferDialog: () => void, calculatorEnabled: boolean }) => {
     const { language } = useLanguage();
     const pathname = usePathname();
     const t = translations[language].mobileNav;
@@ -319,19 +336,21 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog }: { navLinks: NavLink
                 </Accordion>
             </div>
             <div className="p-4 border-t bg-secondary">
-                <div className="grid grid-cols-2 gap-4">
+                <div className={cn("grid gap-4", calculatorEnabled ? "grid-cols-2" : "grid-cols-1")}>
                      <Button variant="outline" size="lg" className="h-auto py-3 flex flex-col items-center justify-center text-center" onClick={onOpenOfferDialog}>
                         <Send size={20} className="mb-1" />
                         <span className="text-xs font-semibold whitespace-normal">{t.requestOffer}</span>
                     </Button>
-                    <div className="relative">
-                         <Button variant="default" size="lg" className="h-auto py-3 w-full flex flex-col items-center justify-center text-center" asChild>
-                             <Link href="/calculator">
-                                <Calculator size={20} className="mb-1" />
-                                <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
-                            </Link>
-                        </Button>
-                    </div>
+                    {calculatorEnabled && (
+                        <div className="relative">
+                            <Button variant="default" size="lg" className="h-auto py-3 w-full flex flex-col items-center justify-center text-center" asChild>
+                                <Link href="/calculator">
+                                    <Calculator size={20} className="mb-1" />
+                                    <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
+                                </Link>
+                            </Button>
+                        </div>
+                    )}
                 </div>
             </div>
       </div>

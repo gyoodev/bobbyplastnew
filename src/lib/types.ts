@@ -146,6 +146,7 @@ export type SiteSettings = {
     address: string;
     socialLinks: SocialLink[];
     developmentMode: boolean;
+    calculatorEnabled: boolean;
     systemMessageBanner: {
         enabled: boolean;
         message_en: string;
