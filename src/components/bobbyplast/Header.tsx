@@ -86,6 +86,8 @@ const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
   const [isOfferDialogOpen, setIsOfferDialogOpen] = React.useState(false);
   const [navLinks, setNavLinks] = React.useState<NavLinkType[]>([]);
+  const { language } = useLanguage();
+  const t = translations[language].mobileNav;
 
   React.useEffect(() => {
     const fetchNavLinks = async () => {
@@ -141,6 +143,18 @@ const Header = () => {
             </Link>
             <div className="hidden items-center gap-1 md:flex">
               <DesktopNav navLinks={navLinks} />
+                <div className="flex items-center gap-2 pl-4">
+                    <Button variant="outline" size="sm" onClick={() => setIsOfferDialogOpen(true)}>
+                        <Send className="mr-2 h-4 w-4" />
+                        {t.requestOffer}
+                    </Button>
+                    <Button size="sm" asChild>
+                         <Link href="/calculator">
+                            <Calculator className="mr-2 h-4 w-4" />
+                           {t.calculator}
+                        </Link>
+                    </Button>
+                </div>
                <LanguageSwitcher />
             </div>
             <div className="flex items-center gap-1 md:hidden">
