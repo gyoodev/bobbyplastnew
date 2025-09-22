@@ -79,7 +79,7 @@ export default function BlogPage() {
     }, { scope: container, dependencies: [loading] });
 
     return (
-        <div className="flex flex-col min-h-screen overflow-hidden" ref={container}>
+        <div className="flex flex-col min-h-screen" ref={container}>
             <Header />
             <main className="flex-grow">
                 <section className="py-16 md:py-24 bg-secondary">
