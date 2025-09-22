@@ -49,7 +49,6 @@ import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import OfferRequestDialog from "./OfferRequestDialog";
 import { Skeleton } from "../ui/skeleton";
 import LanguageSwitcher from "./LanguageSwitcher";
-import ThemeSwitcher from "./ThemeSwitcher";
 
 
 const Header = () => {
@@ -114,7 +113,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="bg-background/95 backdrop-blur-sm shadow-sm">
+      <header className="bg-background shadow-sm">
         <div className="container mx-auto px-4">
             <div className="flex h-20 items-center justify-between">
                 <Link href="/">
@@ -123,7 +122,6 @@ const Header = () => {
                 <div className="hidden items-center gap-1 md:flex">
                     <DesktopNav navLinks={navLinks} />
                     <div className="flex items-center gap-2 pl-4">
-                        <ThemeSwitcher />
                         <LanguageSwitcher />
                         <Button size="sm" onClick={() => setIsOfferDialogOpen(true)}>
                             <span className="hidden lg:inline">{language === "BG" ? "Контакти" : "Contact"}</span>
@@ -321,5 +319,3 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
   };
 
 export default Header;
-
-    
