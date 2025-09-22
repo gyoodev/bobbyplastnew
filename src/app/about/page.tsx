@@ -13,11 +13,13 @@ import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 
 const AboutPageContent = () => {
     const { language } = useLanguage();
     const [settings, setSettings] = useState<SiteSettings | null>(null);
     const [loading, setLoading] = useState(true);
+    const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const t = translations[language].aboutPage;
 
     useGSAP(() => {
@@ -96,9 +98,28 @@ const AboutPageContent = () => {
                         <div className="max-w-6xl mx-auto">
                              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                                 {gallery.map((url, index) => (
-                                    <div key={index} className="relative aspect-square rounded-lg overflow-hidden shadow-lg about-page-gallery-item">
-                                        <Image src={url} alt={`About us gallery image ${index + 1}`} fill className="object-cover" />
-                                    </div>
+                                    <Dialog key={index} onOpenChange={(isOpen) => !isOpen && setSelectedImage(null)}>
+                                        <DialogTrigger asChild>
+                                            <div 
+                                                className="relative aspect-square rounded-lg overflow-hidden shadow-lg about-page-gallery-item group cursor-pointer"
+                                                onClick={() => setSelectedImage(url)}
+                                            >
+                                                <Image 
+                                                    src={url} 
+                                                    alt={`About us gallery image ${index + 1}`} 
+                                                    fill 
+                                                    className="object-cover transition-transform duration-300 group-hover:scale-105" 
+                                                />
+                                            </div>
+                                        </DialogTrigger>
+                                        {selectedImage === url && (
+                                            <DialogContent className="max-w-3xl p-2">
+                                                <div className="relative aspect-video">
+                                                    <Image src={selectedImage} alt={`Enlarged about us gallery image ${index + 1}`} fill className="object-contain rounded-md" />
+                                                </div>
+                                            </DialogContent>
+                                        )}
+                                    </Dialog>
                                 ))}
                             </div>
                         </div>
