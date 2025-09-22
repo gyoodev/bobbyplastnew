@@ -13,7 +13,8 @@ import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Dialog, DialogClose, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { X } from 'lucide-react';
 
 export default function AboutPage() {
     const { language } = useLanguage();
@@ -113,15 +114,21 @@ export default function AboutPage() {
                                             </div>
                                         </DialogTrigger>
                                         {selectedImage === url && (
-                                            <DialogContent className="max-w-5xl w-full p-0 border-0">
+                                            <DialogContent className="max-w-5xl w-full p-0 border-0 bg-transparent shadow-none">
                                                 <DialogHeader className="sr-only">
                                                     <DialogTitle>Enlarged Image</DialogTitle>
                                                     <DialogDescription>
                                                         A larger view of the selected gallery image.
                                                     </DialogDescription>
                                                 </DialogHeader>
-                                                <div className="relative h-[90vh] w-full">
-                                                    <Image src={selectedImage} alt={`Enlarged about us gallery image ${index + 1}`} fill className="object-contain rounded-md" />
+                                                 <div className="relative">
+                                                     <DialogClose className="absolute -top-10 left-1/2 -translate-x-1/2 z-50 h-9 w-9 bg-background/80 backdrop-blur-sm rounded-full flex items-center justify-center text-foreground hover:bg-background transition-colors">
+                                                        <X className="h-5 w-5" />
+                                                        <span className="sr-only">Close</span>
+                                                     </DialogClose>
+                                                     <div className="relative h-[90vh] w-full">
+                                                        <Image src={selectedImage} alt={`Enlarged about us gallery image ${index + 1}`} fill className="object-contain rounded-md" />
+                                                     </div>
                                                 </div>
                                             </DialogContent>
                                         )}
