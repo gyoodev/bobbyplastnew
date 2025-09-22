@@ -327,5 +327,3 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
   };
 
 export default Header;
-
-    
