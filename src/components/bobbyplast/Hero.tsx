@@ -43,7 +43,7 @@ const Hero = () => {
   }, { scope: container });
 
   return (
-    <section className="relative h-[60vh] min-h-[500px] md:h-[70vh] lg:h-screen text-white" ref={container}>
+    <section className="h-[60vh] min-h-[500px] md:h-[70vh] lg:h-screen text-white" ref={container}>
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
