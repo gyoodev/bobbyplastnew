@@ -10,10 +10,10 @@ import { Rocket, ShieldCheck, Footprints, Search } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 const analysisCategories = [
-    { id: "performance", icon: Rocket },
-    { id: "security", icon: ShieldCheck },
-    { id: "accessibility", icon: Footprints },
-    { id: "seo", icon: Search },
+    { id: "performance", icon: Rocket, rating: "8/10" },
+    { id: "security", icon: ShieldCheck, rating: "9/10" },
+    { id: "accessibility", icon: Footprints, rating: "7/10" },
+    { id: "seo", icon: Search, rating: "7/10" },
 ];
 
 export default function AnalysisPage() {
@@ -40,14 +40,17 @@ export default function AnalysisPage() {
                     const Icon = categoryInfo.icon;
                     return (
                         <Card key={categoryInfo.id}>
-                            <CardHeader className="flex-row items-center gap-4 space-y-0">
-                                <div className="p-3 bg-primary/10 text-primary rounded-lg">
+                            <CardHeader className="flex-row items-center justify-between gap-4 space-y-0">
+                               <div className="flex items-center gap-4">
+                                 <div className="p-3 bg-primary/10 text-primary rounded-lg">
                                     <Icon className="h-6 w-6" />
                                 </div>
                                 <div>
                                     <CardTitle>{category.title}</CardTitle>
                                     <CardDescription>{category.description}</CardDescription>
                                 </div>
+                               </div>
+                                <div className="text-xl font-bold text-primary whitespace-nowrap">{categoryInfo.rating}</div>
                             </CardHeader>
                             <CardContent className="space-y-6">
                                 <div className="space-y-4">
