@@ -8,6 +8,7 @@ import { translations } from "@/lib/data/translations";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Rocket, ShieldCheck, Footprints, Search } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
 
 const analysisCategories = [
     { id: "performance", icon: Rocket, rating: "8/10" },
@@ -50,7 +51,6 @@ export default function AnalysisPage() {
                                     <CardDescription>{category.description}</CardDescription>
                                 </div>
                                </div>
-                                <div className="text-xl font-bold text-primary whitespace-nowrap">{categoryInfo.rating}</div>
                             </CardHeader>
                             <CardContent className="space-y-6">
                                 <div className="space-y-4">
@@ -63,6 +63,11 @@ export default function AnalysisPage() {
                                             </div>
                                         )
                                     })}
+                                </div>
+                                <div className="flex justify-end">
+                                    <Badge variant="outline" className="text-base font-bold text-primary border-primary">
+                                        {categoryInfo.rating}
+                                    </Badge>
                                 </div>
                                 <Separator />
                                 <div className="space-y-3">
