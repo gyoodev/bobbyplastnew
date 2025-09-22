@@ -90,6 +90,28 @@ const Header = () => {
   const { language } = useLanguage();
   const t = translations[language].mobileNav;
 
+  const [isHidden, setIsHidden] = React.useState(false);
+  const lastScrollY = React.useRef(0);
+
+  const handleScroll = React.useCallback(() => {
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+      // Scrolling down
+      setIsHidden(true);
+    } else {
+      // Scrolling up
+      setIsHidden(false);
+    }
+    lastScrollY.current = currentScrollY;
+  }, []);
+
+  React.useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [handleScroll]);
+
   React.useEffect(() => {
     const fetchNavLinks = async () => {
         try {
@@ -144,7 +166,10 @@ const Header = () => {
 
   return (
     <>
-      <header className="z-50 w-full bg-secondary shadow-sm transition-all duration-300">
+      <header className={cn(
+        "sticky top-0 z-50 w-full bg-secondary shadow-sm transition-transform duration-300",
+        isHidden && "-translate-y-full"
+      )}>
         <div className="container mx-auto px-4">
           <div className="flex h-20 items-center justify-between">
             <Link href="/">
