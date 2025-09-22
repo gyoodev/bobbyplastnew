@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import { useTheme } from "next-themes";
-
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
 import type { NavLink as NavLinkType, Product, Service, SiteSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -34,6 +34,12 @@ import {
   SheetTrigger,
   SheetClose,
 } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Accordion,
   AccordionContent,
@@ -184,10 +190,10 @@ const Header = () => {
   return (
     <>
       <header className={cn(
-        "fixed top-0 z-50 w-full transition-transform duration-300",
-        isHidden ? "-translate-y-full" : "translate-y-0"
+        "fixed top-4 z-50 w-full transition-transform duration-300",
+        isHidden ? "-translate-y-[200%]" : "translate-y-0"
       )}>
-        <div className="container mx-auto px-4 py-2">
+        <div className="container mx-auto px-4">
             <div className="flex h-16 items-center justify-between bg-background/80 backdrop-blur-sm rounded-full shadow-lg px-6">
                 <Link href="/">
                     <Logo />
@@ -400,19 +406,5 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
       </div>
     );
   };
-
-  const DropdownMenu = ({ children, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) => (
-    <DropdownMenuPrimitive.Root {...props}>{children}</DropdownMenuPrimitive.Root>
-  );
-  const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
-  const DropdownMenuContent = React.forwardRef<
-    React.ElementRef<typeof DropdownMenuPrimitive.Content>,
-    React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
-  >(({ className, ...props }, ref) => <DropdownMenuPrimitive.Content ref={ref} className={cn("z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md", className)} {...props} />);
-  const DropdownMenuItem = React.forwardRef<
-    React.ElementRef<typeof DropdownMenuPrimitive.Item>,
-    React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item>
-  >(({ className, ...props }, ref) => <DropdownMenuPrimitive.Item ref={ref} className={cn("relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className)} {...props} />);
-
 
 export default Header;
