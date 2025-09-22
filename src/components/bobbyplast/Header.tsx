@@ -13,7 +13,8 @@ import {
   ShieldCheck,
   Wrench,
   Building,
-  ChevronDown
+  ChevronDown,
+  Calculator,
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import type { NavLink as NavLinkType, Product, Service, SiteSettings } from "@/lib/types";
@@ -59,29 +60,6 @@ const Header = () => {
   const [settings, setSettings] = React.useState<SiteSettings | null>(null);
   const { language } = useLanguage();
   const t = translations[language].mobileNav;
-
-  const [isVisible, setIsVisible] = React.useState(true);
-  const [lastScrollY, setLastScrollY] = React.useState(0);
-
-  const controlNavbar = React.useCallback(() => {
-    if (typeof window !== 'undefined') {
-      if (window.scrollY > lastScrollY && window.scrollY > 100) { // if scroll down and past 100px
-        setIsVisible(false);
-      } else { // if scroll up
-        setIsVisible(true);
-      }
-      setLastScrollY(window.scrollY);
-    }
-  }, [lastScrollY]);
-
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.addEventListener('scroll', controlNavbar);
-      return () => {
-        window.removeEventListener('scroll', controlNavbar);
-      };
-    }
-  }, [controlNavbar]);
 
   React.useEffect(() => {
     const fetchNavLinks = async () => {
@@ -137,10 +115,7 @@ const Header = () => {
 
   return (
     <>
-      <header className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-transform duration-300",
-        isVisible ? "translate-y-0" : "-translate-y-full",
-      )}>
+      <header>
          <div className="bg-background shadow-sm">
             <div className="container mx-auto px-4">
                 <div className="flex h-20 items-center justify-between">
@@ -336,7 +311,7 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
                     {calculatorEnabled && (
                         <Button variant="default" size="lg" className="h-auto py-3 w-full flex flex-col items-center justify-center text-center" asChild>
                             <Link href="/calculator" onClick={() => handleLinkClick('/calculator')}>
-                                <X size={20} className="mb-1" />
+                                <Calculator size={20} className="mb-1" />
                                 <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
                             </Link>
                         </Button>
