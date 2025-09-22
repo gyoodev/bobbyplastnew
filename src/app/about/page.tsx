@@ -13,7 +13,7 @@ import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 const AboutPageContent = () => {
     const { language } = useLanguage();
@@ -114,6 +114,12 @@ const AboutPageContent = () => {
                                         </DialogTrigger>
                                         {selectedImage === url && (
                                             <DialogContent className="max-w-3xl p-2">
+                                                <DialogHeader className="sr-only">
+                                                    <DialogTitle>Enlarged Image</DialogTitle>
+                                                    <DialogDescription>
+                                                        A larger view of the selected gallery image.
+                                                    </DialogDescription>
+                                                </DialogHeader>
                                                 <div className="relative aspect-video">
                                                     <Image src={selectedImage} alt={`Enlarged about us gallery image ${index + 1}`} fill className="object-contain rounded-md" />
                                                 </div>
