@@ -46,6 +46,12 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import OfferRequestDialog from "./OfferRequestDialog";
@@ -115,9 +121,8 @@ const Header = () => {
 
   return (
     <>
-      <header>
-         <div className="bg-background shadow-sm">
-            <div className="container mx-auto px-4">
+      <header className="bg-background shadow-sm sticky top-0 z-50">
+         <div className="container mx-auto px-4">
                 <div className="flex h-20 items-center justify-between">
                     <Link href="/">
                         <Logo />
@@ -166,7 +171,6 @@ const Header = () => {
                     </div>
                 </div>
             </div>
-        </div>
       </header>
       <OfferRequestDialog isOpen={isOfferDialogOpen} onOpenChange={setIsOfferDialogOpen} />
     </>
@@ -323,3 +327,5 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
   };
 
 export default Header;
+
+    
