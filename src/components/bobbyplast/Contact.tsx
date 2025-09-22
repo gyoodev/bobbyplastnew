@@ -40,7 +40,7 @@ const Contact = ({ settings }: { settings: SiteSettings | null }) => {
   }, { scope: container, dependencies: [settings] });
 
   return (
-    <section className="py-16 md:py-24 bg-card" ref={container}>
+    <section id="contact" className="py-16 md:py-24 bg-card" ref={container}>
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 contact-title">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
