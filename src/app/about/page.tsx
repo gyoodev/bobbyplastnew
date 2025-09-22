@@ -113,14 +113,14 @@ export default function AboutPage() {
                                             </div>
                                         </DialogTrigger>
                                         {selectedImage === url && (
-                                            <DialogContent className="max-w-3xl p-2">
+                                            <DialogContent className="max-w-5xl w-full p-0 border-0">
                                                 <DialogHeader className="sr-only">
                                                     <DialogTitle>Enlarged Image</DialogTitle>
                                                     <DialogDescription>
                                                         A larger view of the selected gallery image.
                                                     </DialogDescription>
                                                 </DialogHeader>
-                                                <div className="relative aspect-video">
+                                                <div className="relative h-[90vh] w-full">
                                                     <Image src={selectedImage} alt={`Enlarged about us gallery image ${index + 1}`} fill className="object-contain rounded-md" />
                                                 </div>
                                             </DialogContent>
