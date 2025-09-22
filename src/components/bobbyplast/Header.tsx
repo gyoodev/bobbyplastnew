@@ -145,7 +145,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-card shadow-sm transition-all duration-300">
+      <header className="sticky top-0 z-50 w-full bg-background shadow-sm transition-all duration-300">
         <div className="container mx-auto px-4">
           <div className="flex h-20 items-center justify-between">
             <Link href="/">
