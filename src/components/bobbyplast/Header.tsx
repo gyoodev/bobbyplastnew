@@ -44,12 +44,6 @@ import { useLanguage } from "@/context/language-context";
 import { useMounted } from "@/hooks/use-mounted";
 import { translations } from "@/lib/data/translations";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
@@ -74,12 +68,38 @@ const LanguageSwitcher = () => {
     }
   
     if (!mounted) {
-      return <Button variant="secondary" size="sm" className="w-12 rounded-full"></Button>;
+      return <Button variant="ghost" size="sm" className="w-12"></Button>;
     }
   
     return (
-      <Button variant="ghost" size="sm" onClick={toggleLanguage} className="font-semibold rounded-full w-12">{language === 'EN' ? 'BG' : 'EN'}</Button>
+      <Button variant="ghost" size="sm" onClick={toggleLanguage} className="font-semibold text-sm w-12">{language === 'EN' ? 'BG' : 'EN'}</Button>
     );
+}
+
+const ThemeSwitcher = () => {
+    const { setTheme } = useTheme()
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full">
+                    <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                    <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                    <span className="sr-only">Toggle theme</span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => setTheme("light")}>
+                    Light
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("dark")}>
+                    Dark
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("system")}>
+                    System
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    )
 }
 
 const Header = () => {
@@ -95,18 +115,16 @@ const Header = () => {
 
   const handleScroll = React.useCallback(() => {
     const currentScrollY = window.scrollY;
-    if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-      // Scrolling down
+    if (currentScrollY > lastScrollY.current && currentScrollY > 150) {
       setIsHidden(true);
     } else {
-      // Scrolling up
       setIsHidden(false);
     }
     lastScrollY.current = currentScrollY;
   }, []);
 
   React.useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
@@ -146,7 +164,6 @@ const Header = () => {
               { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
               { title: { EN: 'Blog', BG: 'Блог' }, href: '/blog', icon: Rss },
               { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '/#why-us', icon: ShieldCheck },
-              { title: { EN: 'Contact', BG: 'Контакти' }, href: '/#contact', icon: Mail },
             ];
             setNavLinks(staticLinks);
         } catch (error) {
@@ -167,65 +184,58 @@ const Header = () => {
   return (
     <>
       <header className={cn(
-        "sticky top-0 z-50 w-full bg-secondary shadow-sm transition-transform duration-300",
-        isHidden && "-translate-y-full"
+        "fixed top-0 z-50 w-full transition-transform duration-300",
+        isHidden ? "-translate-y-full" : "translate-y-0"
       )}>
-        <div className="container mx-auto px-4">
-          <div className="flex h-20 items-center justify-between">
-            <Link href="/">
-                <Logo />
-            </Link>
-            <div className="hidden items-center gap-1 md:flex">
-              <DesktopNav navLinks={navLinks} />
-                <div className={cn("grid gap-2 pl-4", settings?.calculatorEnabled ? "grid-cols-2" : "grid-cols-1 justify-center")}>
-                    <Button variant="outline" size="sm" onClick={() => setIsOfferDialogOpen(true)}>
-                        <Send className="mr-2 h-4 w-4" />
-                        {t.requestOffer}
-                    </Button>
-                    {settings?.calculatorEnabled && (
-                        <Button size="sm" asChild>
-                            <Link href="/calculator">
-                                <Calculator className="mr-2 h-4 w-4" />
-                            {t.calculator}
-                            </Link>
+        <div className="container mx-auto px-4 py-2">
+            <div className="flex h-16 items-center justify-between bg-background/80 backdrop-blur-sm rounded-full shadow-lg px-6">
+                <Link href="/">
+                    <Logo />
+                </Link>
+                <div className="hidden items-center gap-1 md:flex">
+                <DesktopNav navLinks={navLinks} />
+                    <div className="flex items-center gap-2 pl-4">
+                        <ThemeSwitcher />
+                        <LanguageSwitcher />
+                        <Button size="sm" onClick={() => setIsOfferDialogOpen(true)}>
+                            <span className="hidden lg:inline">{language === "BG" ? "Контакти" : "Contact"}</span>
+                            <Mail className="lg:hidden h-4 w-4"/>
                         </Button>
-                    )}
+                    </div>
                 </div>
-               <LanguageSwitcher />
+                <div className="flex items-center gap-1 md:hidden">
+                    <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
+                        <SheetTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                                <Menu />
+                                <span className="sr-only">Open menu</span>
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col" showCloseButton={false}>
+                            <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
+                                <SheetTitle>
+                                    <Logo />
+                                </SheetTitle>
+                                <div className="flex items-center gap-2">
+                                <LanguageSwitcher />
+                                    <SheetClose asChild>
+                                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
+                                        <X className="h-4 w-4" />
+                                        <span className="sr-only">Close</span>
+                                        </Button>
+                                    </SheetClose>
+                                </div>
+                            </SheetHeader>
+                            <MobileNav 
+                                navLinks={navLinks} 
+                                setOpen={setOpenMobileMenu} 
+                                onOpenOfferDialog={() => setIsOfferDialogOpen(true)}
+                                calculatorEnabled={settings?.calculatorEnabled ?? false}
+                            />
+                        </SheetContent>
+                    </Sheet>
+                </div>
             </div>
-            <div className="flex items-center gap-1 md:hidden">
-              <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
-                  <SheetTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                          <Menu />
-                          <span className="sr-only">Open menu</span>
-                      </Button>
-                  </SheetTrigger>
-                  <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col" showCloseButton={false}>
-                    <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
-                        <SheetTitle>
-                            <Logo />
-                        </SheetTitle>
-                        <div className="flex items-center gap-2">
-                           <LanguageSwitcher />
-                            <SheetClose asChild>
-                                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
-                                <X className="h-4 w-4" />
-                                <span className="sr-only">Close</span>
-                                </Button>
-                            </SheetClose>
-                        </div>
-                    </SheetHeader>
-                      <MobileNav 
-                        navLinks={navLinks} 
-                        setOpen={setOpenMobileMenu} 
-                        onOpenOfferDialog={() => setIsOfferDialogOpen(true)}
-                        calculatorEnabled={settings?.calculatorEnabled ?? false}
-                      />
-                  </SheetContent>
-              </Sheet>
-            </div>
-          </div>
         </div>
       </header>
       <OfferRequestDialog isOpen={isOfferDialogOpen} onOpenChange={setIsOfferDialogOpen} />
@@ -262,6 +272,7 @@ ListItem.displayName = "ListItem";
 
 const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
     const { language } = useLanguage();
+    const pathname = usePathname();
     const mounted = useMounted();
   
     if (!mounted) {
@@ -289,8 +300,8 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
                                 </NavigationMenuContent>
                             </>
                          ) : (
-                            <NavigationMenuLink asChild>
-                                <Link href={link.href} className={navigationMenuTriggerStyle()}>
+                            <NavigationMenuLink asChild active={pathname === link.href}>
+                                <Link href={link.href} className={cn(navigationMenuTriggerStyle(), pathname === link.href && "bg-primary/10 text-primary")}>
                                     {link.title[language]}
                                 </Link>
                             </NavigationMenuLink>
@@ -357,6 +368,17 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
             <div className="py-4 overflow-y-auto">
                 <Accordion type="multiple" className="w-full flex flex-col pt-2">
                   {renderNavLinks(navLinks)}
+                  {/* Manually adding Contact link for mobile */}
+                  <div key="contact-mobile">
+                     <Link
+                      href="/#contact"
+                      onClick={() => handleLinkClick('/#contact')}
+                      className="flex items-center gap-4 py-3 px-4 text-lg font-semibold hover:bg-muted"
+                    >
+                      <Mail className="h-5 w-5" />
+                      <span>{language === 'BG' ? 'Контакти' : 'Contact'}</span>
+                    </Link>
+                  </div>
                 </Accordion>
             </div>
             <div className="p-4 border-t bg-secondary">
@@ -378,6 +400,19 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
       </div>
     );
   };
+
+  const DropdownMenu = ({ children, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) => (
+    <DropdownMenuPrimitive.Root {...props}>{children}</DropdownMenuPrimitive.Root>
+  );
+  const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+  const DropdownMenuContent = React.forwardRef<
+    React.ElementRef<typeof DropdownMenuPrimitive.Content>,
+    React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
+  >(({ className, ...props }, ref) => <DropdownMenuPrimitive.Content ref={ref} className={cn("z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md", className)} {...props} />);
+  const DropdownMenuItem = React.forwardRef<
+    React.ElementRef<typeof DropdownMenuPrimitive.Item>,
+    React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item>
+  >(({ className, ...props }, ref) => <DropdownMenuPrimitive.Item ref={ref} className={cn("relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50", className)} {...props} />);
 
 
 export default Header;
