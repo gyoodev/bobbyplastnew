@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import { useTheme } from "next-themes";
-import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
 import type { NavLink as NavLinkType, Product, Service, SiteSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -61,7 +60,6 @@ import {
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import OfferRequestDialog from "./OfferRequestDialog";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { Skeleton } from "../ui/skeleton";
 
 
@@ -117,6 +115,7 @@ const Header = () => {
   const t = translations[language].mobileNav;
 
   const [isHidden, setIsHidden] = React.useState(false);
+  const [isScrolled, setIsScrolled] = React.useState(false);
   const lastScrollY = React.useRef(0);
 
   const handleScroll = React.useCallback(() => {
@@ -127,6 +126,12 @@ const Header = () => {
       setIsHidden(false);
     }
     lastScrollY.current = currentScrollY;
+
+    if (window.scrollY > 50) {
+        setIsScrolled(true);
+    } else {
+        setIsScrolled(false);
+    }
   }, []);
 
   React.useEffect(() => {
@@ -190,11 +195,17 @@ const Header = () => {
   return (
     <>
       <header className={cn(
-        "fixed top-4 z-50 w-full transition-transform duration-300",
-        isHidden ? "-translate-y-[200%]" : "translate-y-0"
+        "fixed top-0 z-50 w-full transition-all duration-300",
+        isHidden ? "-translate-y-full" : "translate-y-0",
+        isScrolled ? "py-2" : "py-0"
       )}>
-        <div className="container mx-auto px-4">
-            <div className="flex h-16 items-center justify-between bg-background/80 backdrop-blur-sm rounded-full shadow-lg px-6">
+        <div className={cn(
+            "container mx-auto px-4 transition-all duration-300",
+        )}>
+            <div className={cn(
+                "flex h-16 items-center justify-between transition-all duration-300",
+                 isScrolled ? "bg-background/80 backdrop-blur-sm rounded-full shadow-lg px-6" : "px-2"
+            )}>
                 <Link href="/">
                     <Logo />
                 </Link>
