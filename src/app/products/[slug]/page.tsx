@@ -42,7 +42,9 @@ export default async function ProductPage({ params }: { params: { slug: string }
     return (
         <div className="flex flex-col min-h-screen">
             <Header />
-            <ProductPageContent product={product} />
+             <main className="flex-grow">
+                <ProductPageContent product={product} />
+            </main>
             <Footer socialLinks={[]} />
         </div>
     )

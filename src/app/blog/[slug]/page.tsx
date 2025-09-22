@@ -42,7 +42,9 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     return (
         <div className="flex flex-col min-h-screen">
             <Header />
-            <BlogPostPageContent post={post} />
+            <main className="flex-grow">
+                <BlogPostPageContent post={post} />
+            </main>
             <Footer socialLinks={[]} />
         </div>
     )

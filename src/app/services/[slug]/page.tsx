@@ -33,7 +33,9 @@ export default async function ServicePage({ params }: { params: { slug: string }
     return (
        <div className="flex flex-col min-h-screen">
             <Header />
-            <ServicePageContent service={service} />
+            <main className="flex-grow">
+                <ServicePageContent service={service} />
+            </main>
             <Footer socialLinks={[]} />
        </div>
     )
