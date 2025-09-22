@@ -3,7 +3,7 @@
 "use client";
 
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader } from "@/components/ui/sidebar";
-import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building, LogOut, Inbox, User, Shield, Send, Calculator, MessageSquareQuote } from "lucide-react";
+import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building, LogOut, Inbox, User, Shield, Send, Calculator, MessageSquareQuote, BarChart } from "lucide-react";
 import Logo from "@/components/bobbyplast/Logo";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
@@ -45,6 +45,7 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
       { href: "/admin/offers", tooltip: t.offers, icon: Send, label: t.offers },
       { href: "/admin/submissions", tooltip: t.submissions, icon: Inbox, label: t.submissions },
       { href: "/admin/testimonial-submissions", tooltip: t.testimonialSubmissions, icon: MessageSquareQuote, label: t.testimonialSubmissions },
+      { href: "/admin/analysis", tooltip: t.analysis, icon: BarChart, label: t.analysis },
       { href: "/admin/admins", tooltip: t.admins, icon: Shield, label: t.admins },
       { href: "/admin/profile", tooltip: t.profile, icon: User, label: t.profile },
       { href: "/admin/settings", tooltip: t.settings, icon: Settings, label: t.settings },

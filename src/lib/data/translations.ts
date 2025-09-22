@@ -133,6 +133,7 @@ export const translations = {
         testimonialSubmissions: "Testimonial Submissions",
         profile: "Profile",
         admins: "Admins",
+        analysis: "Site Analysis",
         logout: "Log Out",
     },
     adminDashboard: {
@@ -603,6 +604,80 @@ export const translations = {
             None: "None (remove admin rights)",
         }
     },
+    adminAnalysis: {
+        title: "Site Analysis",
+        description: "An overview of the site's performance, security, accessibility, and SEO.",
+        performance: {
+            title: "Performance",
+            description: "Analysis of the factors affecting site speed and user experience.",
+            points: {
+                p1_title: "Image Optimization",
+                p1_desc: "The site uses Next.js's built-in Image component, which automatically optimizes images, serving them in modern formats like WebP and resizing them for different devices. This significantly improves loading times.",
+                p2_title: "Server Components",
+                p2_desc: "The application architecture takes advantage of Next.js Server Components, which reduces the amount of JavaScript sent to the client, leading to faster initial page loads and better performance.",
+                p3_title: "Client-Side Data Fetching",
+                p3_desc: "Most data is fetched on the client side. While this is flexible, for critical content it can lead to slower perceived load times as users see loading skeletons first.",
+            },
+            recommendations: {
+                title: "Recommendations",
+                r1: "For critical pages, consider using Server-Side Rendering (SSR) or Static Site Generation (SSG) to pre-render content, improving SEO and initial load speed.",
+                r2: "Implement code splitting for larger components to ensure only necessary JavaScript is loaded for a given page.",
+            }
+        },
+        security: {
+            title: "Security",
+            description: "Evaluation of the site's security measures and data protection.",
+            points: {
+                p1_title: "Firestore Security Rules",
+                p1_desc: "The database uses Firestore Security Rules to control access to data. This ensures that only authenticated users with the appropriate roles (Admin, Developer) can write, update, or delete sensitive information.",
+                p2_title: "API Keys",
+                p2_desc: "API keys and other sensitive credentials are stored in environment variables and are not exposed on the client side, which is a crucial security practice.",
+                p3_title: "Public & Private Routes",
+                p3_desc: "The admin panel is protected, and logic is in place to redirect unauthenticated users, effectively separating public and private sections of the site.",
+            },
+            recommendations: {
+                title: "Recommendations",
+                r1: "Regularly review and audit Firestore Security Rules to ensure they are not too permissive, especially as the application grows.",
+                r2: "Consider implementing rate limiting on API endpoints (like contact forms) to prevent abuse and spam.",
+            }
+        },
+        accessibility: {
+            title: "Accessibility (A11y)",
+            description: "Assessment of how usable the site is for people with disabilities.",
+            points: {
+                p1_title: "Semantic HTML",
+                p1_desc: "The site uses semantic HTML elements (e.g., <main>, <nav>, <header>), which helps screen readers and other assistive technologies understand the page structure.",
+                p2_title: "ShadCN UI Components",
+                p2_desc: "The use of ShadCN UI components provides a solid foundation for accessibility, as they are built on Radix UI, which follows WAI-ARIA standards for keyboard navigation and screen reader support.",
+                p3_title: "Labels & Controls",
+                p3_desc: "Forms use labels correctly associated with their inputs, which is essential for users of assistive technologies.",
+            },
+            recommendations: {
+                title: "Recommendations",
+                r1: "Ensure all images have meaningful `alt` attributes. For decorative images, the `alt` attribute should be empty.",
+                r2: "Perform regular accessibility audits using tools like Lighthouse or Axe to catch potential issues as new features are added.",
+                r3: "Check color contrast ratios to ensure text is readable for users with visual impairments. The current theme seems good, but this should be checked, especially if colors are changed.",
+            }
+        },
+        seo: {
+            title: "SEO (Search Engine Optimization)",
+            description: "Analysis of the site's visibility and ranking on search engines.",
+            points: {
+                p1_title: "Metadata",
+                p1_desc: "The application uses Next.js's Metadata API to set titles and descriptions for pages, which is fundamental for SEO.",
+                p2_title: "Clean URLs",
+                p2_desc: "Pages like the blog and products use clean, human-readable URLs (slugs), which is beneficial for both users and search engines.",
+                p3_title: "Mobile-First Design",
+                p3_desc: "The site is responsive and works well on mobile devices, which is a critical ranking factor for Google.",
+            },
+            recommendations: {
+                title: "Recommendations",
+                r1: "Create and submit a `sitemap.xml` file to search engines to help them discover and index all pages.",
+                r2: "Create a `robots.txt` file to guide search engine crawlers on which parts of the site to index or ignore (e.g., the admin panel).",
+                r3: "Implement dynamic metadata for blog posts, products, and services pages to have unique, content-specific titles and descriptions for each page, which significantly boosts SEO.",
+            }
+        }
+    },
     whyUs: {
       title: "Why BobbyPlast?",
       subtitle: "We combine experience, technology, and a commitment to quality to deliver solutions that exceed expectations.",
@@ -853,6 +928,7 @@ export const translations = {
         testimonialSubmissions: "Подадени отзиви",
         profile: "Профил",
         admins: "Администратори",
+        analysis: "Анализ на сайта",
         logout: "Изход",
     },
     adminDashboard: {
@@ -1321,6 +1397,80 @@ export const translations = {
             Admin: "Администратор",
             Developer: "Разработчик",
             None: "Няма (премахни права)",
+        }
+    },
+    adminAnalysis: {
+        title: "Анализ на сайта",
+        description: "Общ преглед на производителността, сигурността, достъпността и SEO на сайта.",
+        performance: {
+            title: "Производителност",
+            description: "Анализ на факторите, влияещи върху скоростта на сайта и потребителското изживяване.",
+            points: {
+                p1_title: "Оптимизация на изображения",
+                p1_desc: "Сайтът използва вградения компонент за изображения на Next.js, който автоматично ги оптимизира, сервира ги в модерни формати като WebP и ги преоразмерява за различните устройства. Това значително подобрява времето за зареждане.",
+                p2_title: "Сървърни компоненти",
+                p2_desc: "Архитектурата на приложението се възползва от сървърните компоненти на Next.js, което намалява количеството JavaScript, изпращано към клиента, водейки до по-бързо първоначално зареждане на страниците и по-добра производителност.",
+                p3_title: "Извличане на данни от страна на клиента",
+                p3_desc: "Повечето данни се извличат от страна на клиента. Макар това да е гъвкаво, за критично съдържание може да доведе до по-бавно възприемане на зареждането, тъй като потребителите първо виждат скелети за зареждане.",
+            },
+            recommendations: {
+                title: "Препоръки",
+                r1: "За критични страници, обмислете използването на Server-Side Rendering (SSR) или Static Site Generation (SSG) за предварително изобразяване на съдържанието, подобрявайки SEO и скоростта на първоначално зареждане.",
+                r2: "Приложете разделяне на код (code splitting) за по-големи компоненти, за да се гарантира, че се зарежда само необходимият JavaScript за дадена страница.",
+            }
+        },
+        security: {
+            title: "Сигурност",
+            description: "Оценка на мерките за сигурност на сайта и защитата на данните.",
+            points: {
+                p1_title: "Правила за сигурност на Firestore",
+                p1_desc: "Базата данни използва правила за сигурност на Firestore, за да контролира достъпа до данните. Това гарантира, че само удостоверени потребители с подходящите роли (Администратор, Разработчик) могат да записват, актуализират или изтриват чувствителна информация.",
+                p2_title: "API ключове",
+                p2_desc: "API ключовете и други чувствителни данни се съхраняват в променливи на средата и не са изложени на клиентската страна, което е ключова практика за сигурност.",
+                p3_title: "Публични и частни маршрути",
+                p3_desc: "Административният панел е защитен и има логика за пренасочване на неудостоверени потребители, ефективно разделяйки публичните и частните секции на сайта.",
+            },
+            recommendations: {
+                title: "Препоръки",
+                r1: "Редовно преглеждайте и одитирайте правилата за сигурност на Firestore, за да се уверите, че не са твърде разрешителни, особено с нарастването на приложението.",
+                r2: "Обмислете прилагането на ограничаване на заявките (rate limiting) към API крайните точки (като формите за контакт), за да предотвратите злоупотреба и спам.",
+            }
+        },
+        accessibility: {
+            title: "Достъпност (A11y)",
+            description: "Оценка на използваемостта на сайта от хора с увреждания.",
+            points: {
+                p1_title: "Семантичен HTML",
+                p1_desc: "Сайтът използва семантични HTML елементи (напр. <main>, <nav>, <header>), което помага на екранните четци и други помощни технологии да разбират структурата на страницата.",
+                p2_title: "UI компоненти на ShadCN",
+                p2_desc: "Използването на UI компоненти на ShadCN осигурява солидна основа за достъпност, тъй като те са изградени върху Radix UI, който следва стандартите WAI-ARIA за навигация с клавиатура и поддръжка на екранни четци.",
+                p3_title: "Етикети и контроли",
+                p3_desc: "Формите използват етикети, правилно свързани с техните полета за въвеждане, което е от съществено значение за потребителите на помощни технологии.",
+            },
+            recommendations: {
+                title: "Препоръки",
+                r1: "Уверете се, че всички изображения имат смислени `alt` атрибути. За декоративни изображения `alt` атрибутът трябва да е празен.",
+                r2: "Извършвайте редовни одити за достъпност с инструменти като Lighthouse или Axe, за да улавяте потенциални проблеми при добавяне на нови функции.",
+                r3: "Проверявайте съотношенията на цветовия контраст, за да се уверите, че текстът е четим за потребители със зрителни увреждания. Текущата тема изглежда добра, но това трябва да се проверява, особено ако се променят цветовете.",
+            }
+        },
+        seo: {
+            title: "SEO (Оптимизация за търсачки)",
+            description: "Анализ на видимостта и класирането на сайта в търсачките.",
+            points: {
+                p1_title: "Метаданни",
+                p1_desc: "Приложението използва Metadata API на Next.js за задаване на заглавия и описания на страниците, което е основно за SEO.",
+                p2_title: "Чисти URL адреси",
+                p2_desc: "Страници като блога и продуктите използват чисти, лесни за четене URL адреси (slugs), което е от полза както за потребителите, така и за търсачките.",
+                p3_title: "Дизайн, ориентиран към мобилни устройства",
+                p3_desc: "Сайтът е отзивчив и работи добре на мобилни устройства, което е критичен фактор за класиране в Google.",
+            },
+            recommendations: {
+                title: "Препоръки",
+                r1: "Създайте и подайте `sitemap.xml` файл към търсачките, за да им помогнете да открият и индексират всички страници.",
+                r2: "Създайте `robots.txt` файл, за да насочите роботите на търсачките кои части от сайта да индексират или игнорират (напр. административния панел).",
+                r3: "Приложете динамични метаданни за страниците с блог публикации, продукти и услуги, за да имате уникални, специфични за съдържанието заглавия и описания за всяка страница, което значително подобрява SEO.",
+            }
         }
     },
     blog: {
