@@ -133,6 +133,7 @@ export const translations = {
         services: "Services",
         testimonials: "Testimonials",
         settings: "Site Settings",
+        aboutPage: "About Page",
         calculatorSettings: "Calculator Settings",
         submissions: "Contact Submissions",
         offers: "Offer Requests",
@@ -479,18 +480,6 @@ export const translations = {
             about_p1: "About Us (Homepage) - Paragraph 1 (BG)",
             about_p2: "About Us (Homepage) - Paragraph 2 (BG)",
         },
-        aboutPage: {
-            title: "About Us Page Content",
-            description: "Manage the content of the dedicated 'About Us' page.",
-            page_title: "Page Title (BG)",
-            page_subtitle: "Page Subtitle (BG)",
-            p1: "Paragraph 1 (BG)",
-            p2: "Paragraph 2 (BG)",
-            gallery: "Image Gallery",
-            gallery_desc: "Upload images for the gallery on the About Us page.",
-            current_gallery: "Current Images",
-            remove_image: "Remove image",
-        },
         contact: {
             title: "Contact Information",
             description: "Update the public contact details for the site.",
@@ -517,6 +506,33 @@ export const translations = {
             systemBannerDesc: "Display a site-wide announcement at the top of the page.",
             systemMessageEn: "Message (EN)",
             systemMessageBg: "Message (BG)",
+        }
+    },
+     adminAboutPage: {
+        title: "About Page Management",
+        description: "Edit all content for the dedicated 'About Us' page.",
+        save: "Save Changes",
+        saving: "Saving...",
+        toasts: {
+            fetchError: "Error fetching page content",
+            saveSuccess: "About page content saved successfully",
+            saveError: "Error saving content",
+        },
+        text: {
+            title: "Text Content",
+            description: "Edit the title, subtitle, and text paragraphs for the page.",
+            page_title: "Page Title (BG)",
+            page_subtitle: "Page Subtitle (BG)",
+            p1: "Paragraph 1 (BG)",
+            p2: "Paragraph 2 (BG)",
+        },
+        gallery: {
+            title: "Image Gallery",
+            description: "Manage the images displayed in the grid on the About Us page.",
+            upload: "Upload New Images",
+            current_images: "Current Images",
+            remove_image: "Remove Image",
+            no_images: "No images in the gallery yet. Upload some to get started.",
         }
     },
     adminCalculatorSettings: {
@@ -946,6 +962,7 @@ export const translations = {
         services: "Услуги",
         testimonials: "Отзиви",
         settings: "Настройки на сайта",
+        aboutPage: "Страница 'За нас'",
         calculatorSettings: "Настройки на калкулатор",
         submissions: "Запитвания (Контакти)",
         offers: "Запитвания (Оферти)",
@@ -1292,18 +1309,6 @@ export const translations = {
             about_p1: "За нас (Начална) - Параграф 1 (BG)",
             about_p2: "За нас (Начална) - Параграф 2 (BG)",
         },
-        aboutPage: {
-            title: "Съдържание на страница 'За нас'",
-            description: "Управлявайте съдържанието на страницата 'За нас'.",
-            page_title: "Заглавие на страницата (BG)",
-            page_subtitle: "Подзаглавие на страницата (BG)",
-            p1: "Параграф 1 (BG)",
-            p2: "Параграф 2 (BG)",
-            gallery: "Галерия със снимки",
-            gallery_desc: "Качете снимки за галерията на страницата 'За нас'.",
-            current_gallery: "Текущи снимки",
-            remove_image: "Премахни снимка",
-        },
         contact: {
             title: "Информация за контакт",
             description: "Актуализирайте публичните данни за контакт на сайта.",
@@ -1330,6 +1335,33 @@ export const translations = {
             systemBannerDesc: "Показва банер за съобщение в целия сайт в горната част на страницата.",
             systemMessageEn: "Съобщение (EN)",
             systemMessageBg: "Съобщение (BG)",
+        }
+    },
+    adminAboutPage: {
+        title: "Управление на 'За нас'",
+        description: "Редактирайте цялото съдържание за страницата 'За нас'.",
+        save: "Запази промените",
+        saving: "Запазване...",
+        toasts: {
+            fetchError: "Грешка при извличане на съдържанието",
+            saveSuccess: "Съдържанието на страницата е запазено успешно",
+            saveError: "Грешка при записване на съдържанието",
+        },
+        text: {
+            title: "Текстово съдържание",
+            description: "Редактирайте заглавието, подзаглавието и параграфите на страницата.",
+            page_title: "Заглавие на страницата (BG)",
+            page_subtitle: "Подзаглавие на страницата (BG)",
+            p1: "Параграф 1 (BG)",
+            p2: "Параграф 2 (BG)",
+        },
+        gallery: {
+            title: "Галерия със снимки",
+            description: "Управлявайте изображенията, показвани в грида на страницата.",
+            upload: "Качи нови снимки",
+            current_images: "Текущи снимки",
+            remove_image: "Премахни снимка",
+            no_images: "Все още няма снимки в галерията. Качете, за да започнете.",
         }
     },
     adminCalculatorSettings: {

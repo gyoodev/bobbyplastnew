@@ -42,6 +42,15 @@ const initialSettingsState: SiteSettings = {
     about_p1_en: '',
     about_p2_bg: '',
     about_p2_en: '',
+    about_page_title_en: '',
+    about_page_title_bg: '',
+    about_page_subtitle_en: '',
+    about_page_subtitle_bg: '',
+    about_page_p1_en: '',
+    about_page_p1_bg: '',
+    about_page_p2_en: '',
+    about_page_p2_bg: '',
+    about_page_gallery: [],
 };
 
 function settingsReducer(state: SiteSettings, action: { type: string, payload: any }): SiteSettings {
@@ -132,7 +141,7 @@ export default function SettingsPage() {
         }
 
         const settingsRef = doc(firestore, "site_settings", "config");
-        await setDoc(settingsRef, dataToSave);
+        await setDoc(settingsRef, dataToSave, { merge: true });
         toast({ title: t.toasts.saveSuccess });
     } catch(error: any) {
         toast({ variant: "destructive", title: t.toasts.saveError, description: error.message });
