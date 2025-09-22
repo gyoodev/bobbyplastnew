@@ -302,7 +302,7 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
                 </Accordion>
             </div>
              <div className="p-4 border-t bg-secondary">
-                <div className="grid grid-cols-2 gap-4">
+                <div className={cn("grid gap-4", calculatorEnabled ? "grid-cols-2" : "grid-cols-1")}>
                      <Button variant="outline" size="lg" className="h-auto py-3 flex flex-col items-center justify-center text-center" onClick={() => { onOpenOfferDialog(); handleLinkClick(''); }}>
                         <Mail size={20} className="mb-1" />
                         <span className="text-xs font-semibold whitespace-normal">{t.requestOffer}</span>
