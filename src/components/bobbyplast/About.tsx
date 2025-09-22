@@ -62,7 +62,7 @@ const About = ({ settings }: { settings: SiteSettings | null }) => {
               {p2 || t.p2}
             </p>
             <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-              <Link href="#">{t.button}</Link>
+              <Link href="/about">{t.button}</Link>
             </Button>
           </div>
         </div>

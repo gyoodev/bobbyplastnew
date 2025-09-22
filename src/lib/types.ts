@@ -159,6 +159,15 @@ export type SiteSettings = {
     about_p1_en: string;
     about_p2_bg: string;
     about_p2_en: string;
+    about_page_title_en: string;
+    about_page_title_bg: string;
+    about_page_subtitle_en: string;
+    about_page_subtitle_bg: string;
+    about_page_p1_en: string;
+    about_page_p1_bg: string;
+    about_page_p2_en: string;
+    about_page_p2_bg: string;
+    about_page_gallery: string[];
 }
 
 export type UserRole = 'Admin' | 'Developer';

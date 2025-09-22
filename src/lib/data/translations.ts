@@ -22,6 +22,12 @@ export const translations = {
       p2: "We are committed to sustainability, utilizing advanced technologies and recycled materials to minimize our environmental impact. Our dedicated team of experts works tirelessly to ensure every product meets the highest standards of excellence.",
       button: "About BobbyPlast",
     },
+    aboutPage: {
+        title: "About BobbyPlast",
+        subtitle: "Innovation, Quality, and Sustainability in Every Product.",
+        p1: "Founded over two decades ago, BobbyPlast has grown from a small local business into a trusted name in the window and door industry. Our journey is one of passion, precision, and a relentless pursuit of excellence.",
+        p2: "We believe in building more than just windows and doors; we believe in building relationships. Our customer-centric approach means we listen, we understand, and we deliver solutions that not only meet but exceed your expectations. From initial consultation to final installation, we are with you every step of the way.",
+    },
     stats: {
       experience: "YEARS OF EXPERIENCE",
       clients: "HAPPY CLIENTS",
@@ -470,8 +476,20 @@ export const translations = {
         homepage: {
             title: "Homepage Content",
             description: "Manage the content of the 'About Us' section on the homepage.",
-            about_p1: "About Us - Paragraph 1 (BG)",
-            about_p2: "About Us - Paragraph 2 (BG)",
+            about_p1: "About Us (Homepage) - Paragraph 1 (BG)",
+            about_p2: "About Us (Homepage) - Paragraph 2 (BG)",
+        },
+        aboutPage: {
+            title: "About Us Page Content",
+            description: "Manage the content of the dedicated 'About Us' page.",
+            page_title: "Page Title (BG)",
+            page_subtitle: "Page Subtitle (BG)",
+            p1: "Paragraph 1 (BG)",
+            p2: "Paragraph 2 (BG)",
+            gallery: "Image Gallery",
+            gallery_desc: "Upload images for the gallery on the About Us page.",
+            current_gallery: "Current Images",
+            remove_image: "Remove image",
         },
         contact: {
             title: "Contact Information",
@@ -820,6 +838,12 @@ export const translations = {
       p1: "С дългогодишен опит в бранша, БобиПласт се утвърди като лидер в иновациите и качеството. Нашата мисия е да предоставяме авангардни решения, които отговарят на разнообразните нужди на нашите клиенти в цялата страна.",
       p2: "Ние сме ангажирани с устойчивостта, като използваме съвременни технологии и рециклирани материали, за да сведем до минимум нашето въздействие върху околната среда. Нашият всеотдаден екип от експерти работи неуморно, за да гарантира, че всеки продукт отговаря на най-високите стандарти за качество.",
       button: "За БобиПласт",
+    },
+    aboutPage: {
+        title: "За БобиПласт",
+        subtitle: "Иновации, качество и устойчивост във всеки продукт.",
+        p1: "Основана преди повече от две десетилетия, БобиПласт израсна от малък местен бизнес до доверено име в производството на дограма. Нашият път е път на страст, прецизност и безкомпромисно преследване на съвършенството.",
+        p2: "Вярваме, че изграждаме нещо повече от прозорци и врати; ние изграждаме взаимоотношения. Нашият ориентиран към клиента подход означава, че слушаме, разбираме и доставяме решения, които не само отговарят, но и надхвърлят вашите очаквания. От първоначалната консултация до финалния монтаж, ние сме с вас на всяка стъпка от пътя.",
     },
     stats: {
       experience: "ГОДИНИ ОПИТ",
@@ -1265,8 +1289,20 @@ export const translations = {
         homepage: {
             title: "Съдържание на началната страница",
             description: "Управлявайте съдържанието на секция 'За нас' на началната страница.",
-            about_p1: "За нас - Параграф 1 (BG)",
-            about_p2: "За нас - Параграф 2 (BG)",
+            about_p1: "За нас (Начална) - Параграф 1 (BG)",
+            about_p2: "За нас (Начална) - Параграф 2 (BG)",
+        },
+        aboutPage: {
+            title: "Съдържание на страница 'За нас'",
+            description: "Управлявайте съдържанието на страницата 'За нас'.",
+            page_title: "Заглавие на страницата (BG)",
+            page_subtitle: "Подзаглавие на страницата (BG)",
+            p1: "Параграф 1 (BG)",
+            p2: "Параграф 2 (BG)",
+            gallery: "Галерия със снимки",
+            gallery_desc: "Качете снимки за галерията на страницата 'За нас'.",
+            current_gallery: "Текущи снимки",
+            remove_image: "Премахни снимка",
         },
         contact: {
             title: "Информация за контакт",

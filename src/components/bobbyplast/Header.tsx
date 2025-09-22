@@ -15,6 +15,7 @@ import {
   Building,
   ChevronDown,
   Calculator,
+  User,
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import type { NavLink as NavLinkType, Product, Service, SiteSettings } from "@/lib/types";
@@ -46,12 +47,6 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import OfferRequestDialog from "./OfferRequestDialog";
@@ -86,6 +81,7 @@ const Header = () => {
 
             const staticLinks: NavLinkType[] = [
               { title: { EN: 'Home', BG: 'Начало' }, href: '/', icon: Home },
+              { title: { EN: 'About', BG: 'За нас' }, href: '/about', icon: User },
               {
                 title: { EN: 'Products', BG: 'Продукти' },
                 href: '#',
@@ -100,7 +96,6 @@ const Header = () => {
               },
               { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
               { title: { EN: 'Blog', BG: 'Блог' }, href: '/blog', icon: Rss },
-              { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '/#why-us', icon: ShieldCheck },
               { title: { EN: 'Contact', BG: 'Контакти' }, href: '/#contact', icon: Mail }
             ];
             setNavLinks(staticLinks);

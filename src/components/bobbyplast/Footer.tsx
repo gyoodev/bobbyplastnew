@@ -77,7 +77,7 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
   const t = translations[language].footer;
 
   const quickLinks = [
-    { title: t.links.about, href: "#" },
+    { title: t.links.about, href: "/about" },
     { title: t.links.products, href: "#" },
     { title: t.links.projects, href: "/projects" },
     { title: t.links.blog, href: "/blog" },
@@ -196,5 +196,3 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
 };
 
 export default Footer;
-
-    
