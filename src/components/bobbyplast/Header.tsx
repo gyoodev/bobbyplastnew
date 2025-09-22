@@ -6,21 +6,15 @@ import Link from "next/link";
 import {
   Menu,
   X,
-  Sun,
-  Moon,
-  Laptop,
-  Calculator,
-  Send,
+  Mail,
   Home,
   Rss,
   LayoutGrid,
   ShieldCheck,
   Wrench,
-  Mail,
   Building
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
-import { useTheme } from "next-themes";
 import type { NavLink as NavLinkType, Product, Service, SiteSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -34,19 +28,12 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useLanguage } from "@/context/language-context";
-import { useMounted } from "@/hooks/use-mounted";
 import { translations } from "@/lib/data/translations";
 import {
   NavigationMenu,
@@ -61,50 +48,9 @@ import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import OfferRequestDialog from "./OfferRequestDialog";
 import { Skeleton } from "../ui/skeleton";
+import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeSwitcher from "./ThemeSwitcher";
 
-
-const LanguageSwitcher = () => {
-    const { language, setLanguage } = useLanguage();
-    const mounted = useMounted();
-  
-    const toggleLanguage = () => {
-      setLanguage(language === 'EN' ? 'BG' : 'EN');
-    }
-  
-    if (!mounted) {
-      return <Button variant="ghost" size="sm" className="w-12"></Button>;
-    }
-  
-    return (
-      <Button variant="ghost" size="sm" onClick={toggleLanguage} className="font-semibold text-sm w-12">{language === 'EN' ? 'BG' : 'EN'}</Button>
-    );
-}
-
-const ThemeSwitcher = () => {
-    const { setTheme } = useTheme()
-    return (
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" className="h-9 w-9 rounded-full">
-                    <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                    <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                    <span className="sr-only">Toggle theme</span>
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setTheme("light")}>
-                    Light
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme("dark")}>
-                    Dark
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme("system")}>
-                    System
-                </DropdownMenuItem>
-            </DropdownMenuContent>
-        </DropdownMenu>
-    )
-}
 
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
@@ -113,33 +59,6 @@ const Header = () => {
   const [settings, setSettings] = React.useState<SiteSettings | null>(null);
   const { language } = useLanguage();
   const t = translations[language].mobileNav;
-
-  const [isHidden, setIsHidden] = React.useState(false);
-  const [isScrolled, setIsScrolled] = React.useState(false);
-  const lastScrollY = React.useRef(0);
-
-  const handleScroll = React.useCallback(() => {
-    const currentScrollY = window.scrollY;
-    if (currentScrollY > lastScrollY.current && currentScrollY > 150) {
-      setIsHidden(true);
-    } else {
-      setIsHidden(false);
-    }
-    lastScrollY.current = currentScrollY;
-
-    if (window.scrollY > 50) {
-        setIsScrolled(true);
-    } else {
-        setIsScrolled(false);
-    }
-  }, []);
-
-  React.useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [handleScroll]);
 
   React.useEffect(() => {
     const fetchNavLinks = async () => {
@@ -175,6 +94,7 @@ const Header = () => {
               { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
               { title: { EN: 'Blog', BG: 'Блог' }, href: '/blog', icon: Rss },
               { title: { EN: 'Why Us', BG: 'Защо нас' }, href: '/#why-us', icon: ShieldCheck },
+              { title: { EN: 'Contact', BG: 'Контакти' }, href: '/#contact', icon: Mail }
             ];
             setNavLinks(staticLinks);
         } catch (error) {
@@ -194,23 +114,14 @@ const Header = () => {
 
   return (
     <>
-      <header className={cn(
-        "fixed top-0 z-50 w-full transition-all duration-300",
-        isHidden ? "-translate-y-full" : "translate-y-0",
-        isScrolled ? "py-2" : "py-0"
-      )}>
-        <div className={cn(
-            "container mx-auto px-4 transition-all duration-300",
-        )}>
-            <div className={cn(
-                "flex h-16 items-center justify-between transition-all duration-300",
-                 isScrolled ? "bg-background/80 backdrop-blur-sm rounded-full shadow-lg px-6" : "px-2"
-            )}>
+      <header className="bg-background/95 backdrop-blur-sm shadow-sm">
+        <div className="container mx-auto px-4">
+            <div className="flex h-20 items-center justify-between">
                 <Link href="/">
                     <Logo />
                 </Link>
                 <div className="hidden items-center gap-1 md:flex">
-                <DesktopNav navLinks={navLinks} />
+                    <DesktopNav navLinks={navLinks} />
                     <div className="flex items-center gap-2 pl-4">
                         <ThemeSwitcher />
                         <LanguageSwitcher />
@@ -243,9 +154,9 @@ const Header = () => {
                                     </SheetClose>
                                 </div>
                             </SheetHeader>
-                            <MobileNav 
-                                navLinks={navLinks} 
-                                setOpen={setOpenMobileMenu} 
+                            <MobileNav
+                                navLinks={navLinks}
+                                setOpen={setOpenMobileMenu}
                                 onOpenOfferDialog={() => setIsOfferDialogOpen(true)}
                                 calculatorEnabled={settings?.calculatorEnabled ?? false}
                             />
@@ -290,12 +201,16 @@ ListItem.displayName = "ListItem";
 const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
     const { language } = useLanguage();
     const pathname = usePathname();
-    const mounted = useMounted();
-  
-    if (!mounted) {
+    const mounted = React.useRef(false);
+
+    React.useEffect(() => {
+        mounted.current = true;
+    }, []);
+
+    if (!mounted.current) {
         return <div style={{width: "450px"}}><Skeleton className="h-10 w-full" /></div>;
     }
-  
+
     return (
         <NavigationMenu>
             <NavigationMenuList>
@@ -336,16 +251,14 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
     const t = translations[language].mobileNav;
 
     const handleLinkClick = (href: string) => {
-      if (href.startsWith('#')) {
         setOpen(false);
-      }
     };
-  
+
     const renderNavLinks = (links: NavLinkType[], isSubmenu = false) => {
       return links.map((link) => {
         const Icon = link.icon;
         const isActive = pathname === link.href;
-  
+
         if (link.submenu && link.submenu.length > 0) {
           return (
             <AccordionItem key={link.title.EN} value={link.title.EN} className="border-b-0">
@@ -379,35 +292,24 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
         );
       });
     };
-  
+
     return (
         <div className="flex-grow flex flex-col justify-between">
             <div className="py-4 overflow-y-auto">
                 <Accordion type="multiple" className="w-full flex flex-col pt-2">
                   {renderNavLinks(navLinks)}
-                  {/* Manually adding Contact link for mobile */}
-                  <div key="contact-mobile">
-                     <Link
-                      href="/#contact"
-                      onClick={() => handleLinkClick('/#contact')}
-                      className="flex items-center gap-4 py-3 px-4 text-lg font-semibold hover:bg-muted"
-                    >
-                      <Mail className="h-5 w-5" />
-                      <span>{language === 'BG' ? 'Контакти' : 'Contact'}</span>
-                    </Link>
-                  </div>
                 </Accordion>
             </div>
-            <div className="p-4 border-t bg-secondary">
-                <div className={cn("grid gap-4", calculatorEnabled ? "grid-cols-2" : "grid-cols-1")}>
-                     <Button variant="outline" size="lg" className="h-auto py-3 flex flex-col items-center justify-center text-center" onClick={onOpenOfferDialog}>
-                        <Send size={20} className="mb-1" />
+             <div className="p-4 border-t bg-secondary">
+                <div className="grid grid-cols-2 gap-4">
+                     <Button variant="outline" size="lg" className="h-auto py-3 flex flex-col items-center justify-center text-center" onClick={() => { onOpenOfferDialog(); handleLinkClick(''); }}>
+                        <Mail size={20} className="mb-1" />
                         <span className="text-xs font-semibold whitespace-normal">{t.requestOffer}</span>
                     </Button>
                     {calculatorEnabled && (
                         <Button variant="default" size="lg" className="h-auto py-3 w-full flex flex-col items-center justify-center text-center" asChild>
-                            <Link href="/calculator">
-                                <Calculator size={20} className="mb-1" />
+                            <Link href="/calculator" onClick={() => handleLinkClick('/calculator')}>
+                                <X size={20} className="mb-1" />
                                 <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
                             </Link>
                         </Button>
@@ -419,3 +321,5 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
   };
 
 export default Header;
+
+    
