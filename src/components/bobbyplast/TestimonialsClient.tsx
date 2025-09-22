@@ -28,6 +28,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,6 +37,7 @@ const testimonialFormSchema = z.object({
   email: z.string().email("Invalid email address."),
   rating: z.number().min(1).max(5),
   message: z.string().min(10, "Message must be at least 10 characters.").max(500, "Message is too long."),
+  recaptchaToken: z.string(),
 });
 
 type TestimonialFormData = z.infer<typeof testimonialFormSchema>;
@@ -45,6 +47,7 @@ const TestimonialSubmissionDialog = ({ open, onOpenChange }: { open: boolean, on
     const { language } = useLanguage();
     const t = translations[language].testimonials.dialog;
     const { toast } = useToast();
+    const { executeRecaptcha } = useGoogleReCaptcha();
 
     const form = useForm<TestimonialFormData>({
         resolver: zodResolver(testimonialFormSchema),
@@ -53,22 +56,29 @@ const TestimonialSubmissionDialog = ({ open, onOpenChange }: { open: boolean, on
             email: "",
             rating: 0,
             message: "",
+            recaptchaToken: "",
         },
     });
 
     const onSubmit = async (data: TestimonialFormData) => {
+        if (!executeRecaptcha) {
+            console.error("ReCaptcha not available");
+            return;
+        }
+        const token = await executeRecaptcha('testimonial_submission');
         try {
             const response = await fetch('/api/testimonials', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
+                body: JSON.stringify({ ...data, recaptchaToken: token }),
             });
-            if (!response.ok) throw new Error('Server error');
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message || 'Server error');
             toast({ title: t.successTitle, description: t.successDescription });
             form.reset();
             onOpenChange(false);
-        } catch (error) {
-            toast({ variant: 'destructive', title: t.errorTitle, description: t.errorDescription });
+        } catch (error: any) {
+            toast({ variant: 'destructive', title: t.errorTitle, description: error.message || t.errorDescription });
         }
     };
 

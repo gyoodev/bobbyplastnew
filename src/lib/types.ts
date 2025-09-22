@@ -82,6 +82,7 @@ export type ContactFormData = {
   email: string;
   message: string;
   language: string;
+  recaptchaToken: string;
 };
 
 export type ContactSubmission = {
@@ -101,6 +102,7 @@ export type OfferRequestFormData = {
     message: string;
     service: string;
     language: string;
+    recaptchaToken: string;
 };
 
 export type OfferSubmission = {
@@ -119,6 +121,7 @@ export type TestimonialSubmissionFormData = {
     email: string;
     rating: number;
     message: string;
+    recaptchaToken: string;
 }
 
 export type TestimonialSubmission = {

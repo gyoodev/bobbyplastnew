@@ -2,13 +2,34 @@
 import { NextResponse } from 'next/server';
 import { firestore } from '@/lib/firebase/client';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import type { TestimonialSubmissionFormData } from '@/lib/types';
+
+async function validateRecaptcha(token: string): Promise<boolean> {
+    const secretKey = process.env.RECAPTCHA_SECRET_KEY;
+    if (!secretKey) {
+        console.error("RECAPTCHA_SECRET_KEY is not set.");
+        return false;
+    }
+    const verificationUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${secretKey}&response=${token}`;
+    try {
+        const response = await fetch(verificationUrl, { method: 'POST' });
+        const data: { success: boolean; score: number; } = await response.json();
+        return data.success && data.score >= 0.5;
+    } catch (error) {
+        console.error("reCAPTCHA verification request failed:", error);
+        return false;
+    }
+}
+
 
 export async function POST(request: Request) {
   try {
-    const body: TestimonialSubmissionFormData = await request.json();
+    const body = await request.json();
     
-    const { name, email, rating, message } = body;
+    const { name, email, rating, message, recaptchaToken } = body;
+
+    if (!recaptchaToken || !(await validateRecaptcha(recaptchaToken))) {
+      return NextResponse.json({ message: 'ReCaptcha validation failed.' }, { status: 403 });
+    }
 
     if (!name || !email || !message || rating === undefined) {
       return NextResponse.json({ message: 'Missing required form fields.' }, { status: 400 });

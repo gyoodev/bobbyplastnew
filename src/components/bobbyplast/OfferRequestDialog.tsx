@@ -35,6 +35,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 
 const formSchema = z.object({
@@ -44,6 +45,7 @@ const formSchema = z.object({
   service: z.string({ required_error: "Please select a service." }),
   message: z.string().min(10, "Message must be at least 10 characters.").max(500, "Message is too long."),
   language: z.string(),
+  recaptchaToken: z.string(),
 });
 
 type OfferRequestDialogProps = {
@@ -57,6 +59,8 @@ export default function OfferRequestDialog({
 }: OfferRequestDialogProps) {
   const { language } = useLanguage();
   const { toast } = useToast();
+  const { executeRecaptcha } = useGoogleReCaptcha();
+
   const isBG = language === 'BG';
   const t = isBG ? {
       title: 'Запитване за оферта',
@@ -111,21 +115,29 @@ export default function OfferRequestDialog({
       service: "",
       message: "",
       language: language,
+      recaptchaToken: "",
     },
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!executeRecaptcha) {
+        console.error("ReCaptcha not available");
+        return;
+    }
+    const token = await executeRecaptcha('offer_request');
     try {
       const response = await fetch('/api/offers', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, recaptchaToken: token }),
       });
+      
+      const result = await response.json();
 
       if (!response.ok) {
-        throw new Error('Server responded with an error');
+        throw new Error(result.message || 'Server responded with an error');
       }
 
       toast({
@@ -134,11 +146,11 @@ export default function OfferRequestDialog({
       });
       form.reset();
       onOpenChange(false);
-    } catch (error) {
+    } catch (error: any) {
       toast({
         variant: "destructive",
         title: t.errorTitle,
-        description: t.errorDescription,
+        description: error.message || t.errorDescription,
       });
     }
   }
@@ -243,5 +255,3 @@ export default function OfferRequestDialog({
     </Dialog>
   );
 }
-
-    
