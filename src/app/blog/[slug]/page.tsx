@@ -4,6 +4,8 @@ import BlogPostPageContent from '@/components/bobbyplast/BlogPostPageContent';
 import { firestore } from '@/lib/firebase/client';
 import { collection, getDocs, Timestamp, query, where } from 'firebase/firestore';
 import type { BlogPost } from '@/lib/types';
+import Header from '@/components/bobbyplast/Header';
+import Footer from '@/components/bobbyplast/Footer';
 
 async function getPost(slug: string): Promise<BlogPost | null> {
     try {
@@ -38,6 +40,10 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     }
     
     return (
-        <BlogPostPageContent post={post} />
+        <div className="flex flex-col min-h-screen">
+            <Header />
+            <BlogPostPageContent post={post} />
+            <Footer socialLinks={[]} />
+        </div>
     )
 }

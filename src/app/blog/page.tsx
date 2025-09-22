@@ -22,7 +22,7 @@ import { Button } from "@/components/ui/button";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const BlogPageContent = () => {
+export default function BlogPage() {
     const { language } = useLanguage();
     const t = translations[language].blog;
     const container = useRef(null);
@@ -138,12 +138,3 @@ const BlogPageContent = () => {
         </div>
     );
 }
-
-
-export default function BlogPage() {
-    return (
-        <BlogPageContent />
-    );
-}
-
-    

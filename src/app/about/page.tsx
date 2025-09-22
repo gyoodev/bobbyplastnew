@@ -15,7 +15,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
-const AboutPageContent = () => {
+export default function AboutPage() {
     const { language } = useLanguage();
     const [settings, setSettings] = useState<SiteSettings | null>(null);
     const [loading, setLoading] = useState(true);
@@ -136,8 +136,3 @@ const AboutPageContent = () => {
         </div>
     );
 };
-
-
-export default function AboutPage() {
-    return <AboutPageContent />
-}

@@ -1,20 +1,17 @@
 
-
 "use client";
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Header from '@/components/bobbyplast/Header';
-import Footer from '@/components/bobbyplast/Footer';
 import { ArrowLeft, Calendar, User, Eye, Heart } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
 import type { BlogPost } from '@/lib/types';
 import { Skeleton } from '../ui/skeleton';
 import { format } from "date-fns";
 import { bg, enUS } from "date-fns/locale";
-import { doc, getDoc, updateDoc, increment } from 'firebase/firestore';
+import { doc, updateDoc, increment } from 'firebase/firestore';
 import { firestore } from '@/lib/firebase/client';
 import { useToast } from '@/hooks/use-toast';
 
@@ -25,7 +22,7 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
     const [isLiked, setIsLiked] = useState(false);
 
     useEffect(() => {
-        if (post) {
+        if (post?.id) {
             // Increment view count
             const postRef = doc(firestore, 'blog_posts', post.id);
             updateDoc(postRef, {
@@ -75,23 +72,19 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
 
     if (!post) {
         return (
-             <div className="flex flex-col min-h-screen">
-                <Header />
-                <main className="flex-grow">
-                    <div className="container mx-auto px-4 py-12">
-                        <Skeleton className="h-10 w-40 mb-8" />
-                        <Skeleton className="h-96 w-full mb-8" />
-                        <div className="space-y-4">
-                            <Skeleton className="h-12 w-2/3" />
-                            <Skeleton className="h-6 w-1/4" />
-                            <Skeleton className="h-5 w-full" />
-                            <Skeleton className="h-5 w-full" />
-                            <Skeleton className="h-5 w-4/5" />
-                        </div>
+            <main className="flex-grow">
+                <div className="container mx-auto px-4 py-12">
+                    <Skeleton className="h-10 w-40 mb-8" />
+                    <Skeleton className="h-96 w-full mb-8" />
+                    <div className="space-y-4">
+                        <Skeleton className="h-12 w-2/3" />
+                        <Skeleton className="h-6 w-1/4" />
+                        <Skeleton className="h-5 w-full" />
+                        <Skeleton className="h-5 w-full" />
+                        <Skeleton className="h-5 w-4/5" />
                     </div>
-                </main>
-                <Footer socialLinks={[]} />
-            </div>
+                </div>
+            </main>
         )
     }
 
@@ -100,8 +93,6 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
     const dateLocale = language === 'BG' ? bg : enUS;
     
     return (
-      <div className="flex flex-col min-h-screen">
-        <Header />
         <main className="flex-grow py-16 md:py-24">
             <div className="container mx-auto px-4">
                 <div className="max-w-4xl mx-auto">
@@ -166,8 +157,6 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                 </div>
             </div>
         </main>
-        <Footer socialLinks={[]} />
-      </div>
     );
   }
 

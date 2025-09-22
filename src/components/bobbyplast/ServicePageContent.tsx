@@ -4,8 +4,6 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Header from '@/components/bobbyplast/Header';
-import Footer from '@/components/bobbyplast/Footer';
 import Contact from '@/components/bobbyplast/Contact';
 import { ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
@@ -17,29 +15,25 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
   
     if (!service) {
         return (
-             <div className="flex flex-col min-h-screen">
-                <Header />
-                <main className="flex-grow">
-                    <section className="py-16 md:py-24 bg-secondary">
-                        <div className="container mx-auto px-4">
-                             <div className="mb-8">
-                                <Skeleton className="h-10 w-40" />
-                            </div>
-                            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-                                <Skeleton className="h-96 md:h-[500px] w-full" />
-                                <div className="space-y-4">
-                                    <Skeleton className="h-12 w-2/3" />
-                                    <Skeleton className="h-6 w-1/4" />
-                                    <Skeleton className="h-5 w-full" />
-                                    <Skeleton className="h-5 w-full" />
-                                    <Skeleton className="h-5 w-4/5" />
-                                </div>
+             <main className="flex-grow">
+                <section className="py-16 md:py-24 bg-secondary">
+                    <div className="container mx-auto px-4">
+                            <div className="mb-8">
+                            <Skeleton className="h-10 w-40" />
+                        </div>
+                        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                            <Skeleton className="h-96 md:h-[500px] w-full" />
+                            <div className="space-y-4">
+                                <Skeleton className="h-12 w-2/3" />
+                                <Skeleton className="h-6 w-1/4" />
+                                <Skeleton className="h-5 w-full" />
+                                <Skeleton className="h-5 w-full" />
+                                <Skeleton className="h-5 w-4/5" />
                             </div>
                         </div>
-                    </section>
-                </main>
-                <Footer socialLinks={[]} />
-            </div>
+                    </div>
+                </section>
+            </main>
         )
     }
 
@@ -47,8 +41,6 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
     const subtitle = language === 'BG' ? service.subtitle_bg : service.subtitle_en;
     
     return (
-      <div className="flex flex-col min-h-screen">
-        <Header />
         <main>
           <section className="py-16 md:py-24 bg-secondary">
             <div className="container mx-auto px-4">
@@ -87,8 +79,6 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
           </section>
           <Contact settings={null} />
         </main>
-        <Footer socialLinks={[]} />
-      </div>
     );
   }
 

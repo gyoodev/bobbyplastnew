@@ -56,7 +56,7 @@ const faqs = {
 }
 
 
-const FaqContent = () => {
+export default function FaqPage() {
     const { language } = useLanguage();
     const isBG = language === 'BG';
     const currentFaqs = faqs[language];
@@ -92,10 +92,4 @@ const FaqContent = () => {
             <Footer />
         </div>
     );
-}
-
-export default function FaqPage() {
-  return (
-    <FaqContent />
-  );
 }

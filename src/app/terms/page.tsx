@@ -7,7 +7,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { useRef } from 'react';
 
-const TermsContent = () => {
+export default function TermsPage() {
     const { language } = useLanguage();
     const isBG = language === 'BG';
     const container = useRef(null);
@@ -43,11 +43,4 @@ const TermsContent = () => {
             <Footer />
         </div>
     );
-}
-
-
-export default function TermsPage() {
-  return (
-      <TermsContent />
-  );
 }

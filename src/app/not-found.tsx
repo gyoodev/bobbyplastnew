@@ -9,7 +9,7 @@ import { translations } from '@/lib/data/translations';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
-function NotFoundContent() {
+export default function NotFound() {
     const { language } = useLanguage();
     const t = translations[language].errorPages;
 
@@ -28,11 +28,3 @@ function NotFoundContent() {
         </div>
     )
 }
-
-export default function NotFound() {
-  return (
-    <NotFoundContent />
-  );
-}
-
-    

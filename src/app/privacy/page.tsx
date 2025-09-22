@@ -7,7 +7,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { useRef } from 'react';
 
-const PrivacyContent = () => {
+export default function PrivacyPage() {
     const { language } = useLanguage();
     const isBG = language === 'BG';
     const container = useRef(null);
@@ -47,10 +47,3 @@ const PrivacyContent = () => {
         </div>
     );
 };
-
-
-export default function PrivacyPage() {
-  return (
-    <PrivacyContent />
-  );
-}

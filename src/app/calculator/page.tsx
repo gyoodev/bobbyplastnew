@@ -27,9 +27,8 @@ const offerFormSchema = z.object({
 });
 
 
-const CalculatorContent = () => {
+export default function CalculatorPage() {
     const { language } = useLanguage();
-    const isBG = language === 'BG';
     const { toast } = useToast();
     const t = translations[language].calculator;
 
@@ -353,11 +352,4 @@ const CalculatorContent = () => {
             <Footer socialLinks={[]} />
         </div>
     );
-}
-
-
-export default function CalculatorPage() {
-    return (
-        <CalculatorContent />
-    )
 }

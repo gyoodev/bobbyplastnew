@@ -10,7 +10,7 @@ import ErrorDisplay from '@/components/bobbyplast/ErrorDisplay'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 
-function ErrorPageContent({
+export default function GlobalError({
   error,
   reset,
 }: {
@@ -48,18 +48,3 @@ function ErrorPageContent({
         </div>
     )
 }
-
-export default function GlobalError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string }
-  reset: () => void
-}) {
-
-  return (
-    <ErrorPageContent error={error} reset={reset} />
-  )
-}
-
-    

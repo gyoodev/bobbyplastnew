@@ -28,7 +28,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ProjectsContent = () => {
+export default function ProjectsPage() {
     const { language } = useLanguage();
     const t = translations[language].projects;
     const techT = translations[language].technologies;
@@ -159,16 +159,16 @@ const ProjectsContent = () => {
                 project={selectedProject}
                 isOpen={!!selectedProject}
                 onClose={handleCloseDialog}
+                language={language}
+                t={t}
+                techT={techT}
               />
             )}
         </div>
     );
 }
 
-const ProjectDetailsDialog = ({ project, isOpen, onClose }: { project: Project; isOpen: boolean; onClose: () => void; }) => {
-    const { language } = useLanguage();
-    const t = translations[language].projects;
-    const techT = translations[language].technologies;
+const ProjectDetailsDialog = ({ project, isOpen, onClose, language, t, techT }: { project: Project; isOpen: boolean; onClose: () => void; language: string; t: any, techT: any}) => {
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
@@ -214,10 +214,4 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose }: { project: Project; 
             </DialogContent>
         </Dialog>
     )
-}
-
-export default function ProjectsPage() {
-    return (
-        <ProjectsContent />
-    );
 }
