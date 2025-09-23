@@ -10,7 +10,7 @@ const Services = () => {
   const t = translations[language].services;
 
   return (
-    <section className="py-16 md:py-24 bg-background pt-20">
+    <section className="py-16 md:py-24 bg-background pt-32">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 services-title">
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4"
