@@ -23,14 +23,13 @@ export default function EditTestimonialPage({ params }: { params: { id: string }
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        if (!params.id) {
+            setLoading(false);
+            return;
+        }
         const fetchTestimonial = async () => {
-            const testimonialId = params.id;
-            if (!testimonialId) {
-                setLoading(false);
-                return;
-            }
             try {
-                const docRef = doc(firestore, "testimonials", testimonialId);
+                const docRef = doc(firestore, "testimonials", params.id);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     setTestimonial({ id: docSnap.id, ...docSnap.data() } as Testimonial);
@@ -44,7 +43,7 @@ export default function EditTestimonialPage({ params }: { params: { id: string }
             }
         };
         fetchTestimonial();
-    }, [params.id]);
+    }, [params]);
 
     if (loading) {
         return (

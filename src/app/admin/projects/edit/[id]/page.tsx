@@ -23,14 +23,13 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        if (!params.id) {
+            setLoading(false);
+            return;
+        }
         const fetchProject = async () => {
-            const projectId = params.id;
-            if (!projectId) {
-                setLoading(false);
-                return;
-            }
             try {
-                const docRef = doc(firestore, "projects", projectId);
+                const docRef = doc(firestore, "projects", params.id);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     setProject({ id: docSnap.id, ...docSnap.data() } as Project);
@@ -44,7 +43,7 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
             }
         };
         fetchProject();
-    }, [params.id]);
+    }, [params]);
 
     if (loading) {
         return (

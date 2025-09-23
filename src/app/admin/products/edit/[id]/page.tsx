@@ -23,14 +23,13 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        if (!params.id) {
+            setLoading(false);
+            return;
+        }
         const fetchProduct = async () => {
-            const productId = params.id;
-            if (!productId) {
-                setLoading(false);
-                return;
-            }
             try {
-                const docRef = doc(firestore, "products", productId);
+                const docRef = doc(firestore, "products", params.id);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     setProduct({ id: docSnap.id, ...docSnap.data() } as Product);
@@ -44,7 +43,7 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
             }
         };
         fetchProduct();
-    }, [params.id]);
+    }, [params]);
 
     if (loading) {
         return (

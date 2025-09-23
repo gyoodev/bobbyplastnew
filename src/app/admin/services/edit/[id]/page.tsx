@@ -23,14 +23,13 @@ export default function EditServicePage({ params }: { params: { id: string } }) 
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        if (!params.id) {
+            setLoading(false);
+            return;
+        }
         const fetchService = async () => {
-            const serviceId = params.id;
-            if (!serviceId) {
-                setLoading(false);
-                return;
-            }
             try {
-                const docRef = doc(firestore, "services", serviceId);
+                const docRef = doc(firestore, "services", params.id);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     setService({ id: docSnap.id, ...docSnap.data() } as Service);
@@ -44,7 +43,7 @@ export default function EditServicePage({ params }: { params: { id: string } }) 
             }
         };
         fetchService();
-    }, [params.id]);
+    }, [params]);
 
     if (loading) {
         return (

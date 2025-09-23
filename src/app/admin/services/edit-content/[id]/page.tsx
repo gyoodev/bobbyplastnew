@@ -33,14 +33,13 @@ export default function EditServiceContentPage({ params }: { params: { id: strin
     }, [language, setPageTitle, t.editContentTitle]);
 
     useEffect(() => {
+        if (!params.id) {
+            setLoading(false);
+            return;
+        }
         const fetchService = async () => {
-            const id = params.id;
-            if (!id) {
-                setLoading(false);
-                return;
-            }
             try {
-                const docRef = doc(firestore, "services", id);
+                const docRef = doc(firestore, "services", params.id);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     const data = docSnap.data() as Service;
@@ -55,11 +54,10 @@ export default function EditServiceContentPage({ params }: { params: { id: strin
             }
         };
         fetchService();
-    }, [params.id, toast]);
+    }, [params, toast]);
     
     const handleSave = async () => {
-        const id = params.id;
-        if (!service || !id) return;
+        if (!service || !params.id) return;
         setIsSaving(true);
         try {
             let contentEN = service.content_en || "";
@@ -68,7 +66,7 @@ export default function EditServiceContentPage({ params }: { params: { id: strin
                 contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
             
-            const docRef = doc(firestore, "services", id as string);
+            const docRef = doc(firestore, "services", params.id as string);
             await setDoc(docRef, { content_bg: contentBG, content_en: contentEN }, { merge: true });
 
             toast({ title: t.toasts.saveSuccess });
