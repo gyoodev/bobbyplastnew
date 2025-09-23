@@ -112,13 +112,13 @@ export const BlogClient = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
         </motion.div>
-        <motion.div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8" variants={containerVariants}>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {posts.map((post) => (
              <motion.div key={post.id} variants={itemVariants}>
                 <BlogPost post={post} />
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </motion.section>
   );
