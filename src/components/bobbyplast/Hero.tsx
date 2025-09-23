@@ -31,7 +31,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="h-[60vh] min-h-[500px] md:h-[70vh] lg:h-[80vh]">
+    <section className="relative h-[60vh] min-h-[500px] md:h-[70vh] lg:h-[80vh]">
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
