@@ -20,7 +20,6 @@ const BlogPost = ({ post }: { post: BlogPostType }) => {
   const t = translations[language].blog;
   
   const title = language === 'BG' ? post.title_bg : post.title_en;
-  const slug = post.slug;
   const preview = language === 'BG' ? post.preview_bg : post.preview_en;
   const dateLocale = language === 'BG' ? bg : enUS;
 
@@ -75,25 +74,6 @@ export const BlogClient = () => {
     };
     fetchPosts();
   }, []);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-    },
-  };
 
   if (!posts || posts.length === 0) {
     return null; // Don't render anything if there are no posts

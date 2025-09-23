@@ -69,7 +69,6 @@ export default function BlogPage() {
                             ) : (
                                 posts.map((post) => {
                                     const title = language === 'BG' ? post.title_bg : post.title_en;
-                                    const slug = post.slug;
                                     const preview = language === 'BG' ? post.preview_bg : post.preview_en;
                                     const dateLocale = language === 'BG' ? bg : enUS;
 
