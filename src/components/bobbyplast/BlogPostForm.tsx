@@ -100,13 +100,13 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         setIsSaving(true);
         try {
             let titleEN = post?.title_en || "";
-            if (formData.title_bg !== originalData.title_bg || !originalData.title_en) {
+            if (formData.title_bg !== originalData.title_bg || !titleEN) {
                 const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             let contentEN = post?.content_en || "";
-             if (formData.content_bg !== originalData.content_bg || !originalData.content_en) {
+             if (formData.content_bg !== originalData.content_bg || !contentEN) {
                 const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN' });
                 contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
