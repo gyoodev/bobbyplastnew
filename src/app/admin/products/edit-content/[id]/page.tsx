@@ -14,10 +14,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { useRouter } from "next/navigation";
+import { useRouter, useParams } from "next/navigation";
 import { translateText } from "@/ai/flows/translate-text";
 
-export default function EditProductContentPage({ params }: { params: { id: string } }) {
+export default function EditProductContentPage() {
     const { setPageTitle } = useAdmin();
     const { language } = useLanguage();
     const t = translations[language].adminProducts.dialog;
@@ -27,20 +27,22 @@ export default function EditProductContentPage({ params }: { params: { id: strin
     const [contentBG, setContentBG] = useState("");
     const { toast } = useToast();
     const router = useRouter();
+    const params = useParams();
 
     useEffect(() => {
         setPageTitle(t.editContentTitle);
     }, [language, setPageTitle, t.editContentTitle]);
 
     useEffect(() => {
-        if (!params.id) {
-            setLoading(false);
-            return;
-        };
-
         const fetchProduct = async () => {
+            const productId = params.id as string;
+            if (!productId) {
+                setLoading(false);
+                return;
+            };
+
             try {
-                const docRef = doc(firestore, "products", params.id);
+                const docRef = doc(firestore, "products", productId);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     const data = docSnap.data() as Product;
@@ -58,7 +60,8 @@ export default function EditProductContentPage({ params }: { params: { id: strin
     }, [params, toast]);
     
     const handleSave = async () => {
-        if (!product || !params.id) return;
+        const productId = params.id as string;
+        if (!product || !productId) return;
         setIsSaving(true);
         try {
             let contentEN = product.content_en || "";
@@ -67,7 +70,7 @@ export default function EditProductContentPage({ params }: { params: { id: strin
                 contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
             
-            const docRef = doc(firestore, "products", params.id as string);
+            const docRef = doc(firestore, "products", productId);
             await setDoc(docRef, { content_bg: contentBG, content_en: contentEN }, { merge: true });
 
             toast({ title: t.toasts.saveSuccess });

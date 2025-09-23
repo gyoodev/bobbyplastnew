@@ -10,26 +10,29 @@ import { doc, getDoc } from "firebase/firestore";
 import { firestore } from "@/lib/firebase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Service } from "@/lib/types";
+import { useParams } from "next/navigation";
 
-export default function EditServicePage({ params }: { params: { id: string } }) {
+export default function EditServicePage() {
     const { setPageTitle } = useAdmin();
     const { language } = useLanguage();
     const t = translations[language].adminServices;
     const [service, setService] = useState<Service | null>(null);
     const [loading, setLoading] = useState(true);
+    const params = useParams();
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        if (!params.id) {
-            setLoading(false);
-            return;
-        }
         const fetchService = async () => {
+            const serviceId = params.id as string;
+            if (!serviceId) {
+                setLoading(false);
+                return;
+            }
             try {
-                const docRef = doc(firestore, "services", params.id);
+                const docRef = doc(firestore, "services", serviceId);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     setService({ id: docSnap.id, ...docSnap.data() } as Service);

@@ -10,26 +10,29 @@ import { doc, getDoc } from "firebase/firestore";
 import { firestore } from "@/lib/firebase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Testimonial } from "@/lib/types";
+import { useParams } from "next/navigation";
 
-export default function EditTestimonialPage({ params }: { params: { id: string } }) {
+export default function EditTestimonialPage() {
     const { setPageTitle } = useAdmin();
     const { language } = useLanguage();
     const t = translations[language].adminTestimonials;
     const [testimonial, setTestimonial] = useState<Testimonial | null>(null);
     const [loading, setLoading] = useState(true);
+    const params = useParams();
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        if (!params.id) {
-            setLoading(false);
-            return;
-        }
         const fetchTestimonial = async () => {
+            const testimonialId = params.id as string;
+            if (!testimonialId) {
+                setLoading(false);
+                return;
+            }
             try {
-                const docRef = doc(firestore, "testimonials", params.id);
+                const docRef = doc(firestore, "testimonials", testimonialId);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     setTestimonial({ id: docSnap.id, ...docSnap.data() } as Testimonial);

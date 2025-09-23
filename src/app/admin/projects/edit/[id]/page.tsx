@@ -10,26 +10,29 @@ import { doc, getDoc } from "firebase/firestore";
 import { firestore } from "@/lib/firebase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Project } from "@/lib/types";
+import { useParams } from "next/navigation";
 
-export default function EditProjectPage({ params }: { params: { id: string } }) {
+export default function EditProjectPage() {
     const { setPageTitle } = useAdmin();
     const { language } = useLanguage();
     const t = translations[language].adminProjects;
     const [project, setProject] = useState<Project | null>(null);
     const [loading, setLoading] = useState(true);
+    const params = useParams();
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        if (!params.id) {
-            setLoading(false);
-            return;
-        }
         const fetchProject = async () => {
+            const projectId = params.id as string;
+            if (!projectId) {
+                setLoading(false);
+                return;
+            }
             try {
-                const docRef = doc(firestore, "projects", params.id);
+                const docRef = doc(firestore, "projects", projectId);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     setProject({ id: docSnap.id, ...docSnap.data() } as Project);

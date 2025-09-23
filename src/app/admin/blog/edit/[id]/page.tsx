@@ -10,27 +10,30 @@ import { doc, getDoc, Timestamp } from "firebase/firestore";
 import { firestore } from "@/lib/firebase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { BlogPost } from "@/lib/types";
+import { useParams } from "next/navigation";
 
-export default function EditBlogPostPage({ params }: { params: { id: string } }) {
+export default function EditBlogPostPage() {
     const { setPageTitle } = useAdmin();
     const { language } = useLanguage();
     const t = translations[language].adminBlog;
     const [post, setPost] = useState<BlogPost | null>(null);
     const [loading, setLoading] = useState(true);
+    const params = useParams();
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        if (!params.id) {
-            setLoading(false);
-            return;
-        }
-
         const fetchPost = async () => {
+            const postId = params.id as string;
+            if (!postId) {
+                setLoading(false);
+                return;
+            }
+
             try {
-                const docRef = doc(firestore, "blog_posts", params.id);
+                const docRef = doc(firestore, "blog_posts", postId);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     const data = docSnap.data();

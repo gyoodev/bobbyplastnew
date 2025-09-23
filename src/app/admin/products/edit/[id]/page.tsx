@@ -10,26 +10,29 @@ import { doc, getDoc } from "firebase/firestore";
 import { firestore } from "@/lib/firebase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Product } from "@/lib/types";
+import { useParams } from "next/navigation";
 
-export default function EditProductPage({ params }: { params: { id: string } }) {
+export default function EditProductPage() {
     const { setPageTitle } = useAdmin();
     const { language } = useLanguage();
     const t = translations[language].adminProducts;
     const [product, setProduct] = useState<Product | null>(null);
     const [loading, setLoading] = useState(true);
+    const params = useParams();
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        if (!params.id) {
-            setLoading(false);
-            return;
-        }
         const fetchProduct = async () => {
+            const productId = params.id as string;
+            if (!productId) {
+                setLoading(false);
+                return;
+            }
             try {
-                const docRef = doc(firestore, "products", params.id);
+                const docRef = doc(firestore, "products", productId);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     setProduct({ id: docSnap.id, ...docSnap.data() } as Product);
