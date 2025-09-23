@@ -15,6 +15,7 @@ import { firestore } from "@/lib/firebase/client";
 import { doc, setDoc, addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { translateText } from "@/ai/flows/translate-text";
+import { generateBlogPreviews } from "@/ai/flows/generate-blog-previews";
 import type { BlogPost } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { slugify } from "@/lib/utils";
@@ -88,7 +89,6 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         e.preventDefault();
         setIsSaving(true);
         try {
-            // Determine if title has changed to regenerate slug and title_en
             const titleChanged = !post || formData.title_bg !== post.title_bg;
             let titleEN = post?.title_en || "";
             let slug = post?.slug || "";
@@ -105,23 +105,25 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 throw new Error("Could not generate a slug for the blog post. Ensure the title is not empty.");
             }
 
-            // Handle content, previews and their translations
+            const contentChanged = !post || formData.content_bg !== post.content_bg;
             let contentEN = post?.content_en || "";
             let previewBG = post?.preview_bg || "";
             let previewEN = post?.preview_en || "";
 
-            if (formData.content_bg) {
-                 if(!post || formData.content_bg !== post.content_bg) {
-                    const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN-GB' });
-                    contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
-                }
+            if (contentChanged && formData.content_bg) {
+                // Generate BG preview from BG content
+                const previewResult = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
+                previewBG = previewResult.previewText;
 
-                previewBG = formData.content_bg.substring(0, 100);
-                previewEN = contentEN.substring(0, 100);
+                // Translate BG content and preview to EN
+                const [contentEnResult, previewEnResult] = await Promise.all([
+                    translateText({ text: formData.content_bg, targetLang: 'EN-GB' }),
+                    translateText({ text: previewBG, targetLang: 'EN-GB' })
+                ]);
+                contentEN = contentEnResult.translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                previewEN = previewEnResult.translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
-
-            // Handle image upload
             let imageUrl = post?.image_url || '';
             if (imageFile) {
                 const uploadFormData = new FormData();
