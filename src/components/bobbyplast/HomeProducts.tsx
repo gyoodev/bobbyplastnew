@@ -10,14 +10,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Product } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
 
-gsap.registerPlugin(ScrollTrigger);
 
 const HomeProducts = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -42,39 +38,56 @@ const HomeProducts = () => {
     };
     fetchProducts();
   }, []);
+  
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
 
-  useGSAP(() => {
-    gsap.fromTo(".products-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".products-title", start: "top 80%" } });
-    if (products.length > 0) {
-      gsap.fromTo(".product-card", { opacity: 0, y: 50 }, {
-        opacity: 1, y: 0, stagger: 0.1, duration: 0.5, ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".products-grid",
-          start: "top 80%"
-        }
-      });
-    }
-  }, { scope: container, dependencies: [products] });
+  const itemVariants = {
+    hidden: { y: 50, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut",
+      },
+    },
+  };
 
   return (
-    <section className="py-16 md:py-24 bg-card" ref={container}>
+    <motion.section 
+        className="py-16 md:py-24 bg-card" 
+        ref={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+    >
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12 products-title">
+        <motion.div className="text-center mb-12" variants={itemVariants}>
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
             {t.title}
           </h2>
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 products-grid">
+        </motion.div>
+        <motion.div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8" variants={containerVariants}>
           {products.map((product) => {
             const isSelected = selectedId === product.id;
 
             return (
               <motion.div
                 key={product.id}
-                className="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer product-card"
+                className="group relative overflow-hidden rounded-lg shadow-lg cursor-pointer"
                 onMouseEnter={() => setSelectedId(product.id)}
                 onMouseLeave={() => setSelectedId(null)}
+                variants={itemVariants}
               >
                 <Card className="overflow-hidden border-none">
                   <div className="relative h-80">
@@ -134,9 +147,9 @@ const HomeProducts = () => {
               </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

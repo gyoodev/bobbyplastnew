@@ -6,16 +6,12 @@ import Link from "next/link";
 import { products } from "@/lib/data/products";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card } from "@/components/ui/card";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
 
 const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
   const { language } = useLanguage();
@@ -90,24 +86,6 @@ const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
 const Products = () => {
   const { language } = useLanguage();
   const t = translations[language].products;
-
-  useGSAP(() => {
-    gsap.fromTo(".product-card", 
-      { opacity: 0, y: 50 },
-      { 
-        opacity: 1, 
-        y: 0, 
-        duration: 0.5,
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: ".products-grid",
-          start: "top 80%",
-          end: "bottom 60%",
-          toggleActions: "play none none none"
-        }
-      }
-    );
-  }, []);
 
   return (
     <section className="py-16 md:py-24 bg-card">

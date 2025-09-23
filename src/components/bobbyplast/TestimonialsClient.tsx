@@ -14,9 +14,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { Testimonial as TestimonialType } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
 import { Button } from "../ui/button";
@@ -30,7 +28,6 @@ import { Textarea } from "../ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
-gsap.registerPlugin(ScrollTrigger);
 
 const testimonialFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -191,59 +188,77 @@ export const TestimonialsClient = () => {
     fetchTestimonials();
   }, []);
 
-  useGSAP(() => {
-    gsap.fromTo(".testimonials-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-title", start: "top 80%" } });
-    if (testimonials.length > 0) {
-      gsap.fromTo(".testimonials-carousel", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-carousel", start: "top 80%" } });
-    }
-  }, { dependencies: [testimonials] });
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: { y: 0, opacity: 1 },
+  };
 
   return (
-    <section className="py-16 md:py-24 bg-card">
+    <motion.section 
+      className="py-16 md:py-24 bg-card"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={containerVariants}
+    >
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12 testimonials-title">
+        <motion.div className="text-center mb-12" variants={itemVariants}>
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
-        </div>
+        </motion.div>
         
         {testimonials.length > 0 ? (
-            <Carousel
-            opts={{
-                align: "start",
-                loop: true,
-            }}
-            className="w-full max-w-4xl mx-auto testimonials-carousel"
-            >
-            <CarouselContent>
-                {testimonials.map((testimonial) => (
-                <CarouselItem key={testimonial.id}>
-                    <div className="p-1">
-                    <Card className="border-none shadow-none">
-                        <CardContent className="flex flex-col items-center justify-center p-6 text-center">
-                        <Quote className="h-12 w-12 text-accent mb-4" />
-                        <p className="text-lg italic text-muted-foreground mb-6">
-                            "{testimonial[language === 'BG' ? 'quote_bg' : 'quote_en']}"
-                        </p>
-                        <h3 className="text-xl font-bold text-primary">{testimonial.name}</h3>
-                        <p className="text-sm text-muted-foreground">{testimonial.company}</p>
-                        </CardContent>
-                    </Card>
-                    </div>
-                </CarouselItem>
-                ))}
-            </CarouselContent>
-            <CarouselPrevious className="hidden sm:flex"/>
-            <CarouselNext className="hidden sm:flex"/>
-            </Carousel>
+            <motion.div variants={itemVariants}>
+              <Carousel
+                opts={{
+                    align: "start",
+                    loop: true,
+                }}
+                className="w-full max-w-4xl mx-auto testimonials-carousel"
+                >
+                <CarouselContent>
+                    {testimonials.map((testimonial) => (
+                    <CarouselItem key={testimonial.id}>
+                        <div className="p-1">
+                        <Card className="border-none shadow-none">
+                            <CardContent className="flex flex-col items-center justify-center p-6 text-center">
+                            <Quote className="h-12 w-12 text-accent mb-4" />
+                            <p className="text-lg italic text-muted-foreground mb-6">
+                                "{testimonial[language === 'BG' ? 'quote_bg' : 'quote_en']}"
+                            </p>
+                            <h3 className="text-xl font-bold text-primary">{testimonial.name}</h3>
+                            <p className="text-sm text-muted-foreground">{testimonial.company}</p>
+                            </CardContent>
+                        </Card>
+                        </div>
+                    </CarouselItem>
+                    ))}
+                </CarouselContent>
+                <CarouselPrevious className="hidden sm:flex"/>
+                <CarouselNext className="hidden sm:flex"/>
+              </Carousel>
+            </motion.div>
         ) : (
-            <div className="text-center text-muted-foreground">{t.noTestimonials}</div>
+            <motion.div className="text-center text-muted-foreground" variants={itemVariants}>
+                {t.noTestimonials}
+            </motion.div>
         )}
 
-        <div className="text-center mt-12">
+        <motion.div className="text-center mt-12" variants={itemVariants}>
             <Button onClick={() => setIsDialogOpen(true)}>{t.addTestimonial}</Button>
-        </div>
+        </motion.div>
       </div>
       <TestimonialSubmissionDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
-    </section>
+    </motion.section>
   );
 };
