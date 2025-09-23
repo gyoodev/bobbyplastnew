@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import Hero from '@/components/bobbyplast/Hero';
@@ -43,7 +44,7 @@ export default function Home() {
           <Hero />
           <Services />
           <About settings={settings} />
-          <Stats />
+          <Stats settings={settings} />
           <HomeProducts />
           <WhyUs />
           <Testimonials />

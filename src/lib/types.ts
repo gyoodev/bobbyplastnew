@@ -155,6 +155,12 @@ export type SiteSettings = {
         message_en: string;
         message_bg: string;
     },
+    stats: {
+        experience: number;
+        clients: number;
+        production: number;
+        awards: number;
+    },
     about_p1_bg: string;
     about_p1_en: string;
     about_p2_bg: string;
@@ -214,4 +220,6 @@ export type CalculatorSettings = {
         installation: number;
     };
 };
+    
+
     

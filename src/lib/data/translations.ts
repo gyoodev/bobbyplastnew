@@ -316,7 +316,7 @@ export const translations = {
         },
         save: "Save changes",
         saving: "Saving...",
-         toasts: {
+        toasts: {
           saveError: "Error saving service",
           saveSuccess: "Service saved successfully",
         }
@@ -479,6 +479,14 @@ export const translations = {
             description: "Manage the content of the 'About Us' section on the homepage.",
             about_p1: "About Us (Homepage) - Paragraph 1 (BG)",
             about_p2: "About Us (Homepage) - Paragraph 2 (BG)",
+        },
+        stats: {
+            title: "Homepage Stats",
+            description: "Manage the statistics displayed on the homepage.",
+            experience: "Years of Experience",
+            clients: "Happy Clients",
+            production: "Sq. Meters Produced",
+            awards: "Awards Won",
         },
         contact: {
             title: "Contact Information",
@@ -1309,6 +1317,14 @@ export const translations = {
             about_p1: "За нас (Начална) - Параграф 1 (BG)",
             about_p2: "За нас (Начална) - Параграф 2 (BG)",
         },
+        stats: {
+            title: "Статистики на началната страница",
+            description: "Управлявайте статистиките, показвани на началната страница.",
+            experience: "Години опит",
+            clients: "Доволни клиенти",
+            production: "Произведени кв.м.",
+            awards: "Спечелени награди",
+        },
         contact: {
             title: "Информация за контакт",
             description: "Актуализирайте публичните данни за контакт на сайта.",
@@ -1668,3 +1684,5 @@ export const translations = {
     }
   },
 };
+
+    

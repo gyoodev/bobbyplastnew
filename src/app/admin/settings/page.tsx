@@ -51,6 +51,12 @@ const initialSettingsState: SiteSettings = {
     about_page_p2_en: '',
     about_page_p2_bg: '',
     about_page_gallery: [],
+    stats: {
+        experience: 25,
+        clients: 300,
+        production: 5000,
+        awards: 15,
+    },
 };
 
 function settingsReducer(state: SiteSettings, action: { type: string, payload: any }): SiteSettings {
@@ -67,6 +73,8 @@ function settingsReducer(state: SiteSettings, action: { type: string, payload: a
             return { ...state, socialLinks: state.socialLinks.map(link => link.id === action.payload.id ? {...link, [action.payload.field]: action.payload.value} : link)};
         case 'REMOVE_SOCIAL_LINK':
             return { ...state, socialLinks: state.socialLinks.filter(link => link.id !== action.payload.id)};
+        case 'UPDATE_STAT':
+            return { ...state, stats: { ...state.stats, [action.payload.field]: action.payload.value }};
         default:
             return state;
     }
@@ -111,6 +119,10 @@ export default function SettingsPage() {
 
   const handleSystemMessageChange = (field: 'message_en' | 'message_bg', value: string) => {
     dispatch({ type: 'UPDATE_SYSTEM_MESSAGE', payload: { field, value } });
+  }
+
+  const handleStatChange = (field: keyof SiteSettings['stats'], value: string) => {
+      dispatch({ type: 'UPDATE_STAT', payload: { field, value: Number(value) || 0 } });
   }
 
   const handleSocialLinkChange = (id: string, field: 'platform' | 'url', value: string) => {
@@ -200,6 +212,31 @@ export default function SettingsPage() {
                  <div className="space-y-2">
                     <Label htmlFor="about_p2_bg">{t.homepage.about_p2}</Label>
                     <Textarea id="about_p2_bg" value={state.about_p2_bg} onChange={e => handleFieldChange('about_p2_bg', e.target.value)} rows={4} />
+                </div>
+            </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>{t.stats.title}</CardTitle>
+                <CardDescription>{t.stats.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+                 <div className="space-y-2">
+                    <Label htmlFor="stats_experience">{t.stats.experience}</Label>
+                    <Input id="stats_experience" type="number" value={state.stats.experience} onChange={e => handleStatChange('experience', e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="stats_clients">{t.stats.clients}</Label>
+                    <Input id="stats_clients" type="number" value={state.stats.clients} onChange={e => handleStatChange('clients', e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="stats_production">{t.stats.production}</Label>
+                    <Input id="stats_production" type="number" value={state.stats.production} onChange={e => handleStatChange('production', e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="stats_awards">{t.stats.awards}</Label>
+                    <Input id="stats_awards" type="number" value={state.stats.awards} onChange={e => handleStatChange('awards', e.target.value)} />
                 </div>
             </CardContent>
         </Card>
@@ -314,3 +351,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+    

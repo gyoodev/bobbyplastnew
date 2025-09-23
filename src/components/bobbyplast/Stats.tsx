@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef } from 'react';
@@ -5,6 +6,7 @@ import { useInView, animate, motion } from 'framer-motion';
 import { Award, Briefcase, Smile, Layers } from 'lucide-react';
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import type { SiteSettings } from '@/lib/types';
 
 function AnimatedCounter({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -27,15 +29,22 @@ function AnimatedCounter({ to, suffix = '' }: { to: number; suffix?: string }) {
   return <span ref={ref}>0</span>;
 }
 
-const Stats = () => {
+const Stats = ({ settings }: { settings: SiteSettings | null }) => {
   const { language } = useLanguage();
   const t = translations[language].stats;
   
+  const statsData = settings?.stats || {
+      experience: 25,
+      clients: 300,
+      production: 5000,
+      awards: 15,
+  };
+  
   const stats = [
-    { id: 1, icon: Briefcase, value: 25, label: t.experience },
-    { id: 2, icon: Smile, value: 300, label: t.clients },
-    { id: 3, icon: Layers, value: 5000, label: t.production },
-    { id: 4, icon: Award, value: 15, label: t.awards },
+    { id: 1, icon: Briefcase, value: statsData.experience, label: t.experience },
+    { id: 2, icon: Smile, value: statsData.clients, label: t.clients },
+    { id: 3, icon: Layers, value: statsData.production, label: t.production },
+    { id: 4, icon: Award, value: statsData.awards, label: t.awards },
   ];
 
   return (
@@ -69,3 +78,5 @@ const Stats = () => {
 };
 
 export default Stats;
+
+    
