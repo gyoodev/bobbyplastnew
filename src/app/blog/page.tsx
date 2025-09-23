@@ -92,7 +92,7 @@ export default function BlogPage() {
                                                     <h3 className="text-xl font-bold text-primary mb-3 h-14 overflow-hidden">{title}</h3>
                                                     <p className="text-muted-foreground mb-4 h-24 overflow-hidden flex-grow">{preview}</p>
                                                     <Button asChild variant="link" className="p-0 text-accent font-semibold self-start">
-                                                        <Link href={`/blog/${slug}`}>{t.readMore}</Link>
+                                                        <Link href={`/blog/${post.slug}`}>{t.readMore}</Link>
                                                     </Button>
                                                 </CardContent>
                                             </Card>
