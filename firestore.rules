@@ -7,31 +7,23 @@ service cloud.firestore {
     // Helper Functions
     // =================================
 
-    // Checks if the authenticated user is an Admin or a Developer.
     function is_admin() {
       let adminDoc = get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
       return request.auth != null && (adminDoc.is_admin == true || adminDoc.is_developer == true);
     }
     
-    // Checks if the authenticated user is a Developer.
     function is_developer() {
         return request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_developer == true;
     }
-
-    // Helper function to ensure only the 'stats' field is being modified.
-    function onlyStatsChanged() {
-      // Get the set of keys that are being changed in the write request.
-      let affected = request.resource.data.diff(resource.data).affectedKeys();
-      // Allow the write only if the *only* key being changed is 'stats'.
-      return affected.size() == 1 && 'stats' in affected;
+    
+    function only_stats_changed() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stats']);
     }
 
     // =================================
     // Public & Admin Writable Collections
     // =================================
     
-    // Allow public read for main site content.
-    // Allow admin write for management from the admin panel.
     match /products/{docId} {
       allow read: if true;
       allow write: if is_admin();
@@ -53,12 +45,10 @@ service cloud.firestore {
       allow write: if is_admin();
     }
     
-    // This rule allows anyone to read the site settings (for the About page)
-    // but only allows authenticated admins to write/update them.
-    match /site_settings/{document=**} {
+    match /site_settings/config {
       allow read: if true;
-      // Allow write if user is admin (general case) OR if user is admin and ONLY editing stats.
-      allow write: if is_admin() || (request.auth != null && onlyStatsChanged());
+      allow write: if is_admin();
+      allow update: if is_admin() && only_stats_changed();
     }
     
     match /calculator_settings/config {
@@ -70,9 +60,6 @@ service cloud.firestore {
     // Form Submission Collections
     // =================================
 
-    // Allow anyone to create (submit forms).
-    // Allow only admins to read or delete submissions.
-    // Updates are disallowed for data integrity.
     match /contact_submissions/{submissionId} {
       allow create: if true;
       allow read, delete: if is_admin();
@@ -94,11 +81,8 @@ service cloud.firestore {
     // =================================
 
     match /admins/{userId} {
-      // Allows a user to read their own document to verify their role (needed for the helper functions to work).
       allow get: if request.auth != null && request.auth.uid == userId;
-      // Allows any admin to see the list of other admins.
       allow list: if is_admin();
-      // Only developers can add, edit, or remove other admins.
       allow write, delete: if is_developer();
     }
   }

@@ -14,7 +14,7 @@ import { useAdmin } from "@/context/admin-context";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { SiteSettings, SocialLink } from "@/lib/types";
@@ -73,12 +73,68 @@ function settingsReducer(state: SiteSettings, action: { type: string, payload: a
             return { ...state, socialLinks: state.socialLinks.map(link => link.id === action.payload.id ? {...link, [action.payload.field]: action.payload.value} : link)};
         case 'REMOVE_SOCIAL_LINK':
             return { ...state, socialLinks: state.socialLinks.filter(link => link.id !== action.payload.id)};
-        case 'UPDATE_STAT':
-            return { ...state, stats: { ...state.stats, [action.payload.field]: action.payload.value }};
         default:
             return state;
     }
 }
+
+const StatsSettings = ({ initialStats }: { initialStats: SiteSettings['stats'] }) => {
+    const { language } = useLanguage();
+    const t = translations[language].adminSettings;
+    const { toast } = useToast();
+    const [stats, setStats] = useState(initialStats);
+    const [isSaving, setIsSaving] = useState(false);
+
+    const handleStatChange = (field: keyof SiteSettings['stats'], value: string) => {
+        setStats(prev => ({...prev, [field]: Number(value) || 0 }));
+    }
+
+    const handleSaveStats = async () => {
+        setIsSaving(true);
+        try {
+            const settingsRef = doc(firestore, "site_settings", "config");
+            await updateDoc(settingsRef, { stats: stats });
+            toast({ title: t.toasts.saveSuccess });
+        } catch (error: any) {
+            toast({ variant: "destructive", title: t.toasts.saveError, description: error.message });
+        } finally {
+            setIsSaving(false);
+        }
+    }
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>{t.stats.title}</CardTitle>
+                <CardDescription>{t.stats.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+                 <div className="space-y-2">
+                    <Label htmlFor="stats_experience">{t.stats.experience}</Label>
+                    <Input id="stats_experience" type="number" value={stats.experience} onChange={e => handleStatChange('experience', e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="stats_clients">{t.stats.clients}</Label>
+                    <Input id="stats_clients" type="number" value={stats.clients} onChange={e => handleStatChange('clients', e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="stats_production">{t.stats.production}</Label>
+                    <Input id="stats_production" type="number" value={stats.production} onChange={e => handleStatChange('production', e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="stats_awards">{t.stats.awards}</Label>
+                    <Input id="stats_awards" type="number" value={stats.awards} onChange={e => handleStatChange('awards', e.target.value)} />
+                </div>
+            </CardContent>
+             <CardContent>
+                <Button onClick={handleSaveStats} disabled={isSaving}>
+                    {isSaving ? t.saving : t.save} Stats
+                </Button>
+            </CardContent>
+        </Card>
+    );
+};
+
 
 export default function SettingsPage() {
   const { setPageTitle } = useAdmin();
@@ -119,10 +175,6 @@ export default function SettingsPage() {
     dispatch({ type: 'UPDATE_SYSTEM_MESSAGE', payload: { field, value } });
   }
 
-  const handleStatChange = (field: keyof SiteSettings['stats'], value: string) => {
-      dispatch({ type: 'UPDATE_STAT', payload: { field, value: Number(value) || 0 } });
-  }
-
   const handleSocialLinkChange = (id: string, field: 'platform' | 'url', value: string) => {
       dispatch({ type: 'UPDATE_SOCIAL_LINK', payload: { id, field, value } });
   }
@@ -153,8 +205,10 @@ export default function SettingsPage() {
             dataToSave.systemMessageBanner.message_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
 
+        const { stats, ...otherSettings } = dataToSave;
         const settingsRef = doc(firestore, "site_settings", "config");
-        await setDoc(settingsRef, dataToSave, { merge: true });
+        await setDoc(settingsRef, otherSettings, { merge: true });
+
         dispatch({ type: 'SET_SETTINGS', payload: dataToSave });
         toast({ title: t.toasts.saveSuccess });
     } catch(error: any) {
@@ -218,30 +272,7 @@ export default function SettingsPage() {
             </CardContent>
         </Card>
 
-        <Card>
-            <CardHeader>
-                <CardTitle>{t.stats.title}</CardTitle>
-                <CardDescription>{t.stats.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
-                 <div className="space-y-2">
-                    <Label htmlFor="stats_experience">{t.stats.experience}</Label>
-                    <Input id="stats_experience" type="number" value={state.stats.experience} onChange={e => handleStatChange('experience', e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                    <Label htmlFor="stats_clients">{t.stats.clients}</Label>
-                    <Input id="stats_clients" type="number" value={state.stats.clients} onChange={e => handleStatChange('clients', e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                    <Label htmlFor="stats_production">{t.stats.production}</Label>
-                    <Input id="stats_production" type="number" value={state.stats.production} onChange={e => handleStatChange('production', e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                    <Label htmlFor="stats_awards">{t.stats.awards}</Label>
-                    <Input id="stats_awards" type="number" value={state.stats.awards} onChange={e => handleStatChange('awards', e.target.value)} />
-                </div>
-            </CardContent>
-        </Card>
+        <StatsSettings initialStats={state.stats} />
 
         <Card>
             <CardHeader>
@@ -353,3 +384,4 @@ export default function SettingsPage() {
     </div>
   );
 }
+
