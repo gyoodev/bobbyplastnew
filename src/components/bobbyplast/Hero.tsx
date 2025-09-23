@@ -61,7 +61,7 @@ const Hero = () => {
         animate="visible"
       >
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto pt-20">
             <motion.h1 
               className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 text-white"
               variants={titleVariants}
@@ -69,7 +69,7 @@ const Hero = () => {
               {t.title}
             </motion.h1>
             <motion.p 
-              className="text-lg md:text-xl mb-12 text-white"
+              className="text-lg md:text-xl mb-16 text-white"
               variants={subtitleVariants}
             >
               {t.subtitle}
