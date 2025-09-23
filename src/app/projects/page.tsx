@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -74,6 +73,7 @@ export default function ProjectsPage() {
         },
     };
     
+    if (!language) return null;
     const t = translations[language].projects;
     const techT = translations[language].technologies;
 
