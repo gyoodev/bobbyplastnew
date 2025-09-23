@@ -101,21 +101,21 @@ export default function AboutPageSettings() {
     try {
         const fullDataToSave: any = {};
         
-        if (settings.about_page_title_bg !== originalSettings.about_page_title_bg) {
+        if (settings.about_page_title_bg !== originalSettings.about_page_title_bg || !originalSettings.about_page_title_en) {
             const { translatedText: titleEN } = await translateText({ text: settings.about_page_title_bg!, targetLang: 'EN' });
-            fullDataToSave.about_page_title_en = titleEN.replace('[EN] ', '');
+            fullDataToSave.about_page_title_en = titleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-        if (settings.about_page_subtitle_bg !== originalSettings.about_page_subtitle_bg) {
+        if (settings.about_page_subtitle_bg !== originalSettings.about_page_subtitle_bg || !originalSettings.about_page_subtitle_en) {
             const { translatedText: subtitleEN } = await translateText({ text: settings.about_page_subtitle_bg!, targetLang: 'EN' });
-            fullDataToSave.about_page_subtitle_en = subtitleEN.replace('[EN] ', '');
+            fullDataToSave.about_page_subtitle_en = subtitleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-        if (settings.about_page_p1_bg !== originalSettings.about_page_p1_bg) {
+        if (settings.about_page_p1_bg !== originalSettings.about_page_p1_bg || !originalSettings.about_page_p1_en) {
             const { translatedText: p1EN } = await translateText({ text: settings.about_page_p1_bg!, targetLang: 'EN' });
-            fullDataToSave.about_page_p1_en = p1EN.replace('[EN] ', '');
+            fullDataToSave.about_page_p1_en = p1EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-        if (settings.about_page_p2_bg !== originalSettings.about_page_p2_bg) {
+        if (settings.about_page_p2_bg !== originalSettings.about_page_p2_bg || !originalSettings.about_page_p2_en) {
             const { translatedText: p2EN } = await translateText({ text: settings.about_page_p2_bg!, targetLang: 'EN' });
-            fullDataToSave.about_page_p2_en = p2EN.replace('[EN] ', '');
+            fullDataToSave.about_page_p2_en = p2EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
 
         const newGalleryUrls: string[] = [...(settings.about_page_gallery || [])];

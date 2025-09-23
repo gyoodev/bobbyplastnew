@@ -30,17 +30,20 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
     const [isSaving, setIsSaving] = useState(false);
 
     const [formData, setFormData] = useState({ title_bg: "", subtitle_bg: "", image_hint: "" });
+    const [originalData, setOriginalData] = useState({ title_bg: "", subtitle_bg: "" });
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         if(service) {
-            setFormData({
+            const initialData = {
                 title_bg: service.title_bg,
                 subtitle_bg: service.subtitle_bg || "",
                 image_hint: service.image_hint || "",
-            });
+            };
+            setFormData(initialData);
+            setOriginalData({ title_bg: service.title_bg, subtitle_bg: service.subtitle_bg || "" });
         }
     }, [service]);
 
@@ -85,15 +88,15 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
         setIsSaving(true);
         try {
             let titleEN = service?.title_en || "";
-            if (!service || formData.title_bg !== service.title_bg) {
+            if (!service || formData.title_bg !== originalData.title_bg || !titleEN) {
                 const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
-                titleEN = translatedText.replace('[EN] ', '');
+                titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             let subtitleEN = service?.subtitle_en || "";
-            if (!service || formData.subtitle_bg !== service.subtitle_bg) {
+            if (!service || formData.subtitle_bg !== originalData.subtitle_bg || !subtitleEN) {
                 const { translatedText } = await translateText({ text: formData.subtitle_bg, targetLang: 'EN' });
-                subtitleEN = translatedText.replace('[EN] ', '');
+                subtitleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             let imageUrl = service?.image_url || '';

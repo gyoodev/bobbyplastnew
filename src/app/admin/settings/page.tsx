@@ -145,13 +145,13 @@ export default function SettingsPage() {
     try {
         let dataToSave = { ...state };
         
-        if (originalState?.about_p1_bg !== state.about_p1_bg) {
-            const { translatedText } = await translateText({ text: state.about_p1_bg, targetLang: 'EN' });
-            dataToSave.about_p1_en = translatedText.replace('[EN] ', '');
+        if (originalState?.about_p1_bg !== state.about_p1_bg || !state.about_p1_en) {
+            const { translatedText } = await translateText({ text: state.about_p1_bg, targetLang: 'EN-GB' });
+            dataToSave.about_p1_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-         if (originalState?.about_p2_bg !== state.about_p2_bg) {
-            const { translatedText } = await translateText({ text: state.about_p2_bg, targetLang: 'EN' });
-            dataToSave.about_p2_en = translatedText.replace('[EN] ', '');
+         if (originalState?.about_p2_bg !== state.about_p2_bg || !state.about_p2_en) {
+            const { translatedText } = await translateText({ text: state.about_p2_bg, targetLang: 'EN-GB' });
+            dataToSave.about_p2_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
 
         const settingsRef = doc(firestore, "site_settings", "config");

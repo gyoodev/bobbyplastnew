@@ -29,6 +29,7 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
     const [isSaving, setIsSaving] = useState(false);
 
     const [titleBG, setTitleBG] = useState("");
+    const [originalTitleBG, setOriginalTitleBG] = useState("");
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [hint, setHint] = useState("");
@@ -37,6 +38,7 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
     useEffect(() => {
         if (product) {
             setTitleBG(product.title_bg);
+            setOriginalTitleBG(product.title_bg);
             setHint(product.image_hint || "");
         }
     }, [product]);
@@ -82,9 +84,9 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
 
         try {
             let titleEN = product?.title_en || "";
-            if (!product || titleBG !== product.title_bg) {
+            if (!product || titleBG !== originalTitleBG || !titleEN) {
                  const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN' });
-                 titleEN = translatedText.replace('[EN] ', '');
+                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
             
             let imageUrl = product?.image_url || '';

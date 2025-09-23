@@ -35,17 +35,22 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
     const [formData, setFormData] = useState({
         title_bg: "", content_bg: "", image_hint: ""
     });
+    const [originalData, setOriginalData] = useState({
+        title_bg: "", content_bg: ""
+    });
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         if(post) {
-            setFormData({
+            const initialData = {
                 title_bg: post.title_bg,
                 content_bg: post.content_bg,
                 image_hint: post.image_hint || ""
-            });
+            };
+            setFormData(initialData);
+            setOriginalData({ title_bg: post.title_bg, content_bg: post.content_bg });
         }
     }, [post]);
 
@@ -90,15 +95,15 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         setIsSaving(true);
         try {
             let titleEN = post?.title_en || "";
-            if (!post || formData.title_bg !== post.title_bg) {
+            if (!post || formData.title_bg !== originalData.title_bg || !titleEN) {
                 const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
-                titleEN = translatedText.replace('[EN] ', '');
+                titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             let contentEN = post?.content_en || "";
-             if (!post || formData.content_bg !== post.content_bg) {
+             if (!post || formData.content_bg !== originalData.content_bg || !contentEN) {
                 const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN' });
-                contentEN = translatedText.replace('[EN] ', '');
+                contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             const { previewText: previewBG } = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
