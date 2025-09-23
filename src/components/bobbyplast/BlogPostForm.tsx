@@ -92,20 +92,20 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
             let titleEN = post?.title_en || "";
             let slug = post?.slug || "";
 
-            // Check if the title has changed to decide if we need to re-translate and re-slugify
-            const titleChanged = post ? formData.title_bg !== post.title_bg : true;
+            // Determine if the title has changed. This is true for new posts or if the BG title differs.
+            const titleChanged = !post || formData.title_bg !== post.title_bg;
 
             if (titleChanged && formData.title_bg) {
                 const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN-GB' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
                 slug = slugify(titleEN);
             }
-             if (!slug && titleEN) { // Fallback for new posts or posts without a slug
+             if (!slug && titleEN) { // Fallback for new posts or posts without a slug after potential previous errors
                 slug = slugify(titleEN);
             }
 
             if (!slug) {
-                throw new Error("Could not generate a slug for the blog post.");
+                throw new Error("Could not generate a slug for the blog post. Ensure the title is not empty.");
             }
 
             let contentEN = post?.content_en || "";
@@ -219,3 +219,5 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         </form>
     )
 }
+
+    
