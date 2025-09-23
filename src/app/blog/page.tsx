@@ -7,7 +7,6 @@ import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
 import { Card, CardContent } from '@/components/ui/card';
 import { translations } from "@/lib/data/translations";
-import { motion } from 'framer-motion';
 import type { BlogPost } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
@@ -46,48 +45,20 @@ export default function BlogPage() {
         fetchPosts();
     }, []);
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: {
-                duration: 0.5,
-            },
-        },
-    };
-
     return (
         <div className="flex flex-col min-h-screen">
             <main className="flex-grow pt-20">
                 <section className="py-16 md:py-24 bg-secondary">
-                    <motion.div 
+                    <div 
                         className="container mx-auto px-4"
-                        variants={containerVariants}
-                        initial="hidden"
-                        animate="visible"
                     >
-                        <motion.div className="text-center mb-12" variants={itemVariants}>
+                        <div className="text-center mb-12">
                             <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">{t.title}</h1>
                             <div className="w-16 h-1.5 bg-accent mx-auto"></div>
-                        </motion.div>
+                        </div>
                         
-                        <motion.div 
+                        <div 
                             className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-                            variants={containerVariants}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
                         >
                             {loading ? (
                                 Array.from({ length: 6 }).map((_, i) => (
@@ -103,7 +74,7 @@ export default function BlogPage() {
                                     const dateLocale = language === 'BG' ? bg : enUS;
 
                                     return (
-                                        <motion.div key={post.id} variants={itemVariants}>
+                                        <div key={post.id}>
                                             <Card className="overflow-hidden group h-full flex flex-col">
                                                 <div className="relative h-56 overflow-hidden">
                                                     {post.image_url && (
@@ -125,12 +96,12 @@ export default function BlogPage() {
                                                     </Button>
                                                 </CardContent>
                                             </Card>
-                                        </motion.div>
+                                        </div>
                                     )
                                 })
                             )}
-                        </motion.div>
-                    </motion.div>
+                        </div>
+                    </div>
                 </section>
             </main>
             <Footer />
