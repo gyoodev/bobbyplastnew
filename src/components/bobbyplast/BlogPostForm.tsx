@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, ChangeEvent, useRef } from "react";
@@ -111,17 +112,12 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
 
             if (formData.content_bg) {
                  if(!post || formData.content_bg !== post.content_bg) {
-                    // Translate content if it changed
-                    const { translatedText: newContentEN } = await translateText({ text: formData.content_bg, targetLang: 'EN-GB' });
-                    contentEN = newContentEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                    const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN-GB' });
+                    contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
                 }
 
-                // Generate BG preview from BG content by truncating
                 previewBG = formData.content_bg.substring(0, 100);
-                
-                // Generate EN preview by translating the new BG preview
-                const { translatedText: newPreviewEN } = await translateText({ text: previewBG, targetLang: 'EN-GB' });
-                previewEN = newPreviewEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                previewEN = contentEN.substring(0, 100);
             }
 
 
@@ -219,5 +215,3 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         </form>
     )
 }
-
-    
