@@ -8,7 +8,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { ArrowRight } from "lucide-react";
+import { User, Briefcase } from "lucide-react";
 
 const Hero = () => {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
@@ -32,7 +32,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative h-screen min-h-[500px]">
+    <section className="relative h-screen min-h-[600px] md:min-h-[700px]">
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -45,7 +45,7 @@ const Hero = () => {
       )}
       <div className="absolute inset-0 bg-black/60" />
       <motion.div 
-        className="relative h-full flex items-center justify-center text-center"
+        className="relative h-full flex items-end justify-center text-center pb-24 md:pb-32"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -67,11 +67,13 @@ const Hero = () => {
             <motion.div className="flex justify-center gap-4" variants={itemVariants}>
               <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200">
                   <Link href="/about">
+                    <User className="mr-2 h-4 w-4" />
                     <span>{tLinks.about}</span>
                   </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
                   <Link href="/projects">
+                    <Briefcase className="mr-2 h-4 w-4" />
                     <span>{tLinks.projects}</span>
                   </Link>
               </Button>
