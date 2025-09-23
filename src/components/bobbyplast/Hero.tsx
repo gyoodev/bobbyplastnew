@@ -63,7 +63,7 @@ const Hero = () => {
             >
               {t.subtitle}
             </motion.p>
-            <motion.div className="flex justify-center gap-4" variants={itemVariants}>
+            <motion.div className="flex justify-center gap-4 mt-8" variants={itemVariants}>
               <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200">
                   <Link href="/about">
                     <User className="mr-2 h-4 w-4" />
