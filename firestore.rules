@@ -3,26 +3,67 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper function to check if the requesting user is an admin.
+    // Helper function to check if the requesting user is an admin or developer
     function isAdmin() {
       // Check if the user's UID exists in the 'admins' collection.
       return exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
-    // Rules for the site_settings collection
+    // Rules for collections that anyone can read
+    match /blog_posts/{postId} {
+      allow read: if true;
+      allow update: if request.auth != null && isAdmin(); // For view/like counts
+      allow create, delete: if request.auth != null && isAdmin();
+    }
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null && isAdmin();
+    }
+    match /services/{serviceId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null && isAdmin();
+    }
+     match /projects/{projectId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null && isAdmin();
+    }
+    match /testimonials/{testimonialId} {
+        allow read: if true;
+        allow create, update, delete: if request.auth != null && isAdmin();
+    }
+
+    // Rules for form submissions - only admins can access
+    match /contact_submissions/{submissionId} {
+        allow read, write, delete: if request.auth != null && isAdmin();
+    }
+    match /offer_submissions/{submissionId} {
+        allow read, write, delete: if request.auth != null && isAdmin();
+    }
+     match /testimonial_submissions/{submissionId} {
+        allow read, write, delete: if request.auth != null && isAdmin();
+        // Public can create
+        allow create: if true;
+    }
+    
+     // Rules for the admins collection - only developers can modify roles
+    match /admins/{userId} {
+        allow read: if request.auth != null && isAdmin();
+        // Allow write only if the user is a developer.
+        // The `is_developer` flag is read from the existing document in the database.
+        allow write: if request.auth != null && resource.data.is_developer == true;
+        allow delete: if request.auth != null && resource.data.is_developer == true;
+    }
+    
+    // This rule allows anyone to read the site settings 
+    // but only allows authenticated admins to write/update them.
     match /site_settings/{document=**} {
       allow read: if true;
-
-      // Allow write if the user is an admin (general rule)
-      // OR if the user is an admin and is ONLY changing the 'stats' field.
-      // This provides flexibility for the admin panel.
       allow write: if request.auth != null && isAdmin();
     }
     
-    // Default rules for all other collections
-    // Only admins can read or write to any other collection.
-    match /{path=**}/documents/{document=**} {
-        allow read, write: if request.auth != null && isAdmin();
+    match /calculator_settings/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null && isAdmin();
     }
   }
 }
