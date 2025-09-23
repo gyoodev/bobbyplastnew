@@ -38,6 +38,7 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
     }
 
     const title = language === 'BG' ? product.title_bg : product.title_en;
+    const content = language === 'BG' ? product.content_bg : product.content_en;
     
     return (
         <>
@@ -63,15 +64,21 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
                         />
                         )}
                     </div>
-                    <div>
+                    <div className="prose lg:prose-xl max-w-none">
                         <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">{title}</h1>
                         <div className="w-20 h-1.5 bg-accent mb-6"></div>
-                        <p className="text-lg text-muted-foreground mb-4">
-                        Detailed information about {title}. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nisl eget aliquam ultricies, nunc nisl aliquet nunc, vitae aliquam nisl nunc vitae nisl.
-                        </p>
-                        <p className="text-muted-foreground">
-                        Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Donec sed odio dui.
-                        </p>
+                        {content ? (
+                            <div dangerouslySetInnerHTML={{ __html: content.replace(/\n/g, '<br />') }} />
+                        ) : (
+                            <>
+                                <p className="text-lg text-muted-foreground mb-4">
+                                Detailed information about {title}. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nisl eget aliquam ultricies, nunc nisl aliquet nunc, vitae aliquam nisl nunc vitae nisl.
+                                </p>
+                                <p className="text-muted-foreground">
+                                Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Donec sed odio dui.
+                                </p>
+                            </>
+                        )}
                     </div>
                 </div>
             </div>

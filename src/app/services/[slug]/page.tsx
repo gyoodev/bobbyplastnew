@@ -9,6 +9,7 @@ import Footer from '@/components/bobbyplast/Footer';
 
 async function getService(slug: string): Promise<Service | null> {
     try {
+        // In this app, the slug is the document ID
         const docRef = doc(firestore, "services", slug);
         const docSnap = await getDoc(docRef);
         if (docSnap.exists()) {

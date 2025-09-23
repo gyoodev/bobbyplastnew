@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
+import { MoreHorizontal, PlusCircle, Trash, Edit, FileText } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
@@ -126,6 +126,11 @@ export default function ServicesPage() {
                           <Link href={`/admin/services/edit/${service.id}`}>
                             <Edit className="mr-2 h-4 w-4" /> {t.actions.edit}
                           </Link>
+                        </DropdownMenuItem>
+                         <DropdownMenuItem asChild>
+                           <Link href={`/admin/services/edit-content/${service.id}`}>
+                                <FileText className="mr-2 h-4 w-4" /> {t.actions.editPage}
+                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => handleDelete(service.id)} className="text-destructive">
                           <Trash className="mr-2 h-4 w-4" /> {t.actions.delete}

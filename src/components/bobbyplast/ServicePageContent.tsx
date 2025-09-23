@@ -39,6 +39,7 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
 
     const title = language === 'BG' ? service.title_bg : service.title_en;
     const subtitle = language === 'BG' ? service.subtitle_bg : service.subtitle_en;
+    const content = language === 'BG' ? service.content_bg : service.content_en;
     
     return (
         <>
@@ -64,15 +65,18 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                         />
                         )}
                     </div>
-                    <div>
+                    <div className="prose lg:prose-xl max-w-none">
+                        <p className="text-lg text-muted-foreground">{subtitle}</p>
                         <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">{title}</h1>
                         <div className="w-20 h-1.5 bg-accent mb-6"></div>
-                        <p className="text-lg text-muted-foreground mb-4">
-                          {subtitle}
-                        </p>
-                        <p className="text-muted-foreground">
-                          Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Donec sed odio dui.
-                        </p>
+
+                         {content ? (
+                            <div dangerouslySetInnerHTML={{ __html: content.replace(/\n/g, '<br />') }} />
+                        ) : (
+                            <p className="text-muted-foreground">
+                            Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Donec sed odio dui.
+                            </p>
+                        )}
                     </div>
                 </div>
             </div>

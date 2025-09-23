@@ -23,6 +23,8 @@ export type Product = {
   title_bg: string;
   image_url: string;
   image_hint: string;
+  content_en?: string;
+  content_bg?: string;
 };
 
 export type Technology = {
@@ -74,6 +76,8 @@ export type Service = {
     subtitle_bg: string;
     image_url: string;
     image_hint: string;
+    content_en?: string;
+    content_bg?: string;
 }
 
 export type ContactFormData = {

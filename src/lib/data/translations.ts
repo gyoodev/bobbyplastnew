@@ -228,11 +228,13 @@ export const translations = {
       dialog: {
         addTitle: "Add New Product",
         editTitle: "Edit Product",
+        editContentTitle: "Edit Product Page Content",
         labels: {
             titleBg: "Title (BG)",
             image: "Image",
             currentImage: "Current Image",
             hint: "Image Hint",
+            contentBg: "Content (BG)",
         },
         placeholders: {
             hint: "e.g. pvc profiles",
@@ -247,6 +249,7 @@ export const translations = {
       actions: {
           edit: "Edit",
           delete: "Delete",
+          editPage: "Edit Page",
       },
       toasts: {
           fetchError: "Error fetching products",
@@ -304,12 +307,14 @@ export const translations = {
       dialog: {
         addTitle: "Add New Service",
         editTitle: "Edit Service",
+        editContentTitle: "Edit Service Page Content",
         labels: {
             titleBg: "Title (BG)",
             subtitleBg: "Subtitle (BG)",
             image: "Image",
             currentImage: "Current Image",
             hint: "Image Hint",
+            contentBg: "Content (BG)",
         },
         placeholders: {
             hint: "e.g. modern house windows",
@@ -324,6 +329,7 @@ export const translations = {
       actions: {
           edit: "Edit",
           delete: "Delete",
+          editPage: "Edit Page",
       },
        toasts: {
           fetchError: "Error fetching services",
@@ -1065,11 +1071,13 @@ export const translations = {
       dialog: {
         addTitle: "Добавяне на нов продукт",
         editTitle: "Редактиране на продукт",
+        editContentTitle: "Редактиране съдържанието на страницата",
         labels: {
             titleBg: "Заглавие (BG)",
             image: "Снимка",
             currentImage: "Текуща снимка",
             hint: "Подсказка за снимка (AI)",
+            contentBg: "Съдържание (BG)",
         },
         placeholders: {
             hint: "напр. пвц профили",
@@ -1084,6 +1092,7 @@ export const translations = {
       actions: {
           edit: "Редактирай",
           delete: "Изтрий",
+          editPage: "Редактирай страница",
       },
       toasts: {
           fetchError: "Грешка при извличане на продуктите",
@@ -1141,12 +1150,14 @@ export const translations = {
       dialog: {
         addTitle: "Добавяне на нова услуга",
         editTitle: "Редактиране на услуга",
+        editContentTitle: "Редактиране съдържанието на страницата",
         labels: {
             titleBg: "Заглавие (BG)",
             subtitleBg: "Подзаглавие (BG)",
             image: "Снимка",
             currentImage: "Текуща снимка",
             hint: "Подсказка за снимка (AI)",
+            contentBg: "Съдържание (BG)",
         },
         placeholders: {
             hint: "напр. модерни къщи с прозорци",
@@ -1161,6 +1172,7 @@ export const translations = {
       actions: {
           edit: "Редактирай",
           delete: "Изтрий",
+          editPage: "Редактирай страница",
       },
        toasts: {
           fetchError: "Грешка при извличане на услугите",
@@ -1684,5 +1696,3 @@ export const translations = {
     }
   },
 };
-
-    
