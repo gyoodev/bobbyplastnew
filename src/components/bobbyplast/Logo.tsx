@@ -8,7 +8,7 @@ const Logo = ({ className }: { className?: string }) => (
         src="https://i.postimg.cc/bvXMy0k7/file-00000000a41c622fb2e51c3a072d7e47.png" 
         alt="BobbyPlast Logo"
         fill
-        className="object-cover"
+        className="object-contain"
         priority
     />
   </div>
