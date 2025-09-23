@@ -1,86 +1,77 @@
-
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // --- Helper Functions ---
-    // Checks if the user is authenticated and is either an admin or a developer.
-    function is_authorized() {
-      let user_doc = get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
-      return request.auth != null && (user_doc.is_admin == true || user_doc.is_developer == true);
-    }
     
-    // --- Admin-managed Collections ---
-    // Anyone can read the data.
-    // Only authorized users (admins/developers) can create, update, or delete data.
-    match /products/{docId} {
-      allow read: if true;
-      allow write: if is_authorized();
+    function isAdmin() {
+      // Check if the user is in the 'admins' collection and has the 'is_admin' flag.
+      return exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
     }
 
-    match /projects/{docId} {
-      allow read: if true;
-      allow write: if is_authorized();
-    }
-
-    match /services/{docId} {
-      allow read: if true;
-      allow write: if is_authorized();
-    }
-
-    match /testimonials/{docId} {
-      allow read: if true;
-      allow write: if is_authorized();
-    }
-
-    match /blog_posts/{docId} {
-      allow read: if true;
-      allow write: if is_authorized();
-    }
-
+    // Site-wide settings can be read by anyone, but only written to by admins.
     match /site_settings/config {
       allow read: if true;
-      allow write: if is_authorized();
+      allow write: if isAdmin();
     }
-    
-    match /calculator_settings/config {
+
+    // Rules for blog posts
+    match /blog_posts/{postId} {
       allow read: if true;
-      allow write: if is_authorized();
+      allow create, update, delete: if isAdmin();
     }
 
-    // --- Public Submission Collections ---
-    // Anyone can create submissions.
-    // Only authorized users can read or delete them.
-    match /offer_submissions/{submissionId} {
-      allow create: if true;
-      allow read, delete: if is_authorized();
-      allow update: if false;
+    // Rules for products
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
     }
 
-    match /testimonial_submissions/{submissionId} {
-      allow create: if true;
-      allow read, delete: if is_authorized();
-      allow update: if false;
+    // Rules for services
+    match /services/{serviceId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
     }
 
+    // Rules for projects
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Rules for testimonials
+    match /testimonials/{testimonialId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Rules for form submissions (contact, offers, testimonials)
+    // These should be write-only for users and read/delete for admins.
     match /contact_submissions/{submissionId} {
+      allow read, delete: if isAdmin();
       allow create: if true;
-      allow read, delete: if is_authorized();
-      allow update: if false;
+    }
+    match /offer_submissions/{submissionId} {
+      allow read, delete: if isAdmin();
+      allow create: if true;
+    }
+    match /testimonial_submissions/{submissionId} {
+      allow read, delete: if isAdmin();
+      allow create: if true;
+    }
+
+    // Rules for calculator settings
+    match /calculator_settings/config {
+        allow read: if true;
+        allow write: if isAdmin();
     }
     
-    // --- Admins Collection ---
-    // A user can read their own admin status document.
-    // Only developers can list, create, update, or delete roles.
-    function is_developer() {
-      return request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_developer == true;
+    // Rules for admin user management
+    match /admins/{userId} {
+        // Only developers can manage admin roles
+        allow read: if isAdmin();
+        allow write, delete: if get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_developer == true;
     }
 
-    match /admins/{userId} {
-      allow get: if request.auth != null && request.auth.uid == userId;
-      allow list: if is_authorized();
-      allow write, delete: if is_developer(); // Only developers can change roles
-    }
   }
 }
