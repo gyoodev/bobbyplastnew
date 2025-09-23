@@ -31,7 +31,6 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
     const [isSaving, setIsSaving] = useState(false);
 
     const [formData, setFormData] = useState({ title_bg: "", subtitle_bg: "", image_hint: "" });
-    const [originalData, setOriginalData] = useState({ title_bg: "", subtitle_bg: "", title_en: "", subtitle_en: "" });
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -44,12 +43,6 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
                 image_hint: service.image_hint || "",
             };
             setFormData(initialData);
-            setOriginalData({ 
-                title_bg: service.title_bg, 
-                subtitle_bg: service.subtitle_bg || "",
-                title_en: service.title_en,
-                subtitle_en: service.subtitle_en,
-            });
         }
     }, [service]);
 
@@ -94,13 +87,13 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
         setIsSaving(true);
         try {
             let titleEN = service?.title_en || "";
-            if (formData.title_bg !== originalData.title_bg || !originalData.title_en) {
+            if (!titleEN && formData.title_bg) {
                 const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN-GB' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             let subtitleEN = service?.subtitle_en || "";
-            if (formData.subtitle_bg !== originalData.subtitle_bg || !originalData.subtitle_en) {
+            if (!subtitleEN && formData.subtitle_bg) {
                 const { translatedText } = await translateText({ text: formData.subtitle_bg, targetLang: 'EN-GB' });
                 subtitleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }

@@ -34,7 +34,6 @@ export default function AboutPageSettings() {
   const { language } = useLanguage();
   const t = translations[language].adminAboutPage;
   const [settings, setSettings] = useState(initialSettingsState);
-  const [originalSettings, setOriginalSettings] = useState(initialSettingsState);
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
@@ -66,7 +65,6 @@ export default function AboutPageSettings() {
                     about_page_p2_en: data.about_page_p2_en || '',
                 };
                 setSettings(currentSettings);
-                setOriginalSettings(currentSettings);
             }
         } catch(error: any) {
             toast({ variant: "destructive", title: t.toasts.fetchError, description: error.message });
@@ -103,23 +101,23 @@ export default function AboutPageSettings() {
   const handleSave = async () => {
     setIsSaving(true);
     try {
-        const fullDataToSave: any = { ...settings };
+        const dataToSave: any = { ...settings };
         
-        if (settings.about_page_title_bg !== originalSettings.about_page_title_bg || !originalSettings.about_page_title_en) {
+        if (!dataToSave.about_page_title_en && dataToSave.about_page_title_bg) {
             const { translatedText: titleEN } = await translateText({ text: settings.about_page_title_bg!, targetLang: 'EN-GB' });
-            fullDataToSave.about_page_title_en = titleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+            dataToSave.about_page_title_en = titleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-        if (settings.about_page_subtitle_bg !== originalSettings.about_page_subtitle_bg || !originalSettings.about_page_subtitle_en) {
+        if (!dataToSave.about_page_subtitle_en && dataToSave.about_page_subtitle_bg) {
             const { translatedText: subtitleEN } = await translateText({ text: settings.about_page_subtitle_bg!, targetLang: 'EN-GB' });
-            fullDataToSave.about_page_subtitle_en = subtitleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+            dataToSave.about_page_subtitle_en = subtitleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-        if (settings.about_page_p1_bg !== originalSettings.about_page_p1_bg || !originalSettings.about_page_p1_en) {
+        if (!dataToSave.about_page_p1_en && dataToSave.about_page_p1_bg) {
             const { translatedText: p1EN } = await translateText({ text: settings.about_page_p1_bg!, targetLang: 'EN-GB' });
-            fullDataToSave.about_page_p1_en = p1EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+            dataToSave.about_page_p1_en = p1EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-        if (settings.about_page_p2_bg !== originalSettings.about_page_p2_bg || !originalSettings.about_page_p2_en) {
+        if (!dataToSave.about_page_p2_en && dataToSave.about_page_p2_bg) {
             const { translatedText: p2EN } = await translateText({ text: settings.about_page_p2_bg!, targetLang: 'EN-GB' });
-            fullDataToSave.about_page_p2_en = p2EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+            dataToSave.about_page_p2_en = p2EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
 
         const newGalleryUrls: string[] = [...(settings.about_page_gallery || [])];
@@ -138,13 +136,12 @@ export default function AboutPageSettings() {
                 newGalleryUrls.push(result.imageUrl);
             }
         }
-        fullDataToSave.about_page_gallery = newGalleryUrls;
+        dataToSave.about_page_gallery = newGalleryUrls;
         
         const settingsRef = doc(firestore, "site_settings", "config");
-        await setDoc(settingsRef, fullDataToSave, { merge: true });
+        await setDoc(settingsRef, dataToSave, { merge: true });
         
-        setSettings(fullDataToSave);
-        setOriginalSettings(fullDataToSave);
+        setSettings(dataToSave);
 
         toast({ title: t.toasts.saveSuccess });
         setGalleryFiles([]);

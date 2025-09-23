@@ -89,8 +89,6 @@ export default function SettingsPage() {
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
   
-  const [originalState, setOriginalState] = useState<SiteSettings | null>(null);
-
   useEffect(() => {
     setPageTitle(t.title);
   }, [setPageTitle, language, t.title]);
@@ -103,9 +101,6 @@ export default function SettingsPage() {
             if(docSnap.exists()) {
                 const settingsData = { ...initialSettingsState, ...docSnap.data() };
                 dispatch({ type: 'SET_SETTINGS', payload: settingsData });
-                setOriginalState(settingsData);
-            } else {
-                 setOriginalState(initialSettingsState);
             }
         } catch(error: any) {
             toast({ variant: "destructive", title: t.toasts.fetchError, description: error.message });
@@ -145,22 +140,22 @@ export default function SettingsPage() {
     try {
         let dataToSave = { ...state };
         
-        if (originalState?.about_p1_bg !== state.about_p1_bg || !state.about_p1_en) {
+        if (!dataToSave.about_p1_en && dataToSave.about_p1_bg) {
             const { translatedText } = await translateText({ text: state.about_p1_bg, targetLang: 'EN-GB' });
             dataToSave.about_p1_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-         if (originalState?.about_p2_bg !== state.about_p2_bg || !state.about_p2_en) {
+         if (!dataToSave.about_p2_en && dataToSave.about_p2_bg) {
             const { translatedText } = await translateText({ text: state.about_p2_bg, targetLang: 'EN-GB' });
             dataToSave.about_p2_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-        if (originalState?.systemMessageBanner?.message_bg !== state.systemMessageBanner.message_bg || !state.systemMessageBanner.message_en) {
+        if (!dataToSave.systemMessageBanner.message_en && dataToSave.systemMessageBanner.message_bg) {
             const { translatedText } = await translateText({ text: state.systemMessageBanner.message_bg, targetLang: 'EN-GB' });
             dataToSave.systemMessageBanner.message_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
 
         const settingsRef = doc(firestore, "site_settings", "config");
         await setDoc(settingsRef, dataToSave, { merge: true });
-        setOriginalState(dataToSave); // Update original state after saving
+        dispatch({ type: 'SET_SETTINGS', payload: dataToSave });
         toast({ title: t.toasts.saveSuccess });
     } catch(error: any) {
         toast({ variant: "destructive", title: t.toasts.saveError, description: error.message });
