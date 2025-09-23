@@ -134,41 +134,20 @@ const Header = () => {
     <>
       <header className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          isScrolledOrNotHome ? "bg-background shadow-md" : "bg-transparent",
+          "bg-background shadow-md",
       )}>
          <div className="container mx-auto px-4">
             <div className="flex h-20 items-center justify-between">
                 <div className="flex-1 flex justify-start">
                   <Link href="/" className="relative h-16 w-48 flex items-center">
-                    <AnimatePresence>
-                      {isScrolledOrNotHome ? (
-                         <motion.div
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          <Logo />
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          className="font-bold text-2xl text-white"
-                          initial={{ opacity: 0, y: -10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          BobbyPlast
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                      <Logo />
                   </Link>
                 </div>
                 <div className="hidden items-center gap-1 md:flex flex-1 justify-center">
-                    <DesktopNav navLinks={navLinks} scrolled={isScrolledOrNotHome} />
+                    <DesktopNav navLinks={navLinks} scrolled={true} />
                 </div>
                 <div className="hidden items-center gap-2 pl-4 md:flex flex-1 justify-end">
-                    <LanguageSwitcher variant={ isScrolledOrNotHome ? 'ghost' : 'outline'} className={cn(isScrolledOrNotHome ? 'text-foreground' : 'text-white border-white/50 hover:bg-white/10 hover:text-white')}/>
+                    <LanguageSwitcher variant={'ghost'} className={'text-foreground'}/>
                     <Button size="sm" onClick={() => setIsOfferDialogOpen(true)}>
                         <span className="hidden lg:inline">{language === "BG" ? "Контакти" : "Contact"}</span>
                         <Mail className="lg:hidden h-4 w-4"/>
@@ -177,7 +156,7 @@ const Header = () => {
                 <div className="flex items-center gap-1 md:hidden">
                     <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
                         <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon" className={cn('hover:bg-white/10', isScrolledOrNotHome ? 'text-primary' : 'text-white')}>
+                            <Button variant="ghost" size="icon" className={'text-primary'}>
                                 <Menu />
                                 <span className="sr-only">Open menu</span>
                             </Button>
