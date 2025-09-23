@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useState, useEffect, ChangeEvent, useRef } from "react";
@@ -101,13 +100,13 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         try {
             let titleEN = post?.title_en || "";
             if (formData.title_bg !== originalData.title_bg || !titleEN) {
-                const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
+                const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN-GB' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             let contentEN = post?.content_en || "";
              if (formData.content_bg !== originalData.content_bg || !contentEN) {
-                const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN' });
+                const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN-GB' });
                 contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 

@@ -17,6 +17,7 @@ import { useToast } from "@/hooks/use-toast";
 import { translateText } from "@/ai/flows/translate-text";
 import type { Service } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { slugify } from "@/lib/utils";
 
 type ServiceFormProps = {
   service?: Service | null;
@@ -94,13 +95,13 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
         try {
             let titleEN = service?.title_en || "";
             if (formData.title_bg !== originalData.title_bg || !originalData.title_en) {
-                const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
+                const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN-GB' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             let subtitleEN = service?.subtitle_en || "";
             if (formData.subtitle_bg !== originalData.subtitle_bg || !originalData.subtitle_en) {
-                const { translatedText } = await translateText({ text: formData.subtitle_bg, targetLang: 'EN' });
+                const { translatedText } = await translateText({ text: formData.subtitle_bg, targetLang: 'EN-GB' });
                 subtitleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
@@ -126,10 +127,11 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
                 subtitle_bg: formData.subtitle_bg,
                 image_url: imageUrl,
                 image_hint: formData.image_hint,
+                slug: service?.slug || slugify(titleEN),
             };
 
             if (service) {
-                await setDoc(doc(firestore, "services", service.id), dataToSave);
+                await setDoc(doc(firestore, "services", service.id), dataToSave, { merge: true });
             } else {
                 await addDoc(collection(firestore, "services"), dataToSave);
             }

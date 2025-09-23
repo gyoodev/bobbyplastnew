@@ -106,19 +106,19 @@ export default function AboutPageSettings() {
         const fullDataToSave: any = { ...settings };
         
         if (settings.about_page_title_bg !== originalSettings.about_page_title_bg || !originalSettings.about_page_title_en) {
-            const { translatedText: titleEN } = await translateText({ text: settings.about_page_title_bg!, targetLang: 'EN' });
+            const { translatedText: titleEN } = await translateText({ text: settings.about_page_title_bg!, targetLang: 'EN-GB' });
             fullDataToSave.about_page_title_en = titleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
         if (settings.about_page_subtitle_bg !== originalSettings.about_page_subtitle_bg || !originalSettings.about_page_subtitle_en) {
-            const { translatedText: subtitleEN } = await translateText({ text: settings.about_page_subtitle_bg!, targetLang: 'EN' });
+            const { translatedText: subtitleEN } = await translateText({ text: settings.about_page_subtitle_bg!, targetLang: 'EN-GB' });
             fullDataToSave.about_page_subtitle_en = subtitleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
         if (settings.about_page_p1_bg !== originalSettings.about_page_p1_bg || !originalSettings.about_page_p1_en) {
-            const { translatedText: p1EN } = await translateText({ text: settings.about_page_p1_bg!, targetLang: 'EN' });
+            const { translatedText: p1EN } = await translateText({ text: settings.about_page_p1_bg!, targetLang: 'EN-GB' });
             fullDataToSave.about_page_p1_en = p1EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
         if (settings.about_page_p2_bg !== originalSettings.about_page_p2_bg || !originalSettings.about_page_p2_en) {
-            const { translatedText: p2EN } = await translateText({ text: settings.about_page_p2_bg!, targetLang: 'EN' });
+            const { translatedText: p2EN } = await translateText({ text: settings.about_page_p2_bg!, targetLang: 'EN-GB' });
             fullDataToSave.about_page_p2_en = p2EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
 

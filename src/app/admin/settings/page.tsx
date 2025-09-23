@@ -153,6 +153,10 @@ export default function SettingsPage() {
             const { translatedText } = await translateText({ text: state.about_p2_bg, targetLang: 'EN-GB' });
             dataToSave.about_p2_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
+        if (originalState?.systemMessageBanner?.message_bg !== state.systemMessageBanner.message_bg || !state.systemMessageBanner.message_en) {
+            const { translatedText } = await translateText({ text: state.systemMessageBanner.message_bg, targetLang: 'EN-GB' });
+            dataToSave.systemMessageBanner.message_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+        }
 
         const settingsRef = doc(firestore, "site_settings", "config");
         await setDoc(settingsRef, dataToSave, { merge: true });
@@ -332,12 +336,12 @@ export default function SettingsPage() {
                     {state.systemMessageBanner.enabled && (
                         <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t">
                             <div className="space-y-2">
-                                <Label htmlFor="systemMessageEn">{t.banners.systemMessageEn}</Label>
-                                <Textarea id="systemMessageEn" value={state.systemMessageBanner.message_en} onChange={e => handleSystemMessageChange('message_en', e.target.value)} />
-                            </div>
-                            <div className="space-y-2">
                                 <Label htmlFor="systemMessageBg">{t.banners.systemMessageBg}</Label>
                                 <Textarea id="systemMessageBg" value={state.systemMessageBanner.message_bg} onChange={e => handleSystemMessageChange('message_bg', e.target.value)} />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="systemMessageEn">{t.banners.systemMessageEn}</Label>
+                                <Textarea id="systemMessageEn" value={state.systemMessageBanner.message_en} onChange={e => handleSystemMessageChange('message_en', e.target.value)} />
                             </div>
                         </div>
                     )}

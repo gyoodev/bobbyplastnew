@@ -86,8 +86,8 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
 
         try {
             let titleEN = product?.title_en || "";
-            if (titleBG !== originalTitleBG || !originalTitleEN) {
-                 const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN' });
+            if (titleBG !== originalTitleBG || !titleEN) {
+                 const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN-GB' });
                  titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
             
@@ -115,9 +115,10 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
             };
 
             if (product) {
-              await setDoc(doc(firestore, "products", product.id), productData);
+              await setDoc(doc(firestore, "products", product.id), productData, { merge: true });
             } else {
-              await addDoc(collection(firestore, "products"), productData);
+              const newDocRef = doc(collection(firestore, "products"));
+              await setDoc(newDocRef, { ...productData, id: newDocRef.id });
             }
             
             toast({ title: t.toasts.saveSuccess });

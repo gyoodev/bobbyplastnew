@@ -28,8 +28,7 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
     const [isSaving, setIsSaving] = useState(false);
 
     const [formData, setFormData] = useState({ name: "", company: "", quote_bg: "" });
-    const [originalQuoteBG, setOriginalQuoteBG] = useState("");
-    const [originalQuoteEN, setOriginalQuoteEN] = useState("");
+    const [originalData, setOriginalData] = useState({ quote_bg: "", quote_en: "" });
 
     useEffect(() => {
         if(testimonial) {
@@ -38,8 +37,10 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
                 company: testimonial.company || "",
                 quote_bg: testimonial.quote_bg,
             });
-            setOriginalQuoteBG(testimonial.quote_bg);
-            setOriginalQuoteEN(testimonial.quote_en);
+            setOriginalData({ 
+                quote_bg: testimonial.quote_bg,
+                quote_en: testimonial.quote_en,
+            });
         }
     }, [testimonial]);
 
@@ -53,8 +54,8 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
         setIsSaving(true);
         try {
             let quoteEN = testimonial?.quote_en || "";
-            if (formData.quote_bg !== originalQuoteBG || !originalQuoteEN) {
-                const { translatedText } = await translateText({ text: formData.quote_bg, targetLang: 'EN' });
+            if (formData.quote_bg !== originalData.quote_bg || !originalData.quote_en) {
+                const { translatedText } = await translateText({ text: formData.quote_bg, targetLang: 'EN-GB' });
                 quoteEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
             

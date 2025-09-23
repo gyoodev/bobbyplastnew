@@ -33,10 +33,7 @@ export async function translateText(
 }
 
 const authKey = process.env.DEEPL_API_KEY;
-if (!authKey) {
-  throw new Error("DEEPL_API_KEY environment variable not set.");
-}
-const translator = new deepl.Translator(authKey);
+const translator = authKey ? new deepl.Translator(authKey) : null;
 
 
 const translateTextFlow = ai.defineFlow(
@@ -51,6 +48,12 @@ const translateTextFlow = ai.defineFlow(
         return { translatedText: "" };
     }
     
+    if (!translator) {
+      console.warn("DeepL API key not configured. Using mock translation.");
+      const langPrefix = targetLang === 'BG' ? '[BG-mock]' : '[EN-mock]';
+      return { translatedText: `${langPrefix} ${text}` };
+    }
+
     try {
       const result = await translator.translateText(text, null, targetLang as deepl.TargetLanguageCode);
       const translatedText = Array.isArray(result) ? result.map(r => r.text).join('\n') : result.text;
