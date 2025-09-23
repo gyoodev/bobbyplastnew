@@ -135,9 +135,30 @@ const Header = () => {
          <div className="container mx-auto px-4">
             <div className="flex h-20 items-center justify-between">
                 <div className="flex-1 flex justify-start">
-                    <Link href="/" className="relative h-12 w-48 flex items-center">
-                        <Logo className={cn(isScrolledOrNotHome ? 'brightness-0' : '')} />
-                    </Link>
+                  <Link href="/" className="relative h-12 w-48 flex items-center">
+                    <AnimatePresence>
+                      {!isScrolledOrNotHome ? (
+                        <motion.div
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          <Logo />
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          className="font-bold text-2xl text-primary"
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          BobbyPlast
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </Link>
                 </div>
                 <div className="hidden items-center gap-1 md:flex flex-1 justify-center">
                     <DesktopNav navLinks={navLinks} scrolled={isScrolledOrNotHome} />
@@ -339,3 +360,5 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
   };
 
 export default Header;
+
+    
