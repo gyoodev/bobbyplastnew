@@ -138,7 +138,7 @@ export default function SettingsPage() {
   const handleSave = async () => {
     setIsSaving(true);
     try {
-        let dataToSave = { ...state };
+        const dataToSave = { ...state };
         
         if (!dataToSave.about_p1_en && dataToSave.about_p1_bg) {
             const { translatedText } = await translateText({ text: state.about_p1_bg, targetLang: 'EN-GB' });

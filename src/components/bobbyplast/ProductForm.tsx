@@ -82,7 +82,7 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
 
         try {
             let titleEN = product?.title_en || "";
-            if (!titleEN && titleBG) { // If English title is missing, translate it
+            if (!titleEN && titleBG) {
                  const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN-GB' });
                  titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }

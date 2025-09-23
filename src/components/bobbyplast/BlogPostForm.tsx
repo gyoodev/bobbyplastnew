@@ -101,8 +101,17 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
-            const { previewText: previewBG } = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
-            const { previewText: previewEN } = await generateBlogPreviews({ title: titleEN, content: contentEN });
+            let previewBG = post?.preview_bg || "";
+            if (!previewBG && formData.content_bg) {
+                const { previewText } = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
+                previewBG = previewText;
+            }
+
+            let previewEN = post?.preview_en || "";
+            if (!previewEN && contentEN) {
+                 const { previewText } = await generateBlogPreviews({ title: titleEN, content: contentEN });
+                 previewEN = previewText;
+            }
 
             let imageUrl = post?.image_url || '';
             if (imageFile) {

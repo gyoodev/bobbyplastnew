@@ -113,6 +113,8 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
                 imageUrl = result.imageUrl;
             }
 
+            const slug = service?.slug || slugify(titleEN);
+
             const dataToSave = {
                 title_en: titleEN,
                 title_bg: formData.title_bg,
@@ -120,7 +122,7 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
                 subtitle_bg: formData.subtitle_bg,
                 image_url: imageUrl,
                 image_hint: formData.image_hint,
-                slug: service?.slug || slugify(titleEN),
+                slug: slug,
             };
 
             if (service) {

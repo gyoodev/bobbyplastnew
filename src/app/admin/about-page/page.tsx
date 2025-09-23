@@ -104,20 +104,20 @@ export default function AboutPageSettings() {
         const dataToSave: any = { ...settings };
         
         if (!dataToSave.about_page_title_en && dataToSave.about_page_title_bg) {
-            const { translatedText: titleEN } = await translateText({ text: settings.about_page_title_bg!, targetLang: 'EN-GB' });
-            dataToSave.about_page_title_en = titleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+            const { translatedText } = await translateText({ text: settings.about_page_title_bg!, targetLang: 'EN-GB' });
+            dataToSave.about_page_title_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
         if (!dataToSave.about_page_subtitle_en && dataToSave.about_page_subtitle_bg) {
-            const { translatedText: subtitleEN } = await translateText({ text: settings.about_page_subtitle_bg!, targetLang: 'EN-GB' });
-            dataToSave.about_page_subtitle_en = subtitleEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+            const { translatedText } = await translateText({ text: settings.about_page_subtitle_bg!, targetLang: 'EN-GB' });
+            dataToSave.about_page_subtitle_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
         if (!dataToSave.about_page_p1_en && dataToSave.about_page_p1_bg) {
-            const { translatedText: p1EN } = await translateText({ text: settings.about_page_p1_bg!, targetLang: 'EN-GB' });
-            dataToSave.about_page_p1_en = p1EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+            const { translatedText } = await translateText({ text: settings.about_page_p1_bg!, targetLang: 'EN-GB' });
+            dataToSave.about_page_p1_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
         if (!dataToSave.about_page_p2_en && dataToSave.about_page_p2_bg) {
-            const { translatedText: p2EN } = await translateText({ text: settings.about_page_p2_bg!, targetLang: 'EN-GB' });
-            dataToSave.about_page_p2_en = p2EN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+            const { translatedText } = await translateText({ text: settings.about_page_p2_bg!, targetLang: 'EN-GB' });
+            dataToSave.about_page_p2_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
 
         const newGalleryUrls: string[] = [...(settings.about_page_gallery || [])];
