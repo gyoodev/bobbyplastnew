@@ -60,6 +60,10 @@ export default function AboutPageSettings() {
                     about_page_p1_bg: data.about_page_p1_bg || '',
                     about_page_p2_bg: data.about_page_p2_bg || '',
                     about_page_gallery: data.about_page_gallery || [],
+                    about_page_title_en: data.about_page_title_en || '',
+                    about_page_subtitle_en: data.about_page_subtitle_en || '',
+                    about_page_p1_en: data.about_page_p1_en || '',
+                    about_page_p2_en: data.about_page_p2_en || '',
                 };
                 setSettings(currentSettings);
                 setOriginalSettings(currentSettings);
@@ -99,7 +103,7 @@ export default function AboutPageSettings() {
   const handleSave = async () => {
     setIsSaving(true);
     try {
-        const fullDataToSave: any = {};
+        const fullDataToSave: any = { ...settings };
         
         if (settings.about_page_title_bg !== originalSettings.about_page_title_bg || !originalSettings.about_page_title_en) {
             const { translatedText: titleEN } = await translateText({ text: settings.about_page_title_bg!, targetLang: 'EN' });
@@ -136,17 +140,11 @@ export default function AboutPageSettings() {
         }
         fullDataToSave.about_page_gallery = newGalleryUrls;
         
-        Object.assign(fullDataToSave, {
-            about_page_title_bg: settings.about_page_title_bg,
-            about_page_subtitle_bg: settings.about_page_subtitle_bg,
-            about_page_p1_bg: settings.about_page_p1_bg,
-            about_page_p2_bg: settings.about_page_p2_bg,
-        });
-        
         const settingsRef = doc(firestore, "site_settings", "config");
         await setDoc(settingsRef, fullDataToSave, { merge: true });
         
-        setOriginalSettings(settings);
+        setSettings(fullDataToSave);
+        setOriginalSettings(fullDataToSave);
 
         toast({ title: t.toasts.saveSuccess });
         setGalleryFiles([]);

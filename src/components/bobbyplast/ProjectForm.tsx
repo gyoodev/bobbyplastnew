@@ -38,6 +38,8 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
     const [descriptionBG, setDescriptionBG] = useState("");
     const [originalTitleBG, setOriginalTitleBG] = useState("");
     const [originalDescriptionBG, setOriginalDescriptionBG] = useState("");
+    const [originalTitleEN, setOriginalTitleEN] = useState("");
+    const [originalDescriptionEN, setOriginalDescriptionEN] = useState("");
     
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -59,6 +61,8 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
             setOriginalTitleBG(project.title_bg);
             setDescriptionBG(project.description_bg);
             setOriginalDescriptionBG(project.description_bg);
+            setOriginalTitleEN(project.title_en);
+            setOriginalDescriptionEN(project.description_en);
             setExistingGallery(project.gallery || []);
             setHint(project.image_hint || "");
             setSelectedTechnologies(project.technologies || []);
@@ -117,13 +121,13 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
         
         try {
             let titleEN = project?.title_en || "";
-            if (!project || titleBG !== originalTitleBG || !titleEN) {
+            if (titleBG !== originalTitleBG || !originalTitleEN) {
                 const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             let descriptionEN = project?.description_en || "";
-            if (!project || descriptionBG !== originalDescriptionBG || !descriptionEN) {
+            if (descriptionBG !== originalDescriptionBG || !originalDescriptionEN) {
                 const { translatedText } = await translateText({ text: descriptionBG, targetLang: 'EN' });
                 descriptionEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }

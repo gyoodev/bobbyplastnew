@@ -29,6 +29,7 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
 
     const [formData, setFormData] = useState({ name: "", company: "", quote_bg: "" });
     const [originalQuoteBG, setOriginalQuoteBG] = useState("");
+    const [originalQuoteEN, setOriginalQuoteEN] = useState("");
 
     useEffect(() => {
         if(testimonial) {
@@ -38,6 +39,7 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
                 quote_bg: testimonial.quote_bg,
             });
             setOriginalQuoteBG(testimonial.quote_bg);
+            setOriginalQuoteEN(testimonial.quote_en);
         }
     }, [testimonial]);
 
@@ -51,7 +53,7 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
         setIsSaving(true);
         try {
             let quoteEN = testimonial?.quote_en || "";
-            if (!testimonial || formData.quote_bg !== originalQuoteBG || !quoteEN) {
+            if (formData.quote_bg !== originalQuoteBG || !originalQuoteEN) {
                 const { translatedText } = await translateText({ text: formData.quote_bg, targetLang: 'EN' });
                 quoteEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
@@ -61,6 +63,7 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
                 company: formData.company,
                 quote_en: quoteEN,
                 quote_bg: formData.quote_bg,
+                rating: testimonial?.rating // Preserve existing rating if any
             };
 
             if (testimonial) {
@@ -98,6 +101,12 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
                         <Label htmlFor="quote_bg">{t.labels.quoteBg}</Label>
                         <Textarea id="quote_bg" value={formData.quote_bg} onChange={handleChange} required />
                     </div>
+                     {testimonial?.rating && (
+                         <div className="space-y-2">
+                            <Label>Rating</Label>
+                            <Input value={`${testimonial.rating} / 5`} readOnly disabled />
+                         </div>
+                     )}
                 </CardContent>
             </Card>
 

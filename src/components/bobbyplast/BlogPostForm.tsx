@@ -36,7 +36,7 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         title_bg: "", content_bg: "", image_hint: ""
     });
     const [originalData, setOriginalData] = useState({
-        title_bg: "", content_bg: ""
+        title_bg: "", content_bg: "", title_en: "", content_en: ""
     });
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -50,7 +50,12 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 image_hint: post.image_hint || ""
             };
             setFormData(initialData);
-            setOriginalData({ title_bg: post.title_bg, content_bg: post.content_bg });
+            setOriginalData({ 
+                title_bg: post.title_bg, 
+                content_bg: post.content_bg,
+                title_en: post.title_en,
+                content_en: post.content_en,
+            });
         }
     }, [post]);
 
@@ -95,13 +100,13 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         setIsSaving(true);
         try {
             let titleEN = post?.title_en || "";
-            if (!post || formData.title_bg !== originalData.title_bg || !titleEN) {
+            if (formData.title_bg !== originalData.title_bg || !originalData.title_en) {
                 const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
             let contentEN = post?.content_en || "";
-             if (!post || formData.content_bg !== originalData.content_bg || !contentEN) {
+             if (formData.content_bg !== originalData.content_bg || !originalData.content_en) {
                 const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN' });
                 contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
