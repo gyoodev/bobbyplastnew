@@ -23,7 +23,8 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const fetchProduct = async (productId: string) => {
+        const fetchProduct = async () => {
+            const productId = params.id;
             if (!productId) {
                 setLoading(false);
                 return;
@@ -42,8 +43,8 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
                 setLoading(false);
             }
         };
-        fetchProduct(params.id);
-    }, [params.id]);
+        fetchProduct();
+    }, [params]);
 
     if (loading) {
         return (

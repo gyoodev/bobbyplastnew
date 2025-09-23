@@ -23,7 +23,8 @@ export default function EditTestimonialPage({ params }: { params: { id: string }
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const fetchTestimonial = async (testimonialId: string) => {
+        const fetchTestimonial = async () => {
+            const testimonialId = params.id;
             if (!testimonialId) {
                 setLoading(false);
                 return;
@@ -42,8 +43,8 @@ export default function EditTestimonialPage({ params }: { params: { id: string }
                 setLoading(false);
             }
         };
-        fetchTestimonial(params.id);
-    }, [params.id]);
+        fetchTestimonial();
+    }, [params]);
 
     if (loading) {
         return (

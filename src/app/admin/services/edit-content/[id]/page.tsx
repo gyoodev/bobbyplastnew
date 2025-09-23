@@ -33,7 +33,8 @@ export default function EditServiceContentPage({ params }: { params: { id: strin
     }, [language, setPageTitle, t.editContentTitle]);
 
     useEffect(() => {
-        const fetchService = async (id: string) => {
+        const fetchService = async () => {
+            const id = params.id;
             if (!id) {
                 setLoading(false);
                 return;
@@ -53,11 +54,11 @@ export default function EditServiceContentPage({ params }: { params: { id: strin
                 setLoading(false);
             }
         };
-        fetchService(params.id);
+        fetchService();
     }, [params, toast]);
     
     const handleSave = async () => {
-        const { id } = params;
+        const id = params.id;
         if (!service || !id) return;
         setIsSaving(true);
         try {

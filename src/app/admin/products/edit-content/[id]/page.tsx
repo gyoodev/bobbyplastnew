@@ -33,7 +33,8 @@ export default function EditProductContentPage({ params }: { params: { id: strin
     }, [language, setPageTitle, t.editContentTitle]);
 
     useEffect(() => {
-        const fetchProduct = async (id: string) => {
+        const fetchProduct = async () => {
+            const id = params.id;
             if (!id) {
                 setLoading(false);
                 return;
@@ -54,11 +55,11 @@ export default function EditProductContentPage({ params }: { params: { id: strin
                 setLoading(false);
             }
         };
-        fetchProduct(params.id);
+        fetchProduct();
     }, [params, toast]);
     
     const handleSave = async () => {
-        const { id } = params;
+        const id = params.id;
         if (!product || !id) return;
         setIsSaving(true);
         try {

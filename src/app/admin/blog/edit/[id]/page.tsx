@@ -23,7 +23,8 @@ export default function EditBlogPostPage({ params }: { params: { id: string } })
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const fetchPost = async (postId: string) => {
+        const fetchPost = async () => {
+            const postId = params.id;
             if (!postId) {
                 setLoading(false);
                 return;
@@ -49,7 +50,7 @@ export default function EditBlogPostPage({ params }: { params: { id: string } })
             }
         };
         
-        fetchPost(params.id);
+        fetchPost();
     }, [params]);
 
     if (loading) {
