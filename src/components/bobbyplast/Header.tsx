@@ -138,7 +138,7 @@ const Header = () => {
       )}>
          <div className="container mx-auto px-4">
             <div className="flex h-20 items-center justify-between">
-                <div className="flex-1 flex justify-start">
+                <div className="flex justify-start">
                   <Link href="/" className="relative flex items-center">
                       <Logo />
                   </Link>
