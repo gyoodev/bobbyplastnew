@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Code, Sun, Moon, Laptop } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Code, Sun, Moon, Laptop, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "./Logo";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
@@ -166,10 +166,19 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
           {/* Contact & Theme */}
           <div>
              <h3 className="text-lg font-semibold mb-4 text-primary">{t.contactTitle}</h3>
-             <div className="space-y-2 text-sm text-muted-foreground">
-                <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors block">{t.address}</a>
-                <a href={`tel:${t.phone.replace(/\s/g, '')}`} className="hover:text-primary transition-colors">{t.phone}</a>
-                <a href={`mailto:${t.email}`} className="hover:text-primary transition-colors block">{t.email}</a>
+             <div className="space-y-4 text-sm text-muted-foreground">
+                <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-primary transition-colors">
+                    <MapPin className="h-5 w-5 mt-0.5 shrink-0" />
+                    <span>{t.address}</span>
+                </a>
+                <a href={`tel:${t.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 hover:text-primary transition-colors">
+                    <Phone className="h-5 w-5" />
+                    <span>{t.phone}</span>
+                </a>
+                <a href={`mailto:${t.email}`} className="flex items-center gap-3 hover:text-primary transition-colors">
+                    <Mail className="h-5 w-5" />
+                    <span>{t.email}</span>
+                </a>
              </div>
              <div className="mt-6">
                 <h3 className="text-lg font-semibold mb-4 text-primary">{t.themeTitle || 'Theme'}</h3>
