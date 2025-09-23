@@ -12,11 +12,12 @@ import type { SiteSettings } from "@/lib/types";
 const Contact = ({ settings }: { settings: SiteSettings | null }) => {
   const { language } = useLanguage();
   const t = translations[language].contact;
+  const footerT = translations[language].footer;
 
   const contactDetails = [
-    { icon: MapPin, text: settings?.address || "ул. Вела Пеева 64, гр. Глоджево, обл. Русе", href: "#" },
-    { icon: Phone, text: settings?.contactPhone || "087 697 3770", href: `tel:${settings?.contactPhone || "0876973770"}` },
-    { icon: Mail, text: settings?.contactEmail || "bobby_plast2004@abv.bg", href: `mailto:${settings?.contactEmail || "bobby_plast2004@abv.bg"}` },
+    { icon: MapPin, text: settings?.address || footerT.address, href: "#" },
+    { icon: Phone, text: settings?.contactPhone || footerT.phone, href: `tel:${(settings?.contactPhone || footerT.phone).replace(/\s/g, '')}` },
+    { icon: Mail, text: settings?.contactEmail || footerT.email, href: `mailto:${settings?.contactEmail || footerT.email}` },
   ];
 
   const containerVariants = {

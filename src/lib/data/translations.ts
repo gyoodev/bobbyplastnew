@@ -822,6 +822,9 @@ export const translations = {
       },
       productsTitle: "Products",
       contactTitle: "Contact Us",
+      address: "ul. Vela Peeva 64, Glozhevo, Ruse",
+      phone: "087 697 3770",
+      email: "bobby_plast2004@abv.bg",
       themeTitle: "Theme",
       theme: {
         light: "Light",
@@ -1683,6 +1686,9 @@ export const translations = {
       },
       productsTitle: "Продукти",
       contactTitle: "Контакти",
+      address: "ул. Вела Пеева 64, гр. Глоджево, обл. Русе",
+      phone: "087 697 3770",
+      email: "bobby_plast2004@abv.bg",
       themeTitle: "Тема",
       theme: {
           light: "Светла",

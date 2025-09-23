@@ -165,9 +165,9 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
           <div>
              <h3 className="text-lg font-semibold mb-4 text-primary">{t.contactTitle}</h3>
              <div className="space-y-2 text-sm text-muted-foreground">
-                <p>ул. Вела Пеева 64, гр. Глоджево, обл. Русе</p>
-                <p>087 697 3770</p>
-                <p>bobby_plast2004@abv.bg</p>
+                <p>{t.address}</p>
+                <a href={`tel:${t.phone.replace(/\s/g, '')}`} className="hover:text-primary transition-colors">{t.phone}</a>
+                <a href={`mailto:${t.email}`} className="hover:text-primary transition-colors block">{t.email}</a>
              </div>
              <div className="mt-6">
                 <h3 className="text-lg font-semibold mb-4 text-primary">{t.themeTitle || 'Theme'}</h3>
@@ -196,5 +196,3 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
 };
 
 export default Footer;
-
-    
