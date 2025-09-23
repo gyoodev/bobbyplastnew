@@ -23,13 +23,13 @@ export default function EditBlogPostPage({ params }: { params: { id: string } })
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const postId = params.id;
-        if (!postId) {
-            setLoading(false);
-            return;
-        };
-        
         const fetchPost = async () => {
+            const postId = params.id;
+            if (!postId) {
+                setLoading(false);
+                return;
+            };
+
             try {
                 const docRef = doc(firestore, "blog_posts", postId);
                 const docSnap = await getDoc(docRef);

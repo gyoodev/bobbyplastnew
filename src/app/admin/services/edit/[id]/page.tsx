@@ -23,12 +23,12 @@ export default function EditServicePage({ params }: { params: { id: string } }) 
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const serviceId = params.id;
-        if (!serviceId) {
-            setLoading(false);
-            return;
-        }
         const fetchService = async () => {
+            const serviceId = params.id;
+            if (!serviceId) {
+                setLoading(false);
+                return;
+            }
             try {
                 const docRef = doc(firestore, "services", serviceId);
                 const docSnap = await getDoc(docRef);

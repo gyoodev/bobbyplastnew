@@ -23,12 +23,12 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const productId = params.id;
-        if (!productId) {
-            setLoading(false);
-            return;
-        }
         const fetchProduct = async () => {
+            const productId = params.id;
+            if (!productId) {
+                setLoading(false);
+                return;
+            }
             try {
                 const docRef = doc(firestore, "products", productId);
                 const docSnap = await getDoc(docRef);

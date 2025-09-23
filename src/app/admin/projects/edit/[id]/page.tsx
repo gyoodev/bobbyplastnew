@@ -23,12 +23,12 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const projectId = params.id;
-        if (!projectId) {
-            setLoading(false);
-            return;
-        }
         const fetchProject = async () => {
+            const projectId = params.id;
+            if (!projectId) {
+                setLoading(false);
+                return;
+            }
             try {
                 const docRef = doc(firestore, "projects", projectId);
                 const docSnap = await getDoc(docRef);

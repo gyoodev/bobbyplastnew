@@ -23,12 +23,12 @@ export default function EditTestimonialPage({ params }: { params: { id: string }
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const testimonialId = params.id;
-        if (!testimonialId) {
-            setLoading(false);
-            return;
-        }
         const fetchTestimonial = async () => {
+            const testimonialId = params.id;
+            if (!testimonialId) {
+                setLoading(false);
+                return;
+            }
             try {
                 const docRef = doc(firestore, "testimonials", testimonialId);
                 const docSnap = await getDoc(docRef);
