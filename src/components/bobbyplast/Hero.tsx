@@ -71,7 +71,7 @@ const Hero = () => {
                     <span>{tLinks.about}</span>
                   </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="text-white border-white/50 hover:bg-white/10 hover:text-white">
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200">
                   <Link href="/projects">
                     <Briefcase className="mr-2 h-4 w-4" />
                     <span>{tLinks.projects}</span>
