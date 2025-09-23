@@ -14,6 +14,7 @@ const Hero = () => {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const { language } = useLanguage();
   const t = translations[language].hero;
+  const tLinks = translations[language].footer.links;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -63,11 +64,15 @@ const Hero = () => {
             >
               {t.subtitle}
             </motion.p>
-            <motion.div variants={itemVariants}>
+            <motion.div className="flex justify-center gap-4" variants={itemVariants}>
               <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 group">
-                  <Link href="#">
-                  <span>{t.button}</span>
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
+                  <Link href="/about">
+                    <span>{tLinks.about}</span>
+                  </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg font-bold px-8 py-6 group">
+                  <Link href="/projects">
+                    <span>{tLinks.projects}</span>
                   </Link>
               </Button>
             </motion.div>
