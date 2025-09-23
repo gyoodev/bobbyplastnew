@@ -10,10 +10,9 @@ import { doc, getDoc } from 'firebase/firestore';
 import type { SiteSettings } from '@/lib/types';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
 import { Dialog, DialogClose, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { X } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function AboutPage() {
     const { language } = useLanguage();
@@ -22,15 +21,6 @@ export default function AboutPage() {
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const t = translations[language].aboutPage;
 
-    useGSAP(() => {
-        if (!loading) {
-            const tl = gsap.timeline();
-            tl.fromTo(".about-page-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" })
-              .fromTo(".about-page-content > *", { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.8, ease: "power3.out" }, "-=0.5")
-              .fromTo(".about-page-gallery-item", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, stagger: 0.1, duration: 0.5, ease: "power3.out" }, "-=0.5");
-        }
-    }, { dependencies: [loading] });
-    
     useEffect(() => {
         const fetchSettings = async () => {
             try {
@@ -78,37 +68,73 @@ export default function AboutPage() {
         )
     }
 
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1,
+            },
+        },
+    };
+
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: {
+                duration: 0.5,
+            },
+        },
+    };
+
+
     return (
         <div className="flex flex-col min-h-screen">
             <main className="flex-grow pt-20 bg-secondary">
-                <div className="container mx-auto px-4 py-12 md:py-24">
-                    <div className="text-center mb-12 about-page-title">
+                <motion.div 
+                    className="container mx-auto px-4 py-12 md:py-24"
+                    variants={containerVariants}
+                    initial="hidden"
+                    animate="visible"
+                >
+                    <motion.div className="text-center mb-12" variants={itemVariants}>
                         <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">{title || t.title}</h1>
                         <p className="text-lg text-muted-foreground max-w-3xl mx-auto">{subtitle || t.subtitle}</p>
-                    </div>
+                    </motion.div>
 
-                    <div className="max-w-4xl mx-auto prose lg:prose-xl text-foreground mb-12 about-page-content">
-                        <p>{p1 || t.p1}</p>
-                        <p>{p2 || t.p2}</p>
-                    </div>
+                    <motion.div className="max-w-4xl mx-auto prose lg:prose-xl text-foreground mb-12" variants={containerVariants}>
+                        <motion.p variants={itemVariants}>{p1 || t.p1}</motion.p>
+                        <motion.p variants={itemVariants}>{p2 || t.p2}</motion.p>
+                    </motion.div>
                     
                     {gallery.length > 0 && (
-                        <div className="max-w-6xl mx-auto">
+                        <motion.div 
+                            className="max-w-6xl mx-auto"
+                            variants={containerVariants}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
+                        >
                              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                                 {gallery.map((url, index) => (
                                     <Dialog key={index} onOpenChange={(isOpen) => !isOpen && setSelectedImage(null)}>
                                         <DialogTrigger asChild>
-                                            <div 
-                                                className="relative aspect-square rounded-lg overflow-hidden shadow-lg about-page-gallery-item group cursor-pointer"
+                                            <motion.div 
+                                                className="relative aspect-square rounded-lg overflow-hidden shadow-lg group cursor-pointer"
                                                 onClick={() => setSelectedImage(url)}
+                                                variants={itemVariants}
+                                                whileHover={{ scale: 1.05 }}
+                                                transition={{ duration: 0.3 }}
                                             >
                                                 <Image 
                                                     src={url} 
                                                     alt={`About us gallery image ${index + 1}`} 
                                                     fill 
-                                                    className="object-cover transition-transform duration-300 group-hover:scale-105" 
+                                                    className="object-cover" 
                                                 />
-                                            </div>
+                                            </motion.div>
                                         </DialogTrigger>
                                         {selectedImage === url && (
                                             <DialogContent className="max-w-5xl w-full p-0 border-0 bg-transparent shadow-none">
@@ -132,9 +158,9 @@ export default function AboutPage() {
                                     </Dialog>
                                 ))}
                             </div>
-                        </div>
+                        </motion.div>
                     )}
-                </div>
+                </motion.div>
             </main>
             <Footer socialLinks={settings?.socialLinks} />
         </div>

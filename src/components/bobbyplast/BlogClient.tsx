@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import Image from "next/image";
@@ -9,16 +8,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { useEffect, useState, useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { bg, enUS } from "date-fns/locale";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const BlogPost = ({ post }: { post: BlogPostType }) => {
   const { language } = useLanguage();
@@ -30,7 +25,7 @@ const BlogPost = ({ post }: { post: BlogPostType }) => {
   const dateLocale = language === 'BG' ? bg : enUS;
 
   return (
-    <Card className="overflow-hidden group blog-card">
+    <Card className="overflow-hidden group">
        <div className="relative h-56 overflow-hidden">
           {post.image_url && (
           <Image
@@ -58,7 +53,6 @@ const BlogPost = ({ post }: { post: BlogPostType }) => {
 export const BlogClient = () => {
   const { language } = useLanguage();
   const t = translations[language].blog;
-  const container = useRef(null);
   const [posts, setPosts] = useState<BlogPostType[]>([]);
 
   useEffect(() => {
@@ -82,28 +76,50 @@ export const BlogClient = () => {
     fetchPosts();
   }, []);
 
-  useGSAP(() => {
-    gsap.fromTo(".testimonials-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".testimonials-title", start: "top 80%" } });
-    if (posts.length > 0) {
-      gsap.fromTo(".blog-card", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.2, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: ".blog-grid", start: "top 80%" } });
-    }
-  }, { scope: container, dependencies: [posts] });
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+    },
+  };
 
   if (!posts || posts.length === 0) {
     return null; // Don't render anything if there are no posts
   }
 
   return (
-    <section className="py-16 md:py-24 bg-secondary" ref={container}>
+    <motion.section 
+      className="py-16 md:py-24 bg-secondary"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={containerVariants}
+    >
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12 testimonials-title">
+        <motion.div className="text-center mb-12" variants={itemVariants}>
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">{t.title}</h2>
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 blog-grid">
-          {posts.map((post) => <BlogPost key={post.id} post={post} />)}
-        </div>
+        </motion.div>
+        <motion.div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8" variants={containerVariants}>
+          {posts.map((post) => (
+             <motion.div key={post.id} variants={itemVariants}>
+                <BlogPost post={post} />
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };

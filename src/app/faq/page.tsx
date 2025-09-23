@@ -4,9 +4,7 @@
 import Footer from '@/components/bobbyplast/Footer';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { useLanguage } from '@/context/language-context';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { useRef } from 'react';
+import { motion } from 'framer-motion';
 
 const faqs = {
     EN: [
@@ -60,37 +58,54 @@ export default function FaqPage() {
     const { language } = useLanguage();
     const isBG = language === 'BG';
     const currentFaqs = faqs[language];
-    const container = useRef(null);
+    
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1,
+            },
+        },
+    };
 
-    useGSAP(() => {
-        gsap.fromTo(".faq-title", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" });
-        gsap.fromTo(".faq-item", { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.5, ease: "power3.out" });
-    }, { scope: container });
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+        },
+    };
 
     return (
-        <div className="flex flex-col min-h-screen" ref={container}>
+        <div className="flex flex-col min-h-screen">
             <main className="flex-grow pt-20 container mx-auto px-4 py-12 md:py-16">
-                <div className="max-w-4xl mx-auto">
-                    <div className="text-center mb-12 faq-title">
+                <motion.div 
+                    className="max-w-4xl mx-auto"
+                    variants={containerVariants}
+                    initial="hidden"
+                    animate="visible"
+                >
+                    <motion.div className="text-center mb-12" variants={itemVariants}>
                         <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">{isBG ? "Често задавани въпроси" : "Frequently Asked Questions"}</h1>
                         <p className="text-lg text-muted-foreground">{isBG ? "Намерете отговори на често срещани въпроси за нашите продукти и услуги." : "Find answers to common questions about our products and services."}</p>
-                    </div>
+                    </motion.div>
 
                     <Accordion type="single" collapsible className="w-full">
                         {currentFaqs.map((faq, index) => (
-                            <AccordionItem key={index} value={`item-${index}`} className="faq-item">
-                                <AccordionTrigger className="text-left text-lg font-semibold">{faq.q}</AccordionTrigger>
-                                <AccordionContent className="text-base text-muted-foreground">
-                                    {faq.a}
-                                </AccordionContent>
-                            </AccordionItem>
+                             <motion.div key={index} variants={itemVariants}>
+                                <AccordionItem value={`item-${index}`}>
+                                    <AccordionTrigger className="text-left text-lg font-semibold">{faq.q}</AccordionTrigger>
+                                    <AccordionContent className="text-base text-muted-foreground">
+                                        {faq.a}
+                                    </AccordionContent>
+                                </AccordionItem>
+                            </motion.div>
                         ))}
                     </Accordion>
-                </div>
+                </motion.div>
             </main>
             <Footer />
         </div>
     );
 }
-
-    

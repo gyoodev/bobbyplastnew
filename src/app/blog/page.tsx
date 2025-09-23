@@ -1,15 +1,13 @@
 
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
 import { Card, CardContent } from '@/components/ui/card';
 import { translations } from "@/lib/data/translations";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from 'framer-motion';
 import type { BlogPost } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
@@ -19,12 +17,9 @@ import { bg, enUS } from "date-fns/locale";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function BlogPage() {
     const { language } = useLanguage();
     const t = translations[language].blog;
-    const container = useRef(null);
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -51,46 +46,52 @@ export default function BlogPage() {
         fetchPosts();
     }, []);
 
-    useGSAP(() => {
-        gsap.fromTo(".blog-title", 
-            { opacity: 0, y: -50 },
-            { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
-        );
-        if (!loading) {
-            gsap.fromTo(".blog-card-container",
-                { opacity: 0, scale: 0.9, y: 50 },
-                {
-                    opacity: 1,
-                    scale: 1,
-                    y: 0,
-                    duration: 0.5,
-                    stagger: 0.1,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: ".blog-grid",
-                        start: "top 80%",
-                        end: "bottom 60%",
-                        toggleActions: "play none none none"
-                    }
-                }
-            );
-        }
-    }, { scope: container, dependencies: [loading] });
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1,
+            },
+        },
+    };
+
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: {
+                duration: 0.5,
+            },
+        },
+    };
 
     return (
-        <div className="flex flex-col min-h-screen" ref={container}>
+        <div className="flex flex-col min-h-screen">
             <main className="flex-grow pt-20">
                 <section className="py-16 md:py-24 bg-secondary">
-                    <div className="container mx-auto px-4">
-                        <div className="text-center mb-12 blog-title">
+                    <motion.div 
+                        className="container mx-auto px-4"
+                        variants={containerVariants}
+                        initial="hidden"
+                        animate="visible"
+                    >
+                        <motion.div className="text-center mb-12" variants={itemVariants}>
                             <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">{t.title}</h1>
                             <div className="w-16 h-1.5 bg-accent mx-auto"></div>
-                        </div>
+                        </motion.div>
                         
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 blog-grid">
+                        <motion.div 
+                            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+                            variants={containerVariants}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
+                        >
                             {loading ? (
                                 Array.from({ length: 6 }).map((_, i) => (
-                                    <div key={i} className="blog-card-container">
+                                    <div key={i}>
                                         <Card className="h-[450px]"><CardContent className="p-6"><Skeleton className="w-full h-full" /></CardContent></Card>
                                     </div>
                                 ))
@@ -102,7 +103,7 @@ export default function BlogPage() {
                                     const dateLocale = language === 'BG' ? bg : enUS;
 
                                     return (
-                                        <div key={post.id} className="blog-card-container">
+                                        <motion.div key={post.id} variants={itemVariants}>
                                             <Card className="overflow-hidden group h-full flex flex-col">
                                                 <div className="relative h-56 overflow-hidden">
                                                     {post.image_url && (
@@ -124,17 +125,15 @@ export default function BlogPage() {
                                                     </Button>
                                                 </CardContent>
                                             </Card>
-                                        </div>
+                                        </motion.div>
                                     )
                                 })
                             )}
-                        </div>
-                    </div>
+                        </motion.div>
+                    </motion.div>
                 </section>
             </main>
             <Footer />
         </div>
     );
 }
-
-    

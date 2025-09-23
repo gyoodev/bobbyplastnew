@@ -1,49 +1,48 @@
 
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { motion } from "framer-motion";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { ArrowRight } from "lucide-react";
 
 const Hero = () => {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
-  const container = useRef<HTMLDivElement>(null);
   const { language } = useLanguage();
   const t = translations[language].hero;
 
-  useGSAP(() => {
-    if (!container.current) return;
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
 
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  const titleVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut" } },
+  };
 
-    tl.fromTo(
-      ".hero-title",
-      { opacity: 0, y: 50 },
-      { opacity: 1, y: 0, duration: 1, stagger: 0.2 }
-    )
-    .fromTo(
-      ".hero-subtitle",
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.8 },
-      "-=0.6"
-    )
-    .fromTo(
-      ".hero-button",
-      { opacity: 0, scale: 0.9 },
-      { opacity: 1, scale: 1, duration: 0.5 },
-      "-=0.5"
-    );
-  }, { scope: container });
+  const subtitleVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+  };
+  
+  const buttonVariants = {
+    hidden: { opacity: 0, scale: 0.9 },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: "easeOut" } },
+  };
+
 
   return (
-    <section className="h-[60vh] min-h-[500px] md:h-[70vh] lg:h-screen relative" ref={container}>
+    <section className="h-[60vh] min-h-[500px] md:h-[70vh] lg:h-screen">
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -55,28 +54,39 @@ const Hero = () => {
         />
       )}
       <div className="absolute inset-0 bg-black/60" />
-      <div className="relative h-full flex items-center justify-center text-center">
+      <motion.div 
+        className="relative h-full flex items-center justify-center text-center"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 hero-title text-white">
+            <motion.h1 
+              className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 text-white"
+              variants={titleVariants}
+            >
               {t.title}
-            </h1>
-            <p className="text-lg md:text-xl mb-8 hero-subtitle text-white">
+            </motion.h1>
+            <motion.p 
+              className="text-lg md:text-xl mb-8 text-white"
+              variants={subtitleVariants}
+            >
               {t.subtitle}
-            </p>
-            <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 hero-button group">
-                <Link href="#">
-                <span>{t.button}</span>
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
-                </Link>
-            </Button>
+            </motion.p>
+            <motion.div variants={buttonVariants}>
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 group">
+                  <Link href="#">
+                  <span>{t.button}</span>
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
+                  </Link>
+              </Button>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
 
 export default Hero;
-
-    

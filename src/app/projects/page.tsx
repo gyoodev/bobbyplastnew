@@ -1,15 +1,13 @@
 
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
 import { Card, CardContent } from '@/components/ui/card';
 import { translations } from "@/lib/data/translations";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 import {
   Popover,
   PopoverContent,
@@ -25,13 +23,10 @@ import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function ProjectsPage() {
     const { language } = useLanguage();
     const t = translations[language].projects;
     const techT = translations[language].technologies;
-    const container = useRef(null);
     const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(true);
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -59,55 +54,62 @@ export default function ProjectsPage() {
       setSelectedProject(null);
     };
 
-    useGSAP(() => {
-        gsap.fromTo(".project-title", 
-            { opacity: 0, y: -50 },
-            { opacity: 1, y: 0, duration: 1, ease: "power3.out" }
-        );
-        if (!loading) {
-            gsap.fromTo(".project-card-container",
-                { opacity: 0, scale: 0.9, y: 50 },
-                {
-                    opacity: 1,
-                    scale: 1,
-                    y: 0,
-                    duration: 0.5,
-                    stagger: 0.1,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: ".projects-grid",
-                        start: "top 80%",
-                        end: "bottom 60%",
-                        toggleActions: "play none none none"
-                    }
-                }
-            );
-        }
-    }, { scope: container, dependencies: [loading] });
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1,
+            },
+        },
+    };
+
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: {
+                duration: 0.5,
+            },
+        },
+    };
+
 
     return (
-        <div className="flex flex-col min-h-screen" ref={container}>
+        <div className="flex flex-col min-h-screen">
             <main className="flex-grow pt-20">
                 <section className="py-16 md:py-24 bg-secondary">
-                    <div className="container mx-auto px-4">
-                        <div className="text-center mb-12 project-title">
+                    <motion.div 
+                        className="container mx-auto px-4"
+                        variants={containerVariants}
+                        initial="hidden"
+                        animate="visible"
+                    >
+                        <motion.div className="text-center mb-12" variants={itemVariants}>
                             <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">{t.title}</h1>
                             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                                 {t.subtitle}
                             </p>
-                        </div>
+                        </motion.div>
                         
                         <TooltipProvider>
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 projects-grid">
+                        <motion.div 
+                            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+                             variants={containerVariants}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
+                        >
                             {loading ? (
                                 Array.from({ length: 6 }).map((_, i) => (
-                                    <div key={i} className="project-card-container">
+                                    <div key={i}>
                                         <Card className="h-[360px]"><CardContent className="p-6"><Skeleton className="w-full h-full" /></CardContent></Card>
                                     </div>
                                 ))
                             ) : (
                                 projects.map((project) => (
-                                    <div key={project.id} className="relative project-card-container" onClick={() => handleOpenDialog(project)}>
+                                    <motion.div key={project.id} className="relative" onClick={() => handleOpenDialog(project)} variants={itemVariants}>
                                         <Card className="overflow-hidden group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col cursor-pointer">
                                             <div className="relative h-56">
                                                 {project.image_url && (
@@ -142,13 +144,13 @@ export default function ProjectsPage() {
                                                 ))}
                                             </div>
                                         </div>
-                                    </div>
+                                    </motion.div>
                                 ))
                             )}
-                        </div>
+                        </motion.div>
                         </TooltipProvider>
                         
-                    </div>
+                    </motion.div>
                 </section>
             </main>
             <Footer socialLinks={[]} />
@@ -213,5 +215,3 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose, language, t, techT }: 
         </Dialog>
     )
 }
-
-    
