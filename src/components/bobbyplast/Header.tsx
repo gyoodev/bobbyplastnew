@@ -135,7 +135,7 @@ const Header = () => {
          <div className="container mx-auto px-4">
             <div className="flex h-20 items-center justify-between">
                 <div className="flex-1 flex justify-start">
-                    <Link href="/" className="relative h-9 w-32 flex items-center">
+                    <Link href="/" className="relative h-12 w-40 flex items-center">
                         <AnimatePresence>
                             {showTextLogo && (
                                 <motion.span 
