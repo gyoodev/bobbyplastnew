@@ -23,8 +23,7 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const fetchProject = async () => {
-            const projectId = params.id;
+        const fetchProject = async (projectId: string) => {
             if (!projectId) {
                 setLoading(false);
                 return;
@@ -43,7 +42,7 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
                 setLoading(false);
             }
         };
-        fetchProject();
+        fetchProject(params.id);
     }, [params.id]);
 
     if (loading) {

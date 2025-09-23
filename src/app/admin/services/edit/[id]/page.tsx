@@ -23,8 +23,7 @@ export default function EditServicePage({ params }: { params: { id: string } }) 
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
-        const fetchService = async () => {
-            const serviceId = params.id;
+        const fetchService = async (serviceId: string) => {
             if (!serviceId) {
                 setLoading(false);
                 return;
@@ -43,7 +42,7 @@ export default function EditServicePage({ params }: { params: { id: string } }) 
                 setLoading(false);
             }
         };
-        fetchService();
+        fetchService(params.id);
     }, [params.id]);
 
     if (loading) {

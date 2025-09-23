@@ -33,15 +33,14 @@ export default function EditProductContentPage({ params }: { params: { id: strin
     }, [language, setPageTitle, t.editContentTitle]);
 
     useEffect(() => {
-        const { id } = params;
-        if (!id) {
-            setLoading(false);
-            return;
-        };
+        const fetchProduct = async (id: string) => {
+            if (!id) {
+                setLoading(false);
+                return;
+            };
 
-        const fetchProduct = async () => {
             try {
-                const docRef = doc(firestore, "products", id as string);
+                const docRef = doc(firestore, "products", id);
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     const data = docSnap.data() as Product;
@@ -55,7 +54,7 @@ export default function EditProductContentPage({ params }: { params: { id: strin
                 setLoading(false);
             }
         };
-        fetchProduct();
+        fetchProduct(params.id);
     }, [params, toast]);
     
     const handleSave = async () => {
@@ -64,7 +63,7 @@ export default function EditProductContentPage({ params }: { params: { id: strin
         setIsSaving(true);
         try {
             let contentEN = product.content_en || "";
-             if (contentBG !== product.content_bg || !contentEN) {
+             if (!contentEN && contentBG) {
                 const { translatedText } = await translateText({ text: contentBG, targetLang: 'EN' });
                 contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
