@@ -123,6 +123,10 @@ const Header = () => {
     fetchSettings();
   }, [])
   
+  if (pathname.startsWith('/admin')) {
+    return null;
+  }
+  
   const isHomePage = pathname === '/';
   const isScrolledOrNotHome = scrolled || !isHomePage;
 
