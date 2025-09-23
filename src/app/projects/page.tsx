@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -73,7 +74,6 @@ export default function ProjectsPage() {
         },
     };
     
-    if (!language) return null;
     const t = translations[language].projects;
     const techT = translations[language].technologies;
 
@@ -110,40 +110,60 @@ export default function ProjectsPage() {
                                 ))
                             ) : (
                                 projects.map((project) => (
-                                    <motion.div key={project.id} className="relative" onClick={() => handleOpenDialog(project)} variants={itemVariants}>
-                                        <Card className="overflow-hidden group project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col cursor-pointer">
-                                            <div className="relative h-56">
+                                    <motion.div 
+                                        key={project.id} 
+                                        className="group relative" 
+                                        onClick={() => handleOpenDialog(project)} 
+                                        variants={itemVariants}
+                                        whileHover={{ y: -8 }}
+                                        transition={{ type: "spring", stiffness: 300 }}
+                                    >
+                                        <Card className="overflow-hidden project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col cursor-pointer">
+                                            <div className="relative h-80">
                                                 {project.image_url && (
                                                     <Image
                                                         src={project.image_url}
                                                         alt={project.title_bg}
                                                         fill
-                                                        className="object-cover"
+                                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                         data-ai-hint={project.image_hint}
                                                     />
                                                 )}
+                                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                                                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                                                    <motion.p 
+                                                        className="text-sm uppercase tracking-widest transition-opacity duration-300 group-hover:opacity-100 md:opacity-0"
+                                                        initial={{ opacity: 0}}
+                                                        animate={{ opacity: 1}}
+                                                    >
+                                                        {t.category}
+                                                    </motion.p>
+                                                    <motion.h3 
+                                                        layoutId={`project-title-${project.id}`}
+                                                        className="text-2xl font-bold text-white transition-transform duration-300 group-hover:-translate-y-1"
+                                                    >
+                                                        {project[language === 'BG' ? 'title_bg' : 'title_en']}
+                                                    </motion.h3>
+                                                </div>
                                             </div>
-                                            <CardContent className="p-6 flex-grow flex flex-col">
-                                            <p className="text-sm text-muted-foreground mb-1">{t.category}</p>
-                                            <h3 className="text-xl font-bold text-card-foreground mb-4 flex-grow">{project[language === 'BG' ? 'title_bg' : 'title_en']}</h3>
-                                            </CardContent>
                                         </Card>
 
-                                        <div className="absolute top-1/2 -translate-y-1/2 right-0 translate-x-[calc(50%-0.5rem)] z-10">
-                                            <div className="bg-background rounded-full shadow-md p-2 flex flex-col gap-2">
-                                                {project.technologies?.slice(0, 3).map(tech => (
-                                                    <Popover key={tech}>
-                                                        <PopoverTrigger asChild onClick={(e) => e.stopPropagation()}>
-                                                            <button className="p-1.5 bg-muted rounded-full cursor-pointer hover:bg-secondary transition-colors">
-                                                                <TechIcon tech={tech} />
-                                                            </button>
-                                                        </PopoverTrigger>
-                                                        <PopoverContent side="left" align="center" className="w-auto p-2" onClick={(e) => e.stopPropagation()}>
-                                                            <p className="text-sm font-medium">{techT[tech as keyof typeof techT] || tech}</p>
-                                                        </PopoverContent>
-                                                    </Popover>
-                                                ))}
-                                            </div>
+                                        <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
+                                            {project.technologies?.slice(0, 3).map(tech => (
+                                                <Popover key={tech}>
+                                                    <PopoverTrigger asChild onClick={(e) => e.stopPropagation()}>
+                                                        <motion.button 
+                                                            className="p-2 bg-background/70 backdrop-blur-sm rounded-full shadow-lg hover:bg-background transition-colors"
+                                                            whileHover={{ scale: 1.1 }}
+                                                        >
+                                                            <TechIcon tech={tech} />
+                                                        </motion.button>
+                                                    </PopoverTrigger>
+                                                    <PopoverContent side="left" align="center" className="w-auto p-2" onClick={(e) => e.stopPropagation()}>
+                                                        <p className="text-sm font-medium">{techT[tech as keyof typeof techT] || tech}</p>
+                                                    </PopoverContent>
+                                                </Popover>
+                                            ))}
                                         </div>
                                     </motion.div>
                                 ))
@@ -216,3 +236,5 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose, language, t, techT }: 
         </Dialog>
     )
 }
+
+    
