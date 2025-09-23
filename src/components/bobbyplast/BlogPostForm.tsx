@@ -15,7 +15,6 @@ import { firestore } from "@/lib/firebase/client";
 import { doc, setDoc, addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { translateText } from "@/ai/flows/translate-text";
-import { generateBlogPreviews } from "@/ai/flows/generate-blog-previews";
 import type { BlogPost } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { slugify } from "@/lib/utils";
@@ -89,24 +88,28 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         e.preventDefault();
         setIsSaving(true);
         try {
-            const titleChanged = !post || formData.title_bg !== post.title_bg;
+            const isNewPost = !post;
+            const titleChanged = !isNewPost && formData.title_bg !== post.title_bg;
+            
             let titleEN = post?.title_en || "";
             let slug = post?.slug || "";
 
-            if (titleChanged && formData.title_bg) {
-                const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN-GB' });
-                titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
-                slug = slugify(titleEN);
-            } else if (!slug && titleEN) {
+            if (isNewPost || titleChanged) {
+                if (formData.title_bg) {
+                    const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN-GB' });
+                    titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                    slug = slugify(titleEN);
+                }
+            }
+            if (!slug && titleEN) { // Fallback for posts that might not have a slug
                 slug = slugify(titleEN);
             }
-
-            if (!slug) {
+             if (!slug) {
                 throw new Error("Could not generate a slug for the blog post. Ensure the title is not empty.");
             }
-
+            
             let contentEN = post?.content_en || "";
-            if (formData.content_bg && (!post || formData.content_bg !== post.content_bg)) {
+            if (formData.content_bg) {
                 const translationResult = await translateText({ text: formData.content_bg, targetLang: 'EN-GB' });
                 contentEN = translationResult.translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
