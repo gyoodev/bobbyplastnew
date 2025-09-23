@@ -117,6 +117,16 @@ export const translations = {
       title: "Latest From Our Blog",
       readMore: "Read More",
     },
+    blogPostPage: {
+        backToBlog: "Back to Blog",
+        author: "BobbyPlast Admin",
+        like: "Like",
+        liked: "Liked",
+        likeToast: {
+            title: "Thank you!",
+            description: "We're glad you liked the article.",
+        }
+    },
     adminLogin: {
         title: "Admin Panel",
         description: "Enter your credentials to access the dashboard",
@@ -958,6 +968,20 @@ export const translations = {
             successDescription: "Благодарим ви! Ще се свържем с вас скоро.",
             errorTitle: "Грешка",
             errorDescription: "Възникна проблем при изпращането на вашето запитване. Моля, опитайте отново."
+        }
+    },
+    blog: {
+      title: "Последно от нашия блог",
+      readMore: "Прочети повече",
+    },
+    blogPostPage: {
+        backToBlog: "Към блога",
+        author: "БобиПласт админ",
+        like: "Харесай",
+        liked: "Харесано",
+        likeToast: {
+            title: "Благодарим ви!",
+            description: "Радваме се, че статията ви е харесала.",
         }
     },
      adminLogin: {

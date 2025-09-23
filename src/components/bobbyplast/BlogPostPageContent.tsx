@@ -14,9 +14,11 @@ import { bg, enUS } from "date-fns/locale";
 import { doc, updateDoc, increment } from 'firebase/firestore';
 import { firestore } from '@/lib/firebase/client';
 import { useToast } from '@/hooks/use-toast';
+import { translations } from '@/lib/data/translations';
 
 const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) => {
     const { language } = useLanguage();
+    const t = translations[language].blogPostPage;
     const { toast } = useToast();
     const [post, setPost] = useState(initialPost);
     const [isLiked, setIsLiked] = useState(false);
@@ -55,8 +57,8 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
             localStorage.setItem('likedBlogPosts', JSON.stringify([...likedPosts, post.id]));
             
             toast({
-                title: language === 'BG' ? 'Благодарим ви!' : 'Thank you!',
-                description: language === 'BG' ? 'Радваме се, че статията ви е харесала.' : 'We are glad you liked the article.',
+                title: t.likeToast.title,
+                description: t.likeToast.description,
             });
 
         } catch (error) {
@@ -100,7 +102,7 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                         <Button asChild variant="outline" size="sm">
                             <Link href="/blog" className="inline-flex items-center gap-2">
                                 <ArrowLeft className="h-4 w-4" />
-                                Back to Blog
+                                {t.backToBlog}
                             </Link>
                         </Button>
                     </div>
@@ -128,7 +130,7 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                                 </div>
                                 <div className="flex items-center gap-1.5">
                                     <User className="h-4 w-4" />
-                                    <span>BobbyPlast Admin</span>
+                                    <span>{t.author}</span>
                                 </div>
                                 <div className="flex items-center gap-1.5">
                                     <Eye className="h-4 w-4" />
@@ -149,7 +151,7 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                         <div className="flex justify-end">
                             <Button onClick={handleLike} disabled={isLiked}>
                                 <Heart className={`mr-2 h-4 w-4 ${isLiked ? 'fill-destructive text-destructive' : ''}`} />
-                                {isLiked ? (language === 'BG' ? 'Харесано' : 'Liked') : (language === 'BG' ? 'Харесай' : 'Like')}
+                                {isLiked ? t.liked : t.like}
                             </Button>
                         </div>
 
