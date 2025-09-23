@@ -95,6 +95,11 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
+            const slug = post?.slug || slugify(titleEN);
+            if (!slug) {
+                throw new Error("Could not generate a slug for the blog post.");
+            }
+
             let contentEN = post?.content_en || "";
              if (!contentEN && formData.content_bg) {
                 const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN-GB' });
@@ -127,8 +132,6 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 }
                 imageUrl = result.imageUrl;
             }
-
-            const slug = post?.slug || slugify(titleEN);
 
             const dataToSave = {
                 slug: slug,
