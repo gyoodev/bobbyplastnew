@@ -25,8 +25,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ProjectsPage() {
     const { language } = useLanguage();
-    const t = translations[language].projects;
-    const techT = translations[language].technologies;
     const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(true);
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -75,6 +73,12 @@ export default function ProjectsPage() {
         },
     };
 
+    if (!language) {
+      return null;
+    }
+    
+    const t = translations[language].projects;
+    const techT = translations[language].technologies;
 
     return (
         <div className="flex flex-col min-h-screen">
