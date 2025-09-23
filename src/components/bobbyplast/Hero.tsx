@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -32,7 +31,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative h-screen min-h-[600px] md:min-h-[700px]">
+    <section className="relative h-[70vh] min-h-[500px] md:min-h-[600px]">
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -45,7 +44,7 @@ const Hero = () => {
       )}
       <div className="absolute inset-0 bg-black/60" />
       <motion.div 
-        className="relative h-full flex items-end justify-center text-center pb-24 md:pb-32"
+        className="relative h-full flex items-center justify-center text-center"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
