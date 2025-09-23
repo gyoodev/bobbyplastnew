@@ -84,8 +84,17 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
         e.preventDefault();
         setIsSaving(true);
         try {
-            const { translatedText: titleEN } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
-            const { translatedText: subtitleEN } = await translateText({ text: formData.subtitle_bg, targetLang: 'EN' });
+            let titleEN = service?.title_en || "";
+            if (!service || formData.title_bg !== service.title_bg) {
+                const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
+                titleEN = translatedText.replace('[EN] ', '');
+            }
+
+            let subtitleEN = service?.subtitle_en || "";
+            if (!service || formData.subtitle_bg !== service.subtitle_bg) {
+                const { translatedText } = await translateText({ text: formData.subtitle_bg, targetLang: 'EN' });
+                subtitleEN = translatedText.replace('[EN] ', '');
+            }
 
             let imageUrl = service?.image_url || '';
             if (imageFile) {
@@ -103,9 +112,9 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
             }
 
             const dataToSave = {
-                title_en: titleEN.replace('[EN] ', ''),
+                title_en: titleEN,
                 title_bg: formData.title_bg,
-                subtitle_en: subtitleEN.replace('[EN] ', ''),
+                subtitle_en: subtitleEN,
                 subtitle_bg: formData.subtitle_bg,
                 image_url: imageUrl,
                 image_hint: formData.image_hint,

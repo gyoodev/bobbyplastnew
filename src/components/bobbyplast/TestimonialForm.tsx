@@ -48,17 +48,21 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
         e.preventDefault();
         setIsSaving(true);
         try {
-            const { translatedText: quoteEN } = await translateText({ text: formData.quote_bg, targetLang: 'EN' });
+            let quoteEN = testimonial?.quote_en || "";
+            if (!testimonial || formData.quote_bg !== testimonial.quote_bg) {
+                const { translatedText } = await translateText({ text: formData.quote_bg, targetLang: 'EN' });
+                quoteEN = translatedText.replace('[EN] ', '');
+            }
             
             const dataToSave = {
                 name: formData.name,
                 company: formData.company,
-                quote_en: quoteEN.replace('[EN] ', ''),
+                quote_en: quoteEN,
                 quote_bg: formData.quote_bg,
             };
 
             if (testimonial) {
-                await setDoc(doc(firestore, "testimonials", testimonial.id), dataToSave);
+                await setDoc(doc(firestore, "testimonials", testimonial.id), dataToSave, { merge: true });
             } else {
                 await addDoc(collection(firestore, "testimonials"), dataToSave);
             }

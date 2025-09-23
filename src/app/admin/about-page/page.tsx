@@ -34,6 +34,7 @@ export default function AboutPageSettings() {
   const { language } = useLanguage();
   const t = translations[language].adminAboutPage;
   const [settings, setSettings] = useState(initialSettingsState);
+  const [originalSettings, setOriginalSettings] = useState(initialSettingsState);
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
@@ -53,13 +54,15 @@ export default function AboutPageSettings() {
             const docSnap = await getDoc(docRef);
             if(docSnap.exists()) {
                 const data = docSnap.data();
-                setSettings({
+                const currentSettings = {
                     about_page_title_bg: data.about_page_title_bg || '',
                     about_page_subtitle_bg: data.about_page_subtitle_bg || '',
                     about_page_p1_bg: data.about_page_p1_bg || '',
                     about_page_p2_bg: data.about_page_p2_bg || '',
                     about_page_gallery: data.about_page_gallery || [],
-                });
+                };
+                setSettings(currentSettings);
+                setOriginalSettings(currentSettings);
             }
         } catch(error: any) {
             toast({ variant: "destructive", title: t.toasts.fetchError, description: error.message });
@@ -96,12 +99,24 @@ export default function AboutPageSettings() {
   const handleSave = async () => {
     setIsSaving(true);
     try {
-        let dataToSave = { ...settings };
+        const fullDataToSave: any = {};
         
-        const { translatedText: titleEN } = await translateText({ text: settings.about_page_title_bg!, targetLang: 'EN' });
-        const { translatedText: subtitleEN } = await translateText({ text: settings.about_page_subtitle_bg!, targetLang: 'EN' });
-        const { translatedText: p1EN } = await translateText({ text: settings.about_page_p1_bg!, targetLang: 'EN' });
-        const { translatedText: p2EN } = await translateText({ text: settings.about_page_p2_bg!, targetLang: 'EN' });
+        if (settings.about_page_title_bg !== originalSettings.about_page_title_bg) {
+            const { translatedText: titleEN } = await translateText({ text: settings.about_page_title_bg!, targetLang: 'EN' });
+            fullDataToSave.about_page_title_en = titleEN.replace('[EN] ', '');
+        }
+        if (settings.about_page_subtitle_bg !== originalSettings.about_page_subtitle_bg) {
+            const { translatedText: subtitleEN } = await translateText({ text: settings.about_page_subtitle_bg!, targetLang: 'EN' });
+            fullDataToSave.about_page_subtitle_en = subtitleEN.replace('[EN] ', '');
+        }
+        if (settings.about_page_p1_bg !== originalSettings.about_page_p1_bg) {
+            const { translatedText: p1EN } = await translateText({ text: settings.about_page_p1_bg!, targetLang: 'EN' });
+            fullDataToSave.about_page_p1_en = p1EN.replace('[EN] ', '');
+        }
+        if (settings.about_page_p2_bg !== originalSettings.about_page_p2_bg) {
+            const { translatedText: p2EN } = await translateText({ text: settings.about_page_p2_bg!, targetLang: 'EN' });
+            fullDataToSave.about_page_p2_en = p2EN.replace('[EN] ', '');
+        }
 
         const newGalleryUrls: string[] = [...(settings.about_page_gallery || [])];
         if (galleryFiles.length > 0) {
@@ -119,21 +134,20 @@ export default function AboutPageSettings() {
                 newGalleryUrls.push(result.imageUrl);
             }
         }
-
-        const fullDataToSave = {
+        fullDataToSave.about_page_gallery = newGalleryUrls;
+        
+        Object.assign(fullDataToSave, {
             about_page_title_bg: settings.about_page_title_bg,
-            about_page_title_en: titleEN.replace('[EN] ', ''),
             about_page_subtitle_bg: settings.about_page_subtitle_bg,
-            about_page_subtitle_en: subtitleEN.replace('[EN] ', ''),
             about_page_p1_bg: settings.about_page_p1_bg,
-            about_page_p1_en: p1EN.replace('[EN] ', ''),
             about_page_p2_bg: settings.about_page_p2_bg,
-            about_page_p2_en: p2EN.replace('[EN] ', ''),
-            about_page_gallery: newGalleryUrls
-        };
+        });
         
         const settingsRef = doc(firestore, "site_settings", "config");
         await setDoc(settingsRef, fullDataToSave, { merge: true });
+        
+        setOriginalSettings(settings);
+
         toast({ title: t.toasts.saveSuccess });
         setGalleryFiles([]);
         setGalleryPreviews([]);
@@ -246,4 +260,3 @@ export default function AboutPageSettings() {
     </div>
   );
 }
-

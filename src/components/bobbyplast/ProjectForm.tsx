@@ -112,10 +112,17 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
         setIsSaving(true);
         
         try {
-            const { translatedText: titleEN_raw } = await translateText({ text: titleBG, targetLang: 'EN' });
-            const titleEN = titleEN_raw.replace('[EN] ', '');
-            const { translatedText: descriptionEN_raw } = await translateText({ text: descriptionBG, targetLang: 'EN' });
-            const descriptionEN = descriptionEN_raw.replace('[EN] ', '');
+            let titleEN = project?.title_en || "";
+            if (!project || titleBG !== project.title_bg) {
+                const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN' });
+                titleEN = translatedText.replace('[EN] ', '');
+            }
+
+            let descriptionEN = project?.description_en || "";
+            if (!project || descriptionBG !== project.description_bg) {
+                const { translatedText } = await translateText({ text: descriptionBG, targetLang: 'EN' });
+                descriptionEN = translatedText.replace('[EN] ', '');
+            }
 
             let imageUrl = project?.image_url || '';
             if (imageFile) {
@@ -161,7 +168,7 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
             };
 
             if (project) {
-                await setDoc(doc(firestore, "projects", project.id), projectData);
+                await setDoc(doc(firestore, "projects", project.id), projectData, { merge: true });
             } else {
                 await addDoc(collection(firestore, "projects"), projectData);
             }
@@ -346,5 +353,3 @@ const MultiSelect = ({ technologies, selected, onChange }: { technologies: {valu
         </Popover>
     )
 }
-
-    

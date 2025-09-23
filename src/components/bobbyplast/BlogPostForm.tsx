@@ -89,10 +89,17 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         e.preventDefault();
         setIsSaving(true);
         try {
-            const { translatedText: titleEN_raw } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
-            const titleEN = titleEN_raw.replace('[EN] ', '');
-            const { translatedText: contentEN_raw } = await translateText({ text: formData.content_bg, targetLang: 'EN' });
-            const contentEN = contentEN_raw.replace('[EN] ', '');
+            let titleEN = post?.title_en || "";
+            if (!post || formData.title_bg !== post.title_bg) {
+                const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN' });
+                titleEN = translatedText.replace('[EN] ', '');
+            }
+
+            let contentEN = post?.content_en || "";
+             if (!post || formData.content_bg !== post.content_bg) {
+                const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN' });
+                contentEN = translatedText.replace('[EN] ', '');
+            }
 
             const { previewText: previewBG } = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
             const { previewText: previewEN } = await generateBlogPreviews({ title: titleEN, content: contentEN });

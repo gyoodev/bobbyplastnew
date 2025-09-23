@@ -88,6 +88,8 @@ export default function SettingsPage() {
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
+  
+  const [originalState, setOriginalState] = useState<SiteSettings | null>(null);
 
   useEffect(() => {
     setPageTitle(t.title);
@@ -99,10 +101,11 @@ export default function SettingsPage() {
             const docRef = doc(firestore, "site_settings", "config");
             const docSnap = await getDoc(docRef);
             if(docSnap.exists()) {
-                const settingsData = docSnap.data();
-                // Ensure all fields from initial state are present
-                const completeSettings = { ...initialSettingsState, ...settingsData };
-                dispatch({ type: 'SET_SETTINGS', payload: completeSettings });
+                const settingsData = { ...initialSettingsState, ...docSnap.data() };
+                dispatch({ type: 'SET_SETTINGS', payload: settingsData });
+                setOriginalState(settingsData);
+            } else {
+                 setOriginalState(initialSettingsState);
             }
         } catch(error: any) {
             toast({ variant: "destructive", title: t.toasts.fetchError, description: error.message });
@@ -142,18 +145,18 @@ export default function SettingsPage() {
     try {
         let dataToSave = { ...state };
         
-        // Translate about texts
-        if (state.about_p1_bg) {
+        if (originalState?.about_p1_bg !== state.about_p1_bg) {
             const { translatedText } = await translateText({ text: state.about_p1_bg, targetLang: 'EN' });
             dataToSave.about_p1_en = translatedText.replace('[EN] ', '');
         }
-         if (state.about_p2_bg) {
+         if (originalState?.about_p2_bg !== state.about_p2_bg) {
             const { translatedText } = await translateText({ text: state.about_p2_bg, targetLang: 'EN' });
             dataToSave.about_p2_en = translatedText.replace('[EN] ', '');
         }
 
         const settingsRef = doc(firestore, "site_settings", "config");
         await setDoc(settingsRef, dataToSave, { merge: true });
+        setOriginalState(dataToSave); // Update original state after saving
         toast({ title: t.toasts.saveSuccess });
     } catch(error: any) {
         toast({ variant: "destructive", title: t.toasts.saveError, description: error.message });
@@ -351,5 +354,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
-    

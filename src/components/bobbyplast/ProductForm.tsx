@@ -81,7 +81,11 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
         setIsSaving(true);
 
         try {
-            const { translatedText: titleEN } = await translateText({ text: titleBG, targetLang: 'EN' });
+            let titleEN = product?.title_en || "";
+            if (!product || titleBG !== product.title_bg) {
+                 const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN' });
+                 titleEN = translatedText.replace('[EN] ', '');
+            }
             
             let imageUrl = product?.image_url || '';
 
@@ -100,7 +104,7 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
             }
             
             const productData = {
-                title_en: titleEN.replace('[EN] ', ''),
+                title_en: titleEN,
                 title_bg: titleBG,
                 image_url: imageUrl,
                 image_hint: hint,
