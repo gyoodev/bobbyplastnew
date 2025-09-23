@@ -24,16 +24,24 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
 
     useEffect(() => {
         const projectId = params.id;
-        if (!projectId) return;
-        const fetchProject = async () => {
-            const docRef = doc(firestore, "projects", projectId);
-            const docSnap = await getDoc(docRef);
-            if (docSnap.exists()) {
-                setProject({ id: docSnap.id, ...docSnap.data() } as Project);
-            } else {
-                console.error("No such project!");
-            }
+        if (!projectId) {
             setLoading(false);
+            return;
+        }
+        const fetchProject = async () => {
+            try {
+                const docRef = doc(firestore, "projects", projectId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    setProject({ id: docSnap.id, ...docSnap.data() } as Project);
+                } else {
+                    console.error("No such project!");
+                }
+            } catch (error) {
+                console.error("Failed to fetch project:", error);
+            } finally {
+                setLoading(false);
+            }
         };
         fetchProject();
     }, [params.id]);

@@ -24,16 +24,24 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
 
     useEffect(() => {
         const productId = params.id;
-        if (!productId) return;
-        const fetchProduct = async () => {
-            const docRef = doc(firestore, "products", productId);
-            const docSnap = await getDoc(docRef);
-            if (docSnap.exists()) {
-                setProduct({ id: docSnap.id, ...docSnap.data() } as Product);
-            } else {
-                console.error("No such product!");
-            }
+        if (!productId) {
             setLoading(false);
+            return;
+        }
+        const fetchProduct = async () => {
+            try {
+                const docRef = doc(firestore, "products", productId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    setProduct({ id: docSnap.id, ...docSnap.data() } as Product);
+                } else {
+                    console.error("No such product!");
+                }
+            } catch (error) {
+                console.error("Failed to fetch product:", error);
+            } finally {
+                setLoading(false);
+            }
         };
         fetchProduct();
     }, [params.id]);

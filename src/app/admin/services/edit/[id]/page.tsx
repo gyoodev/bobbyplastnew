@@ -24,16 +24,24 @@ export default function EditServicePage({ params }: { params: { id: string } }) 
 
     useEffect(() => {
         const serviceId = params.id;
-        if (!serviceId) return;
-        const fetchService = async () => {
-            const docRef = doc(firestore, "services", serviceId);
-            const docSnap = await getDoc(docRef);
-            if (docSnap.exists()) {
-                setService({ id: docSnap.id, ...docSnap.data() } as Service);
-            } else {
-                console.error("No such service!");
-            }
+        if (!serviceId) {
             setLoading(false);
+            return;
+        }
+        const fetchService = async () => {
+            try {
+                const docRef = doc(firestore, "services", serviceId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    setService({ id: docSnap.id, ...docSnap.data() } as Service);
+                } else {
+                    console.error("No such service!");
+                }
+            } catch(error) {
+                console.error("Failed to fetch service:", error);
+            } finally {
+                setLoading(false);
+            }
         };
         fetchService();
     }, [params.id]);

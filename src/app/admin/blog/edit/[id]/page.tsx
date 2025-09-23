@@ -24,21 +24,30 @@ export default function EditBlogPostPage({ params }: { params: { id: string } })
 
     useEffect(() => {
         const postId = params.id;
-        if (!postId) return;
-        const fetchPost = async () => {
-            const docRef = doc(firestore, "blog_posts", postId);
-            const docSnap = await getDoc(docRef);
-            if (docSnap.exists()) {
-                const data = docSnap.data();
-                setPost({ 
-                    id: docSnap.id, 
-                    ...data,
-                    published_at: (data.published_at as Timestamp).toDate().toISOString()
-                } as BlogPost);
-            } else {
-                console.error("No such post!");
-            }
+        if (!postId) {
             setLoading(false);
+            return;
+        };
+        
+        const fetchPost = async () => {
+            try {
+                const docRef = doc(firestore, "blog_posts", postId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    setPost({ 
+                        id: docSnap.id, 
+                        ...data,
+                        published_at: (data.published_at as Timestamp).toDate().toISOString()
+                    } as BlogPost);
+                } else {
+                    console.error("No such post!");
+                }
+            } catch (error) {
+                console.error("Failed to fetch blog post:", error);
+            } finally {
+                setLoading(false);
+            }
         };
         fetchPost();
     }, [params.id]);

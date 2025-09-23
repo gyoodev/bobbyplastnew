@@ -24,16 +24,24 @@ export default function EditTestimonialPage({ params }: { params: { id: string }
 
     useEffect(() => {
         const testimonialId = params.id;
-        if (!testimonialId) return;
-        const fetchTestimonial = async () => {
-            const docRef = doc(firestore, "testimonials", testimonialId);
-            const docSnap = await getDoc(docRef);
-            if (docSnap.exists()) {
-                setTestimonial({ id: docSnap.id, ...docSnap.data() } as Testimonial);
-            } else {
-                console.error("No such testimonial!");
-            }
+        if (!testimonialId) {
             setLoading(false);
+            return;
+        }
+        const fetchTestimonial = async () => {
+            try {
+                const docRef = doc(firestore, "testimonials", testimonialId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    setTestimonial({ id: docSnap.id, ...docSnap.data() } as Testimonial);
+                } else {
+                    console.error("No such testimonial!");
+                }
+            } catch (error) {
+                console.error("Failed to fetch testimonial:", error);
+            } finally {
+                setLoading(false);
+            }
         };
         fetchTestimonial();
     }, [params.id]);
