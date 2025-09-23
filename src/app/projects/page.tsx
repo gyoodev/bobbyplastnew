@@ -31,6 +31,7 @@ export default function ProjectsPage() {
 
     useEffect(() => {
         const fetchProjects = async () => {
+            setLoading(true);
             try {
                 const querySnapshot = await getDocs(collection(firestore, "projects"));
                 const projectsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Project));
