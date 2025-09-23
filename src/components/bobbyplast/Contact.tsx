@@ -62,17 +62,20 @@ const Contact = ({ settings }: { settings: SiteSettings | null }) => {
                 <h3 className="text-2xl font-bold text-primary mb-6">{t.getInTouchTitle}</h3>
                 <p className="text-muted-foreground mb-6">{t.getInTouchText}</p>
              </div>
-            <motion.div className="space-y-6" variants={containerVariants}>
+            <motion.div className="space-y-4" variants={containerVariants}>
               {contactDetails.map((detail) => (
-                <motion.div key={detail.text} className="flex items-start gap-4" variants={itemVariants}>
-                  <div className="bg-accent text-accent-foreground p-3 rounded-full mt-1">
-                    <detail.icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <Link href={detail.href} target="_blank" rel="noopener noreferrer">
-                      <p className="text-lg font-semibold text-primary hover:underline">{detail.text}</p>
+                <motion.div key={detail.text} variants={itemVariants}>
+                    <Link
+                        href={detail.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-3 bg-secondary p-2 pr-4 rounded-full text-base font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors group"
+                    >
+                         <div className="bg-accent text-accent-foreground p-3 rounded-full group-hover:bg-primary-foreground group-hover:text-primary transition-colors">
+                            <detail.icon className="h-5 w-5" />
+                        </div>
+                        <span>{detail.text}</span>
                     </Link>
-                  </div>
                 </motion.div>
               ))}
             </motion.div>
