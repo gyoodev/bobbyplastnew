@@ -55,7 +55,7 @@ export default function EditServiceContentPage({ params }: { params: { id: strin
             }
         };
         fetchService();
-    }, [params, toast]);
+    }, [params.id, toast]);
     
     const handleSave = async () => {
         const id = params.id;

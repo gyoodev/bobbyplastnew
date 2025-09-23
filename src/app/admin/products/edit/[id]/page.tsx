@@ -44,7 +44,7 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
             }
         };
         fetchProduct();
-    }, [params]);
+    }, [params.id]);
 
     if (loading) {
         return (

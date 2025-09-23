@@ -51,7 +51,7 @@ export default function EditBlogPostPage({ params }: { params: { id: string } })
         };
         
         fetchPost();
-    }, [params]);
+    }, [params.id]);
 
     if (loading) {
         return (

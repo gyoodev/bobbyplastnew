@@ -56,7 +56,7 @@ export default function EditProductContentPage({ params }: { params: { id: strin
             }
         };
         fetchProduct();
-    }, [params, toast]);
+    }, [params.id, toast]);
     
     const handleSave = async () => {
         const id = params.id;

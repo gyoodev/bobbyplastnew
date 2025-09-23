@@ -44,7 +44,7 @@ export default function EditTestimonialPage({ params }: { params: { id: string }
             }
         };
         fetchTestimonial();
-    }, [params]);
+    }, [params.id]);
 
     if (loading) {
         return (

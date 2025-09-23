@@ -44,7 +44,7 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
             }
         };
         fetchProject();
-    }, [params]);
+    }, [params.id]);
 
     if (loading) {
         return (

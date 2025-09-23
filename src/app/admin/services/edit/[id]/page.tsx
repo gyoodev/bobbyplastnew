@@ -44,7 +44,7 @@ export default function EditServicePage({ params }: { params: { id: string } }) 
             }
         };
         fetchService();
-    }, [params]);
+    }, [params.id]);
 
     if (loading) {
         return (
