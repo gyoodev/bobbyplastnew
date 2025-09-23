@@ -107,7 +107,7 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* About */}
           <div className="space-y-4 flex flex-col items-center text-center md:items-start md:text-left">
-            <Logo className="h-20 w-48"/>
+            <Logo />
             <p className="text-sm text-muted-foreground">
               {t.aboutText}
             </p>
@@ -196,3 +196,5 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
 };
 
 export default Footer;
+
+    
