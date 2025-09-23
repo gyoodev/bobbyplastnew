@@ -124,6 +124,7 @@ const Header = () => {
   }, [])
   
   const isHomePage = pathname === '/';
+  const showTextLogo = !scrolled && isHomePage;
 
   return (
     <>
@@ -134,8 +135,33 @@ const Header = () => {
          <div className="container mx-auto px-4">
             <div className="flex h-20 items-center justify-between">
                 <div className="flex-1 flex justify-start">
-                    <Link href="/">
-                        <Logo className={cn((scrolled || !isHomePage) ? "text-primary" : "text-white")}/>
+                    <Link href="/" className="relative h-9 w-32 flex items-center">
+                        <AnimatePresence>
+                            {showTextLogo && (
+                                <motion.span 
+                                    className="absolute inset-0 flex items-center font-bold text-2xl text-white"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    BobbyPlast
+                                </motion.span>
+                            )}
+                        </AnimatePresence>
+                        <AnimatePresence>
+                            {!showTextLogo && (
+                                <motion.div
+                                    className="absolute inset-0"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                >
+                                    <Logo />
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
                     </Link>
                 </div>
                 <div className="hidden items-center gap-1 md:flex flex-1 justify-center">
@@ -338,5 +364,3 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
   };
 
 export default Header;
-
-    
