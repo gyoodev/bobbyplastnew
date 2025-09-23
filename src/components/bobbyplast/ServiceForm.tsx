@@ -87,9 +87,21 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
         setIsSaving(true);
         try {
             let titleEN = service?.title_en || "";
-            if (!titleEN && formData.title_bg) {
+            let slug = service?.slug || "";
+
+            const titleChanged = !service || formData.title_bg !== service.title_bg;
+
+            if (titleChanged && formData.title_bg) {
                 const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN-GB' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                slug = slugify(titleEN);
+            }
+             if (!slug && titleEN) { // Fallback for new posts or posts without a slug after potential previous errors
+                slug = slugify(titleEN);
+            }
+
+             if (!slug) {
+                throw new Error("Could not generate a slug for the service. Ensure the title is not empty.");
             }
 
             let subtitleEN = service?.subtitle_en || "";
@@ -113,7 +125,6 @@ export const ServiceForm = ({ service = null }: ServiceFormProps) => {
                 imageUrl = result.imageUrl;
             }
 
-            const slug = service?.slug || slugify(titleEN);
 
             const dataToSave = {
                 title_en: titleEN,

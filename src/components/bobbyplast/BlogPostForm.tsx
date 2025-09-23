@@ -219,5 +219,3 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         </form>
     )
 }
-
-    
