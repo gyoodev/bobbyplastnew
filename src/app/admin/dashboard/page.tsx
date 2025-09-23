@@ -4,7 +4,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Newspaper, ShoppingBag, Star, Users, Briefcase, PlusCircle } from "lucide-react";
+import { Newspaper, ShoppingBag, Star, Users, Briefcase, PlusCircle, Code } from "lucide-react";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getCountFromServer } from "firebase/firestore";
 import { useLanguage } from "@/context/language-context";
@@ -102,6 +102,12 @@ export default function DashboardPage() {
                     <div>
                         <h2 className="text-2xl font-bold text-primary">{t.welcome.title}!</h2>
                         <p className="text-muted-foreground">{t.welcome.subtitle}</p>
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-2">
+                            <Code size={14} />
+                            <Link href="https://gkdev.org" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                                {t.welcome.developedBy}
+                            </Link>
+                        </div>
                     </div>
                     {currentDate && (
                     <div className="text-sm text-muted-foreground font-medium shrink-0">
@@ -212,3 +218,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    

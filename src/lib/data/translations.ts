@@ -1,5 +1,4 @@
 
-
 export const translations = {
   EN: {
     hero: {
@@ -157,7 +156,8 @@ export const translations = {
         title: "Admin Panel",
         welcome: {
             title: "Welcome back",
-            subtitle: "This is your central hub for managing all content on the BobbyPlast website."
+            subtitle: "This is your central hub for managing projects, products, blog posts, services, testimonials, and site settings. Use the quick access tools below or the sidebar to navigate.",
+            developedBy: "Developed by GKDEV",
         },
         projects: "Projects",
         totalProjects: "Total projects",
@@ -988,7 +988,7 @@ export const translations = {
         }
     },
      adminLogin: {
-        title: "Административен панел",
+        title: "Админ панел",
         description: "Въведете вашите данни за достъп до таблото за управление.",
         emailLabel: "Имейл",
         passwordLabel: "Парола",
@@ -1002,7 +1002,7 @@ export const translations = {
         blog: "Блог",
         services: "Услуги",
         testimonials: "Отзиви",
-        settings: "Настройки на сайта",
+        settings: "Настройки",
         aboutPage: "Страница 'За нас'",
         calculatorSettings: "Настройки на калкулатор",
         submissions: "Запитвания (Контакти)",
@@ -1017,7 +1017,8 @@ export const translations = {
         title: "Админ панел",
         welcome: {
             title: "Добре дошли отново",
-            subtitle: "Това е вашият централен хъб за управление на цялото съдържание на уебсайта на БобиПласт."
+            subtitle: "Това е вашият централен хъб за управление на проекти, продукти, блог, услуги, отзиви и настройки на сайта. Използвайте инструментите за бърз достъп или страничната лента за навигация.",
+            developedBy: "Разработено от GKDEV",
         },
         projects: "Проекти",
         totalProjects: "Общо проекти",
@@ -1335,7 +1336,7 @@ export const translations = {
         approveConfirm: "Сигурни ли сте, че искате да одобрите и публикувате този отзив?",
     },
     adminSettings: {
-        title: "Настройки на сайта",
+        title: "Настройки",
         save: "Запази настройките",
         saving: "Запазване...",
         toasts: {
@@ -1726,3 +1727,5 @@ export const translations = {
     }
   },
 };
+
+    
