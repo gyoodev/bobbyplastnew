@@ -100,6 +100,8 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
       { title: t.links.privacy, href: "/privacy" },
       { title: t.links.faq, href: "/faq" },
   ]
+  
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.address)}`;
 
   return (
     <footer className="bg-secondary text-foreground">
@@ -165,7 +167,7 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
           <div>
              <h3 className="text-lg font-semibold mb-4 text-primary">{t.contactTitle}</h3>
              <div className="space-y-2 text-sm text-muted-foreground">
-                <p>{t.address}</p>
+                <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors block">{t.address}</a>
                 <a href={`tel:${t.phone.replace(/\s/g, '')}`} className="hover:text-primary transition-colors">{t.phone}</a>
                 <a href={`mailto:${t.email}`} className="hover:text-primary transition-colors block">{t.email}</a>
              </div>

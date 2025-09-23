@@ -14,8 +14,11 @@ const Contact = ({ settings }: { settings: SiteSettings | null }) => {
   const t = translations[language].contact;
   const footerT = translations[language].footer;
 
+  const address = settings?.address || footerT.address;
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
   const contactDetails = [
-    { icon: MapPin, text: settings?.address || footerT.address, href: "#" },
+    { icon: MapPin, text: address, href: googleMapsUrl },
     { icon: Phone, text: settings?.contactPhone || footerT.phone, href: `tel:${(settings?.contactPhone || footerT.phone).replace(/\s/g, '')}` },
     { icon: Mail, text: settings?.contactEmail || footerT.email, href: `mailto:${settings?.contactEmail || footerT.email}` },
   ];
@@ -66,7 +69,7 @@ const Contact = ({ settings }: { settings: SiteSettings | null }) => {
                     <detail.icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <Link href={detail.href} target="_blank">
+                    <Link href={detail.href} target="_blank" rel="noopener noreferrer">
                       <p className="text-lg font-semibold text-primary hover:underline">{detail.text}</p>
                     </Link>
                   </div>
