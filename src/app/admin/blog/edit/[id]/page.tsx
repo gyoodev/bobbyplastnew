@@ -17,13 +17,13 @@ export default function EditBlogPostPage({ params }: { params: { id: string } })
     const t = translations[language].adminBlog;
     const [post, setPost] = useState<BlogPost | null>(null);
     const [loading, setLoading] = useState(true);
-    const postId = params.id;
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        const postId = params.id;
         if (!postId) return;
         const fetchPost = async () => {
             const docRef = doc(firestore, "blog_posts", postId);
@@ -41,7 +41,7 @@ export default function EditBlogPostPage({ params }: { params: { id: string } })
             setLoading(false);
         };
         fetchPost();
-    }, [postId]);
+    }, [params.id]);
 
     if (loading) {
         return (

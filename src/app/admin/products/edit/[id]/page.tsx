@@ -17,13 +17,13 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
     const t = translations[language].adminProducts;
     const [product, setProduct] = useState<Product | null>(null);
     const [loading, setLoading] = useState(true);
-    const productId = params.id;
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        const productId = params.id;
         if (!productId) return;
         const fetchProduct = async () => {
             const docRef = doc(firestore, "products", productId);
@@ -36,7 +36,7 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
             setLoading(false);
         };
         fetchProduct();
-    }, [productId]);
+    }, [params.id]);
 
     if (loading) {
         return (

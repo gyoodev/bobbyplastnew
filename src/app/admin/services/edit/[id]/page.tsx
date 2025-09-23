@@ -17,13 +17,13 @@ export default function EditServicePage({ params }: { params: { id: string } }) 
     const t = translations[language].adminServices;
     const [service, setService] = useState<Service | null>(null);
     const [loading, setLoading] = useState(true);
-    const serviceId = params.id;
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        const serviceId = params.id;
         if (!serviceId) return;
         const fetchService = async () => {
             const docRef = doc(firestore, "services", serviceId);
@@ -36,7 +36,7 @@ export default function EditServicePage({ params }: { params: { id: string } }) 
             setLoading(false);
         };
         fetchService();
-    }, [serviceId]);
+    }, [params.id]);
 
     if (loading) {
         return (

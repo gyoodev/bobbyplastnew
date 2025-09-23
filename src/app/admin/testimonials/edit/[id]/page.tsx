@@ -17,13 +17,13 @@ export default function EditTestimonialPage({ params }: { params: { id: string }
     const t = translations[language].adminTestimonials;
     const [testimonial, setTestimonial] = useState<Testimonial | null>(null);
     const [loading, setLoading] = useState(true);
-    const testimonialId = params.id;
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        const testimonialId = params.id;
         if (!testimonialId) return;
         const fetchTestimonial = async () => {
             const docRef = doc(firestore, "testimonials", testimonialId);
@@ -36,7 +36,7 @@ export default function EditTestimonialPage({ params }: { params: { id: string }
             setLoading(false);
         };
         fetchTestimonial();
-    }, [testimonialId]);
+    }, [params.id]);
 
     if (loading) {
         return (
