@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, ChangeEvent, useRef } from "react";
@@ -14,7 +13,6 @@ import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
 import { doc, setDoc, addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
-import { generateBlogPreviews } from "@/ai/flows/generate-blog-previews";
 import { translateText } from "@/ai/flows/translate-text";
 import type { BlogPost } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -106,25 +104,26 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 throw new Error("Could not generate a slug for the blog post. Ensure the title is not empty.");
             }
 
-            // Determine if content has changed to regenerate previews and content_en
-            const contentChanged = !post || formData.content_bg !== post.content_bg;
+            // Handle content, previews and their translations
             let contentEN = post?.content_en || "";
             let previewBG = post?.preview_bg || "";
             let previewEN = post?.preview_en || "";
 
-            if (contentChanged && formData.content_bg) {
-                // Generate BG preview from BG content
-                const { previewText: newPreviewBG } = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
-                previewBG = newPreviewBG;
+            if (formData.content_bg) {
+                 if(!post || formData.content_bg !== post.content_bg) {
+                    // Translate content if it changed
+                    const { translatedText: newContentEN } = await translateText({ text: formData.content_bg, targetLang: 'EN-GB' });
+                    contentEN = newContentEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                }
 
-                // Translate BG content and new BG preview to EN
-                const [{ translatedText: newContentEN }, { translatedText: newPreviewEN }] = await Promise.all([
-                    translateText({ text: formData.content_bg, targetLang: 'EN-GB' }),
-                    translateText({ text: previewBG, targetLang: 'EN-GB' })
-                ]);
-                contentEN = newContentEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                // Generate BG preview from BG content by truncating
+                previewBG = formData.content_bg.substring(0, 100);
+                
+                // Generate EN preview by translating the new BG preview
+                const { translatedText: newPreviewEN } = await translateText({ text: previewBG, targetLang: 'EN-GB' });
                 previewEN = newPreviewEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
+
 
             // Handle image upload
             let imageUrl = post?.image_url || '';
@@ -220,3 +219,5 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         </form>
     )
 }
+
+    
