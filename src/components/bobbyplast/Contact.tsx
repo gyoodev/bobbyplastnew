@@ -34,16 +34,6 @@ const Contact = ({ settings }: { settings: SiteSettings | null }) => {
     visible: { y: 0, opacity: 1 },
   };
 
-  const formVariants = {
-    hidden: { x: -50, opacity: 0 },
-    visible: { x: 0, opacity: 1, transition: { duration: 0.8 } },
-  };
-
-  const detailsVariants = {
-    hidden: { x: 50, opacity: 0 },
-    visible: { x: 0, opacity: 1, transition: { duration: 0.8 } },
-  };
-
   return (
     <motion.section 
       id="contact" 
@@ -59,11 +49,11 @@ const Contact = ({ settings }: { settings: SiteSettings | null }) => {
           <div className="w-16 h-1.5 bg-accent mx-auto"></div>
         </motion.div>
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <motion.div className="bg-secondary p-8 rounded-lg" variants={formVariants}>
+          <motion.div className="bg-secondary p-8 rounded-lg" variants={itemVariants}>
             <h3 className="text-2xl font-bold text-primary mb-6">{t.formTitle}</h3>
             <ContactForm />
           </motion.div>
-          <motion.div className="space-y-8" variants={detailsVariants}>
+          <motion.div className="space-y-8" variants={itemVariants}>
              <div>
                 <h3 className="text-2xl font-bold text-primary mb-6">{t.getInTouchTitle}</h3>
                 <p className="text-muted-foreground mb-6">{t.getInTouchText}</p>

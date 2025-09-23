@@ -25,21 +25,10 @@ const Hero = () => {
     },
   };
 
-  const titleVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut" } },
-  };
-
-  const subtitleVariants = {
+  const itemVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
   };
-  
-  const buttonVariants = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: "easeOut" } },
-  };
-
 
   return (
     <section className="h-[60vh] min-h-[500px] md:h-[70vh] lg:h-screen">
@@ -64,17 +53,17 @@ const Hero = () => {
           <div className="max-w-3xl mx-auto pt-20">
             <motion.h1 
               className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 text-white"
-              variants={titleVariants}
+              variants={itemVariants}
             >
               {t.title}
             </motion.h1>
             <motion.p 
               className="text-lg md:text-xl mb-16 text-white"
-              variants={subtitleVariants}
+              variants={itemVariants}
             >
               {t.subtitle}
             </motion.p>
-            <motion.div variants={buttonVariants}>
+            <motion.div variants={itemVariants}>
               <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 group">
                   <Link href="#">
                   <span>{t.button}</span>
