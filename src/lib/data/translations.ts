@@ -154,7 +154,7 @@ export const translations = {
         logout: "Log Out",
     },
     adminDashboard: {
-        title: "Admin Dashboard",
+        title: "Admin Panel",
         welcome: {
             title: "Welcome back",
             subtitle: "This is your central hub for managing all content on the BobbyPlast website."
@@ -1014,7 +1014,7 @@ export const translations = {
         logout: "Изход",
     },
     adminDashboard: {
-        title: "Административно табло",
+        title: "Админ панел",
         welcome: {
             title: "Добре дошли отново",
             subtitle: "Това е вашият централен хъб за управление на цялото съдържание на уебсайта на БобиПласт."
