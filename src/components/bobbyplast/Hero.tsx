@@ -55,7 +55,7 @@ const Hero = () => {
       )}
       <div className="absolute inset-0 bg-black/60" />
       <motion.div 
-        className="relative h-full flex items-center justify-center text-center"
+        className="relative h-full flex items-end justify-center text-center pb-24"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
