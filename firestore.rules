@@ -7,23 +7,23 @@ service cloud.firestore {
     // Helper Functions
     // =================================
 
+    // Checks if the authenticated user is an Admin or a Developer.
     function is_admin() {
       let adminDoc = get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
       return request.auth != null && (adminDoc.is_admin == true || adminDoc.is_developer == true);
     }
     
+    // Checks if the authenticated user is a Developer.
     function is_developer() {
         return request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_developer == true;
-    }
-    
-    function only_stats_changed() {
-        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stats']);
     }
 
     // =================================
     // Public & Admin Writable Collections
     // =================================
     
+    // Allow public read for main site content.
+    // Allow admin write for management from the admin panel.
     match /products/{docId} {
       allow read: if true;
       allow write: if is_admin();
@@ -45,10 +45,11 @@ service cloud.firestore {
       allow write: if is_admin();
     }
     
-    match /site_settings/config {
+    // This rule allows anyone to read the site settings (for the About page)
+    // but only allows authenticated admins to write/update them.
+    match /site_settings/{document=**} {
       allow read: if true;
       allow write: if is_admin();
-      allow update: if is_admin() && only_stats_changed();
     }
     
     match /calculator_settings/config {
@@ -60,6 +61,9 @@ service cloud.firestore {
     // Form Submission Collections
     // =================================
 
+    // Allow anyone to create (submit forms).
+    // Allow only admins to read or delete submissions.
+    // Updates are disallowed for data integrity.
     match /contact_submissions/{submissionId} {
       allow create: if true;
       allow read, delete: if is_admin();
@@ -81,8 +85,11 @@ service cloud.firestore {
     // =================================
 
     match /admins/{userId} {
+      // Allows a user to read their own document to verify their role (needed for the helper functions to work).
       allow get: if request.auth != null && request.auth.uid == userId;
+      // Allows any admin to see the list of other admins.
       allow list: if is_admin();
+      // Only developers can add, edit, or remove other admins.
       allow write, delete: if is_developer();
     }
   }
