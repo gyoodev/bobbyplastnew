@@ -4,14 +4,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { motion } from "framer-motion";
 import type { SiteSettings } from "@/lib/types";
 
 const About = ({ settings }: { settings: SiteSettings | null }) => {
-  const aboutImage = PlaceHolderImages.find(p => p.id === 'about-us-image');
   const { language } = useLanguage();
   const t = translations[language].about;
 
@@ -30,12 +28,12 @@ const About = ({ settings }: { settings: SiteSettings | null }) => {
 
   const imageVariants = {
     hidden: { opacity: 0, x: -50 },
-    visible: { opacity: 1, x: 0, transition: { duration: 1, ease: "power3.out" } },
+    visible: { opacity: 1, x: 0, transition: { duration: 1, ease: "easeOut" } },
   };
 
   const contentVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "power3.out" } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
   };
 
   return (
@@ -49,15 +47,13 @@ const About = ({ settings }: { settings: SiteSettings | null }) => {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <motion.div className="relative h-96 md:h-[600px] rounded-lg overflow-hidden" variants={imageVariants}>
-            {aboutImage && (
               <Image
-                src={aboutImage.imageUrl}
-                alt={aboutImage.description}
+                src="https://i.postimg.cc/CKq3BFHh/Sch-co-PVC.jpg"
+                alt="Schüco PVC profiles"
                 fill
                 className="object-cover"
-                data-ai-hint={aboutImage.imageHint}
+                data-ai-hint="pvc window"
               />
-            )}
           </motion.div>
           <motion.div variants={containerVariants}>
             <motion.h2 className="text-3xl md:text-4xl font-bold text-primary mb-4" variants={contentVariants}>{t.title}</motion.h2>
