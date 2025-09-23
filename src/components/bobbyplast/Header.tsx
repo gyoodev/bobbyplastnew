@@ -139,22 +139,22 @@ const Header = () => {
                     <AnimatePresence>
                       {!isScrolledOrNotHome ? (
                         <motion.div
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          <Logo />
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          className="font-bold text-2xl text-primary"
+                          className="font-bold text-2xl text-white"
                           initial={{ opacity: 0, y: -10 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -10 }}
                           transition={{ duration: 0.3 }}
                         >
                           BobbyPlast
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          <Logo />
                         </motion.div>
                       )}
                     </AnimatePresence>
