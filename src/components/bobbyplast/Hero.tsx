@@ -32,7 +32,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative h-[60vh] min-h-[500px] md:h-[70vh] lg:h-[80vh]">
+    <section className="relative h-screen min-h-[500px]">
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -45,7 +45,7 @@ const Hero = () => {
       )}
       <div className="absolute inset-0 bg-black/60" />
       <motion.div 
-        className="relative h-full flex items-end justify-center text-center pb-24 md:pb-32"
+        className="relative h-full flex items-center justify-center text-center"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -65,12 +65,12 @@ const Hero = () => {
               {t.subtitle}
             </motion.p>
             <motion.div className="flex justify-center gap-4" variants={itemVariants}>
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 group">
+              <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200">
                   <Link href="/about">
                     <span>{tLinks.about}</span>
                   </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg font-bold px-8 py-6 group">
+              <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
                   <Link href="/projects">
                     <span>{tLinks.projects}</span>
                   </Link>
