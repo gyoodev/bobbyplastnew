@@ -3,7 +3,6 @@
 
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
 import { Card, CardContent } from '@/components/ui/card';
@@ -88,8 +87,7 @@ export default function ProjectsPage() {
 
     return (
         <div className="flex flex-col min-h-screen" ref={container}>
-            <Header />
-            <main className="flex-grow">
+            <main className="flex-grow pt-20">
                 <section className="py-16 md:py-24 bg-secondary">
                     <div className="container mx-auto px-4">
                         <div className="text-center mb-12 project-title">
@@ -215,3 +213,5 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose, language, t, techT }: 
         </Dialog>
     )
 }
+
+    

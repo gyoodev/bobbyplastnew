@@ -10,7 +10,6 @@ import {
   Home,
   Rss,
   LayoutGrid,
-  ShieldCheck,
   Wrench,
   Building,
   ChevronDown,
@@ -52,7 +51,7 @@ import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import OfferRequestDialog from "./OfferRequestDialog";
 import { Skeleton } from "../ui/skeleton";
 import LanguageSwitcher from "./LanguageSwitcher";
-
+import { motion, AnimatePresence } from "framer-motion";
 
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
@@ -61,6 +60,16 @@ const Header = () => {
   const [settings, setSettings] = React.useState<SiteSettings | null>(null);
   const { language } = useLanguage();
   const t = translations[language].mobileNav;
+  const [scrolled, setScrolled] = React.useState(false);
+  const pathname = usePathname();
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   React.useEffect(() => {
     const fetchNavLinks = async () => {
@@ -113,59 +122,66 @@ const Header = () => {
     fetchNavLinks();
     fetchSettings();
   }, [])
+  
+  const isHomePage = pathname === '/';
 
   return (
     <>
-      <header className="bg-background shadow-sm sticky top-0 z-50">
+      <header className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+          (scrolled || !isHomePage) ? "bg-background shadow-md" : "bg-transparent",
+      )}>
          <div className="container mx-auto px-4">
-                <div className="flex h-20 items-center justify-between">
+            <div className="flex h-20 items-center justify-between">
+                <div className="flex-1 flex justify-start">
                     <Link href="/">
-                        <Logo />
+                        <Logo className={cn((scrolled || !isHomePage) ? "text-primary" : "text-white")}/>
                     </Link>
-                    <div className="hidden items-center gap-1 md:flex">
-                        <DesktopNav navLinks={navLinks} />
-                        <div className="flex items-center gap-2 pl-4">
-                            <LanguageSwitcher />
-                            <Button size="sm" onClick={() => setIsOfferDialogOpen(true)}>
-                                <span className="hidden lg:inline">{language === "BG" ? "Контакти" : "Contact"}</span>
-                                <Mail className="lg:hidden h-4 w-4"/>
+                </div>
+                <div className="hidden items-center gap-1 md:flex flex-1 justify-center">
+                    <DesktopNav navLinks={navLinks} scrolled={scrolled || !isHomePage} />
+                </div>
+                <div className="hidden items-center gap-2 pl-4 md:flex flex-1 justify-end">
+                    <LanguageSwitcher variant={ (scrolled || !isHomePage) ? 'ghost' : 'outline'} className={cn((scrolled || !isHomePage) ? 'text-foreground' : 'text-white border-white/50 hover:bg-white/10 hover:text-white')}/>
+                    <Button size="sm" onClick={() => setIsOfferDialogOpen(true)}>
+                        <span className="hidden lg:inline">{language === "BG" ? "Контакти" : "Contact"}</span>
+                        <Mail className="lg:hidden h-4 w-4"/>
+                    </Button>
+                </div>
+                <div className="flex items-center gap-1 md:hidden">
+                    <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
+                        <SheetTrigger asChild>
+                            <Button variant="ghost" size="icon" className={cn('hover:bg-white/10', (scrolled || !isHomePage) ? 'text-primary' : 'text-white')}>
+                                <Menu />
+                                <span className="sr-only">Open menu</span>
                             </Button>
-                        </div>
-                    </div>
-                    <div className="flex items-center gap-1 md:hidden">
-                        <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
-                            <SheetTrigger asChild>
-                                <Button variant="ghost" size="icon">
-                                    <Menu />
-                                    <span className="sr-only">Open menu</span>
-                                </Button>
-                            </SheetTrigger>
-                            <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col" showCloseButton={false}>
-                                <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
-                                    <SheetTitle>
-                                        <Logo />
-                                    </SheetTitle>
-                                    <div className="flex items-center gap-2">
-                                    <LanguageSwitcher />
-                                        <SheetClose asChild>
-                                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
-                                            <X className="h-4 w-4" />
-                                            <span className="sr-only">Close</span>
-                                            </Button>
-                                        </SheetClose>
-                                    </div>
-                                </SheetHeader>
-                                <MobileNav
-                                    navLinks={navLinks}
-                                    setOpen={setOpenMobileMenu}
-                                    onOpenOfferDialog={() => setIsOfferDialogOpen(true)}
-                                    calculatorEnabled={settings?.calculatorEnabled ?? false}
-                                />
-                            </SheetContent>
-                        </Sheet>
-                    </div>
+                        </SheetTrigger>
+                        <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col" showCloseButton={false}>
+                            <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
+                                <SheetTitle>
+                                    <Logo />
+                                </SheetTitle>
+                                <div className="flex items-center gap-2">
+                                <LanguageSwitcher />
+                                    <SheetClose asChild>
+                                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
+                                        <X className="h-4 w-4" />
+                                        <span className="sr-only">Close</span>
+                                        </Button>
+                                    </SheetClose>
+                                </div>
+                            </SheetHeader>
+                            <MobileNav
+                                navLinks={navLinks}
+                                setOpen={setOpenMobileMenu}
+                                onOpenOfferDialog={() => setIsOfferDialogOpen(true)}
+                                calculatorEnabled={settings?.calculatorEnabled ?? false}
+                            />
+                        </SheetContent>
+                    </Sheet>
                 </div>
             </div>
+          </div>
       </header>
       <OfferRequestDialog isOpen={isOfferDialogOpen} onOpenChange={setIsOfferDialogOpen} />
     </>
@@ -199,7 +215,7 @@ const ListItem = React.forwardRef<
 });
 ListItem.displayName = "ListItem";
 
-const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
+const DesktopNav = ({ navLinks, scrolled }: { navLinks: NavLinkType[], scrolled: boolean }) => {
     const { language } = useLanguage();
     const pathname = usePathname();
     const mounted = React.useRef(false);
@@ -209,7 +225,7 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
     }, []);
 
     if (!mounted.current) {
-        return <div style={{width: "450px"}}><Skeleton className="h-10 w-full" /></div>;
+        return <div style={{width: "450px"}}><Skeleton className="h-10 w-full bg-white/20" /></div>;
     }
 
     return (
@@ -219,7 +235,7 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
                      <NavigationMenuItem key={link.title.EN}>
                          {link.submenu ? (
                             <>
-                                <NavigationMenuTrigger>{link.title[language]}</NavigationMenuTrigger>
+                                <NavigationMenuTrigger className={cn("bg-transparent", scrolled ? "text-foreground" : "text-white hover:bg-white/10 focus:bg-white/10 data-[state=open]:bg-white/10")}>{link.title[language]}</NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
                                     {link.submenu.map((component) => (
@@ -234,7 +250,7 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
                             </>
                          ) : (
                             <NavigationMenuLink asChild active={pathname === link.href}>
-                                <Link href={link.href} className={cn(navigationMenuTriggerStyle(), pathname === link.href && "bg-primary/10 text-primary")}>
+                                <Link href={link.href} className={cn(navigationMenuTriggerStyle(), "bg-transparent", scrolled ? "text-foreground" : "text-white hover:bg-white/10 focus:bg-white/10", pathname === link.href && (scrolled ? "bg-accent/10 text-accent" : "bg-white/10 text-white"))}>
                                     {link.title[language]}
                                 </Link>
                             </NavigationMenuLink>
@@ -322,3 +338,5 @@ const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: 
   };
 
 export default Header;
+
+    

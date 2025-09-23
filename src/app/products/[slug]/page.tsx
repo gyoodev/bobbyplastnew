@@ -4,7 +4,6 @@ import ProductPageContent from '@/components/bobbyplast/ProductPageContent';
 import { firestore } from '@/lib/firebase/client';
 import { doc, getDoc } from 'firebase/firestore';
 import type { Product } from '@/lib/types';
-import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 
 async function getProduct(slug: string): Promise<Product | null> {
@@ -31,11 +30,12 @@ export default async function ProductPage({ params }: { params: { slug: string }
     
     return (
         <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow">
+            <main className="flex-grow pt-20">
                 <ProductPageContent product={product} />
             </main>
             <Footer socialLinks={[]} />
         </div>
     )
 }
+
+    

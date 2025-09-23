@@ -3,8 +3,16 @@
 
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
+import type { VariantProps } from "class-variance-authority";
+import type { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-export default function LanguageSwitcher() {
+interface LanguageSwitcherProps extends React.ComponentProps<typeof Button> {
+    variant?: VariantProps<typeof buttonVariants>["variant"];
+}
+
+
+export default function LanguageSwitcher({ className, variant = 'ghost' }: LanguageSwitcherProps) {
   const { language, setLanguage } = useLanguage();
 
   const toggleLanguage = () => {
@@ -12,8 +20,10 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <Button variant="ghost" size="sm" onClick={toggleLanguage} className="w-12">
+    <Button variant={variant} size="sm" onClick={toggleLanguage} className={cn("w-12", className)}>
       {language === "BG" ? "EN" : "BG"}
     </Button>
   );
 }
+
+    

@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from 'react';
-import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -147,8 +146,7 @@ export default function CalculatorPage() {
 
     return (
         <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow container mx-auto px-4 py-12 md:py-16">
+            <main className="flex-grow pt-20 container mx-auto px-4 py-12 md:py-16">
                 <div className="max-w-3xl mx-auto">
                      <Card>
                         <CardHeader>
@@ -353,3 +351,5 @@ export default function CalculatorPage() {
         </div>
     );
 }
+
+    

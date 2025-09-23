@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
 import { translations } from '@/lib/data/translations';
@@ -58,8 +57,7 @@ export default function AboutPage() {
     if (loading) {
         return (
             <div className="flex flex-col min-h-screen">
-                <Header />
-                <main className="flex-grow container mx-auto px-4 py-16">
+                <main className="flex-grow pt-20 container mx-auto px-4 py-16">
                      <div className="text-center mb-12">
                         <Skeleton className="h-12 w-2/3 mx-auto mb-4" />
                         <Skeleton className="h-6 w-1/2 mx-auto" />
@@ -82,8 +80,7 @@ export default function AboutPage() {
 
     return (
         <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow bg-secondary">
+            <main className="flex-grow pt-20 bg-secondary">
                 <div className="container mx-auto px-4 py-12 md:py-24">
                     <div className="text-center mb-12 about-page-title">
                         <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">{title || t.title}</h1>
@@ -143,3 +140,5 @@ export default function AboutPage() {
         </div>
     );
 };
+
+    

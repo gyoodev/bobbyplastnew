@@ -4,7 +4,6 @@
 import { useEffect } from 'react'
 import { useLanguage } from '@/context/language-context'
 import { translations } from '@/lib/data/translations'
-import Header from '@/components/bobbyplast/Header'
 import Footer from '@/components/bobbyplast/Footer'
 import ErrorDisplay from '@/components/bobbyplast/ErrorDisplay'
 import { Button } from '@/components/ui/button'
@@ -26,8 +25,7 @@ export default function GlobalError({
     
     return (
         <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow flex items-center justify-center">
+            <main className="flex-grow pt-20 flex items-center justify-center">
                  <ErrorDisplay
                     statusCode={500}
                     title={t.genericError.title}
@@ -48,3 +46,5 @@ export default function GlobalError({
         </div>
     )
 }
+
+    

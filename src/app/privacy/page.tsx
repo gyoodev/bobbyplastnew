@@ -1,6 +1,6 @@
+
 "use client";
 
-import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
 import { useGSAP } from '@gsap/react';
@@ -18,8 +18,7 @@ export default function PrivacyPage() {
 
     return (
         <div className="flex flex-col min-h-screen" ref={container}>
-            <Header />
-            <main className="flex-grow container mx-auto px-4 py-12 md:py-16">
+            <main className="flex-grow pt-20 container mx-auto px-4 py-12 md:py-16">
                 <div className="prose lg:prose-xl max-w-4xl mx-auto prose-anim">
                     <h1>{isBG ? "Политика за поверителност" : "Privacy Policy"}</h1>
                     <p>{isBG ? "Последна актуализация: 25 юли 2024 г." : "Last updated: July 25, 2024"}</p>
@@ -47,3 +46,5 @@ export default function PrivacyPage() {
         </div>
     );
 };
+
+    

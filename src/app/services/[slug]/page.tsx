@@ -4,7 +4,6 @@ import ServicePageContent from '@/components/bobbyplast/ServicePageContent';
 import { firestore } from '@/lib/firebase/client';
 import { doc, getDoc } from 'firebase/firestore';
 import type { Service } from '@/lib/types';
-import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 
 
@@ -32,11 +31,12 @@ export default async function ServicePage({ params }: { params: { slug: string }
     
     return (
        <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow">
+            <main className="flex-grow pt-20">
                 <ServicePageContent service={service} />
             </main>
             <Footer socialLinks={[]} />
        </div>
     )
 }
+
+    

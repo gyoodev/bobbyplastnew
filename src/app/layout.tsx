@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/components/bobbyplast/ThemeProvider';
 import BannersWrapper from '@/components/bobbyplast/BannersWrapper';
 import { LanguageProvider } from '@/context/language-context';
 import ReCaptchaProvider from '@/components/bobbyplast/ReCaptchaProvider';
+import Header from '@/components/bobbyplast/Header';
 
 
 export const metadata: Metadata = {
@@ -28,13 +29,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Since we are moving to client-side fetching for settings on the homepage,
-  // we can simplify this layout. The dynamic metadata part is removed
-  // to avoid server-side data fetching here.
-  // We can add a client component to handle dynamic title updates if needed.
-
-  // We are also removing the logic to get and pass settings to children,
-  // as components will now fetch their own data on the client side.
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -53,6 +47,7 @@ export default async function RootLayout({
           <LanguageProvider>
             <ReCaptchaProvider>
                 <BannersWrapper />
+                <Header />
                 {children}
                 <Toaster />
             </ReCaptchaProvider>
@@ -62,3 +57,5 @@ export default async function RootLayout({
     </html>
   );
 }
+
+    

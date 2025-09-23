@@ -2,7 +2,6 @@
 "use client";
 
 import { useLanguage } from '@/context/language-context';
-import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 import ErrorDisplay from '@/components/bobbyplast/ErrorDisplay';
 import { translations } from '@/lib/data/translations';
@@ -15,8 +14,7 @@ export default function NotFound() {
 
     return (
         <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-grow flex items-center justify-center">
+            <main className="flex-grow pt-20 flex items-center justify-center">
                 <ErrorDisplay 
                     statusCode={404}
                     title={t.notFound.title}
@@ -28,3 +26,5 @@ export default function NotFound() {
         </div>
     )
 }
+
+    

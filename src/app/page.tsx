@@ -1,7 +1,6 @@
 
 "use client";
 
-import Header from '@/components/bobbyplast/Header';
 import Hero from '@/components/bobbyplast/Hero';
 import Services from '@/components/bobbyplast/Services';
 import About from '@/components/bobbyplast/About';
@@ -40,7 +39,6 @@ export default function Home() {
 
   return (
       <div className="flex flex-col min-h-screen">
-        <Header />
         <main className="flex-grow">
           <Hero />
           <Services />
@@ -57,3 +55,5 @@ export default function Home() {
       </div>
   );
 }
+
+    

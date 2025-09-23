@@ -43,7 +43,7 @@ const Hero = () => {
   }, { scope: container });
 
   return (
-    <section className="h-[60vh] min-h-[500px] md:h-[70vh] lg:h-screen" ref={container}>
+    <section className="h-[60vh] min-h-[500px] md:h-[70vh] lg:h-screen relative" ref={container}>
       {heroImage && (
         <Image
           src={heroImage.imageUrl}
@@ -55,26 +55,22 @@ const Hero = () => {
         />
       )}
       <div className="absolute inset-0 bg-black/60" />
-      <div className="relative h-full flex flex-col justify-between py-16 md:py-24">
+      <div className="relative h-full flex items-center justify-center text-center">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="max-w-3xl mx-auto">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 hero-title text-white">
               {t.title}
             </h1>
             <p className="text-lg md:text-xl mb-8 hero-subtitle text-white">
               {t.subtitle}
             </p>
+            <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 hero-button group">
+                <Link href="#">
+                <span>{t.button}</span>
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
+                </Link>
+            </Button>
           </div>
-        </div>
-        <div className="container mx-auto px-4">
-            <div className="text-center">
-                <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200 text-lg font-bold px-8 py-6 hero-button group">
-                    <Link href="#">
-                    <span>{t.button}</span>
-                    <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-2" />
-                    </Link>
-                </Button>
-            </div>
         </div>
       </div>
     </section>
@@ -82,3 +78,5 @@ const Hero = () => {
 };
 
 export default Hero;
+
+    

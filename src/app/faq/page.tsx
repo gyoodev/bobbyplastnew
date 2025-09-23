@@ -1,6 +1,6 @@
+
 "use client";
 
-import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { useLanguage } from '@/context/language-context';
@@ -69,8 +69,7 @@ export default function FaqPage() {
 
     return (
         <div className="flex flex-col min-h-screen" ref={container}>
-            <Header />
-            <main className="flex-grow container mx-auto px-4 py-12 md:py-16">
+            <main className="flex-grow pt-20 container mx-auto px-4 py-12 md:py-16">
                 <div className="max-w-4xl mx-auto">
                     <div className="text-center mb-12 faq-title">
                         <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4">{isBG ? "Често задавани въпроси" : "Frequently Asked Questions"}</h1>
@@ -93,3 +92,5 @@ export default function FaqPage() {
         </div>
     );
 }
+
+    
