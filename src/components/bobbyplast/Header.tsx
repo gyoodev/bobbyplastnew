@@ -124,51 +124,26 @@ const Header = () => {
   }, [])
   
   const isHomePage = pathname === '/';
-  const showTextLogo = !scrolled && isHomePage;
+  const isScrolledOrNotHome = scrolled || !isHomePage;
 
   return (
     <>
       <header className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          (scrolled || !isHomePage) ? "bg-background shadow-md" : "bg-transparent",
+          isScrolledOrNotHome ? "bg-background shadow-md" : "bg-transparent",
       )}>
          <div className="container mx-auto px-4">
             <div className="flex h-20 items-center justify-between">
                 <div className="flex-1 flex justify-start">
-                    <Link href="/" className="relative h-12 w-40 flex items-center">
-                        <AnimatePresence>
-                            {showTextLogo && (
-                                <motion.span 
-                                    className="absolute inset-0 flex items-center font-bold text-2xl text-white"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{ duration: 0.3 }}
-                                >
-                                    BobbyPlast
-                                </motion.span>
-                            )}
-                        </AnimatePresence>
-                        <AnimatePresence>
-                            {!showTextLogo && (
-                                <motion.div
-                                    className="absolute inset-0"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{ duration: 0.3 }}
-                                >
-                                    <Logo />
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
+                    <Link href="/" className="relative h-12 w-48 flex items-center">
+                        <Logo className={cn(isScrolledOrNotHome ? 'brightness-0' : '')} />
                     </Link>
                 </div>
                 <div className="hidden items-center gap-1 md:flex flex-1 justify-center">
-                    <DesktopNav navLinks={navLinks} scrolled={scrolled || !isHomePage} />
+                    <DesktopNav navLinks={navLinks} scrolled={isScrolledOrNotHome} />
                 </div>
                 <div className="hidden items-center gap-2 pl-4 md:flex flex-1 justify-end">
-                    <LanguageSwitcher variant={ (scrolled || !isHomePage) ? 'ghost' : 'outline'} className={cn((scrolled || !isHomePage) ? 'text-foreground' : 'text-white border-white/50 hover:bg-white/10 hover:text-white')}/>
+                    <LanguageSwitcher variant={ isScrolledOrNotHome ? 'ghost' : 'outline'} className={cn(isScrolledOrNotHome ? 'text-foreground' : 'text-white border-white/50 hover:bg-white/10 hover:text-white')}/>
                     <Button size="sm" onClick={() => setIsOfferDialogOpen(true)}>
                         <span className="hidden lg:inline">{language === "BG" ? "Контакти" : "Contact"}</span>
                         <Mail className="lg:hidden h-4 w-4"/>
@@ -177,7 +152,7 @@ const Header = () => {
                 <div className="flex items-center gap-1 md:hidden">
                     <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
                         <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon" className={cn('hover:bg-white/10', (scrolled || !isHomePage) ? 'text-primary' : 'text-white')}>
+                            <Button variant="ghost" size="icon" className={cn('hover:bg-white/10', isScrolledOrNotHome ? 'text-primary' : 'text-white')}>
                                 <Menu />
                                 <span className="sr-only">Open menu</span>
                             </Button>
