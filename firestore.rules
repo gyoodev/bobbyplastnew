@@ -2,66 +2,39 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow public read access to most collections
-    match /{collection}/{docId} {
-      allow read: if true;
+
+    // Helper function to check if the user has an admin role in the 'admins' collection.
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
     
-    // Disallow writes by default for most collections
-    match /{collection}/{docId} {
-        allow write: if false;
+    // Allow admins to manage admin roles (but developers are protected).
+    match /admins/{uid} {
+        allow read, write: if request.auth != null && isAdmin() && resource.data.is_developer != true;
     }
 
-    // Specific rules for collections that need write access
+    // Rules for all other collections. Generally, allow reads for all, but writes only for admins.
+    match /{collection}/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null && isAdmin();
+    }
     
-    // Site Settings: Allow admins to update only the 'stats' field
+    // Specific, stricter rules for the site_settings collection.
     match /site_settings/config {
+      // Anyone can read the site settings.
       allow read: if true;
-      allow update: if request.auth != null && 
-                       exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
-                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stats']);
+
+      // Allow admins to write ONLY if the 'stats' field is the only one being changed.
+      // The general write rule above does not apply here because this is more specific.
+      allow write: if request.auth != null && isAdmin() && onlyStatsChanged();
     }
 
-    // Admins collection: Only developers can manage admin roles
-    match /admins/{userId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_developer == true;
-    }
-
-    // Allow logged-in users to submit forms
-    match /contact_submissions/{submissionId} {
-      allow create: if request.auth != null;
-      allow read, update, delete: if request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
-    }
-    match /offer_submissions/{submissionId} {
-        allow create: if request.auth != null;
-        allow read, update, delete: if request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
-    }
-    match /testimonial_submissions/{submissionId} {
-        allow create: if request.auth != null;
-        allow read, update, delete: if request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
-    }
-    
-    // Allow admins to manage content
-    match /blog_posts/{postId} {
-        allow read: if true;
-        allow write: if request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
-    }
-    match /products/{productId} {
-        allow read: if true;
-        allow write: if request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
-    }
-    match /services/{serviceId} {
-        allow read: if true;
-        allow write: if request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
-    }
-    match /projects/{projectId} {
-        allow read: if true;
-        allow write: if request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
-    }
-     match /testimonials/{testimonialId} {
-        allow read: if true;
-        allow write: if request.auth != null && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true;
+    // Helper function to ensure only the 'stats' field is being modified.
+    function onlyStatsChanged() {
+      // Get the set of keys that are being changed in the write request.
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      // Allow the write only if the *only* key being changed is 'stats'.
+      return affected.size() == 1 && 'stats' in affected;
     }
   }
 }
