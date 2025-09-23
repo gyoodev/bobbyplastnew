@@ -89,18 +89,16 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
         e.preventDefault();
         setIsSaving(true);
         try {
+            // Determine if title has changed to regenerate slug and title_en
+            const titleChanged = !post || formData.title_bg !== post.title_bg;
             let titleEN = post?.title_en || "";
             let slug = post?.slug || "";
-
-            // Determine if the title has changed. This is true for new posts or if the BG title differs.
-            const titleChanged = !post || formData.title_bg !== post.title_bg;
 
             if (titleChanged && formData.title_bg) {
                 const { translatedText } = await translateText({ text: formData.title_bg, targetLang: 'EN-GB' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
                 slug = slugify(titleEN);
-            }
-             if (!slug && titleEN) { // Fallback for new posts or posts without a slug after potential previous errors
+            } else if (!slug && titleEN) {
                 slug = slugify(titleEN);
             }
 
@@ -108,24 +106,27 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 throw new Error("Could not generate a slug for the blog post. Ensure the title is not empty.");
             }
 
+            // Determine if content has changed to regenerate previews and content_en
+            const contentChanged = !post || formData.content_bg !== post.content_bg;
             let contentEN = post?.content_en || "";
-             if (!contentEN && formData.content_bg) {
-                const { translatedText } = await translateText({ text: formData.content_bg, targetLang: 'EN-GB' });
-                contentEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
-            }
-
             let previewBG = post?.preview_bg || "";
-            if (!previewBG && formData.content_bg) {
-                const { previewText } = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
-                previewBG = previewText;
-            }
-
             let previewEN = post?.preview_en || "";
-            if (!previewEN && contentEN) {
-                 const { previewText } = await generateBlogPreviews({ title: titleEN, content: contentEN });
-                 previewEN = previewText;
+
+            if (contentChanged && formData.content_bg) {
+                // Generate BG preview from BG content
+                const { previewText: newPreviewBG } = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
+                previewBG = newPreviewBG;
+
+                // Translate BG content and new BG preview to EN
+                const [{ translatedText: newContentEN }, { translatedText: newPreviewEN }] = await Promise.all([
+                    translateText({ text: formData.content_bg, targetLang: 'EN-GB' }),
+                    translateText({ text: previewBG, targetLang: 'EN-GB' })
+                ]);
+                contentEN = newContentEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                previewEN = newPreviewEN.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
 
+            // Handle image upload
             let imageUrl = post?.image_url || '';
             if (imageFile) {
                 const uploadFormData = new FormData();
@@ -154,7 +155,7 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 published_at: post ? new Date(post.published_at) : serverTimestamp(),
                 view_count: post?.view_count || 0,
                 like_count: post?.like_count || 0,
-            }
+            };
 
             if (post) {
                 await setDoc(doc(firestore, "blog_posts", post.id), dataToSave, { merge: true });
