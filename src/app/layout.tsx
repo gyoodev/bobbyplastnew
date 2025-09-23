@@ -6,7 +6,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/bobbyplast/ThemeProvider';
 import BannersWrapper from '@/components/bobbyplast/BannersWrapper';
 import { LanguageProvider } from '@/context/language-context';
-import ReCaptchaProvider from '@/components/bobbyplast/ReCaptchaProvider';
 import Header from '@/components/bobbyplast/Header';
 
 
@@ -45,12 +44,10 @@ export default async function RootLayout({
             disableTransitionOnChange
         >
           <LanguageProvider>
-            <ReCaptchaProvider>
-                <BannersWrapper />
-                <Header />
-                {children}
-                <Toaster />
-            </ReCaptchaProvider>
+              <BannersWrapper />
+              <Header />
+              {children}
+              <Toaster />
           </LanguageProvider>
         </ThemeProvider>
       </body>

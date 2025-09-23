@@ -26,7 +26,6 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 
 const testimonialFormSchema = z.object({
@@ -34,7 +33,6 @@ const testimonialFormSchema = z.object({
   email: z.string().email("Invalid email address."),
   rating: z.number().min(1).max(5),
   message: z.string().min(10, "Message must be at least 10 characters.").max(500, "Message is too long."),
-  recaptchaToken: z.string(),
 });
 
 type TestimonialFormData = z.infer<typeof testimonialFormSchema>;
@@ -44,7 +42,6 @@ const TestimonialSubmissionDialog = ({ open, onOpenChange }: { open: boolean, on
     const { language } = useLanguage();
     const t = translations[language].testimonials.dialog;
     const { toast } = useToast();
-    const { executeRecaptcha } = useGoogleReCaptcha();
 
     const form = useForm<TestimonialFormData>({
         resolver: zodResolver(testimonialFormSchema),
@@ -53,21 +50,15 @@ const TestimonialSubmissionDialog = ({ open, onOpenChange }: { open: boolean, on
             email: "",
             rating: 0,
             message: "",
-            recaptchaToken: "",
         },
     });
 
     const onSubmit = async (data: TestimonialFormData) => {
-        if (!executeRecaptcha) {
-            console.error("ReCaptcha not available");
-            return;
-        }
-        const token = await executeRecaptcha('testimonial_submission');
         try {
             const response = await fetch('/api/testimonials', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...data, recaptchaToken: token }),
+                body: JSON.stringify(data),
             });
             const result = await response.json();
             if (!response.ok) throw new Error(result.message || 'Server error');

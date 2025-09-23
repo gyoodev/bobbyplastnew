@@ -26,7 +26,6 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
-import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -34,7 +33,6 @@ const formSchema = z.object({
   email: z.string().email("Invalid email address."),
   message: z.string().min(10, "Message must be at least 10 characters.").max(500, "Message is too long."),
   language: z.string({ required_error: "Please select a language." }),
-  recaptchaToken: z.string(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -43,7 +41,6 @@ export function ContactForm() {
   const { toast } = useToast();
   const { language } = useLanguage();
   const t = translations[language].contactForm;
-  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -53,29 +50,17 @@ export function ContactForm() {
       email: "",
       message: "",
       language: language,
-      recaptchaToken: "",
     },
   });
 
   async function onSubmit(data: FormData) {
-     if (!executeRecaptcha) {
-        console.error("ReCaptcha not available");
-        toast({
-            variant: "destructive",
-            title: t.errorTitle,
-            description: "ReCaptcha is not working. Please try again later.",
-        });
-        return;
-    }
-    const token = await executeRecaptcha('contact_form');
-    
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ ...data, recaptchaToken: token }),
+        body: JSON.stringify(data),
       });
 
       const result = await response.json();
@@ -90,7 +75,7 @@ export function ContactForm() {
       });
       form.reset();
       // Keep form values after reset if needed, for example:
-      form.reset({ ...data, message: '', name: '', phone: '', email: '', recaptchaToken: '' });
+      form.reset({ ...data, message: '', name: '', phone: '', email: '' });
     } catch (error: any) {
       toast({
         variant: "destructive",
