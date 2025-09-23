@@ -55,7 +55,7 @@ const Hero = () => {
       )}
       <div className="absolute inset-0 bg-black/60" />
       <motion.div 
-        className="relative h-full flex items-end justify-center text-center pb-24"
+        className="relative h-full flex items-end justify-center text-center pb-32"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -69,7 +69,7 @@ const Hero = () => {
               {t.title}
             </motion.h1>
             <motion.p 
-              className="text-lg md:text-xl mb-8 text-white"
+              className="text-lg md:text-xl mb-12 text-white"
               variants={subtitleVariants}
             >
               {t.subtitle}
