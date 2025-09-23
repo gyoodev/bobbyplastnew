@@ -1,5 +1,6 @@
 
 
+
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -70,6 +71,7 @@ export type BlogPost = {
 
 export type Service = {
     id: string;
+    slug: string;
     title_en: string;
     title_bg: string;
     subtitle_en: string;
