@@ -105,24 +105,14 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 throw new Error("Could not generate a slug for the blog post. Ensure the title is not empty.");
             }
 
-            const contentChanged = !post || formData.content_bg !== post.content_bg;
             let contentEN = post?.content_en || "";
-            let previewBG = post?.preview_bg || "";
-            let previewEN = post?.preview_en || "";
-
-            if (contentChanged && formData.content_bg) {
-                // Generate BG preview from BG content
-                const previewResult = await generateBlogPreviews({ title: formData.title_bg, content: formData.content_bg });
-                previewBG = previewResult.previewText;
-
-                // Translate BG content and preview to EN
-                const [contentEnResult, previewEnResult] = await Promise.all([
-                    translateText({ text: formData.content_bg, targetLang: 'EN-GB' }),
-                    translateText({ text: previewBG, targetLang: 'EN-GB' })
-                ]);
-                contentEN = contentEnResult.translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
-                previewEN = previewEnResult.translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+            if (formData.content_bg && (!post || formData.content_bg !== post.content_bg)) {
+                const translationResult = await translateText({ text: formData.content_bg, targetLang: 'EN-GB' });
+                contentEN = translationResult.translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
+
+            const previewBG = formData.content_bg.substring(0, 100);
+            const previewEN = contentEN.substring(0, 100);
 
             let imageUrl = post?.image_url || '';
             if (imageFile) {
