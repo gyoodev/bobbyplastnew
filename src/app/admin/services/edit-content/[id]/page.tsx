@@ -27,14 +27,17 @@ export default function EditServiceContentPage({ params }: { params: { id: strin
     const [contentBG, setContentBG] = useState("");
     const { toast } = useToast();
     const router = useRouter();
-    const { id } = params;
 
     useEffect(() => {
         setPageTitle(t.editContentTitle);
     }, [language, setPageTitle, t.editContentTitle]);
 
     useEffect(() => {
-        if (!id) return;
+        const { id } = params;
+        if (!id) {
+            setLoading(false);
+            return;
+        }
         const fetchService = async () => {
             try {
                 const docRef = doc(firestore, "services", id as string);
@@ -46,14 +49,16 @@ export default function EditServiceContentPage({ params }: { params: { id: strin
                 }
             } catch (error) {
                 console.error("Failed to fetch service:", error);
+                toast({ variant: "destructive", title: "Error", description: "Failed to fetch service data." });
             } finally {
                 setLoading(false);
             }
         };
         fetchService();
-    }, [id]);
+    }, [params, toast]);
     
     const handleSave = async () => {
+        const { id } = params;
         if (!service || !id) return;
         setIsSaving(true);
         try {

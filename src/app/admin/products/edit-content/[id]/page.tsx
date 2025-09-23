@@ -27,14 +27,18 @@ export default function EditProductContentPage({ params }: { params: { id: strin
     const [contentBG, setContentBG] = useState("");
     const { toast } = useToast();
     const router = useRouter();
-    const { id } = params;
 
     useEffect(() => {
         setPageTitle(t.editContentTitle);
     }, [language, setPageTitle, t.editContentTitle]);
 
     useEffect(() => {
-        if (!id) return;
+        const { id } = params;
+        if (!id) {
+            setLoading(false);
+            return;
+        };
+
         const fetchProduct = async () => {
             try {
                 const docRef = doc(firestore, "products", id as string);
@@ -46,14 +50,16 @@ export default function EditProductContentPage({ params }: { params: { id: strin
                 }
             } catch (error) {
                 console.error("Failed to fetch product:", error);
+                toast({ variant: "destructive", title: "Error", description: "Failed to fetch product data." });
             } finally {
                 setLoading(false);
             }
         };
         fetchProduct();
-    }, [id]);
+    }, [params, toast]);
     
     const handleSave = async () => {
+        const { id } = params;
         if (!product || !id) return;
         setIsSaving(true);
         try {
