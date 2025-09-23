@@ -7,16 +7,6 @@ import type { Product } from '@/lib/types';
 import Header from '@/components/bobbyplast/Header';
 import Footer from '@/components/bobbyplast/Footer';
 
-// This function is commented out as we are moving to dynamic fetching on the client
-// to simplify the build process and align with the rest of the site's data fetching strategy.
-// export async function generateStaticParams() {
-//   const productSnapshot = await getDocs(collection(firestore, "products"));
-//   const products = productSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() as Omit<Product, 'id'> }));
-//   return products.map((product) => ({
-//     slug: product.id,
-//   }));
-// }
-
 async function getProduct(slug: string): Promise<Product | null> {
     try {
         const docRef = doc(firestore, "products", slug);
@@ -42,7 +32,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
     return (
         <div className="flex flex-col min-h-screen">
             <Header />
-             <main className="flex-grow">
+            <main className="flex-grow">
                 <ProductPageContent product={product} />
             </main>
             <Footer socialLinks={[]} />

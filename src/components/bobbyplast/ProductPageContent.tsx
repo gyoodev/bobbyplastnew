@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -14,7 +15,7 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
   
     if (!product) {
         return (
-            <main className="flex-grow">
+            <>
                 <section className="py-16 md:py-24 bg-secondary">
                     <div className="container mx-auto px-4">
                             <div className="mb-8">
@@ -32,14 +33,14 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
                         </div>
                     </div>
                 </section>
-            </main>
+            </>
         )
     }
 
     const title = language === 'BG' ? product.title_bg : product.title_en;
     
     return (
-        <main>
+        <>
           <section className="py-16 md:py-24 bg-secondary">
             <div className="container mx-auto px-4">
                 <div className="mb-8">
@@ -76,7 +77,7 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
             </div>
           </section>
           <Contact settings={null} />
-        </main>
+        </>
     );
   }
 

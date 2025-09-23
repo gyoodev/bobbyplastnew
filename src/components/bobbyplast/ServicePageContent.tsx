@@ -15,7 +15,7 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
   
     if (!service) {
         return (
-             <main className="flex-grow">
+             <>
                 <section className="py-16 md:py-24 bg-secondary">
                     <div className="container mx-auto px-4">
                             <div className="mb-8">
@@ -33,7 +33,7 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                         </div>
                     </div>
                 </section>
-            </main>
+            </>
         )
     }
 
@@ -41,7 +41,7 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
     const subtitle = language === 'BG' ? service.subtitle_bg : service.subtitle_en;
     
     return (
-        <main>
+        <>
           <section className="py-16 md:py-24 bg-secondary">
             <div className="container mx-auto px-4">
                 <div className="mb-8">
@@ -78,7 +78,7 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
             </div>
           </section>
           <Contact settings={null} />
-        </main>
+        </>
     );
   }
 
