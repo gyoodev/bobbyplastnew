@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { translations } from "@/lib/data/translations";
 import { motion } from "framer-motion";
 import {
@@ -74,6 +74,8 @@ export default function ProjectsPage() {
         },
     };
     
+    if (!language) return null;
+    
     const t = translations[language].projects;
     const techT = translations[language].technologies;
 
@@ -105,7 +107,7 @@ export default function ProjectsPage() {
                             {loading ? (
                                 Array.from({ length: 6 }).map((_, i) => (
                                     <div key={i}>
-                                        <Card className="h-[360px]"><CardContent className="p-6"><Skeleton className="w-full h-full" /></CardContent></Card>
+                                        <Card className="h-[360px]"><Skeleton className="w-full h-full" /></Card>
                                     </div>
                                 ))
                             ) : (
@@ -135,6 +137,7 @@ export default function ProjectsPage() {
                                                         className="text-sm uppercase tracking-widest transition-opacity duration-300 group-hover:opacity-100 md:opacity-0"
                                                         initial={{ opacity: 0}}
                                                         animate={{ opacity: 1}}
+                                                        transition={{delay: 0.1}}
                                                     >
                                                         {t.category}
                                                     </motion.p>
