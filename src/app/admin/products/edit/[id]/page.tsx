@@ -17,14 +17,16 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
     const t = translations[language].adminProducts;
     const [product, setProduct] = useState<Product | null>(null);
     const [loading, setLoading] = useState(true);
+    const productId = params.id;
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        if (!productId) return;
         const fetchProduct = async () => {
-            const docRef = doc(firestore, "products", params.id);
+            const docRef = doc(firestore, "products", productId);
             const docSnap = await getDoc(docRef);
             if (docSnap.exists()) {
                 setProduct({ id: docSnap.id, ...docSnap.data() } as Product);
@@ -34,7 +36,7 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
             setLoading(false);
         };
         fetchProduct();
-    }, [params.id]);
+    }, [productId]);
 
     if (loading) {
         return (

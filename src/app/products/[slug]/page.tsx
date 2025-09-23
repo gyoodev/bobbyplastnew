@@ -20,6 +20,18 @@ async function getProduct(slug: string): Promise<Product | null> {
     }
 }
 
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const product = await getProduct(params.slug);
+  if (!product) {
+    return {
+      title: 'Product Not Found'
+    }
+  }
+  return {
+    title: product.title_en,
+  }
+}
+
 
 export default async function ProductPage({ params }: { params: { slug: string } }) {
     const product = await getProduct(params.slug);
@@ -37,5 +49,3 @@ export default async function ProductPage({ params }: { params: { slug: string }
         </div>
     )
 }
-
-    

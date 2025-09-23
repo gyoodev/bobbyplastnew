@@ -17,14 +17,16 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
     const t = translations[language].adminProjects;
     const [project, setProject] = useState<Project | null>(null);
     const [loading, setLoading] = useState(true);
+    const projectId = params.id;
 
     useEffect(() => {
         setPageTitle(t.dialog.editTitle);
     }, [language, setPageTitle, t.dialog.editTitle]);
 
     useEffect(() => {
+        if (!projectId) return;
         const fetchProject = async () => {
-            const docRef = doc(firestore, "projects", params.id);
+            const docRef = doc(firestore, "projects", projectId);
             const docSnap = await getDoc(docRef);
             if (docSnap.exists()) {
                 setProject({ id: docSnap.id, ...docSnap.data() } as Project);
@@ -34,7 +36,7 @@ export default function EditProjectPage({ params }: { params: { id: string } }) 
             setLoading(false);
         };
         fetchProject();
-    }, [params.id]);
+    }, [projectId]);
 
     if (loading) {
         return (

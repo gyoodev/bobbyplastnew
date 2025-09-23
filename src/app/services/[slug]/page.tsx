@@ -21,6 +21,19 @@ async function getService(slug: string): Promise<Service | null> {
     }
 }
 
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const service = await getService(params.slug);
+  if (!service) {
+    return {
+      title: 'Service Not Found'
+    }
+  }
+  return {
+    title: service.title_en,
+    description: service.subtitle_en,
+  }
+}
+
 
 export default async function ServicePage({ params }: { params: { slug: string } }) {
     const service = await getService(params.slug);
@@ -38,5 +51,3 @@ export default async function ServicePage({ params }: { params: { slug: string }
        </div>
     )
 }
-
-    

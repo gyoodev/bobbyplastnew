@@ -31,6 +31,20 @@ async function getPost(slug: string): Promise<BlogPost | null> {
     }
 }
 
+// Ensure metadata is serializable
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const post = await getPost(params.slug);
+  if (!post) {
+    return {
+      title: 'Post Not Found'
+    }
+  }
+  return {
+    title: post.title_en,
+    description: post.preview_en,
+  }
+}
+
 export default async function BlogPostPage({ params }: { params: { slug: string } }) {
     const post = await getPost(params.slug);
   
@@ -47,5 +61,3 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         </div>
     )
 }
-
-    
