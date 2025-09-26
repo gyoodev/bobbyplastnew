@@ -124,7 +124,7 @@ type ToastActionElement = React.ReactElement<typeof ToastAction>
 const ToastIcon = ({ variant }: { variant: ToastProps['variant'] }) => {
     switch (variant) {
         case "destructive":
-            return <AlertCircle className="h-6 w-6 text-white" />;
+            return <AlertCircle className="h-6 w-6 text-destructive-foreground" />;
         case "success":
             return <CheckCircle2 className="h-6 w-6 text-white" />;
         default:
