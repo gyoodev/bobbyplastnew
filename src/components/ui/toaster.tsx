@@ -20,8 +20,10 @@ export function Toaster() {
         return (
           <Toast key={id} variant={variant} {...props}>
             <div className="flex items-start space-x-3">
-              <ToastIcon variant={variant} />
-              <div className="grid gap-1">
+              <div className="flex-shrink-0">
+                <ToastIcon variant={variant} />
+              </div>
+              <div className="grid gap-1 flex-1">
                 {title && <ToastTitle>{title}</ToastTitle>}
                 {description && (
                   <ToastDescription>{description}</ToastDescription>

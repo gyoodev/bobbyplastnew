@@ -122,13 +122,14 @@ type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>
 type ToastActionElement = React.ReactElement<typeof ToastAction>
 
 const ToastIcon = ({ variant }: { variant: ToastProps['variant'] }) => {
+    const iconClass = "h-6 w-6";
     switch (variant) {
         case "destructive":
-            return <AlertCircle className="h-6 w-6 text-destructive-foreground" />;
+            return <AlertCircle className={cn(iconClass, "text-destructive-foreground")} />;
         case "success":
-            return <CheckCircle2 className="h-6 w-6 text-white" />;
+            return <CheckCircle2 className={cn(iconClass, "text-white")} />;
         default:
-            return <Info className="h-6 w-6" />;
+            return <Info className={iconClass} />;
     }
 };
 
