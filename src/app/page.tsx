@@ -41,7 +41,7 @@ export default function Home() {
   return (
       <div className="flex flex-col min-h-screen">
         <main className="flex-grow">
-          <Hero />
+          <Hero settings={settings} />
           <Services />
           <About settings={settings} />
           <Stats settings={settings} />
@@ -56,5 +56,3 @@ export default function Home() {
       </div>
   );
 }
-
-    

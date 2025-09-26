@@ -1,5 +1,4 @@
 
-
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -148,6 +147,10 @@ export type SiteSettings = {
     siteName: string;
     metaDescription: string;
     metaAuthor: string;
+    hero_title_bg: string;
+    hero_title_en: string;
+    hero_subtitle_bg: string;
+    hero_subtitle_en: string;
     contactEmail: string;
     contactPhone: string;
     address: string;

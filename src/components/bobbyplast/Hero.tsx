@@ -8,12 +8,16 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { User, Briefcase } from "lucide-react";
+import type { SiteSettings } from "@/lib/types";
 
-const Hero = () => {
+const Hero = ({ settings }: { settings: SiteSettings | null }) => {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const { language } = useLanguage();
   const t = translations[language].hero;
   const tLinks = translations[language].footer.links;
+
+  const title = language === 'BG' ? settings?.hero_title_bg : settings?.hero_title_en;
+  const subtitle = language === 'BG' ? settings?.hero_subtitle_bg : settings?.hero_subtitle_en;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -55,13 +59,13 @@ const Hero = () => {
               className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4 text-white"
               variants={itemVariants}
             >
-              {t.title}
+              {title || t.title}
             </motion.h1>
             <motion.p 
               className="text-lg md:text-xl mb-8 text-white"
               variants={itemVariants}
             >
-              {t.subtitle}
+              {subtitle || t.subtitle}
             </motion.p>
             <motion.div className="flex justify-center gap-4 mt-16" variants={itemVariants}>
               <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200">

@@ -491,6 +491,12 @@ export const translations = {
             metaDescription: "Meta Description",
             metaAuthor: "Meta Author",
         },
+        hero: {
+            title: "Hero Section Content",
+            description: "Manage the content of the Hero section on the homepage.",
+            hero_title: "Hero Title (BG)",
+            hero_subtitle: "Hero Subtitle (BG)",
+        },
         homepage: {
             title: "Homepage Content",
             description: "Manage the content of the 'About Us' section on the homepage.",
@@ -1352,6 +1358,12 @@ export const translations = {
             siteName: "Име на сайта",
             metaDescription: "Мета описание",
             metaAuthor: "Мета автор",
+        },
+        hero: {
+            title: "Съдържание на Hero секцията",
+            description: "Управлявайте съдържанието на Hero секцията на началната страница.",
+            hero_title: "Hero заглавие (BG)",
+            hero_subtitle: "Hero подзаглавие (BG)",
         },
         homepage: {
             title: "Съдържание на началната страница",
