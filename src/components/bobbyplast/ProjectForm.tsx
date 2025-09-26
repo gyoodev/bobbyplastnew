@@ -114,6 +114,7 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
         try {
             const isNew = !project;
             const titleChanged = !isNew && project.title_bg !== titleBG;
+            const descriptionChanged = !isNew && project.description_bg !== descriptionBG;
 
             let titleEN = project?.title_en || "";
             let descriptionEN = project?.description_en || "";
@@ -124,15 +125,19 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
                 slug = slugify(titleEN);
             }
-            if (!slug) { // Fallback if slug is still not generated
-                slug = slugify(titleEN) || Date.now().toString();
-            }
-
-            if ((isNew || project.description_bg !== descriptionBG) && descriptionBG) {
+            
+            if ((isNew || descriptionChanged) && descriptionBG) {
                 const { translatedText } = await translateText({ text: descriptionBG, targetLang: 'EN-GB' });
                 descriptionEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
-
+            
+            if (!slug && titleEN) { 
+                slug = slugify(titleEN);
+            }
+            if (!slug) {
+                throw new Error("Could not generate a slug for the project. Ensure the title is not empty.");
+            }
+            
             let imageUrl = project?.image_url || '';
             if (imageFile) {
                 const uploadFormData = new FormData();
@@ -363,3 +368,5 @@ const MultiSelect = ({ technologies, selected, onChange }: { technologies: {valu
         </Popover>
     )
 }
+
+    
