@@ -3,9 +3,7 @@
 // Inspired by react-hot-toast library
 import * as React from "react"
 
-import type {
-  ToastActionElement,
-} from "@/components/ui/alert" 
+import type { ToastActionElement } from "@/components/ui/alert"
 import { type VariantProps } from "class-variance-authority";
 import { alertVariants } from "@/components/ui/alert";
 
