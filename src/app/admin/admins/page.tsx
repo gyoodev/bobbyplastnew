@@ -7,17 +7,17 @@ import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Edit, PlusCircle, Trash } from "lucide-react";
+import { Edit, PlusCircle, Trash, Shield } from "lucide-react";
 import type { AdminUser, UserRole } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, doc, setDoc, deleteDoc } from "firebase/firestore";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 
 
 export default function AdminsPage() {
@@ -84,74 +84,75 @@ export default function AdminsPage() {
     if (loading) {
         return (
             <div className="p-4 sm:p-6 md:p-8 space-y-4">
-                <Card>
-                    <CardHeader>
-                        <Skeleton className="h-6 w-1/3" />
-                        <Skeleton className="h-4 w-2/3" />
-                    </CardHeader>
-                    <CardContent>
-                        {[...Array(3)].map((_, i) => (
-                            <div key={i} className="flex justify-between items-center p-2 border-b">
-                                <Skeleton className="h-5 w-1/2" />
-                                <Skeleton className="h-8 w-24" />
-                            </div>
-                        ))}
-                    </CardContent>
-                </Card>
+                <div className="flex justify-end mb-4">
+                    <Skeleton className="h-10 w-32" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {[...Array(3)].map((_, i) => (
+                        <Card key={i}>
+                            <CardHeader>
+                                <Skeleton className="h-5 w-2/3" />
+                                <Skeleton className="h-4 w-1/4" />
+                            </CardHeader>
+                            <CardFooter>
+                                <Skeleton className="h-9 w-20" />
+                                <Skeleton className="h-9 w-20 ml-2" />
+                            </CardFooter>
+                        </Card>
+                    ))}
+                </div>
             </div>
         )
     }
 
     return (
         <div className="p-4 sm:p-6 md:p-8">
-            <div className="flex justify-end mb-4">
+            <div className="flex justify-between items-center mb-6">
+                <div>
+                    <h1 className="text-2xl font-bold">{t.title}</h1>
+                    <p className="text-muted-foreground">{t.description}</p>
+                </div>
                 <Button onClick={() => setIsAddDialogOpen(true)}>
                     <PlusCircle className="mr-2 h-4 w-4" />
                     {t.add}
                 </Button>
             </div>
-            <Card>
-                <CardHeader>
-                    <CardTitle>{t.title}</CardTitle>
-                    <CardDescription>{t.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>{t.table.email}</TableHead>
-                                <TableHead>{t.table.role}</TableHead>
-                                <TableHead className="text-right">{t.table.actions}</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {users.length === 0 ? (
-                                <TableRow>
-                                    <TableCell colSpan={3} className="text-center h-24">{t.noUsers}</TableCell>
-                                </TableRow>
-                            ) : (
-                                users.map(user => (
-                                    <TableRow key={user.uid}>
-                                        <TableCell className="font-medium">{user.email}</TableCell>
-                                        <TableCell>{user.role ? t.roles[user.role] : t.roles.None}</TableCell>
-                                        <TableCell className="text-right space-x-2">
-                                            <Button variant="outline" size="sm" onClick={() => handleEditRole(user)} disabled={user.role === 'Developer'}>
-                                                <Edit className="mr-2 h-4 w-4"/>
-                                                {t.actions.edit}
-                                            </Button>
-                                            <Button variant="destructive" size="sm" onClick={() => handleDeleteUser(user.uid)} disabled={user.role === 'Developer'}>
-                                                <Trash className="mr-2 h-4 w-4" />
-                                                {t.actions.delete}
-                                            </Button>
-                                        </TableCell>
-                                    </TableRow>
-                                ))
-                            )}
-                        </TableBody>
-                    </Table>
-                </CardContent>
-            </Card>
 
+            {users.length === 0 ? (
+                <div className="text-center py-16">
+                    <Shield className="mx-auto h-12 w-12 text-muted-foreground" />
+                    <h3 className="mt-4 text-lg font-medium">{t.noUsers}</h3>
+                </div>
+            ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {users.map(user => (
+                        <Card key={user.uid} className="flex flex-col">
+                            <CardHeader className="flex-grow">
+                                <CardTitle className="truncate text-lg">{user.email}</CardTitle>
+                                {user.role && (
+                                    <Badge 
+                                        variant={user.role === 'Developer' ? 'default' : 'secondary'}
+                                        className="w-fit"
+                                    >
+                                        {t.roles[user.role]}
+                                    </Badge>
+                                )}
+                            </CardHeader>
+                            <CardFooter className="bg-muted/50 p-4 border-t space-x-2">
+                                <Button variant="outline" size="sm" onClick={() => handleEditRole(user)} disabled={user.role === 'Developer'}>
+                                    <Edit className="mr-2 h-4 w-4"/>
+                                    {t.actions.edit}
+                                </Button>
+                                <Button variant="destructive" size="sm" onClick={() => handleDeleteUser(user.uid)} disabled={user.role === 'Developer'}>
+                                    <Trash className="mr-2 h-4 w-4" />
+                                    {t.actions.delete}
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                    ))}
+                </div>
+            )}
+            
             {selectedUser && (
                 <EditRoleDialog 
                     user={selectedUser}
