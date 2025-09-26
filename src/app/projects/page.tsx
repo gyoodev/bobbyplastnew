@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { translations } from "@/lib/data/translations";
 import { motion } from "framer-motion";
 import {
@@ -22,6 +22,7 @@ import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
+import { Button } from "@/components/ui/button";
 
 export default function ProjectsPage() {
     const { language } = useLanguage();
@@ -100,7 +101,7 @@ export default function ProjectsPage() {
                             {loading ? (
                                 Array.from({ length: 6 }).map((_, i) => (
                                     <motion.div key={i} variants={itemVariants}>
-                                        <Card className="h-[450px]"><Skeleton className="w-full h-full" /></Card>
+                                        <Skeleton className="w-full h-96 rounded-lg" />
                                     </motion.div>
                                 ))
                             ) : (
@@ -111,23 +112,36 @@ export default function ProjectsPage() {
                                         className="group"
                                         onClick={() => handleOpenDialog(project)}
                                     >
-                                        <Card className="overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 h-full flex flex-col cursor-pointer bg-card">
-                                            <div className="relative aspect-[4/3] w-full overflow-hidden">
-                                                {project.image_url && (
-                                                    <Image
-                                                        src={project.image_url}
-                                                        alt={project[language === 'BG' ? 'title_bg' : 'title_en']}
-                                                        fill
-                                                        className="object-contain transition-transform duration-500 group-hover:scale-105"
-                                                        data-ai-hint={project.image_hint}
-                                                    />
+                                        <div className="relative w-full h-96 rounded-2xl shadow-lg overflow-hidden cursor-pointer transition-transform duration-300 hover:scale-105">
+                                            {project.image_url && (
+                                                <Image
+                                                    src={project.image_url}
+                                                    alt={project[language === 'BG' ? 'title_bg' : 'title_en']}
+                                                    fill
+                                                    className="object-cover"
+                                                    data-ai-hint={project.image_hint}
+                                                />
+                                            )}
+                                            <div className="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-black/80 via-black/50 to-transparent"></div>
+                                            <div 
+                                                className="absolute bottom-0 left-0 w-full h-auto p-5 text-white"
+                                                style={{ 
+                                                    background: 'linear-gradient(150deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)', 
+                                                    clipPath: 'polygon(0 25%, 100% 0, 100% 100%, 0% 100%)' 
+                                                }}
+                                            >
+                                                {project.technologies?.[0] && (
+                                                    <div className="absolute -top-5 left-5 h-12 w-12 rounded-lg bg-background/90 backdrop-blur-sm shadow-md flex items-center justify-center">
+                                                        <TechIcon tech={project.technologies[0]} className="h-7 w-7 text-primary" />
+                                                    </div>
                                                 )}
+                                                <p className="mt-8 text-sm font-semibold text-primary-foreground/90 line-clamp-2">{project[language === 'BG' ? 'description_bg' : 'description_en']}</p>
+                                                <div className="mt-4 flex justify-between items-center">
+                                                    <p className="text-xs font-bold text-primary-foreground/70">{t.cardTitle} #{project.id.substring(0, 4)}</p>
+                                                    <Button variant="ghost" size="sm" className="h-8 px-3 text-primary-foreground/90 border border-primary-foreground/50 hover:bg-primary-foreground/10">Learn More</Button>
+                                                </div>
                                             </div>
-                                            <CardHeader>
-                                                <CardTitle className="text-primary text-xl">{project[language === 'BG' ? 'title_bg' : 'title_en']}</CardTitle>
-                                                <CardDescription className="line-clamp-2 h-10">{project[language === 'BG' ? 'description_bg' : 'description_en']}</CardDescription>
-                                            </CardHeader>
-                                        </Card>
+                                        </div>
                                     </motion.div>
                                 ))
                             )}
