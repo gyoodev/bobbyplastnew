@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
-import { doc, setDoc, addDoc, collection } from "firebase/firestore";
+import { doc, setDoc, addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { translateText } from "@/ai/flows/translate-text";
 import type { Testimonial } from "@/lib/types";
@@ -54,18 +54,21 @@ export const TestimonialForm = ({ testimonial = null }: TestimonialFormProps) =>
                 quoteEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
             
-            const dataToSave = {
+            const dataToSave: Omit<Testimonial, 'id'> = {
                 name: formData.name,
                 company: formData.company,
                 quote_en: quoteEN,
                 quote_bg: formData.quote_bg,
-                rating: testimonial?.rating // Preserve existing rating if any
+                rating: testimonial?.rating || 5, // Preserve existing rating or default
+                createdAt: testimonial?.createdAt ? testimonial.createdAt : new Date().toISOString()
             };
 
             if (testimonial) {
-                await setDoc(doc(firestore, "testimonials", testimonial.id), dataToSave, { merge: true });
+                const { createdAt, ...updateData } = dataToSave;
+                await setDoc(doc(firestore, "testimonials", testimonial.id), updateData, { merge: true });
             } else {
-                await addDoc(collection(firestore, "testimonials"), dataToSave);
+                const newDocRef = doc(collection(firestore, "testimonials"));
+                await setDoc(newDocRef, { ...dataToSave, createdAt: serverTimestamp() });
             }
             
             toast({ title: t.toasts.saveSuccess });

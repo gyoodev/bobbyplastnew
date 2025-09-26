@@ -11,7 +11,7 @@ import { MoreHorizontal, PlusCircle, Trash, Edit } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
-import { collection, getDocs, doc, deleteDoc } from "firebase/firestore";
+import { collection, getDocs, doc, deleteDoc, orderBy, query } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Testimonial } from "@/lib/types";
@@ -32,9 +32,9 @@ export default function TestimonialsPage() {
   const fetchTestimonials = useCallback(async () => {
     setLoading(true);
     try {
-        const querySnapshot = await getDocs(collection(firestore, "testimonials"));
+        const q = query(collection(firestore, "testimonials"), orderBy("createdAt", "desc"));
+        const querySnapshot = await getDocs(q);
         const testimonialsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Testimonial[];
-        testimonialsData.sort((a,b) => a.name.localeCompare(b.name));
         setTestimonials(testimonialsData);
     } catch (error: any) {
         toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });

@@ -12,7 +12,7 @@ import { X } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
-import { doc, setDoc, addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { doc, setDoc, addDoc, collection, serverTimestamp, updateDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { translateText } from "@/ai/flows/translate-text";
 import type { BlogPost } from "@/lib/types";
@@ -142,7 +142,6 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
                 preview_bg: previewBG,
                 image_url: imageUrl,
                 image_hint: formData.image_hint,
-                published_at: post ? new Date(post.published_at) : serverTimestamp(),
                 view_count: post?.view_count || 0,
                 like_count: post?.like_count || 0,
             };
@@ -150,7 +149,8 @@ export const BlogPostForm = ({ post = null }: BlogPostFormProps) => {
             if (post) {
                 await setDoc(doc(firestore, "blog_posts", post.id), dataToSave, { merge: true });
             } else {
-                await addDoc(collection(firestore, "blog_posts"), dataToSave);
+                const newPostRef = doc(collection(firestore, "blog_posts"));
+                await setDoc(newPostRef, { ...dataToSave, published_at: serverTimestamp() });
             }
             
             toast({ title: t.toasts.saveSuccess });

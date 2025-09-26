@@ -164,7 +164,7 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
                 }
             }
 
-            const projectData = {
+            const projectData: Omit<Project, 'id' | 'createdAt'> = {
                 title_en: titleEN,
                 title_bg: titleBG,
                 description_en: descriptionEN,
@@ -174,13 +174,12 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
                 gallery: newGalleryUrls,
                 image_hint: hint,
                 technologies: selectedTechnologies,
-                createdAt: project?.createdAt ? new Date(project.createdAt) : serverTimestamp(),
             };
 
             if (project) {
                 await setDoc(doc(firestore, "projects", project.id), projectData, { merge: true });
             } else {
-                await addDoc(collection(firestore, "projects"), projectData);
+                await addDoc(collection(firestore, "projects"), { ...projectData, createdAt: serverTimestamp() });
             }
             
             toast({ title: t.toasts.saveSuccess });
