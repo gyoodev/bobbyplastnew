@@ -5,18 +5,21 @@ import * as React from "react"
 
 import type {
   ToastActionElement,
-  ToastProps,
 } from "@/components/ui/alert" 
+import { type VariantProps } from "class-variance-authority";
+import { alertVariants } from "@/components/ui/alert";
+
 
 const TOAST_LIMIT = 1
 const TOAST_REMOVE_DELAY = 2000
 
-type ToasterToast = ToastProps & {
+type ToasterToast = {
   id: string
   title?: React.ReactNode
   description?: React.ReactNode
   action?: ToastActionElement
-  icon?: React.ReactNode
+  icon?: React.ReactNode,
+  variant?: VariantProps<typeof alertVariants>["variant"]
 }
 
 const actionTypes = {
@@ -93,9 +96,6 @@ export const reducer = (state: State, action: Action): State => {
 
     case "DISMISS_TOAST": {
       const { toastId } = action
-
-      // ! Side effects ! - This could be extracted into a dismissToast() action,
-      // but I'll keep it here for simplicity
       if (toastId) {
         addToRemoveQueue(toastId)
       } else {
@@ -103,18 +103,7 @@ export const reducer = (state: State, action: Action): State => {
           addToRemoveQueue(toast.id)
         })
       }
-
-      return {
-        ...state,
-        toasts: state.toasts.map((t) =>
-          t.id === toastId || toastId === undefined
-            ? {
-                ...t,
-                open: false,
-              }
-            : t
-        ),
-      }
+      return state;
     }
     case "REMOVE_TOAST":
       if (action.toastId === undefined) {
@@ -158,10 +147,6 @@ function toast({ ...props }: Toast) {
     toast: {
       ...props,
       id,
-      open: true,
-      onOpenChange: (open) => {
-        if (!open) dismiss()
-      },
     },
   })
   
