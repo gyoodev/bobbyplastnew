@@ -9,19 +9,19 @@ import { Card } from '@/components/ui/card';
 import { translations } from "@/lib/data/translations";
 import { motion } from "framer-motion";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-import { TechIcon } from "@/components/bobbyplast/TechIcon";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/lib/types";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
+import { TechIcon } from "@/components/bobbyplast/TechIcon";
 
 export default function ProjectsPage() {
     const { language } = useLanguage();
@@ -96,7 +96,6 @@ export default function ProjectsPage() {
                             </p>
                         </motion.div>
                         
-                        <TooltipProvider>
                         <motion.div 
                             className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
                              variants={containerVariants}
@@ -112,16 +111,14 @@ export default function ProjectsPage() {
                                 ))
                             ) : (
                                 projects.map((project) => (
-                                    <motion.div 
-                                        key={project.id} 
-                                        className="group relative" 
-                                        onClick={() => handleOpenDialog(project)} 
+                                    <motion.div
+                                        key={project.id}
                                         variants={itemVariants}
-                                        whileHover={{ y: -8 }}
-                                        transition={{ type: "spring", stiffness: 300 }}
+                                        className="group"
+                                        onClick={() => handleOpenDialog(project)}
                                     >
-                                        <Card className="overflow-hidden project-card bg-card shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col cursor-pointer">
-                                            <div className="relative h-80">
+                                        <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 h-[360px] flex flex-col cursor-pointer bg-card">
+                                            <div className="relative h-full">
                                                 {project.image_url && (
                                                     <Image
                                                         src={project.image_url}
@@ -131,48 +128,23 @@ export default function ProjectsPage() {
                                                         data-ai-hint={project.image_hint}
                                                     />
                                                 )}
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                                                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                                                    <motion.p 
-                                                        className="text-sm uppercase tracking-widest transition-opacity duration-300 group-hover:opacity-100 md:opacity-0"
-                                                        initial={{ opacity: 0}}
-                                                        animate={{ opacity: 1}}
-                                                        transition={{delay: 0.1}}
-                                                    >
-                                                        {t.category}
-                                                    </motion.p>
-                                                    <motion.h3 
-                                                        layoutId={`project-title-${project.id}`}
-                                                        className="text-2xl font-bold text-white transition-transform duration-300 group-hover:-translate-y-1"
-                                                    >
+                                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                                                <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                                                    <h3 className="text-2xl font-bold text-white transition-transform duration-300 group-hover:-translate-y-1">
                                                         {project[language === 'BG' ? 'title_bg' : 'title_en']}
-                                                    </motion.h3>
+                                                    </h3>
+                                                    <div className="transition-all duration-300 ease-in-out opacity-0 group-hover:opacity-100 max-h-0 group-hover:max-h-40 group-hover:mt-2">
+                                                        <p className="text-sm text-white/90 line-clamp-2">
+                                                            {project[language === 'BG' ? 'description_bg' : 'description_en']}
+                                                        </p>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </Card>
-
-                                        <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
-                                            {project.technologies?.slice(0, 3).map(tech => (
-                                                <Popover key={tech}>
-                                                    <PopoverTrigger asChild onClick={(e) => e.stopPropagation()}>
-                                                        <motion.button 
-                                                            className="p-2 bg-background/70 backdrop-blur-sm rounded-full shadow-lg hover:bg-background transition-colors"
-                                                            whileHover={{ scale: 1.1 }}
-                                                        >
-                                                            <TechIcon tech={tech} />
-                                                        </motion.button>
-                                                    </PopoverTrigger>
-                                                    <PopoverContent side="left" align="center" className="w-auto p-2" onClick={(e) => e.stopPropagation()}>
-                                                        <p className="text-sm font-medium">{techT[tech as keyof typeof techT] || tech}</p>
-                                                    </PopoverContent>
-                                                </Popover>
-                                            ))}
-                                        </div>
                                     </motion.div>
                                 ))
                             )}
                         </motion.div>
-                        </TooltipProvider>
                         
                     </motion.div>
                 </section>
@@ -239,5 +211,3 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose, language, t, techT }: 
         </Dialog>
     )
 }
-
-    
