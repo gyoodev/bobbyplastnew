@@ -196,11 +196,11 @@ export default function SettingsPage() {
     try {
         const dataToSave = { ...state };
         
-        if (!dataToSave.hero_title_en && dataToSave.hero_title_bg) {
+        if (dataToSave.hero_title_bg) {
             const { translatedText } = await translateText({ text: state.hero_title_bg, targetLang: 'EN-GB' });
             dataToSave.hero_title_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
-        if (!dataToSave.hero_subtitle_en && dataToSave.hero_subtitle_bg) {
+        if (dataToSave.hero_subtitle_bg) {
             const { translatedText } = await translateText({ text: state.hero_subtitle_bg, targetLang: 'EN-GB' });
             dataToSave.hero_subtitle_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
@@ -413,4 +413,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
 
