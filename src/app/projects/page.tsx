@@ -96,18 +96,12 @@ export default function ProjectsPage() {
                             </p>
                         </motion.div>
                         
-                        <motion.div 
-                            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-                             variants={containerVariants}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                        >
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {loading ? (
                                 Array.from({ length: 6 }).map((_, i) => (
-                                    <div key={i}>
+                                    <motion.div key={i} variants={itemVariants}>
                                         <Card className="h-[360px]"><Skeleton className="w-full h-full" /></Card>
-                                    </div>
+                                    </motion.div>
                                 ))
                             ) : (
                                 projects.map((project) => (
@@ -116,6 +110,8 @@ export default function ProjectsPage() {
                                         variants={itemVariants}
                                         className="group"
                                         onClick={() => handleOpenDialog(project)}
+                                        initial="hidden"
+                                        animate="visible"
                                     >
                                         <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 h-[360px] flex flex-col cursor-pointer bg-card">
                                             <div className="relative h-full">
@@ -144,7 +140,7 @@ export default function ProjectsPage() {
                                     </motion.div>
                                 ))
                             )}
-                        </motion.div>
+                        </div>
                         
                     </motion.div>
                 </section>
