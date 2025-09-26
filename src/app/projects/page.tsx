@@ -118,7 +118,7 @@ export default function ProjectsPage() {
                                                         src={project.image_url}
                                                         alt={project[language === 'BG' ? 'title_bg' : 'title_en']}
                                                         fill
-                                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                                        className="object-contain transition-transform duration-500 group-hover:scale-105"
                                                         data-ai-hint={project.image_hint}
                                                     />
                                                 )}
@@ -172,7 +172,7 @@ const ProjectDetailsDialog = ({ project, isOpen, onClose, language, t, techT }: 
                                             src={imageUrl}
                                             alt={`${project.title_bg} - Image ${index + 1}`}
                                             fill
-                                            className="object-cover"
+                                            className="object-contain"
                                             />
                                         </div>
                                     </CarouselItem>
