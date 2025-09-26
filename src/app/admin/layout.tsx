@@ -3,7 +3,7 @@
 "use client";
 
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarMenuBadge } from "@/components/ui/sidebar";
-import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building, LogOut, Inbox, User, Shield, Send, Calculator, MessageSquareQuote, BarChart, FileText } from "lucide-react";
+import { Home, Newspaper, ShoppingBag, Settings, Star, Users, Building, LogOut, Inbox, User, Shield, Send, Calculator, MessageSquareQuote, BarChart, FileText, ClipboardList } from "lucide-react";
 import Logo from "@/components/bobbyplast/Logo";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
@@ -70,6 +70,7 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
 
   const menuItems = [
       { href: "/admin/dashboard", tooltip: t.dashboard, icon: Home, label: t.dashboard },
+      { href: "/admin/content", tooltip: t.content, icon: ClipboardList, label: t.content },
       { href: "/admin/projects", tooltip: t.projects, icon: Building, label: t.projects },
       { href: "/admin/products", tooltip: t.products, icon: ShoppingBag, label: t.products },
       { href: "/admin/blog", tooltip: t.blog, icon: Newspaper, label: t.blog },

@@ -1,4 +1,5 @@
 
+
 export const translations = {
   EN: {
     hero: {
@@ -137,6 +138,7 @@ export const translations = {
     },
     adminSidebar: {
         dashboard: "Dashboard",
+        content: "Content Management",
         projects: "Projects",
         products: "Products",
         blog: "Blog",
@@ -178,6 +180,28 @@ export const translations = {
             products: "Manage Products",
             blog: "Manage Blog",
         }
+    },
+    adminContent: {
+        title: "Content Management",
+        save: "Save Changes",
+        saving: "Saving...",
+        toasts: {
+            fetchError: "Error fetching content settings",
+            saveSuccess: "Content settings saved successfully",
+            saveError: "Error saving content settings",
+        },
+        hero: {
+            title: "Hero Section Content",
+            description: "Manage the content of the Hero section on the homepage.",
+            hero_title: "Hero Title (BG)",
+            hero_subtitle: "Hero Subtitle (BG)",
+        },
+        homepage: {
+            title: "Homepage Content",
+            description: "Manage the content of the 'About Us' section on the homepage.",
+            about_p1: "About Us (Homepage) - Paragraph 1 (BG)",
+            about_p2: "About Us (Homepage) - Paragraph 2 (BG)",
+        },
     },
     adminProjects: {
       title: "Manage Projects",
@@ -490,18 +514,6 @@ export const translations = {
             siteName: "Site Name",
             metaDescription: "Meta Description",
             metaAuthor: "Meta Author",
-        },
-        hero: {
-            title: "Hero Section Content",
-            description: "Manage the content of the Hero section on the homepage.",
-            hero_title: "Hero Title (BG)",
-            hero_subtitle: "Hero Subtitle (BG)",
-        },
-        homepage: {
-            title: "Homepage Content",
-            description: "Manage the content of the 'About Us' section on the homepage.",
-            about_p1: "About Us (Homepage) - Paragraph 1 (BG)",
-            about_p2: "About Us (Homepage) - Paragraph 2 (BG)",
         },
         stats: {
             title: "Homepage Stats",
@@ -1005,6 +1017,7 @@ export const translations = {
     },
     adminSidebar: {
         dashboard: "Табло",
+        content: "Управление на съдържание",
         projects: "Проекти",
         products: "Продукти",
         blog: "Блог",
@@ -1046,6 +1059,28 @@ export const translations = {
             products: "Управление на продукти",
             blog: "Управление на блог",
         }
+    },
+    adminContent: {
+        title: "Управление на съдържание",
+        save: "Запази промените",
+        saving: "Запазване...",
+        toasts: {
+            fetchError: "Грешка при извличане на настройките за съдържание",
+            saveSuccess: "Настройките за съдържание са запазени успешно",
+            saveError: "Грешка при записване на настройките за съдържание",
+        },
+        hero: {
+            title: "Съдържание на Hero секцията",
+            description: "Управлявайте съдържанието на Hero секцията на началната страница.",
+            hero_title: "Hero заглавие (BG)",
+            hero_subtitle: "Hero подзаглавие (BG)",
+        },
+        homepage: {
+            title: "Съдържание на началната страница",
+            description: "Управлявайте съдържанието на секция 'За нас' на началната страница.",
+            about_p1: "За нас (Начална) - Параграф 1 (BG)",
+            about_p2: "За нас (Начална) - Параграф 2 (BG)",
+        },
     },
     adminProjects: {
         title: "Управление на проекти",
@@ -1358,18 +1393,6 @@ export const translations = {
             siteName: "Име на сайта",
             metaDescription: "Мета описание",
             metaAuthor: "Мета автор",
-        },
-        hero: {
-            title: "Съдържание на Hero секцията",
-            description: "Управлявайте съдържанието на Hero секцията на началната страница.",
-            hero_title: "Hero заглавие (BG)",
-            hero_subtitle: "Hero подзаглавие (BG)",
-        },
-        homepage: {
-            title: "Съдържание на началната страница",
-            description: "Управлявайте съдържанието на секция 'За нас' на началната страница.",
-            about_p1: "За нас (Начална) - Параграф 1 (BG)",
-            about_p2: "За нас (Начална) - Параграф 2 (BG)",
         },
         stats: {
             title: "Статистики на началната страница",

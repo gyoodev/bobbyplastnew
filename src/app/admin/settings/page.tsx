@@ -196,28 +196,12 @@ export default function SettingsPage() {
     try {
         const dataToSave = { ...state };
         
-        if (dataToSave.hero_title_bg) {
-            const { translatedText } = await translateText({ text: state.hero_title_bg, targetLang: 'EN-GB' });
-            dataToSave.hero_title_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
-        }
-        if (dataToSave.hero_subtitle_bg) {
-            const { translatedText } = await translateText({ text: state.hero_subtitle_bg, targetLang: 'EN-GB' });
-            dataToSave.hero_subtitle_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
-        }
-        if (!dataToSave.about_p1_en && dataToSave.about_p1_bg) {
-            const { translatedText } = await translateText({ text: state.about_p1_bg, targetLang: 'EN-GB' });
-            dataToSave.about_p1_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
-        }
-         if (!dataToSave.about_p2_en && dataToSave.about_p2_bg) {
-            const { translatedText } = await translateText({ text: state.about_p2_bg, targetLang: 'EN-GB' });
-            dataToSave.about_p2_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
-        }
         if (!dataToSave.systemMessageBanner.message_en && dataToSave.systemMessageBanner.message_bg) {
             const { translatedText } = await translateText({ text: state.systemMessageBanner.message_bg, targetLang: 'EN-GB' });
             dataToSave.systemMessageBanner.message_en = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
         }
 
-        const { stats, ...otherSettings } = dataToSave;
+        const { stats, hero_title_bg, hero_title_en, hero_subtitle_bg, hero_subtitle_en, about_p1_bg, about_p1_en, about_p2_bg, about_p2_en, ...otherSettings } = dataToSave;
         const settingsRef = doc(firestore, "site_settings", "config");
         await setDoc(settingsRef, otherSettings, { merge: true });
 
@@ -263,40 +247,6 @@ export default function SettingsPage() {
                  <div className="space-y-2">
                     <Label htmlFor="metaAuthor">{t.general.metaAuthor}</Label>
                     <Input id="metaAuthor" value={state.metaAuthor} onChange={e => handleFieldChange('metaAuthor', e.target.value)} />
-                </div>
-            </CardContent>
-        </Card>
-        
-        <Card>
-            <CardHeader>
-                <CardTitle>{t.hero.title}</CardTitle>
-                <CardDescription>{t.hero.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                 <div className="space-y-2">
-                    <Label htmlFor="hero_title_bg">{t.hero.hero_title}</Label>
-                    <Input id="hero_title_bg" value={state.hero_title_bg} onChange={e => handleFieldChange('hero_title_bg', e.target.value)} />
-                </div>
-                 <div className="space-y-2">
-                    <Label htmlFor="hero_subtitle_bg">{t.hero.hero_subtitle}</Label>
-                    <Textarea id="hero_subtitle_bg" value={state.hero_subtitle_bg} onChange={e => handleFieldChange('hero_subtitle_bg', e.target.value)} rows={3} />
-                </div>
-            </CardContent>
-        </Card>
-
-        <Card>
-            <CardHeader>
-                <CardTitle>{t.homepage.title}</CardTitle>
-                <CardDescription>{t.homepage.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                 <div className="space-y-2">
-                    <Label htmlFor="about_p1_bg">{t.homepage.about_p1}</Label>
-                    <Textarea id="about_p1_bg" value={state.about_p1_bg} onChange={e => handleFieldChange('about_p1_bg', e.target.value)} rows={4} />
-                </div>
-                 <div className="space-y-2">
-                    <Label htmlFor="about_p2_bg">{t.homepage.about_p2}</Label>
-                    <Textarea id="about_p2_bg" value={state.about_p2_bg} onChange={e => handleFieldChange('about_p2_bg', e.target.value)} rows={4} />
                 </div>
             </CardContent>
         </Card>
@@ -413,5 +363,6 @@ export default function SettingsPage() {
     </div>
   );
 }
+
 
 
