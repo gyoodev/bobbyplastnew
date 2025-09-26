@@ -117,24 +117,15 @@ export default function ProjectsPage() {
                                                 <div className="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-black/80 via-black/50 to-transparent"></div>
                                                 <div 
                                                     className="absolute bottom-0 left-0 w-full h-auto p-5 text-white"
-                                                    style={{ 
-                                                        background: 'linear-gradient(150deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)', 
-                                                        clipPath: 'polygon(0 25%, 100% 0, 100% 100%, 0% 100%)' 
-                                                    }}
                                                 >
                                                     {project.technologies?.[0] && (
-                                                        <div className="absolute -top-5 left-5 h-12 w-12 rounded-lg bg-background/90 backdrop-blur-sm shadow-md flex items-center justify-center">
+                                                        <div className="absolute -top-5 left-5 h-12 w-12 rounded-lg bg-background/90 shadow-md flex items-center justify-center">
                                                             <TechIcon tech={project.technologies[0]} className="h-7 w-7 text-primary" />
                                                         </div>
                                                     )}
-                                                    <p className="mt-8 text-sm font-semibold text-primary-foreground/90 line-clamp-2">{project[language === 'BG' ? 'description_bg' : 'description_en']}</p>
+                                                    <h3 className="mt-8 text-xl font-bold text-primary-foreground line-clamp-2">{project[language === 'BG' ? 'title_bg' : 'title_en']}</h3>
                                                     <div className="mt-4 flex justify-between items-center">
-                                                        {project.createdAt && (
-                                                            <p className="text-xs font-bold text-primary-foreground/70">
-                                                                {format(new Date(project.createdAt), "MMM, yyyy", { locale: language === 'BG' ? bg : enUS })}
-                                                            </p>
-                                                        )}
-                                                        <Button variant="ghost" size="sm" className="h-8 px-3 text-primary-foreground/90 border border-primary-foreground/50 hover:bg-primary-foreground/10">{t.learnMore || 'Learn More'}</Button>
+                                                         <Button variant="ghost" size="sm" className="h-8 px-3 text-primary-foreground/90 border border-primary-foreground/50 hover:bg-primary-foreground/10">{t.learnMore}</Button>
                                                     </div>
                                                 </div>
                                             </div>
