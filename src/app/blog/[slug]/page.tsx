@@ -19,10 +19,13 @@ async function getPost(slug: string): Promise<BlogPost | null> {
         const doc = querySnapshot.docs[0];
         const data = doc.data();
 
+        // Convert Timestamp to a serializable format (ISO string)
+        const publishedAt = (data.published_at as Timestamp)?.toDate().toISOString();
+
         return { 
             id: doc.id, 
             ...data,
-            published_at: (data.published_at as Timestamp).toDate().toISOString()
+            published_at: publishedAt || new Date().toISOString()
         } as BlogPost;
 
     } catch (error) {

@@ -19,9 +19,13 @@ async function getProject(slug: string): Promise<Project | null> {
         const doc = querySnapshot.docs[0];
         const data = doc.data();
 
+        // Convert Timestamp to a serializable format (ISO string)
+        const createdAt = (data.createdAt as Timestamp)?.toDate().toISOString();
+
         return { 
             id: doc.id, 
             ...data,
+            createdAt: createdAt || new Date().toISOString(),
         } as Project;
 
     } catch (error) {
