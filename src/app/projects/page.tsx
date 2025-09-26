@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { translations } from "@/lib/data/translations";
 import { motion } from "framer-motion";
 import {
@@ -100,7 +100,7 @@ export default function ProjectsPage() {
                             {loading ? (
                                 Array.from({ length: 6 }).map((_, i) => (
                                     <motion.div key={i} variants={itemVariants}>
-                                        <Card className="h-[360px]"><Skeleton className="w-full h-full" /></Card>
+                                        <Card className="h-[450px]"><Skeleton className="w-full h-full" /></Card>
                                     </motion.div>
                                 ))
                             ) : (
@@ -110,32 +110,23 @@ export default function ProjectsPage() {
                                         variants={itemVariants}
                                         className="group"
                                         onClick={() => handleOpenDialog(project)}
-                                        initial="hidden"
-                                        animate="visible"
                                     >
-                                        <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 h-[360px] flex flex-col cursor-pointer bg-card">
-                                            <div className="relative h-full">
+                                        <Card className="overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 h-full flex flex-col cursor-pointer bg-card">
+                                            <div className="relative aspect-[4/3] w-full overflow-hidden">
                                                 {project.image_url && (
                                                     <Image
                                                         src={project.image_url}
-                                                        alt={project.title_bg}
+                                                        alt={project[language === 'BG' ? 'title_bg' : 'title_en']}
                                                         fill
                                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                         data-ai-hint={project.image_hint}
                                                     />
                                                 )}
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                                                <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
-                                                    <h3 className="text-2xl font-bold text-white transition-transform duration-300 group-hover:-translate-y-1">
-                                                        {project[language === 'BG' ? 'title_bg' : 'title_en']}
-                                                    </h3>
-                                                    <div className="transition-all duration-300 ease-in-out opacity-0 group-hover:opacity-100 max-h-0 group-hover:max-h-40 group-hover:mt-2">
-                                                        <p className="text-sm text-white/90 line-clamp-2">
-                                                            {project[language === 'BG' ? 'description_bg' : 'description_en']}
-                                                        </p>
-                                                    </div>
-                                                </div>
                                             </div>
+                                            <CardHeader>
+                                                <CardTitle className="text-primary text-xl">{project[language === 'BG' ? 'title_bg' : 'title_en']}</CardTitle>
+                                                <CardDescription className="line-clamp-2 h-10">{project[language === 'BG' ? 'description_bg' : 'description_en']}</CardDescription>
+                                            </CardHeader>
                                         </Card>
                                     </motion.div>
                                 ))
