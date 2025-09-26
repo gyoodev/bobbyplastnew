@@ -90,7 +90,7 @@ service cloud.firestore {
       // Allows any admin to see the list of other admins.
       allow list: if is_admin();
       // Only developers can add, edit, or remove other admins.
-      allow write, delete: if is_developer();
+      allow write, delete: if is_admin();
     }
   }
 }
