@@ -107,12 +107,13 @@ export default function AdminsPage() {
 
     return (
         <div className="p-4 sm:p-6 md:p-8">
-            <div className="flex justify-between items-center mb-6">
-                <div>
-                    <h1 className="text-2xl font-bold">{t.title}</h1>
-                    <p className="text-muted-foreground">{t.description}</p>
-                </div>
-                <Button onClick={() => setIsAddDialogOpen(true)}>
+            <div className="mb-6">
+                <h1 className="text-2xl font-bold">{t.title}</h1>
+                <p className="text-muted-foreground">{t.description}</p>
+            </div>
+            
+            <div className="flex justify-end mb-6">
+                 <Button onClick={() => setIsAddDialogOpen(true)}>
                     <PlusCircle className="mr-2 h-4 w-4" />
                     {t.add}
                 </Button>
