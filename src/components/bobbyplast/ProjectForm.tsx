@@ -112,25 +112,19 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
         setIsSaving(true);
         
         try {
-            const isNew = !project;
-            let titleEN = project?.title_en || "";
-            let descriptionEN = project?.description_en || "";
-            let slug = project?.slug || "";
+            let titleEN = "";
+            let descriptionEN = "";
+            let slug = "";
 
-            // Always translate if the BG version exists and the EN version doesn't
-            if (titleBG && !titleEN) {
+            if (titleBG) {
                 const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN-GB' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                slug = slugify(titleEN);
             }
 
-            if (descriptionBG && !descriptionEN) {
+            if (descriptionBG) {
                 const { translatedText } = await translateText({ text: descriptionBG, targetLang: 'EN-GB' });
                 descriptionEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
-            }
-
-            // Always generate a slug from the english title if it doesn't exist
-            if (titleEN && !slug) {
-                slug = slugify(titleEN);
             }
 
             if (!slug) {
