@@ -147,10 +147,6 @@ export type SiteSettings = {
     siteName: string;
     metaDescription: string;
     metaAuthor: string;
-    hero_title_bg: string;
-    hero_title_en: string;
-    hero_subtitle_bg: string;
-    hero_subtitle_en: string;
     contactEmail: string;
     contactPhone: string;
     address: string;
@@ -168,6 +164,10 @@ export type SiteSettings = {
         production: number;
         awards: number;
     },
+    hero_title_bg: string,
+    hero_title_en: string,
+    hero_subtitle_bg: string,
+    hero_subtitle_en: string,
     about_p1_bg: string;
     about_p1_en: string;
     about_p2_bg: string;
@@ -191,6 +191,7 @@ export type AdminUser = {
   role: UserRole | null;
   is_admin?: boolean;
   is_developer?: boolean;
+  lastLogin?: string; // ISO string
 }
 
 export type CalculatorSettings = {

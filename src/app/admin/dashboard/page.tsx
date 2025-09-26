@@ -4,17 +4,18 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Newspaper, ShoppingBag, Star, Users, Briefcase, PlusCircle, Code } from "lucide-react";
+import { Newspaper, ShoppingBag, Star, Users, Briefcase, PlusCircle, Code, LogIn } from "lucide-react";
 import { firestore } from "@/lib/firebase/client";
-import { collection, getCountFromServer } from "firebase/firestore";
+import { collection, getCountFromServer, query, orderBy, limit, getDocs, Timestamp } from "firebase/firestore";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAdmin } from "@/context/admin-context";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { format } from "date-fns";
-import { bg } from "date-fns/locale";
+import { format, formatDistanceToNow } from "date-fns";
+import { bg, enUS } from "date-fns/locale";
+import type { AdminUser } from "@/lib/types";
 
 type Counts = {
     products: number;
@@ -24,41 +25,68 @@ type Counts = {
     projects: number;
 }
 
+type RecentLogin = {
+    email?: string;
+    lastLogin: string;
+}
+
 export default function DashboardPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
-  const [userEmail, setUserEmail] = useState<string | null>(null);
   const [currentDate, setCurrentDate] = useState<Date | null>(null);
   const [counts, setCounts] = useState<Counts>({ products: 0, blog_posts: 0, services: 0, testimonials: 0, projects: 0 });
+  const [recentLogins, setRecentLogins] = useState<RecentLogin[]>([]);
   const { language } = useLanguage();
   const t = translations[language].adminDashboard;
   const { setPageTitle } = useAdmin();
 
-  const fetchCounts = useCallback(async () => {
+  const fetchDashboardData = useCallback(async () => {
     try {
-        const products_snapshot = await getCountFromServer(collection(firestore, 'products'));
-        const blog_posts_snapshot = await getCountFromServer(collection(firestore, 'blog_posts'));
-        const services_snapshot = await getCountFromServer(collection(firestore, 'services'));
-        const testimonials_snapshot = await getCountFromServer(collection(firestore, 'testimonials'));
-        const projects_snapshot = await getCountFromServer(collection(firestore, 'projects'));
+        const products_snapshot = getCountFromServer(collection(firestore, 'products'));
+        const blog_posts_snapshot = getCountFromServer(collection(firestore, 'blog_posts'));
+        const services_snapshot = getCountFromServer(collection(firestore, 'services'));
+        const testimonials_snapshot = getCountFromServer(collection(firestore, 'testimonials'));
+        const projects_snapshot = getCountFromServer(collection(firestore, 'projects'));
+        
+        const loginsQuery = query(collection(firestore, 'admins'), orderBy('lastLogin', 'desc'), limit(5));
+        const logins_snapshot = getDocs(loginsQuery);
+
+        const [productsSnap, blogPostsSnap, servicesSnap, testimonialsSnap, projectsSnap, loginsSnap] = await Promise.all([
+            products_snapshot,
+            blog_posts_snapshot,
+            services_snapshot,
+            testimonials_snapshot,
+            projects_snapshot,
+            logins_snapshot
+        ]);
 
         setCounts({
-            products: products_snapshot.data().count,
-            blog_posts: blog_posts_snapshot.data().count,
-            services: services_snapshot.data().count,
-            testimonials: testimonials_snapshot.data().count,
-            projects: projects_snapshot.data().count,
+            products: productsSnap.data().count,
+            blog_posts: blogPostsSnap.data().count,
+            services: servicesSnap.data().count,
+            testimonials: testimonialsSnap.data().count,
+            projects: projectsSnap.data().count,
         });
+
+        const loginsData = loginsSnap.docs.map(doc => {
+            const data = doc.data() as AdminUser & { lastLogin: Timestamp };
+            return {
+                email: data.email,
+                lastLogin: data.lastLogin?.toDate().toISOString()
+            }
+        }).filter(login => login.lastLogin); // Filter out users who have never logged in
+        setRecentLogins(loginsData);
+
     } catch (error) {
-        console.error("Error fetching counts:", error);
+        console.error("Error fetching dashboard data:", error);
     }
   }, []);
 
   useEffect(() => {
     setPageTitle(t.title);
-    fetchCounts();
+    fetchDashboardData();
     setLoading(false);
-  }, [language, setPageTitle, t.title, fetchCounts]);
+  }, [language, setPageTitle, t.title, fetchDashboardData]);
 
 
   useEffect(() => {
@@ -111,7 +139,7 @@ export default function DashboardPage() {
                     </div>
                     {currentDate && (
                     <div className="text-sm text-muted-foreground font-medium shrink-0">
-                       {language === 'BG' ? format(currentDate, "PPPP, HH:mm", { locale: bg }) : format(currentDate, "PPPP, HH:mm")}
+                       {language === 'BG' ? format(currentDate, "PPPP, HH:mm", { locale: bg }) : format(currentDate, "PPPP, HH:mm", { locale: enUS })}
                     </div>
                     )}
                 </div>
@@ -211,12 +239,28 @@ export default function DashboardPage() {
                     <CardTitle>{t.recentActivity}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">{t.noRecentActivity}</p>
+                    {recentLogins.length > 0 ? (
+                        <div className="space-y-4">
+                            {recentLogins.map((login, index) => (
+                                <div key={index} className="flex items-center gap-4">
+                                    <div className="p-2 bg-muted rounded-full">
+                                        <LogIn className="h-4 w-4 text-muted-foreground" />
+                                    </div>
+                                    <div className="flex-1">
+                                        <p className="text-sm font-medium">{login.email || 'Unknown User'}</p>
+                                        <p className="text-xs text-muted-foreground">
+                                          {formatDistanceToNow(new Date(login.lastLogin), { addSuffix: true, locale: language === 'BG' ? bg : enUS })}
+                                        </p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <p className="text-muted-foreground">{t.noRecentActivity}</p>
+                    )}
                 </CardContent>
             </Card>
        </div>
     </div>
   );
 }
-
-    

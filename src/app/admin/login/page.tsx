@@ -13,8 +13,9 @@ import { translations } from "@/lib/data/translations";
 import { Globe } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { TooltipProvider } from "@radix-ui/react-tooltip";
-import { auth } from "@/lib/firebase/client";
+import { auth, firestore } from "@/lib/firebase/client";
 import { signInWithEmailAndPassword, onAuthStateChanged, getIdTokenResult } from "firebase/auth";
+import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 
 const LoginContent = () => {
   const [email, setEmail] = useState("");
@@ -42,6 +43,12 @@ const LoginContent = () => {
 
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      
+      // Update last login timestamp
+      const adminDocRef = doc(firestore, "admins", user.uid);
+      await setDoc(adminDocRef, { lastLogin: serverTimestamp() }, { merge: true });
+
       // Force refresh of the token to get custom claims right away
       await getIdTokenResult(userCredential.user, true);
       router.push("/admin/dashboard");
