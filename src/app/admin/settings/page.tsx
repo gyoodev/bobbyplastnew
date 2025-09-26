@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useEffect, useState, useReducer } from "react";
@@ -14,7 +13,7 @@ import { useAdmin } from "@/context/admin-context";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
-import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { SiteSettings, SocialLink } from "@/lib/types";
@@ -22,15 +21,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { translateText } from "@/ai/flows/translate-text";
 
 
-const initialSettingsState: SiteSettings = {
+const initialSettingsState: Partial<SiteSettings> = {
     id: 'config',
     siteName: 'BobbyPlast',
     metaDescription: 'High Quality Plastic Solutions',
     metaAuthor: 'BobbyPlast',
-    hero_title_bg: '',
-    hero_title_en: '',
-    hero_subtitle_bg: '',
-    hero_subtitle_en: '',
     contactEmail: '',
     contactPhone: '',
     address: '',
@@ -41,25 +36,6 @@ const initialSettingsState: SiteSettings = {
         enabled: false,
         message_en: '',
         message_bg: '',
-    },
-    about_p1_bg: '',
-    about_p1_en: '',
-    about_p2_bg: '',
-    about_p2_en: '',
-    about_page_title_en: '',
-    about_page_title_bg: '',
-    about_page_subtitle_en: '',
-    about_page_subtitle_bg: '',
-    about_page_p1_en: '',
-    about_page_p1_bg: '',
-    about_page_p2_en: '',
-    about_page_p2_bg: '',
-    about_page_gallery: [],
-    stats: {
-        experience: 25,
-        clients: 300,
-        production: 5000,
-        awards: 15,
     },
 };
 
@@ -82,69 +58,11 @@ function settingsReducer(state: SiteSettings, action: { type: string, payload: a
     }
 }
 
-const StatsSettings = ({ initialStats }: { initialStats: SiteSettings['stats'] }) => {
-    const { language } = useLanguage();
-    const t = translations[language].adminSettings;
-    const { toast } = useToast();
-    const [stats, setStats] = useState(initialStats);
-    const [isSaving, setIsSaving] = useState(false);
-
-    const handleStatChange = (field: keyof SiteSettings['stats'], value: string) => {
-        setStats(prev => ({...prev, [field]: Number(value) || 0 }));
-    }
-
-    const handleSaveStats = async () => {
-        setIsSaving(true);
-        try {
-            const settingsRef = doc(firestore, "site_settings", "config");
-            await updateDoc(settingsRef, { stats: stats });
-            toast({ title: t.toasts.saveSuccess });
-        } catch (error: any) {
-            toast({ variant: "destructive", title: t.toasts.saveError, description: error.message });
-        } finally {
-            setIsSaving(false);
-        }
-    }
-
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle>{t.stats.title}</CardTitle>
-                <CardDescription>{t.stats.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
-                 <div className="space-y-2">
-                    <Label htmlFor="stats_experience">{t.stats.experience}</Label>
-                    <Input id="stats_experience" type="number" value={stats.experience} onChange={e => handleStatChange('experience', e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                    <Label htmlFor="stats_clients">{t.stats.clients}</Label>
-                    <Input id="stats_clients" type="number" value={stats.clients} onChange={e => handleStatChange('clients', e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                    <Label htmlFor="stats_production">{t.stats.production}</Label>
-                    <Input id="stats_production" type="number" value={stats.production} onChange={e => handleStatChange('production', e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                    <Label htmlFor="stats_awards">{t.stats.awards}</Label>
-                    <Input id="stats_awards" type="number" value={stats.awards} onChange={e => handleStatChange('awards', e.target.value)} />
-                </div>
-            </CardContent>
-             <CardContent>
-                <Button onClick={handleSaveStats} disabled={isSaving}>
-                    {isSaving ? t.saving : t.save} Stats
-                </Button>
-            </CardContent>
-        </Card>
-    );
-};
-
-
 export default function SettingsPage() {
   const { setPageTitle } = useAdmin();
   const { language } = useLanguage();
   const t = translations[language].adminSettings;
-  const [state, dispatch] = useReducer(settingsReducer, initialSettingsState);
+  const [state, dispatch] = useReducer(settingsReducer, initialSettingsState as SiteSettings);
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
@@ -250,8 +168,6 @@ export default function SettingsPage() {
                 </div>
             </CardContent>
         </Card>
-
-        <StatsSettings initialStats={state.stats} />
 
         <Card>
             <CardHeader>
@@ -363,6 +279,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
-
-

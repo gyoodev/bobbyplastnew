@@ -11,24 +11,77 @@ import { useAdmin } from "@/context/admin-context";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { SiteSettings } from "@/lib/types";
 import { translateText } from "@/ai/flows/translate-text";
 
-type ContentSettings = Pick<SiteSettings, 'hero_title_bg' | 'hero_subtitle_bg' | 'about_p1_bg' | 'about_p2_bg'>;
+type ContentSettings = Pick<SiteSettings, 'hero_title_bg' | 'hero_subtitle_bg' | 'about_p1_bg' | 'about_p2_bg' | 'stats'>;
+
+const StatsSettings = ({ initialStats }: { initialStats: SiteSettings['stats'] }) => {
+    const { language } = useLanguage();
+    const t = translations[language].adminContent.stats;
+    const { toast } = useToast();
+    const [stats, setStats] = useState(initialStats);
+    const [isSaving, setIsSaving] = useState(false);
+
+    const handleStatChange = (field: keyof SiteSettings['stats'], value: string) => {
+        setStats(prev => ({...prev, [field]: Number(value) || 0 }));
+    }
+
+    const handleSaveStats = async () => {
+        setIsSaving(true);
+        try {
+            const settingsRef = doc(firestore, "site_settings", "config");
+            await updateDoc(settingsRef, { stats: stats });
+            toast({ title: translations.EN.adminSettings.toasts.saveSuccess });
+        } catch (error: any) {
+            toast({ variant: "destructive", title: translations.EN.adminSettings.toasts.saveError, description: error.message });
+        } finally {
+            setIsSaving(false);
+        }
+    }
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>{t.title}</CardTitle>
+                <CardDescription>{t.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+                 <div className="space-y-2">
+                    <Label htmlFor="stats_experience">{t.experience}</Label>
+                    <Input id="stats_experience" type="number" value={stats.experience} onChange={e => handleStatChange('experience', e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="stats_clients">{t.clients}</Label>
+                    <Input id="stats_clients" type="number" value={stats.clients} onChange={e => handleStatChange('clients', e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="stats_production">{t.production}</Label>
+                    <Input id="stats_production" type="number" value={stats.production} onChange={e => handleStatChange('production', e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="stats_awards">{t.awards}</Label>
+                    <Input id="stats_awards" type="number" value={stats.awards} onChange={e => handleStatChange('awards', e.target.value)} />
+                </div>
+            </CardContent>
+             <CardContent>
+                <Button onClick={handleSaveStats} disabled={isSaving}>
+                    {isSaving ? translations.EN.adminSettings.saving : translations.EN.adminSettings.save} Stats
+                </Button>
+            </CardContent>
+        </Card>
+    );
+};
+
 
 export default function ContentManagementPage() {
     const { setPageTitle } = useAdmin();
     const { language } = useLanguage();
     const t = translations[language].adminContent;
-    const [settings, setSettings] = useState<ContentSettings>({
-        hero_title_bg: '',
-        hero_subtitle_bg: '',
-        about_p1_bg: '',
-        about_p2_bg: ''
-    });
+    const [settings, setSettings] = useState<ContentSettings | null>(null);
     const [loading, setLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
     const { toast } = useToast();
@@ -44,12 +97,13 @@ export default function ContentManagementPage() {
                 const docRef = doc(firestore, "site_settings", "config");
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
-                    const data = docSnap.data();
+                    const data = docSnap.data() as SiteSettings;
                     setSettings({
                         hero_title_bg: data.hero_title_bg || '',
                         hero_subtitle_bg: data.hero_subtitle_bg || '',
                         about_p1_bg: data.about_p1_bg || '',
-                        about_p2_bg: data.about_p2_bg || ''
+                        about_p2_bg: data.about_p2_bg || '',
+                        stats: data.stats || { experience: 0, clients: 0, production: 0, awards: 0 },
                     });
                 }
             } catch (error: any) {
@@ -63,13 +117,19 @@ export default function ContentManagementPage() {
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { id, value } = e.target;
-        setSettings(prev => ({ ...prev, [id]: value }));
+        setSettings(prev => prev ? ({ ...prev, [id]: value }) : null);
     }
 
     const handleSave = async () => {
+        if (!settings) return;
         setIsSaving(true);
         try {
-            const dataToSave: any = { ...settings };
+            const dataToSave: any = {
+                hero_title_bg: settings.hero_title_bg,
+                hero_subtitle_bg: settings.hero_subtitle_bg,
+                about_p1_bg: settings.about_p1_bg,
+                about_p2_bg: settings.about_p2_bg,
+            };
 
             if (settings.hero_title_bg) {
                 const { translatedText } = await translateText({ text: settings.hero_title_bg, targetLang: 'EN-GB' });
@@ -99,11 +159,12 @@ export default function ContentManagementPage() {
         }
     }
 
-    if (loading) {
+    if (loading || !settings) {
         return (
             <div className="p-4 sm:p-6 md:p-8 grid gap-6 max-w-4xl mx-auto">
                 <Skeleton className="h-80 w-full" />
                 <Skeleton className="h-80 w-full" />
+                <Skeleton className="h-40 w-full" />
                 <div className="flex justify-start">
                     <Skeleton className="h-12 w-32" />
                 </div>
@@ -147,6 +208,8 @@ export default function ContentManagementPage() {
                         </div>
                     </CardContent>
                 </Card>
+                
+                <StatsSettings initialStats={settings.stats} />
 
                 <div className="flex justify-start">
                     <Button size="lg" onClick={handleSave} disabled={isSaving}>

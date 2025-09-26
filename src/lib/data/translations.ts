@@ -1,5 +1,4 @@
 
-
 export const translations = {
   EN: {
     hero: {
@@ -201,6 +200,14 @@ export const translations = {
             description: "Manage the content of the 'About Us' section on the homepage.",
             about_p1: "About Us (Homepage) - Paragraph 1 (BG)",
             about_p2: "About Us (Homepage) - Paragraph 2 (BG)",
+        },
+        stats: {
+            title: "Homepage Stats",
+            description: "Manage the statistics displayed on the homepage.",
+            experience: "Years of Experience",
+            clients: "Happy Clients",
+            production: "Sq. Meters Produced",
+            awards: "Awards Won",
         },
     },
     adminProjects: {
@@ -514,14 +521,6 @@ export const translations = {
             siteName: "Site Name",
             metaDescription: "Meta Description",
             metaAuthor: "Meta Author",
-        },
-        stats: {
-            title: "Homepage Stats",
-            description: "Manage the statistics displayed on the homepage.",
-            experience: "Years of Experience",
-            clients: "Happy Clients",
-            production: "Sq. Meters Produced",
-            awards: "Awards Won",
         },
         contact: {
             title: "Contact Information",
@@ -1081,6 +1080,14 @@ export const translations = {
             about_p1: "За нас (Начална) - Параграф 1 (BG)",
             about_p2: "За нас (Начална) - Параграф 2 (BG)",
         },
+        stats: {
+            title: "Статистики на началната страница",
+            description: "Управлявайте статистиките, показвани на началната страница.",
+            experience: "Години опит",
+            clients: "Доволни клиенти",
+            production: "Произведени кв.м.",
+            awards: "Спечелени награди",
+        },
     },
     adminProjects: {
         title: "Управление на проекти",
@@ -1393,14 +1400,6 @@ export const translations = {
             siteName: "Име на сайта",
             metaDescription: "Мета описание",
             metaAuthor: "Мета автор",
-        },
-        stats: {
-            title: "Статистики на началната страница",
-            description: "Управлявайте статистиките, показвани на началната страница.",
-            experience: "Години опит",
-            clients: "Доволни клиенти",
-            production: "Произведени кв.м.",
-            awards: "Спечелени награди",
         },
         contact: {
             title: "Информация за контакт",
