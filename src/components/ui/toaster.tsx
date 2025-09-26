@@ -1,41 +1,35 @@
 "use client"
 
-import { useToast } from "@/hooks/use-toast"
 import {
-  Toast,
-  ToastClose,
-  ToastDescription,
-  ToastProvider,
-  ToastTitle,
-  ToastViewport,
-  ToastIcon,
-} from "@/components/ui/toast"
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
+import { useToast } from "@/hooks/use-toast"
+import { CheckCircle2, AlertCircle, Info } from "lucide-react"
 
 export function Toaster() {
   const { toasts } = useToast()
 
   return (
-    <ToastProvider>
-      {toasts.map(function ({ id, title, description, action, variant, ...props }) {
+    <div className="fixed top-0 z-[100] flex w-full flex-col-reverse p-4 sm:bottom-auto sm:right-0 sm:top-0 sm:flex-col md:max-w-[420px]">
+      {toasts.map(function ({ id, title, description, variant, ...props }) {
+        let Icon = Info;
+        if (variant === 'success') Icon = CheckCircle2;
+        if (variant === 'destructive') Icon = AlertCircle;
+
         return (
-          <Toast key={id} variant={variant} {...props}>
-            <div className="flex items-start space-x-3">
-              <div className="flex-shrink-0">
-                <ToastIcon variant={variant} />
-              </div>
-              <div className="grid gap-1 flex-1">
-                {title && <ToastTitle>{title}</ToastTitle>}
-                {description && (
-                  <ToastDescription>{description}</ToastDescription>
-                )}
-              </div>
-            </div>
-            {action}
-            <ToastClose />
-          </Toast>
+          <Alert key={id} variant={variant} {...props} className="mb-4">
+            <Icon className="h-4 w-4" />
+            <AlertTitle>{title}</AlertTitle>
+            {description && (
+              <AlertDescription>
+                {description}
+              </AlertDescription>
+            )}
+          </Alert>
         )
       })}
-      <ToastViewport />
-    </ToastProvider>
+    </div>
   )
 }
