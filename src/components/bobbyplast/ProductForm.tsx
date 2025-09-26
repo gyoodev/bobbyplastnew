@@ -16,6 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import { translateText } from "@/ai/flows/translate-text";
 import type { Product } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { slugify } from "@/lib/utils";
 
 type ProductFormProps = {
   product?: Product | null;
@@ -82,7 +83,10 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
 
         try {
             let titleEN = product?.title_en || "";
-            if (!titleEN && titleBG) {
+            const isNew = !product;
+            const titleChanged = !isNew && product.title_bg !== titleBG;
+
+            if ((isNew || titleChanged) && titleBG) {
                  const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN-GB' });
                  titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
@@ -102,7 +106,7 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
                 imageUrl = result.imageUrl;
             }
             
-            const productData = {
+            const productData: Omit<Product, 'id' | 'content_en' | 'content_bg'> & { id?: string } = {
                 title_en: titleEN,
                 title_bg: titleBG,
                 image_url: imageUrl,
@@ -113,7 +117,8 @@ export const ProductForm = ({ product = null }: ProductFormProps) => {
               await setDoc(doc(firestore, "products", product.id), productData, { merge: true });
             } else {
               const newDocRef = doc(collection(firestore, "products"));
-              await setDoc(newDocRef, { ...productData, id: newDocRef.id });
+              productData.id = newDocRef.id;
+              await setDoc(newDocRef, productData);
             }
             
             toast({ title: t.toasts.saveSuccess });
