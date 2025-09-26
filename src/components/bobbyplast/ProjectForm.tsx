@@ -19,7 +19,7 @@ import { translateText } from "@/ai/flows/translate-text";
 import type { Project } from "@/lib/types";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
-import { cn } from "@/lib/utils";
+import { cn, slugify } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 type ProjectFormProps = {
@@ -112,14 +112,23 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
         setIsSaving(true);
         
         try {
+            const isNew = !project;
+            const titleChanged = !isNew && project.title_bg !== titleBG;
+
             let titleEN = project?.title_en || "";
-            if (!titleEN && titleBG) {
+            let descriptionEN = project?.description_en || "";
+            let slug = project?.slug || "";
+
+            if ((isNew || titleChanged) && titleBG) {
                 const { translatedText } = await translateText({ text: titleBG, targetLang: 'EN-GB' });
                 titleEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
+                slug = slugify(titleEN);
+            }
+            if (!slug) { // Fallback if slug is still not generated
+                slug = slugify(titleEN) || Date.now().toString();
             }
 
-            let descriptionEN = project?.description_en || "";
-            if (!descriptionEN && descriptionBG) {
+            if ((isNew || project.description_bg !== descriptionBG) && descriptionBG) {
                 const { translatedText } = await translateText({ text: descriptionBG, targetLang: 'EN-GB' });
                 descriptionEN = translatedText.replace(/\[EN-GB\] /g, '').replace(/\[EN\] /g, '');
             }
@@ -161,6 +170,7 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
                 title_bg: titleBG,
                 description_en: descriptionEN,
                 description_bg: descriptionBG,
+                slug: slug,
                 image_url: imageUrl,
                 gallery: newGalleryUrls,
                 image_hint: hint,

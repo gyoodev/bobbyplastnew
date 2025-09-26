@@ -1,6 +1,5 @@
 
 
-
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -34,6 +33,7 @@ export type Technology = {
 
 export type Project = {
   id: string;
+  slug: string;
   image_url: string; 
   title_en: string;
   title_bg: string;
@@ -223,6 +223,4 @@ export type CalculatorSettings = {
         installation: number;
     };
 };
-    
-
     
