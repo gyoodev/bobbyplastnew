@@ -94,7 +94,6 @@ const AdminLayoutContent = ({ children }: { children: React.ReactNode }) => {
           <SidebarHeader>
             <div className="flex items-center gap-2">
               <Logo />
-              <SidebarTrigger className="ml-auto" />
             </div>
           </SidebarHeader>
           <SidebarContent>
