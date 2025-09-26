@@ -129,7 +129,7 @@ export default function AdminsPage() {
                     {users.map(user => (
                         <Card key={user.uid} className="flex flex-col">
                             <CardHeader className="flex-grow">
-                                <CardTitle className="truncate text-lg">{user.email}</CardTitle>
+                                <CardTitle className="text-lg break-words">{user.email}</CardTitle>
                                 {user.role && (
                                     <Badge 
                                         variant={user.role === 'Developer' ? 'default' : 'secondary'}
@@ -139,12 +139,12 @@ export default function AdminsPage() {
                                     </Badge>
                                 )}
                             </CardHeader>
-                            <CardFooter className="bg-muted/50 p-4 border-t space-x-2">
-                                <Button variant="outline" size="sm" onClick={() => handleEditRole(user)} disabled={user.role === 'Developer'}>
+                            <CardFooter className="bg-muted/50 p-4 border-t flex-wrap gap-2">
+                                <Button variant="outline" size="sm" onClick={() => handleEditRole(user)} disabled={user.role === 'Developer'} className="flex-1 min-w-[120px]">
                                     <Edit className="mr-2 h-4 w-4"/>
                                     {t.actions.edit}
                                 </Button>
-                                <Button variant="destructive" size="sm" onClick={() => handleDeleteUser(user.uid)} disabled={user.role === 'Developer'}>
+                                <Button variant="destructive" size="sm" onClick={() => handleDeleteUser(user.uid)} disabled={user.role === 'Developer'} className="flex-1 min-w-[120px]">
                                     <Trash className="mr-2 h-4 w-4" />
                                     {t.actions.delete}
                                 </Button>
