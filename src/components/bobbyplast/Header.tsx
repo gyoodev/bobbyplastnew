@@ -161,7 +161,7 @@ const Header = () => {
                                 <span className="sr-only">Open menu</span>
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col" showCloseButton={false}>
+                        <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col">
                             <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
                                 <SheetTitle>
                                     <Logo />
