@@ -41,6 +41,7 @@ export const translations = {
         title: "Our Projects",
         subtitle: "Explore some of our completed projects and get inspired for yours.",
         cardTitle: "Project",
+        learnMore: "Learn More",
         category: "Residential",
         gallery: "Project Gallery",
         technologies: "Technologies Used",
@@ -902,6 +903,7 @@ export const translations = {
         title: "Нашите Проекти",
         subtitle: "Разгледайте някои от нашите завършени проекти и се вдъхновете за вашия.",
         cardTitle: "Проект",
+        learnMore: "Научете повече",
         category: "Жилищен",
         gallery: "Галерия на проекта",
         technologies: "Използвани технологии",
@@ -1727,5 +1729,3 @@ export const translations = {
     }
   },
 };
-
-    

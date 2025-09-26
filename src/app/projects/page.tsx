@@ -99,7 +99,7 @@ export default function ProjectsPage() {
                                                         src={project.image_url}
                                                         alt={project[language === 'BG' ? 'title_bg' : 'title_en']}
                                                         fill
-                                                        className="object-cover"
+                                                        className="object-contain"
                                                         data-ai-hint={project.image_hint}
                                                     />
                                                 )}
@@ -119,7 +119,7 @@ export default function ProjectsPage() {
                                                     <p className="mt-8 text-sm font-semibold text-primary-foreground/90 line-clamp-2">{project[language === 'BG' ? 'description_bg' : 'description_en']}</p>
                                                     <div className="mt-4 flex justify-between items-center">
                                                         <p className="text-xs font-bold text-primary-foreground/70">{t.cardTitle} #{project.id.substring(0, 4)}</p>
-                                                        <Button variant="ghost" size="sm" className="h-8 px-3 text-primary-foreground/90 border border-primary-foreground/50 hover:bg-primary-foreground/10">Learn More</Button>
+                                                        <Button variant="ghost" size="sm" className="h-8 px-3 text-primary-foreground/90 border border-primary-foreground/50 hover:bg-primary-foreground/10">{t.learnMore || 'Learn More'}</Button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -136,4 +136,3 @@ export default function ProjectsPage() {
         </div>
     );
 }
-
