@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect, useCallback, ChangeEvent, useRef } from "react";
@@ -13,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { firestore } from "@/lib/firebase/client";
-import { doc, setDoc, addDoc, collection } from "firebase/firestore";
+import { doc, setDoc, addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { translateText } from "@/ai/flows/translate-text";
 import type { Project } from "@/lib/types";
@@ -172,7 +173,8 @@ export const ProjectForm = ({ project = null }: ProjectFormProps) => {
                 image_url: imageUrl,
                 gallery: newGalleryUrls,
                 image_hint: hint,
-                technologies: selectedTechnologies
+                technologies: selectedTechnologies,
+                createdAt: project?.createdAt ? new Date(project.createdAt) : serverTimestamp(),
             };
 
             if (project) {

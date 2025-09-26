@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -10,10 +11,12 @@ import { translations } from "@/lib/data/translations";
 import { motion } from "framer-motion";
 import type { Project } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TechIcon } from "@/components/bobbyplast/TechIcon";
 import { Button } from "@/components/ui/button";
+import { format } from "date-fns";
+import { bg, enUS } from "date-fns/locale";
 
 export default function ProjectsPage() {
     const { language } = useLanguage();
@@ -24,8 +27,16 @@ export default function ProjectsPage() {
         const fetchProjects = async () => {
             setLoading(true);
             try {
-                const querySnapshot = await getDocs(collection(firestore, "projects"));
-                const projectsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Project));
+                const q = query(collection(firestore, "projects"), orderBy("createdAt", "desc"));
+                const querySnapshot = await getDocs(q);
+                const projectsData = querySnapshot.docs.map(doc => {
+                    const data = doc.data();
+                    return { 
+                        id: doc.id,
+                        ...data,
+                        createdAt: (data.createdAt as Timestamp)?.toDate().toISOString() || new Date().toISOString(),
+                    } as Project
+                });
                 setProjects(projectsData);
             } catch (error) {
                 console.error("Error fetching projects:", error);
@@ -99,7 +110,7 @@ export default function ProjectsPage() {
                                                         src={project.image_url}
                                                         alt={project[language === 'BG' ? 'title_bg' : 'title_en']}
                                                         fill
-                                                        className="object-contain"
+                                                        className="object-cover"
                                                         data-ai-hint={project.image_hint}
                                                     />
                                                 )}
@@ -118,7 +129,11 @@ export default function ProjectsPage() {
                                                     )}
                                                     <p className="mt-8 text-sm font-semibold text-primary-foreground/90 line-clamp-2">{project[language === 'BG' ? 'description_bg' : 'description_en']}</p>
                                                     <div className="mt-4 flex justify-between items-center">
-                                                        <p className="text-xs font-bold text-primary-foreground/70">{t.cardTitle} #{project.id.substring(0, 4)}</p>
+                                                        {project.createdAt && (
+                                                            <p className="text-xs font-bold text-primary-foreground/70">
+                                                                {format(new Date(project.createdAt), "MMM, yyyy", { locale: language === 'BG' ? bg : enUS })}
+                                                            </p>
+                                                        )}
                                                         <Button variant="ghost" size="sm" className="h-8 px-3 text-primary-foreground/90 border border-primary-foreground/50 hover:bg-primary-foreground/10">{t.learnMore || 'Learn More'}</Button>
                                                     </div>
                                                 </div>

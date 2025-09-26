@@ -42,6 +42,7 @@ export type Project = {
   gallery: string[];
   image_hint: string;
   technologies: string[];
+  createdAt?: string; // ISO string
 };
 
 export type Testimonial = {
