@@ -7,20 +7,51 @@ service cloud.firestore {
     // Helper Functions
     // =================================
 
+    // Helper to check if an admin document exists by UID or email.
+    function has_admin_doc(id) {
+      return exists(/databases/$(database)/documents/admins/$(id));
+    }
+
+    // Safely reads admin document data using .get() to prevent runtime crashes if fields are missing.
+    function check_admin_doc(id) {
+      let data = get(/databases/$(database)/documents/admins/$(id)).data;
+      return data.get('is_admin', false) == true ||
+             data.get('is_developer', false) == true ||
+             data.get('isAdmin', false) == true ||
+             data.get('isDeveloper', false) == true ||
+             data.get('role', '') in ['Admin', 'Developer', 'admin', 'developer'] ||
+             // Fallback: If no role flags exist, document presence in admins grants access
+             (!('is_admin' in data) && !('is_developer' in data) && !('role' in data) && !('isAdmin' in data) && !('isDeveloper' in data));
+    }
+
+    // Safely reads developer permissions.
+    function check_dev_doc(id) {
+      let data = get(/databases/$(database)/documents/admins/$(id)).data;
+      return data.get('is_developer', false) == true ||
+             data.get('isDeveloper', false) == true ||
+             data.get('role', '') in ['Developer', 'developer'];
+    }
+
     // Checks if the authenticated user is an Admin or a Developer.
-    // Uses exists() which does not require read permission on the admins collection itself.
     function is_admin() {
-      return request.auth != null && 
-             (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
-             (get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_admin == true ||
-              get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_developer == true));
+      return request.auth != null && (
+        request.auth.token.get('admin', false) == true ||
+        request.auth.token.get('is_admin', false) == true ||
+        request.auth.token.get('role', '') in ['admin', 'Admin', 'developer', 'Developer'] ||
+        (has_admin_doc(request.auth.uid) && check_admin_doc(request.auth.uid)) ||
+        ('email' in request.auth.token && has_admin_doc(request.auth.token.email) && check_admin_doc(request.auth.token.email))
+      );
     }
     
     // Checks if the authenticated user is a Developer.
     function is_developer() {
-      return request.auth != null &&
-             (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
-              get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.is_developer == true);
+      return request.auth != null && (
+        request.auth.token.get('developer', false) == true ||
+        request.auth.token.get('is_developer', false) == true ||
+        request.auth.token.get('role', '') in ['developer', 'Developer'] ||
+        (has_admin_doc(request.auth.uid) && check_dev_doc(request.auth.uid)) ||
+        ('email' in request.auth.token && has_admin_doc(request.auth.token.email) && check_dev_doc(request.auth.token.email))
+      );
     }
 
     // =================================
@@ -45,19 +76,22 @@ service cloud.firestore {
       allow read: if true;
       allow write: if is_admin();
     }
+    match /reviews/{docId} {
+      allow read: if true;
+      allow write: if is_admin();
+    }
     match /blog_posts/{docId} {
       allow read: if true;
       allow write: if is_admin();
     }
     
-    // This rule allows anyone to read the site settings
-    // but only allows authenticated admins to write/update them.
+    // Site settings
     match /site_settings/{document=**} {
       allow read: if true;
       allow write: if is_admin();
     }
     
-    match /calculator_settings/config {
+    match /calculator_settings/{document=**} {
       allow read: if true;
       allow write: if is_admin();
     }
@@ -84,16 +118,23 @@ service cloud.firestore {
       allow read, delete: if is_admin();
       allow update: if false;
     }
+    match /review_submissions/{submissionId} {
+      allow create: if true;
+      allow read, delete: if is_admin();
+      allow update: if false;
+    }
 
     // =================================
     // Admin Management Collection
     // =================================
 
     match /admins/{userId} {
-      // Developers can do anything (list, get, create, update, delete).
-      allow read, write: if is_developer();
-      // Any authenticated user can read their OWN admin document. This is required for the UI.
-      allow get: if request.auth != null && request.auth.uid == userId;
+      // Any authenticated user can read or update their OWN admin document (e.g. for lastLogin).
+      allow get, update: if request.auth != null && (request.auth.uid == userId || ('email' in request.auth.token && request.auth.token.email == userId));
+      // Admins and developers can list all admins (for the admin panel admins page).
+      allow list: if is_admin();
+      // Developers can create, update, or delete any admin.
+      allow write: if is_developer();
     }
   }
 }

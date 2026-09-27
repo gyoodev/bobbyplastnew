@@ -37,16 +37,36 @@ export default function TestimonialSubmissionsPage() {
   const fetchSubmissions = useCallback(async () => {
     setLoading(true);
     try {
-        const q = query(collection(firestore, "testimonial_submissions"), orderBy("createdAt", "desc"));
-        const querySnapshot = await getDocs(q);
+        let querySnapshot;
+        try {
+            const q = query(collection(firestore, "testimonial_submissions"), orderBy("createdAt", "desc"));
+            querySnapshot = await getDocs(q);
+        } catch {
+            querySnapshot = await getDocs(collection(firestore, "testimonial_submissions"));
+        }
+
+        if (querySnapshot.empty) {
+            const fallbackSnapshot = await getDocs(collection(firestore, "testimonial_submissions"));
+            if (!fallbackSnapshot.empty) {
+                querySnapshot = fallbackSnapshot;
+            }
+        }
+
         const submissionsData = querySnapshot.docs.map(doc => {
             const data = doc.data();
+            let dateStr = new Date().toISOString();
+            if (data.createdAt?.toDate) {
+                dateStr = data.createdAt.toDate().toISOString();
+            } else if (typeof data.createdAt === 'string') {
+                dateStr = data.createdAt;
+            }
             return {
                 id: doc.id,
                 ...data,
-                createdAt: (data.createdAt as Timestamp)?.toDate().toISOString() || new Date().toISOString(),
+                createdAt: dateStr,
             } as TestimonialSubmission;
         });
+        submissionsData.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
         setSubmissions(submissionsData);
     } catch (error: any) {
         toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
@@ -73,6 +93,7 @@ export default function TestimonialSubmissionsPage() {
             quote_bg: submission.message,
             quote_en: quoteEN,
             rating: submission.rating, // Pass rating
+            createdAt: serverTimestamp(),
         });
         
         // 3. Delete the submission from 'testimonial_submissions'

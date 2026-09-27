@@ -32,9 +32,27 @@ export default function TestimonialsPage() {
   const fetchTestimonials = useCallback(async () => {
     setLoading(true);
     try {
-        const q = query(collection(firestore, "testimonials"), orderBy("createdAt", "desc"));
-        const querySnapshot = await getDocs(q);
+        let querySnapshot;
+        try {
+            const q = query(collection(firestore, "testimonials"), orderBy("createdAt", "desc"));
+            querySnapshot = await getDocs(q);
+        } catch {
+            querySnapshot = await getDocs(collection(firestore, "testimonials"));
+        }
+
+        if (querySnapshot.empty) {
+            const fallbackSnapshot = await getDocs(collection(firestore, "testimonials"));
+            if (!fallbackSnapshot.empty) {
+                querySnapshot = fallbackSnapshot;
+            }
+        }
+
         const testimonialsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Testimonial[];
+        testimonialsData.sort((a, b) => {
+            const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+            const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+            return timeB - timeA;
+        });
         setTestimonials(testimonialsData);
     } catch (error: any) {
         toast({ variant: 'destructive', title: t.toasts.fetchError, description: error.message });
