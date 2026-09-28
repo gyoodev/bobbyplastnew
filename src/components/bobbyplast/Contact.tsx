@@ -176,15 +176,13 @@ const Contact = ({ settings }: { settings: SiteSettings | null }) => {
             <div className="mb-6 space-y-1">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-accent" />
-                <span>{isBG ? "Формуляр за Бързо Запитване" : "Direct Inquiry Form"}</span>
+                <span>{t("Формуляр за Бързо Запитване")}</span>
               </div>
               <h3 className="text-2xl font-black tracking-tight text-foreground">
-                {t.formTitle}
+                {t("Изпратете Онлайн Запитване")}
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                {isBG
-                  ? 'Попълнете данните си и наш консултант ще се свърже с Вас за изготвяне на точна оферта.'
-                  : 'Fill in your details and our technical team will contact you with a detailed estimate.'}
+                {t("Попълнете данните си и наш консултант ще се свърже с Вас за изготвяне на точна оферта.")}
               </p>
             </div>
 
