@@ -7,61 +7,42 @@ import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import { motion } from "framer-motion";
 import type { SiteSettings } from "@/lib/types";
-import { CheckCircle2, ShieldCheck, Sparkles, ArrowRight, Building2, Award } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { CheckCircle2, ShieldCheck, Sparkles, ArrowRight, Building2 } from "lucide-react";
 
 const About = ({ settings }: { settings: SiteSettings | null }) => {
   const { language } = useLanguage();
+  const isBG = language === 'BG';
   const t = translations[language].about;
 
   const p1 = language === 'BG' ? settings?.about_p1_bg : settings?.about_p1_en;
   const p2 = language === 'BG' ? settings?.about_p2_bg : settings?.about_p2_en;
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const imageVariants = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: "easeOut" } },
-  };
-
-  const contentVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-  };
-
   const benefits = [
-    language === 'BG'
+    isBG
       ? "Енергийна ефективност Клас A++ — до 40% по-ниски разходи за отопление"
       : "Class A++ Energy Efficiency — up to 40% lower heating & cooling costs",
-    language === 'BG'
+    isBG
       ? "Акустична изолация до 48 dB за абсолютна тишина и комфорт"
       : "Acoustic soundproofing up to 48 dB for pure tranquility",
-    language === 'BG'
+    isBG
       ? "Собствена модерна производствена база и директен гаранционен сервиз"
       : "In-house manufacturing facility with direct certified warranty service",
   ];
 
   return (
-    <motion.section
-      className="py-20 md:py-32 bg-card relative overflow-hidden"
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-    >
-      <div className="container mx-auto px-4 relative z-10">
+    <section className="py-20 md:py-32 bg-card relative overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
           {/* Left Column: Image with Overlapping Floating Badge */}
-          <motion.div className="lg:col-span-6 relative" variants={imageVariants}>
-            <div className="relative h-[380px] sm:h-[480px] md:h-[540px] rounded-3xl overflow-hidden shadow-2xl border border-border/80 group">
+          <motion.div 
+            className="lg:col-span-6 relative"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+          >
+            <div className="relative h-[380px] sm:h-[480px] md:h-[540px] rounded-3xl overflow-hidden shadow-2xl border border-border/80 group bg-muted">
               <Image
                 src="https://i.postimg.cc/CKq3BFHh/Sch-co-PVC.jpg"
                 alt="BobbyPlast premium window production and installation"
@@ -79,54 +60,54 @@ const About = ({ settings }: { settings: SiteSettings | null }) => {
               </div>
               <div>
                 <div className="text-sm font-bold text-foreground">
-                  {language === 'BG' ? 'Години Опит' : 'Years Experience'}
+                  {isBG ? 'Години Опит' : 'Years Experience'}
                 </div>
                 <div className="text-xs text-muted-foreground mt-0.5">
-                  {language === 'BG' ? 'Немски стандарт и безкомпромисно качество' : 'German precision standard'}
+                  {isBG ? 'Немски стандарт и безкомпромисно качество' : 'German precision standard'}
                 </div>
               </div>
             </div>
           </motion.div>
 
           {/* Right Column: Editorial Copy */}
-          <motion.div className="lg:col-span-6 space-y-6" variants={containerVariants}>
-            <motion.div variants={contentVariants}>
+          <motion.div 
+            className="lg:col-span-6 space-y-6"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+          >
+            <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-4">
-                <Building2 className="h-3.5 w-3.5" />
-                <span>{language === 'BG' ? 'За BobbyPlast' : 'About BobbyPlast'}</span>
+                <Building2 className="h-3.5 w-3.5 text-accent" />
+                <span>{isBG ? 'За BobbyPlast' : 'About BobbyPlast'}</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-[1.15]">
                 {t.title}
               </h2>
-            </motion.div>
+            </div>
 
-            <motion.p
-              className="text-base sm:text-lg text-muted-foreground leading-relaxed font-normal"
-              variants={contentVariants}
-            >
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-normal">
               {p1 || t.p1}
-            </motion.p>
+            </p>
 
-            <motion.p
-              className="text-sm sm:text-base text-muted-foreground leading-relaxed"
-              variants={contentVariants}
-            >
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               {p2 || t.p2}
-            </motion.p>
+            </p>
 
             {/* Benefits Checkmarks */}
-            <motion.div className="space-y-3 pt-2" variants={contentVariants}>
+            <div className="space-y-3 pt-2">
               {benefits.map((benefit, i) => (
                 <div key={i} className="flex items-start gap-3">
                   <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                   <span className="text-sm font-medium text-foreground">{benefit}</span>
                 </div>
               ))}
-            </motion.div>
+            </div>
 
             {/* CTA Action */}
-            <motion.div className="pt-4" variants={contentVariants}>
+            <div className="pt-4">
               <Button
                 asChild
                 size="lg"
@@ -137,11 +118,12 @@ const About = ({ settings }: { settings: SiteSettings | null }) => {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-            </motion.div>
+            </div>
           </motion.div>
+
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 };
 

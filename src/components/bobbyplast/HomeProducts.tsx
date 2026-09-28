@@ -3,23 +3,21 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, LayoutGrid, Package, Sparkles } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, Package, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import type { Product } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
-import { Badge } from "../ui/badge";
 
-const HomeProducts = () => {
+export const HomeProducts = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const { language } = useLanguage();
+  const isBG = language === 'BG';
   const t = translations[language].products;
   const servicesT = translations[language].services;
-  const container = useRef(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -41,39 +39,19 @@ const HomeProducts = () => {
     fetchProducts();
   }, []);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
-  };
-
   return (
-    <motion.section
-      className="py-20 md:py-32 bg-background relative overflow-hidden"
-      ref={container}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={containerVariants}
-    >
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div className="text-center max-w-3xl mx-auto mb-16 space-y-4" variants={itemVariants}>
+    <section className="py-20 md:py-32 bg-background relative overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
+        <motion.div 
+          className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
-            <Package className="h-3.5 w-3.5" />
-            <span>{language === 'BG' ? 'Продуктова Гама' : 'Product Portfolio'}</span>
+            <Package className="h-3.5 w-3.5 text-accent" />
+            <span>{isBG ? 'Продуктова Гама' : 'Product Portfolio'}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
@@ -81,7 +59,7 @@ const HomeProducts = () => {
           </h2>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            {language === 'BG'
+            {isBG
               ? 'Високотехнологични профилни системи, изработени по поръчка за максимална издръжливост и енергийна ефективност.'
               : 'High-tech architectural systems custom-crafted for long-lasting durability and superior thermal insulation.'}
           </p>
@@ -94,25 +72,28 @@ const HomeProducts = () => {
             ))}
           </div>
         ) : (
-          <motion.div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" variants={containerVariants}>
-            {products.map((product) => {
-              const title = language === 'BG' ? product.title_bg : (product.title_en || product.title_bg);
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {products.map((product, idx) => {
+              const title = isBG ? product.title_bg : (product.title_en || product.title_bg);
 
               return (
                 <motion.div
                   key={product.id}
-                  className="group relative overflow-hidden rounded-3xl border border-border/80 bg-card shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer flex flex-col justify-end"
+                  className="group relative overflow-hidden rounded-3xl border border-border/80 bg-card shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-end"
                   onMouseEnter={() => setSelectedId(product.id)}
                   onMouseLeave={() => setSelectedId(null)}
-                  variants={itemVariants}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+                  transition={{ duration: 0.4, delay: idx * 0.08, ease: "easeOut" }}
                 >
-                  <div className="relative h-80 sm:h-96 overflow-hidden">
+                  <div className="relative h-80 sm:h-96 overflow-hidden bg-muted">
                     {product.image_url ? (
                       <Image
                         src={product.image_url}
                         alt={title}
                         fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         data-ai-hint={product.image_hint}
                       />
                     ) : (
@@ -146,10 +127,10 @@ const HomeProducts = () => {
                 </motion.div>
               );
             })}
-          </motion.div>
+          </div>
         )}
       </div>
-    </motion.section>
+    </section>
   );
 };
 

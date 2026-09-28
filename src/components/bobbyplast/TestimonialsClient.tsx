@@ -257,17 +257,17 @@ export const TestimonialsClient = () => {
   };
 
   return (
-    <motion.section
-      className="py-20 md:py-32 bg-card relative overflow-hidden"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={containerVariants}
-    >
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div className="text-center max-w-3xl mx-auto mb-16 space-y-4" variants={itemVariants}>
+    <section className="py-20 md:py-32 bg-card relative overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
+        <motion.div 
+          className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
-            <Award className="h-3.5 w-3.5" />
+            <Award className="h-3.5 w-3.5 text-accent" />
             <span>{language === 'BG' ? 'Клиентско Доверие' : 'Client Feedback'}</span>
           </div>
 
@@ -283,7 +283,13 @@ export const TestimonialsClient = () => {
         </motion.div>
 
         {testimonials.length > 0 ? (
-          <motion.div variants={itemVariants} className="max-w-4xl mx-auto">
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+            className="max-w-4xl mx-auto"
+          >
             <Carousel
               opts={{
                 align: "center",
@@ -372,6 +378,6 @@ export const TestimonialsClient = () => {
       </div>
 
       <TestimonialSubmissionDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
-    </motion.section>
+    </section>
   );
 };

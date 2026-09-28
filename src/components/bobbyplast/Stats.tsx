@@ -2,19 +2,19 @@
 
 import { useEffect, useRef } from 'react';
 import { useInView, animate, motion } from 'framer-motion';
-import { Award, Briefcase, Smile, Layers, TrendingUp } from 'lucide-react';
+import { Award, Briefcase, Smile, Layers } from 'lucide-react';
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import type { SiteSettings } from '@/lib/types';
 
 function AnimatedCounter({ to, suffix = '' }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const isInView = useInView(ref, { once: true, margin: "-40px" });
 
   useEffect(() => {
     if (isInView && ref.current) {
       const controls = animate(0, to, {
-        duration: 2.2,
+        duration: 1.8,
         ease: [0.16, 1, 0.3, 1],
         onUpdate(value) {
           if (ref.current) {
@@ -88,16 +88,16 @@ const Stats = ({ settings }: { settings: SiteSettings | null }) => {
       {/* Background Ambient Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(14,165,233,0.1),rgba(255,255,255,0))] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(14,165,233,0.15),rgba(0,0,0,0))] pointer-events-none" />
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {stats.map((stat, index) => (
             <motion.div
               key={stat.id}
               className="p-6 sm:p-8 rounded-3xl border border-border/80 bg-card/80 backdrop-blur-md shadow-sm hover:shadow-xl hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 text-center flex flex-col items-center justify-center group"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
+              viewport={{ once: true, margin: "0px 0px -40px 0px" }}
             >
               <div className={`p-3.5 rounded-2xl ${stat.bg} ${stat.color} border ${stat.border} mb-4 group-hover:scale-110 transition-transform duration-300`}>
                 <stat.icon className="h-6 w-6 sm:h-7 sm:w-7" />

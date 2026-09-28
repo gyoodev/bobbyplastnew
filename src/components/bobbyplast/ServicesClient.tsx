@@ -3,22 +3,19 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ChevronRight, Wrench } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, CheckCircle2, Wrench } from "lucide-react";
+import { motion } from "framer-motion";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
 import type { Service } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
-import { Badge } from "../ui/badge";
 
 export const ServicesClient = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const { language } = useLanguage();
   const t = translations[language].services;
-  const container = useRef(null);
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -40,25 +37,6 @@ export const ServicesClient = () => {
     fetchServices();
   }, []);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
-  };
-
   if (loading) {
     return (
       <div className="grid md:grid-cols-2 gap-8">
@@ -70,14 +48,7 @@ export const ServicesClient = () => {
   }
 
   return (
-    <motion.div
-      className="grid md:grid-cols-2 gap-8"
-      ref={container}
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-    >
+    <div className="grid md:grid-cols-2 gap-8">
       {services.map((service, index) => {
         const isSelected = selectedId === service.id;
         const title = language === 'BG' ? service.title_bg : (service.title_en || service.title_bg);
@@ -86,13 +57,16 @@ export const ServicesClient = () => {
         return (
           <motion.div
             key={service.id}
-            className="group relative overflow-hidden rounded-3xl border border-border/80 bg-card shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer"
+            className="group relative overflow-hidden rounded-3xl border border-border/80 bg-card shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer"
             onClick={() => setSelectedId(isSelected ? null : service.id)}
             onMouseEnter={() => setSelectedId(service.id)}
             onMouseLeave={() => setSelectedId(null)}
-            variants={itemVariants}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+            transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
           >
-            <div className="relative h-[420px] sm:h-[460px] overflow-hidden">
+            <div className="relative h-[420px] sm:h-[460px] overflow-hidden bg-muted">
               {service.image_url ? (
                 <Image
                   src={service.image_url}
@@ -151,6 +125,6 @@ export const ServicesClient = () => {
           </motion.div>
         );
       })}
-    </motion.div>
+    </div>
   );
 };

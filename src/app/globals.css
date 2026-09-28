@@ -80,7 +80,8 @@
     @apply border-border;
   }
   html {
-    scroll-behavior: smooth;
+    /* Native smooth and fluid scrolling without momentum fighting */
+    scroll-padding-top: 5rem;
   }
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;

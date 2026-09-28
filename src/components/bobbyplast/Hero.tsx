@@ -40,11 +40,11 @@ const Hero = ({ settings }: { settings: SiteSettings | null }) => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 12 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: 0.5, ease: "easeOut" },
     },
   };
 
@@ -201,9 +201,9 @@ const Hero = ({ settings }: { settings: SiteSettings | null }) => {
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
+                transition={{ duration: 0.4, delay: 0.2 + index * 0.08 }}
                 className="p-3.5 sm:p-4 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 shadow-lg flex items-center gap-3 hover:border-white/20 transition-all"
               >
                 <div className={`p-2.5 rounded-xl border shrink-0 ${point.badgeColor}`}>
