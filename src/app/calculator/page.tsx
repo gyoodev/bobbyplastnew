@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
-import { Card, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -13,42 +12,35 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from '@/hooks/use-toast';
-import { translations } from '@/lib/data/translations';
 import { 
   Sparkles, 
   ShieldCheck, 
   Ruler, 
-  Layers, 
-  Sliders, 
   Check, 
   ArrowRight, 
   Building2, 
   PhoneCall, 
   BadgeCheck, 
-  Zap,
   Info
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const offerFormSchema = z.object({
-  name: z.string().min(2, "Името трябва да е поне 2 символа / Name must be at least 2 characters."),
-  phone: z.string().min(8, "Моля въведете валиден телефонен номер / Invalid phone number."),
-  email: z.string().email("Невалиден имейл адрес / Invalid email address."),
+  name: z.string().min(2, "Моля въведете име"),
+  phone: z.string().min(8, "Моля въведете валиден телефонен номер"),
+  email: z.string().email("Моля въведете валиден имейл адрес"),
 });
 
 // Color definitions for visual preview
 const COLOR_OPTIONS = [
-  { id: 'white', nameBg: 'Бял RAL 9016', nameEn: 'Alpine White', hex: '#f8fafc', borderHex: '#cbd5e1' },
-  { id: 'anthracite', nameBg: 'Антрацит RAL 7016', nameEn: 'Anthracite Grey', hex: '#334155', borderHex: '#1e293b' },
-  { id: 'golden_oak', nameBg: 'Златен дъб', nameEn: 'Golden Oak', hex: '#9a3412', borderHex: '#7c2d12' },
-  { id: 'walnut', nameBg: 'Тъмен орех', nameEn: 'Dark Walnut', hex: '#451a03', borderHex: '#290e03' },
+  { id: 'white', name: 'Бял RAL 9016', hex: '#f8fafc', borderHex: '#cbd5e1' },
+  { id: 'anthracite', name: 'Антрацит RAL 7016', hex: '#334155', borderHex: '#1e293b' },
+  { id: 'golden_oak', name: 'Златен дъб', hex: '#9a3412', borderHex: '#7c2d12' },
+  { id: 'walnut', name: 'Тъмен орех', hex: '#451a03', borderHex: '#290e03' },
 ];
 
 export default function CalculatorPage() {
-    const { language } = useLanguage();
+    const { language, t } = useLanguage();
     const { toast } = useToast();
-    const isBG = language === 'BG';
-    const t = translations[language].calculator;
 
     // Configurator state
     const [frameType, setFrameType] = useState<'pvc' | 'aluminum'>('pvc');
@@ -73,7 +65,7 @@ export default function CalculatorPage() {
         setExtras(prev => ({ ...prev, [id]: !prev[id] }));
     };
 
-    // Calculate estimated price
+    // Calculate estimated price (EUR only)
     const calculatedPrice = useMemo(() => {
         let basePrice = 120;
         if (frameType === 'aluminum') basePrice += 75;
@@ -111,9 +103,15 @@ export default function CalculatorPage() {
     });
 
     const handleOfferSubmit = async (values: z.infer<typeof offerFormSchema>) => {
-         const selectedExtras = Object.entries(extras)
+        const extrasLabels: Record<string, string> = {
+            insectScreen: t("Комарник"),
+            blinds: t("Външни щори"),
+            windowsill: t("Подпрозоречен перваз"),
+            installation: t("Демонтаж и монтаж"),
+        };
+        const selectedExtras = Object.entries(extras)
             .filter(([_, active]) => active)
-            .map(([key]) => t.extras[key as keyof Omit<typeof t.extras, 'title'>])
+            .map(([key]) => extrasLabels[key])
             .join(', ');
 
         const message = `
@@ -124,11 +122,11 @@ export default function CalculatorPage() {
 Размери (Ш x В): ${width} cm x ${height} cm
 Профилна система: ${profileSystem}
 Стъклопакет: ${glazingType}
-Цвят / Декор: ${isBG ? selectedColor.nameBg : selectedColor.nameEn}
+Цвят / Декор: ${t(selectedColor.name)}
 Количество: ${quantity} бр.
 Избрани екстри: ${selectedExtras || 'Няма'}
 ---------------------------------
-Изчислена ориентивровъчна стойност: ${calculatedPrice} ${t.priceSuffix}
+Изчислена ориентировъчна стойност: ${calculatedPrice} EUR
         `.trim();
 
         const dataToSend = {
@@ -151,16 +149,16 @@ export default function CalculatorPage() {
                 throw new Error('Server responded with an error');
             }
             toast({ 
-                title: t.dialog.successTitle, 
-                description: t.dialog.successDescription 
+                title: t("Запитването е изпратено успешно!"), 
+                description: t("Наш специалист ще се свърже с вас в рамките на 24 часа с точна оферта.") 
             });
             setIsOfferDialogOpen(false);
             form.reset();
         } catch (error) {
             toast({ 
                 variant: "destructive", 
-                title: t.dialog.errorTitle, 
-                description: t.dialog.errorDescription 
+                title: t("Грешка при изпращане"), 
+                description: t("Възникна проблем при изпращането. Моля, опитайте отново или се свържете директно с нас.") 
             });
         }
     };
@@ -170,48 +168,39 @@ export default function CalculatorPage() {
             <main className="flex-grow pt-24 md:pt-32 pb-20">
                 {/* Hero Header */}
                 <div className="container mx-auto px-4 max-w-6xl mb-10 text-center">
-                    <motion.div 
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
+                    <div 
                         className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs md:text-sm font-semibold mb-4"
                     >
                         <Sparkles className="w-4 h-4 text-accent" />
-                        <span>{isBG ? "Интелигентен Калкулатор в Реално Време" : "Real-Time Smart Window Configurator"}</span>
-                    </motion.div>
+                        <span>{t("Интелигентен Калкулатор в Реално Време")}</span>
+                    </div>
 
-                    <motion.h1 
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
+                    <h1 
                         className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4"
                     >
-                        {isBG ? "Конфигурирайте и " : "Configure & "}
-                        <span className="gradient-text">{isBG ? "Изчислете Цена" : "Calculate Price"}</span>
-                    </motion.h1>
+                        {t("Конфигурирайте и")}{" "}
+                        <span className="gradient-text">{t("Изчислете Цена")}</span>
+                    </h1>
 
-                    <motion.p 
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
+                    <p 
                         className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto"
                     >
-                        {t.description}
-                    </motion.p>
+                        {t("Изчислете бързо и лесно ориентировъчната цена за вашата нова PVC или алуминиева дограма спрямо точните ви размери и изисквания.")}
+                    </p>
 
                     {/* Trust Badges Bar */}
                     <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8 mt-6 pt-6 border-t border-border/40 text-xs md:text-sm text-muted-foreground">
                         <div className="flex items-center gap-1.5 font-medium">
                             <ShieldCheck className="w-4 h-4 text-accent" />
-                            <span>{isBG ? "10 Години Пълна Гаранция" : "10-Year Full Warranty"}</span>
+                            <span>{t("10 Години Пълна Гаранция")}</span>
                         </div>
                         <div className="flex items-center gap-1.5 font-medium">
                             <Building2 className="w-4 h-4 text-accent" />
-                            <span>{isBG ? "Директни Заводски Цени" : "Direct Factory Prices"}</span>
+                            <span>{t("Директни Заводски Цени")}</span>
                         </div>
                         <div className="flex items-center gap-1.5 font-medium">
                             <BadgeCheck className="w-4 h-4 text-accent" />
-                            <span>{isBG ? "Безплатен Оглед на Място" : "Free On-Site Survey"}</span>
+                            <span>{t("Безплатен Оглед на Място")}</span>
                         </div>
                     </div>
                 </div>
@@ -225,7 +214,7 @@ export default function CalculatorPage() {
                             <div className="glass-panel-elevated p-6 rounded-2xl border border-border/50">
                                 <div className="flex items-center gap-2 mb-4">
                                     <div className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">1</div>
-                                    <h3 className="font-bold text-lg text-foreground">{t.frame.title}</h3>
+                                    <h3 className="font-bold text-lg text-foreground">{t("Тип профилна система")}</h3>
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
                                     <button
@@ -238,11 +227,11 @@ export default function CalculatorPage() {
                                         }`}
                                     >
                                         <div className="flex items-center justify-between mb-2">
-                                            <span className="font-bold text-foreground text-base">PVC Дограма</span>
+                                            <span className="font-bold text-foreground text-base">{t("PVC Дограма")}</span>
                                             {frameType === 'pvc' && <Check className="w-5 h-5 text-primary" />}
                                         </div>
                                         <p className="text-xs text-muted-foreground">
-                                            {isBG ? "Немско качество, максимална топлоизолация и достъпност" : "German engineering, max thermal insulation"}
+                                            {t("Немско качество, максимална топлоизолация и достъпност")}
                                         </p>
                                     </button>
 
@@ -256,11 +245,11 @@ export default function CalculatorPage() {
                                         }`}
                                     >
                                         <div className="flex items-center justify-between mb-2">
-                                            <span className="font-bold text-foreground text-base">Алуминий</span>
+                                            <span className="font-bold text-foreground text-base">{t("Алуминий")}</span>
                                             {frameType === 'aluminum' && <Check className="w-5 h-5 text-primary" />}
                                         </div>
                                         <p className="text-xs text-muted-foreground">
-                                            {isBG ? "Тънки елегантни профили, огромни стъклопакети, вечен живот" : "Slim architectural profiles, modern durability"}
+                                            {t("Тънки елегантни профили, огромни стъклопакети, вечен живот")}
                                         </p>
                                     </button>
                                 </div>
@@ -270,14 +259,14 @@ export default function CalculatorPage() {
                             <div className="glass-panel-elevated p-6 rounded-2xl border border-border/50">
                                 <div className="flex items-center gap-2 mb-4">
                                     <div className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">2</div>
-                                    <h3 className="font-bold text-lg text-foreground">{t.window.title}</h3>
+                                    <h3 className="font-bold text-lg text-foreground">{t("Тип и конфигурация на крилата")}</h3>
                                 </div>
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                     {[
-                                        { id: 'single', label: t.window.single, icon: "▯" },
-                                        { id: 'double', label: t.window.double, icon: "▯▯" },
-                                        { id: 'triple', label: t.window.triple, icon: "▯▯▯" },
-                                        { id: 'door', label: t.window.door, icon: "🚪" },
+                                        { id: 'single', label: t("Еднокрил"), icon: "▯" },
+                                        { id: 'double', label: t("Двукрил"), icon: "▯▯" },
+                                        { id: 'triple', label: t("Трикрил"), icon: "▯▯▯" },
+                                        { id: 'door', label: t("Балконска врата"), icon: "🚪" },
                                     ].map(item => (
                                         <button
                                             key={item.id}
@@ -301,7 +290,7 @@ export default function CalculatorPage() {
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2">
                                         <div className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">3</div>
-                                        <h3 className="font-bold text-lg text-foreground">{t.dimensions.title}</h3>
+                                        <h3 className="font-bold text-lg text-foreground">{t("Размери на конструкцията")}</h3>
                                     </div>
                                     <span className="text-xs text-muted-foreground flex items-center gap-1">
                                         <Ruler className="w-3.5 h-3.5" />
@@ -312,7 +301,7 @@ export default function CalculatorPage() {
                                 <div className="grid sm:grid-cols-2 gap-6">
                                     <div className="space-y-2">
                                         <div className="flex justify-between items-center text-sm">
-                                            <Label htmlFor="width" className="font-semibold text-foreground">{t.dimensions.width}</Label>
+                                            <Label htmlFor="width" className="font-semibold text-foreground">{t("Ширина (см)")}</Label>
                                             <span className="font-mono text-primary font-bold">{width} cm</span>
                                         </div>
                                         <input
@@ -336,7 +325,7 @@ export default function CalculatorPage() {
 
                                     <div className="space-y-2">
                                         <div className="flex justify-between items-center text-sm">
-                                            <Label htmlFor="height" className="font-semibold text-foreground">{t.dimensions.height}</Label>
+                                            <Label htmlFor="height" className="font-semibold text-foreground">{t("Височина (см)")}</Label>
                                             <span className="font-mono text-primary font-bold">{height} cm</span>
                                         </div>
                                         <input
@@ -364,17 +353,17 @@ export default function CalculatorPage() {
                             <div className="glass-panel-elevated p-6 rounded-2xl border border-border/50">
                                 <div className="flex items-center gap-2 mb-4">
                                     <div className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">4</div>
-                                    <h3 className="font-bold text-lg text-foreground">{t.profile.title} & {t.glazing.title}</h3>
+                                    <h3 className="font-bold text-lg text-foreground">{t("Профилна система")} & {t("Стъклопакет")}</h3>
                                 </div>
 
                                 <div className="grid sm:grid-cols-2 gap-4">
                                     <div>
-                                        <Label className="text-xs font-semibold text-muted-foreground mb-2 block">{t.profile.title}</Label>
+                                        <Label className="text-xs font-semibold text-muted-foreground mb-2 block">{t("Профилна система")}</Label>
                                         <div className="space-y-2">
                                             {[
-                                                { id: '5-chamber', label: t.profile.chamber5, sub: 'Uw ~ 1.3 W/m²K' },
-                                                { id: '6-chamber', label: t.profile.chamber6, sub: 'Uw ~ 1.0 W/m²K (Препоръчано)' },
-                                                { id: 'sliding', label: t.profile.sliding, sub: 'Панорамно плъзгане' },
+                                                { id: '5-chamber', label: t("5-камерна система"), sub: 'Uw ~ 1.3 W/m²K' },
+                                                { id: '6-chamber', label: t("6-камерна премиум"), sub: t("Uw ~ 1.0 W/m²K (Препоръчано)") },
+                                                { id: 'sliding', label: t("Плъзгаща система"), sub: t("Панорамно плъзгане") },
                                             ].map(item => (
                                                 <button
                                                     key={item.id}
@@ -396,12 +385,12 @@ export default function CalculatorPage() {
                                     </div>
 
                                     <div>
-                                        <Label className="text-xs font-semibold text-muted-foreground mb-2 block">{t.glazing.title}</Label>
+                                        <Label className="text-xs font-semibold text-muted-foreground mb-2 block">{t("Стъклопакет")}</Label>
                                         <div className="space-y-2">
                                             {[
-                                                { id: 'single', label: t.glazing.single, sub: 'Стандартно 4mm' },
-                                                { id: 'double', label: t.glazing.double, sub: '24mm 4-сезона + Аргон' },
-                                                { id: 'triple', label: t.glazing.triple, sub: '36-44mm Високоенергиен' },
+                                                { id: 'single', label: t("Единично стъкло"), sub: t("Стандартно 4mm") },
+                                                { id: 'double', label: t("Двоен стъклопакет"), sub: t("24mm 4-сезона + Аргон") },
+                                                { id: 'triple', label: t("Троен стъклопакет"), sub: t("36-44mm Високоенергиен") },
                                             ].map(item => (
                                                 <button
                                                     key={item.id}
@@ -428,7 +417,7 @@ export default function CalculatorPage() {
                             <div className="glass-panel-elevated p-6 rounded-2xl border border-border/50">
                                 <div className="flex items-center gap-2 mb-4">
                                     <div className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">5</div>
-                                    <h3 className="font-bold text-lg text-foreground">{t.color.title}</h3>
+                                    <h3 className="font-bold text-lg text-foreground">{t("Цвят и декор на профила")}</h3>
                                 </div>
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                     {COLOR_OPTIONS.map((c) => (
@@ -447,7 +436,7 @@ export default function CalculatorPage() {
                                                 style={{ backgroundColor: c.hex, borderColor: c.borderHex }}
                                             />
                                             <span className="text-xs font-medium text-center">
-                                                {isBG ? c.nameBg : c.nameEn}
+                                                {t(c.name)}
                                             </span>
                                         </button>
                                     ))}
@@ -458,14 +447,14 @@ export default function CalculatorPage() {
                             <div className="glass-panel-elevated p-6 rounded-2xl border border-border/50">
                                 <div className="flex items-center gap-2 mb-4">
                                     <div className="w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">6</div>
-                                    <h3 className="font-bold text-lg text-foreground">{t.extras.title}</h3>
+                                    <h3 className="font-bold text-lg text-foreground">{t("Допълнителни опции и екстри")}</h3>
                                 </div>
                                 <div className="grid sm:grid-cols-2 gap-3">
                                     {[
-                                        { id: 'insectScreen', label: t.extras.insectScreen, priceHint: '+35 лв' },
-                                        { id: 'blinds', label: t.extras.blinds, priceHint: '+95 лв' },
-                                        { id: 'windowsill', label: t.extras.windowsill, priceHint: '+30 лв' },
-                                        { id: 'installation', label: t.extras.installation, priceHint: '+60 лв' },
+                                        { id: 'insectScreen', label: t("Комарник"), priceHint: '+35 EUR' },
+                                        { id: 'blinds', label: t("Външни щори"), priceHint: '+95 EUR' },
+                                        { id: 'windowsill', label: t("Подпрозоречен перваз"), priceHint: '+30 EUR' },
+                                        { id: 'installation', label: t("Демонтаж и монтаж"), priceHint: '+60 EUR' },
                                     ].map(item => {
                                         const isChecked = extras[item.id as keyof typeof extras];
                                         return (
@@ -497,8 +486,8 @@ export default function CalculatorPage() {
                             {/* Quantity */}
                             <div className="glass-panel-elevated p-6 rounded-2xl border border-border/50 flex items-center justify-between">
                                 <div>
-                                    <h3 className="font-bold text-base text-foreground">{t.quantity.title}</h3>
-                                    <p className="text-xs text-muted-foreground">{isBG ? "Брой прозорци с тези параметри" : "Number of identical units"}</p>
+                                    <h3 className="font-bold text-base text-foreground">{t("Брой прозорци")}</h3>
+                                    <p className="text-xs text-muted-foreground">{t("Брой прозорци с тези параметри")}</p>
                                 </div>
                                 <div className="flex items-center gap-3">
                                     <Button
@@ -532,7 +521,7 @@ export default function CalculatorPage() {
                             <div className="glass-panel-elevated p-6 rounded-3xl border border-border/60 overflow-hidden text-center">
                                 <div className="flex items-center justify-between mb-4">
                                     <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                                        {isBG ? "Визуален Преглед" : "Visual Preview"}
+                                        {t("Визуален Преглед")}
                                     </span>
                                     <span className="text-xs px-2.5 py-0.5 rounded-full bg-accent/10 text-accent font-semibold">
                                         {width} x {height} cm
@@ -574,7 +563,7 @@ export default function CalculatorPage() {
                                 </div>
 
                                 <p className="text-xs text-muted-foreground mt-3 italic">
-                                    {isBG ? "* Илюстративен изглед в реални пропорции" : "* Illustrative preview in scaled proportions"}
+                                    {t("* Илюстративен изглед в реални пропорции")}
                                 </p>
                             </div>
 
@@ -584,39 +573,39 @@ export default function CalculatorPage() {
 
                                 <div>
                                     <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">
-                                        {t.approxPrice}
+                                        {t("Ориентировъчна цена")}
                                     </p>
                                     <div className="flex items-baseline gap-2">
                                         <span className="text-4xl md:text-5xl font-black text-foreground tracking-tight">
                                             {calculatedPrice}
                                         </span>
                                         <span className="text-xl font-bold text-primary">
-                                            {t.priceSuffix}
+                                            EUR
                                         </span>
                                     </div>
                                     <p className="text-xs text-muted-foreground mt-1.5 flex items-center gap-1">
                                         <Info className="w-3.5 h-3.5 text-accent" />
-                                        {t.disclaimer}
+                                        {t("Крайната стойност може да варира според спецификата на обекта и точния модел обков.")}
                                     </p>
                                 </div>
 
                                 {/* Spec Summary List */}
                                 <div className="space-y-2 pt-4 border-t border-border/60 text-xs">
                                     <div className="flex justify-between py-1 text-muted-foreground">
-                                        <span>{t.frame.title}:</span>
-                                        <span className="font-semibold text-foreground">{frameType === 'pvc' ? 'PVC Профил' : 'Алуминиев Профил'}</span>
+                                        <span>{t("Тип профилна система")}:</span>
+                                        <span className="font-semibold text-foreground">{frameType === 'pvc' ? t("PVC Профилна система") : t("Алуминиева система")}</span>
                                     </div>
                                     <div className="flex justify-between py-1 text-muted-foreground">
-                                        <span>{t.dimensions.title}:</span>
-                                        <span className="font-semibold text-foreground">{width} × {height} cm ({quantity} бр.)</span>
+                                        <span>{t("Размери на конструкцията")}:</span>
+                                        <span className="font-semibold text-foreground">{width} × {height} cm ({quantity} {t("бр.")})</span>
                                     </div>
                                     <div className="flex justify-between py-1 text-muted-foreground">
-                                        <span>{t.glazing.title}:</span>
-                                        <span className="font-semibold text-foreground">{glazingType === 'triple' ? 'Троен' : glazingType === 'double' ? 'Двоен' : 'Единичен'}</span>
+                                        <span>{t("Стъклопакет")}:</span>
+                                        <span className="font-semibold text-foreground">{glazingType === 'triple' ? t("Троен стъклопакет") : glazingType === 'double' ? t("Двоен стъклопакет") : t("Единично стъкло")}</span>
                                     </div>
                                     <div className="flex justify-between py-1 text-muted-foreground">
-                                        <span>{t.color.title}:</span>
-                                        <span className="font-semibold text-foreground">{isBG ? selectedColor.nameBg : selectedColor.nameEn}</span>
+                                        <span>{t("Цвят и декор на профила")}:</span>
+                                        <span className="font-semibold text-foreground">{t(selectedColor.name)}</span>
                                     </div>
                                 </div>
 
@@ -625,7 +614,7 @@ export default function CalculatorPage() {
                                     size="lg" 
                                     className="w-full h-12 rounded-xl text-base font-bold bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25 gap-2 group transition-all"
                                 >
-                                    <span>{t.requestOffer}</span>
+                                    <span>{t("Заяви безплатен оглед и оферта")}</span>
                                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                 </Button>
 
@@ -635,7 +624,7 @@ export default function CalculatorPage() {
                                         className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-primary transition-colors"
                                     >
                                         <PhoneCall className="w-3.5 h-3.5 text-accent" />
-                                        <span>{isBG ? "Или позвънете за експресна консултация" : "Or call us for instant consultation"}</span>
+                                        <span>{t("Или позвънете за експресна консултация")}</span>
                                     </a>
                                 </div>
                             </div>
@@ -651,21 +640,21 @@ export default function CalculatorPage() {
                             <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-3">
                                 <Sparkles className="w-6 h-6 text-accent" />
                             </div>
-                            <DialogTitle className="text-2xl font-bold">{t.dialog.title}</DialogTitle>
+                            <DialogTitle className="text-2xl font-bold">{t("Изпращане на запитване за оферта")}</DialogTitle>
                             <DialogDescription className="text-sm text-muted-foreground">
-                                {t.dialog.description}
+                                {t("Попълнете вашите данни за контакт и наш консултант ще изготви прецизна оферта за вашата конфигурация.")}
                             </DialogDescription>
                         </DialogHeader>
 
                         {/* Order Snapshot in Modal */}
                         <div className="p-3.5 rounded-xl bg-muted/50 border border-border/60 text-xs space-y-1">
                             <div className="flex justify-between font-medium">
-                                <span>{isBG ? "Конфигурация:" : "Selected:"}</span>
-                                <span className="text-foreground font-semibold">{frameType.toUpperCase()} • {width}x{height}cm • {quantity} бр.</span>
+                                <span>{t("Конфигурация")}:</span>
+                                <span className="text-foreground font-semibold">{frameType.toUpperCase()} • {width}x{height}cm • {quantity} {t("бр.")}</span>
                             </div>
                             <div className="flex justify-between text-muted-foreground">
-                                <span>{isBG ? "Ориентировъчна сума:" : "Approximate total:"}</span>
-                                <span className="text-primary font-bold">{calculatedPrice} {t.priceSuffix}</span>
+                                <span>{t("Ориентировъчна сума")}:</span>
+                                <span className="text-primary font-bold">{calculatedPrice} EUR</span>
                             </div>
                         </div>
 
@@ -676,9 +665,9 @@ export default function CalculatorPage() {
                                     name="name"
                                     render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel className="text-xs font-semibold">{t.dialog.name}</FormLabel>
+                                        <FormLabel className="text-xs font-semibold">{t("Вашето име")}</FormLabel>
                                         <FormControl>
-                                            <Input placeholder={isBG ? "Вашите две имена" : "Your full name"} {...field} className="h-11 rounded-xl" />
+                                            <Input placeholder={t("Вашите две имена")} {...field} className="h-11 rounded-xl" />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -689,7 +678,7 @@ export default function CalculatorPage() {
                                     name="phone"
                                     render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel className="text-xs font-semibold">{t.dialog.phone}</FormLabel>
+                                        <FormLabel className="text-xs font-semibold">{t("Телефон за връзка")}</FormLabel>
                                         <FormControl>
                                             <Input placeholder="+359 89 000 0000" {...field} className="h-11 rounded-xl" />
                                         </FormControl>
@@ -702,7 +691,7 @@ export default function CalculatorPage() {
                                     name="email"
                                     render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel className="text-xs font-semibold">{t.dialog.email}</FormLabel>
+                                        <FormLabel className="text-xs font-semibold">{t("Имейл адрес")}</FormLabel>
                                         <FormControl>
                                             <Input placeholder="example@email.com" {...field} className="h-11 rounded-xl" />
                                         </FormControl>
@@ -718,14 +707,14 @@ export default function CalculatorPage() {
                                         onClick={() => setIsOfferDialogOpen(false)}
                                         className="rounded-xl h-11"
                                     >
-                                        {t.dialog.cancel}
+                                        {t("Отказ")}
                                     </Button>
                                     <Button 
                                         type="submit" 
                                         disabled={form.formState.isSubmitting}
                                         className="rounded-xl h-11 px-6 font-bold bg-primary text-primary-foreground shadow-md"
                                     >
-                                        {form.formState.isSubmitting ? t.dialog.submitting : t.dialog.submit}
+                                        {form.formState.isSubmitting ? t("Изпращане...") : t("Изпрати запитването")}
                                     </Button>
                                 </DialogFooter>
                             </form>

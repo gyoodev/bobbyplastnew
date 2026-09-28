@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
-import { translations } from "@/lib/data/translations";
 import type { BlogPost } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
@@ -14,15 +13,11 @@ import { bg, enUS } from "date-fns/locale";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowRight, BookOpen, Calendar, Eye, Heart, Clock } from "lucide-react";
-import { motion } from "framer-motion";
+import anime from "@/lib/anime";
 
 export default function BlogPage() {
-    const { language } = useLanguage();
+    const { language, t: dt } = useLanguage();
     const isBG = language === 'BG';
-    const t = translations[language]?.blog || {
-        title: "Блог & Полезни Съвети",
-        readMore: "Прочети статията",
-    };
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -49,6 +44,30 @@ export default function BlogPage() {
         fetchPosts();
     }, []);
 
+    useEffect(() => {
+        anime({
+            targets: '.blog-header-anim',
+            translateY: [20, 0],
+            opacity: [0, 1],
+            delay: anime.stagger(100),
+            duration: 650,
+            easing: 'easeOutCubic',
+        });
+    }, []);
+
+    useEffect(() => {
+        if (!loading && posts.length > 0) {
+            anime({
+                targets: '.blog-card',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(60),
+                duration: 500,
+                easing: 'easeOutCubic',
+            });
+        }
+    }, [loading, posts]);
+
     const dateLocale = isBG ? bg : enUS;
 
     return (
@@ -56,36 +75,19 @@ export default function BlogPage() {
             <main className="flex-grow pt-24 md:pt-32 pb-24">
                 {/* Header */}
                 <div className="container mx-auto px-4 max-w-6xl mb-14 text-center">
-                    <motion.div 
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs md:text-sm font-semibold mb-6"
-                    >
+                    <div className="blog-header-anim inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs md:text-sm font-semibold mb-6">
                         <BookOpen className="w-4 h-4 text-accent" />
-                        <span>{isBG ? "Полезни Статии, Експертиза & Съвети" : "Insights, Expertise & Renovation Tips"}</span>
-                    </motion.div>
+                        <span>{dt("Полезни Статии, Експертиза & Съвети")}</span>
+                    </div>
 
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                        className="text-4xl md:text-6xl font-black tracking-tight mb-4"
-                    >
-                        {isBG ? "Блог & " : "Blog & "}
-                        <span className="gradient-text">{isBG ? "Полезни Съвети" : "Insights"}</span>
-                    </motion.h1>
+                    <h1 className="blog-header-anim text-4xl md:text-6xl font-black tracking-tight mb-4">
+                        {dt("Блог &")}{" "}
+                        <span className="gradient-text">{dt("Полезни Съвети")}</span>
+                    </h1>
 
-                    <motion.p 
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto"
-                    >
-                        {isBG 
-                            ? "Всичко, което трябва да знаете за избора на дограма, енергийна ефективност, стъклопакети и монтаж." 
-                            : "Everything you need to know about choosing windows, thermal insulation, glazing systems, and proper installation."}
-                    </motion.p>
+                    <p className="blog-header-anim text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+                        {dt("Всичко, което трябва да знаете за избора на дограма, енергийна ефективност, стъклопакети и монтаж.")}
+                    </p>
                 </div>
 
                 {/* Posts Grid */}
@@ -107,25 +109,22 @@ export default function BlogPage() {
                         <div className="text-center py-20 glass-panel-elevated rounded-3xl p-12 max-w-md mx-auto">
                             <BookOpen className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
                             <h3 className="text-lg font-bold text-foreground mb-2">
-                                {isBG ? "Очаквайте скоро нови статии!" : "New articles coming soon!"}
+                                {dt("Очаквайте скоро нови статии!")}
                             </h3>
                             <p className="text-xs text-muted-foreground mb-6">
-                                {isBG ? "Подготвяме полезни ръководства за избор на дограма." : "We are preparing in-depth guides for window selection."}
+                                {dt("Подготвяме полезни ръководства за избор на дограма.")}
                             </p>
                         </div>
                     ) : (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {posts.map((post, idx) => {
-                                const title = isBG ? post.title_bg : post.title_en;
-                                const preview = isBG ? post.preview_bg : post.preview_en;
+                            {posts.map((post) => {
+                                const title = isBG ? post.title_bg : (post.title_en || dt(post.title_bg));
+                                const preview = isBG ? post.preview_bg : (post.preview_en || (post.preview_bg ? dt(post.preview_bg) : undefined));
 
                                 return (
-                                    <motion.article 
+                                    <article 
                                         key={post.id}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.4, delay: idx * 0.05 }}
-                                        className="group h-full flex flex-col"
+                                        className="blog-card group h-full flex flex-col"
                                     >
                                         <Link href={`/blog/${post.slug}`} className="flex flex-col h-full">
                                             <div className="flex flex-col h-full rounded-3xl overflow-hidden glass-panel-elevated border border-border/50 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
@@ -167,7 +166,7 @@ export default function BlogPage() {
                                                             </span>
                                                             <span className="flex items-center gap-1">
                                                                 <Clock className="w-3.5 h-3.5" />
-                                                                3 {isBG ? "мин. четене" : "min read"}
+                                                                3 {dt("мин. четене")}
                                                             </span>
                                                         </div>
 
@@ -183,7 +182,7 @@ export default function BlogPage() {
                                                     </div>
 
                                                     <div className="pt-4 border-t border-border/40 flex items-center justify-between text-xs font-semibold text-accent">
-                                                        <span>{t.readMore || (isBG ? "Прочети статията" : "Read more")}</span>
+                                                        <span>{dt("Прочети статията")}</span>
                                                         <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground group-hover:translate-x-1 transition-all">
                                                             <ArrowRight className="w-4 h-4" />
                                                         </div>
@@ -192,7 +191,7 @@ export default function BlogPage() {
 
                                             </div>
                                         </Link>
-                                    </motion.article>
+                                    </article>
                                 );
                             })}
                         </div>

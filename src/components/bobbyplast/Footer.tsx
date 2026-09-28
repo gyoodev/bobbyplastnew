@@ -20,7 +20,6 @@ import {
 import Logo from "./Logo";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
-import { translations } from "@/lib/data/translations";
 import type { SocialLink } from "@/lib/types";
 import { useTheme } from "next-themes";
 import { useMounted } from "@/hooks/use-mounted";
@@ -55,8 +54,7 @@ const socialIcons: { [key: string]: React.ComponentType<any> } = {
 const ThemeSwitcher = () => {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
-  const { language } = useLanguage();
-  const t = translations[language].footer.theme;
+  const { t: dt } = useLanguage();
 
   if (!mounted) {
     return <div className="h-9 w-40 rounded-full bg-muted/60 animate-pulse" />;
@@ -73,7 +71,7 @@ const ThemeSwitcher = () => {
           theme === "light" && "bg-background text-foreground shadow-xs"
         )}
       >
-        <Sun className="mr-1.5 h-3.5 w-3.5 text-amber-500" /> {t.light}
+        <Sun className="mr-1.5 h-3.5 w-3.5 text-amber-500" /> {dt("Светла")}
       </Button>
       <Button
         variant="ghost"
@@ -84,7 +82,7 @@ const ThemeSwitcher = () => {
           theme === "dark" && "bg-background text-foreground shadow-xs"
         )}
       >
-        <Moon className="mr-1.5 h-3.5 w-3.5 text-sky-400" /> {t.dark}
+        <Moon className="mr-1.5 h-3.5 w-3.5 text-sky-400" /> {dt("Тъмна")}
       </Button>
       <Button
         variant="ghost"
@@ -95,41 +93,43 @@ const ThemeSwitcher = () => {
           theme === "system" && "bg-background text-foreground shadow-xs"
         )}
       >
-        <Laptop className="mr-1.5 h-3.5 w-3.5" /> {t.system}
+        <Laptop className="mr-1.5 h-3.5 w-3.5" /> {dt("Системна")}
       </Button>
     </div>
   );
 };
 
 const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
-  const { language } = useLanguage();
-  const t = translations[language].footer;
+  const { t: dt } = useLanguage();
 
   const quickLinks = [
-    { title: t.links.about, href: "/about" },
-    { title: t.links.products, href: "/#products" },
-    { title: t.links.projects, href: "/projects" },
-    { title: t.links.blog, href: "/blog" },
-    { title: t.links.contact, href: "/#contact" },
+    { title: dt("За нас"), href: "/about" },
+    { title: dt("Продукти"), href: "/#products" },
+    { title: dt("Проекти"), href: "/projects" },
+    { title: dt("Блог"), href: "/blog" },
+    { title: dt("Контакти"), href: "/#contact" },
   ];
 
   const productLinks = [
-    { title: { EN: 'PVC Profiles', BG: 'PVC Профили' }, href: '/products' },
-    { title: { EN: 'Window Accessories', BG: 'Аксесоари за прозорци' }, href: '/products' },
-    { title: { EN: 'Sliding Systems', BG: 'Плъзгащи системи' }, href: '/products' },
-    { title: { EN: 'Glass and Glazing', BG: 'Стъкло и остъкляване' }, href: '/products' },
-    { title: { EN: 'Shutters and Blinds', BG: 'Капаци и щори' }, href: '/products' },
-    { title: { EN: 'Insect Screens', BG: 'Мрежи против насекоми' }, href: '/products' },
-    { title: { EN: 'Aluminum Systems', BG: 'Алуминиеви системи' }, href: '/products' },
+    { title: dt("PVC Профили"), href: "/products" },
+    { title: dt("Аксесоари за прозорци"), href: "/products" },
+    { title: dt("Плъзгащи системи"), href: "/products" },
+    { title: dt("Стъкло и остъкляване"), href: "/products" },
+    { title: dt("Капаци и щори"), href: "/products" },
+    { title: dt("Мрежи против насекоми"), href: "/products" },
+    { title: dt("Алуминиеви системи"), href: "/products" },
   ];
 
   const legalLinks = [
-    { title: t.links.terms, href: "/terms" },
-    { title: t.links.privacy, href: "/privacy" },
-    { title: t.links.faq, href: "/faq" },
+    { title: dt("Условия за ползване"), href: "/terms" },
+    { title: dt("Поверителност"), href: "/privacy" },
+    { title: dt("Често задавани въпроси"), href: "/faq" },
   ];
 
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.address)}`;
+  const address = "гр. Пловдив, бул. Марица 54";
+  const phone = "+359 897 893 963";
+  const email = "office@bobbyplast.com";
+  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
   return (
     <footer className="bg-muted/30 text-foreground border-t border-border/80 relative overflow-hidden">
@@ -146,7 +146,7 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
             </div>
 
             <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-              {t.aboutText}
+              {dt("Водещ производител на висок клас PVC и алуминиева дограма. 25+ години немски стандарти за енергийна ефективност и архитектурна прецизност.")}
             </p>
 
             {/* Social Icons */}
@@ -173,7 +173,7 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
             <div className="pt-2">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 text-xs font-semibold border border-emerald-500/20">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                <span>100% Сертифициран монтаж</span>
+                <span>{dt("100% Сертифициран монтаж")}</span>
               </span>
             </div>
           </div>
@@ -181,11 +181,11 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
           {/* Quick Links Col */}
           <div className="lg:col-span-2 space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-              {t.quickLinksTitle}
+              {dt("Бързи връзки")}
             </h3>
             <ul className="space-y-2.5">
-              {quickLinks.map((link) => (
-                <li key={link.title}>
+              {quickLinks.map((link, idx) => (
+                <li key={idx}>
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 group"
@@ -201,17 +201,17 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
           {/* Catalog Products Col */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-              {t.productsTitle}
+              {dt("Продукти & Системи")}
             </h3>
             <ul className="space-y-2.5">
-              {productLinks.map((link) => (
-                <li key={link.title[language]}>
+              {productLinks.map((link, idx) => (
+                <li key={idx}>
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 group"
                   >
                     <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary" />
-                    <span>{link.title[language]}</span>
+                    <span>{link.title}</span>
                   </Link>
                 </li>
               ))}
@@ -221,7 +221,7 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
           {/* Contact & Theme Col */}
           <div className="lg:col-span-3 space-y-4">
             <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-              {t.contactTitle}
+              {dt("Контакти")}
             </h3>
             <div className="space-y-3.5 text-sm text-muted-foreground">
               <a
@@ -231,29 +231,29 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
                 className="flex items-start gap-3 hover:text-primary transition-colors group"
               >
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
-                <span className="leading-snug">{t.address}</span>
+                <span className="leading-snug">{dt(address)}</span>
               </a>
 
               <a
-                href={`tel:${t.phone.replace(/\s/g, '')}`}
+                href={`tel:${phone.replace(/\s/g, '')}`}
                 className="flex items-center gap-3 hover:text-primary transition-colors"
               >
                 <Phone className="h-4 w-4 shrink-0 text-primary" />
-                <span className="font-semibold text-foreground">{t.phone}</span>
+                <span className="font-semibold text-foreground">{phone}</span>
               </a>
 
               <a
-                href={`mailto:${t.email}`}
+                href={`mailto:${email}`}
                 className="flex items-center gap-3 hover:text-primary transition-colors"
               >
                 <Mail className="h-4 w-4 shrink-0 text-primary" />
-                <span>{t.email}</span>
+                <span>{email}</span>
               </a>
             </div>
 
             <div className="pt-4 border-t border-border/50 space-y-2">
               <span className="text-xs font-semibold text-muted-foreground block">
-                {t.themeTitle || 'Тема на сайта'}
+                {dt("Тема на сайта")}
               </span>
               <ThemeSwitcher />
             </div>
@@ -264,11 +264,11 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
       {/* Bottom Sub-footer */}
       <div className="border-t border-border/60 bg-background/80 py-6">
         <div className="container mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} BobbyPlast. {t.copyright}</p>
+          <p>&copy; {new Date().getFullYear()} BobbyPlast. {dt("Всички права запазени.")}</p>
 
           <div className="flex items-center gap-4">
-            {legalLinks.map((link) => (
-              <Link key={link.title} href={link.href} className="hover:text-primary transition-colors">
+            {legalLinks.map((link, idx) => (
+              <Link key={idx} href={link.href} className="hover:text-primary transition-colors">
                 {link.title}
               </Link>
             ))}
@@ -282,7 +282,7 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
               rel="noopener noreferrer"
               className="hover:text-primary transition-colors font-medium"
             >
-              Разработено от GKDEV
+              {dt("Разработено от GKDEV")}
             </Link>
           </div>
         </div>

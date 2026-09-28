@@ -165,7 +165,7 @@ export default function CalculatorSettingsPage() {
         <CardContent className="p-6">
           <div className="max-w-xs space-y-2">
             <Label htmlFor="basePricePerSqMeter" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              {t.base.pricePerSqMeter} (лв. / m²)
+              {t.base.pricePerSqMeter} (EUR / m²)
             </Label>
             <div className="relative">
               <Input
@@ -175,7 +175,7 @@ export default function CalculatorSettingsPage() {
                 onChange={e => handleFieldChange('basePricePerSqMeter', Number(e.target.value))}
                 className="rounded-xl text-lg font-bold bg-background/80 pr-12"
               />
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground">лв.</span>
+              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground">EUR</span>
             </div>
           </div>
         </CardContent>
@@ -196,7 +196,7 @@ export default function CalculatorSettingsPage() {
           <CardContent className="p-6 space-y-4">
             <div className="space-y-2">
               <Label htmlFor="frame_pvc" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                {t.frame.pvc} (+ лв./m²)
+                {t.frame.pvc} (+ EUR/m²)
               </Label>
               <Input
                 id="frame_pvc"
@@ -208,7 +208,7 @@ export default function CalculatorSettingsPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="frame_aluminum" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                {t.frame.aluminum} (+ лв./m²)
+                {t.frame.aluminum} (+ EUR/m²)
               </Label>
               <Input
                 id="frame_aluminum"
@@ -356,7 +356,7 @@ export default function CalculatorSettingsPage() {
         <CardContent className="p-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="space-y-2">
             <Label htmlFor="extra_insectScreen" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              {t.extras.insectScreen} (лв.)
+              {t.extras.insectScreen} (EUR)
             </Label>
             <Input
               id="extra_insectScreen"
@@ -368,7 +368,7 @@ export default function CalculatorSettingsPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="extra_blinds" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              {t.extras.blinds} (лв.)
+              {t.extras.blinds} (EUR)
             </Label>
             <Input
               id="extra_blinds"
@@ -380,7 +380,7 @@ export default function CalculatorSettingsPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="extra_windowsill" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              {t.extras.windowsill} (лв.)
+              {t.extras.windowsill} (EUR)
             </Label>
             <Input
               id="extra_windowsill"
@@ -392,7 +392,7 @@ export default function CalculatorSettingsPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="extra_installation" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              {t.extras.installation} (лв.)
+              {t.extras.installation} (EUR)
             </Label>
             <Input
               id="extra_installation"

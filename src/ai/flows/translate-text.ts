@@ -45,24 +45,39 @@ const translateTextFlow = ai.defineFlow(
   async ({ text, targetLang }) => {
     // Handle empty or whitespace-only input
     if (!text || !text.trim()) {
-        return { translatedText: "" };
-    }
-    
-    if (!translator) {
-      console.warn("DeepL API key not configured. Using mock translation.");
-      const langPrefix = targetLang === 'BG' ? '[BG-mock]' : '[EN-mock]';
-      return { translatedText: `${langPrefix} ${text}` };
+      return { translatedText: "" };
     }
 
-    try {
-      const result = await translator.translateText(text, null, targetLang as deepl.TargetLanguageCode);
-      const translatedText = Array.isArray(result) ? result.map(r => r.text).join('\n') : result.text;
-      return { translatedText };
-    } catch (error: any) {
-      console.error("DeepL translation failed:", error);
-      // Fallback to mock translation in case of an error to avoid breaking the UI
-      const langPrefix = targetLang === 'BG' ? '[BG-fallback]' : '[EN-fallback]';
-      return { translatedText: `${langPrefix} ${text}` };
+    const deeplTarget = targetLang.toUpperCase().startsWith('EN') ? 'en-GB' : (targetLang.toLowerCase() as deepl.TargetLanguageCode);
+
+    // 1. Try DeepL
+    if (translator) {
+      try {
+        const result = await translator.translateText(text, null, deeplTarget as deepl.TargetLanguageCode);
+        const translatedText = Array.isArray(result) ? result.map(r => r.text).join('\n') : result.text;
+        return { translatedText };
+      } catch (error: any) {
+        console.warn("DeepL translation failed, falling back to Gemini:", error?.message || error);
+      }
     }
+
+    // 2. Hybrid Fallback: Google Gemini AI
+    try {
+      const geminiPrompt = `You are a professional architectural and window/door manufacturing translator.
+Translate the following text into ${targetLang}. Return ONLY the direct translation without any explanation, markdown formatting, or prefix:
+
+${text}`;
+
+      const response = await ai.generate({ prompt: geminiPrompt });
+      const translatedText = (response.text || '').trim();
+      if (translatedText) {
+        return { translatedText };
+      }
+    } catch (geminiErr: any) {
+      console.error("Gemini translation fallback failed:", geminiErr?.message || geminiErr);
+    }
+
+    // 3. Graceful fallback to original text if both fail
+    return { translatedText: text };
   }
 );

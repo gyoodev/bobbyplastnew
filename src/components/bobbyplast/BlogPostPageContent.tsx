@@ -13,23 +13,11 @@ import { bg, enUS } from "date-fns/locale";
 import { doc, updateDoc, increment } from 'firebase/firestore';
 import { firestore } from '@/lib/firebase/client';
 import { useToast } from '@/hooks/use-toast';
-import { translations } from '@/lib/data/translations';
 import { Badge } from '../ui/badge';
-import { motion } from 'framer-motion';
 
 const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) => {
-    const { language } = useLanguage();
+    const { language, t: dt } = useLanguage();
     const isBG = language === 'BG';
-    const t = translations[language]?.blogPostPage || {
-        backToBlog: "Към всички статии",
-        author: "Екип BobbyPlast",
-        like: "Харесай статията",
-        liked: "Харесано",
-        likeToast: {
-            title: "Благодарим!",
-            description: "Вашият глас беше отчетен.",
-        }
-    };
     const { toast } = useToast();
     const [post, setPost] = useState(initialPost);
     const [isLiked, setIsLiked] = useState(false);
@@ -70,16 +58,16 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
             localStorage.setItem('likedBlogPosts', JSON.stringify([...likedPosts, post.id]));
             
             toast({
-                title: t.likeToast.title,
-                description: t.likeToast.description,
+                title: dt("Благодарим!"),
+                description: dt("Вашият глас беше отчетен."),
             });
 
         } catch (error) {
             console.error("Failed to increment like count", error);
             toast({
                 variant: 'destructive',
-                title: 'Грешка',
-                description: 'Възникна проблем при гласуването.',
+                title: dt("Грешка"),
+                description: dt("Възникна проблем при гласуването."),
             });
         }
     };
@@ -101,8 +89,8 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
         );
     }
 
-    const title = isBG ? post.title_bg : post.title_en;
-    const content = isBG ? post.content_bg : post.content_en;
+    const title = isBG ? post.title_bg : (post.title_en || dt(post.title_bg));
+    const content = isBG ? post.content_bg : (post.content_en || (post.content_bg ? dt(post.content_bg) : undefined));
     const dateLocale = isBG ? bg : enUS;
     
     return (
@@ -114,7 +102,7 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                     <Button asChild variant="outline" size="sm" className="rounded-xl border-border/60 hover:bg-muted">
                         <Link href="/blog" className="inline-flex items-center gap-2 text-xs font-semibold">
                             <ArrowLeft className="h-4 w-4" />
-                            {t.backToBlog || (isBG ? '← Към всички статии' : '← Back to Blog')}
+                            {dt('← Към всички статии')}
                         </Link>
                     </Button>
                 </div>
@@ -126,11 +114,11 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                         <div className="flex flex-wrap items-center gap-2">
                             <Badge variant="outline" className="rounded-full px-3 py-1 bg-primary/10 border-primary/20 text-primary text-xs font-semibold">
                                 <Sparkles className="w-3.5 h-3.5 mr-1 text-accent" />
-                                {isBG ? "Експертно Ръководство" : "Expert Guide"}
+                                {dt("Експертно Ръководство")}
                             </Badge>
                             <span className="text-xs text-muted-foreground flex items-center gap-1">
                                 <Clock className="w-3.5 h-3.5" />
-                                3 {isBG ? "мин. четене" : "min read"}
+                                3 {dt("мин. четене")}
                             </span>
                         </div>
 
@@ -145,7 +133,7 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                                     <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
                                         BP
                                     </div>
-                                    <span className="font-semibold text-foreground">{t.author}</span>
+                                    <span className="font-semibold text-foreground">{dt("Екип BobbyPlast")}</span>
                                 </div>
 
                                 <div className="flex items-center gap-1.5">
@@ -157,7 +145,7 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                             <div className="flex items-center gap-4">
                                 <div className="flex items-center gap-1.5">
                                     <Eye className="h-4 w-4" />
-                                    <span>{post.view_count || 0} {isBG ? "прегледа" : "views"}</span>
+                                    <span>{post.view_count || 0} {dt("прегледа")}</span>
                                 </div>
                                 <div className="flex items-center gap-1.5">
                                     <Heart className="h-4 w-4 text-red-500" />
@@ -190,8 +178,8 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                     {/* Likes and Interaction Footer */}
                     <div className="pt-8 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div className="text-xs text-muted-foreground text-center sm:text-left">
-                            <p className="font-semibold text-foreground">{isBG ? "Хареса ли ви статията?" : "Did you find this helpful?"}</p>
-                            <p>{isBG ? "Подкрепете нашата редакция с един лайк." : "Support our editorial team with a like."}</p>
+                            <p className="font-semibold text-foreground">{dt("Хареса ли ви статията?")}</p>
+                            <p>{dt("Подкрепете нашата редакция с един лайк.")}</p>
                         </div>
 
                         <Button 
@@ -204,7 +192,7 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                             }`}
                         >
                             <Heart className={`h-5 w-5 transition-transform ${isLiked ? 'fill-red-500 text-red-500 scale-110' : ''}`} />
-                            <span>{isLiked ? t.liked : t.like} ({post.like_count || 0})</span>
+                            <span>{isLiked ? dt("Харесано") : dt("Харесай статията")} ({post.like_count || 0})</span>
                         </Button>
                     </div>
 
@@ -212,17 +200,15 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
                     <div className="p-8 rounded-3xl border border-primary/30 bg-gradient-to-br from-card via-background to-primary/10 shadow-xl mt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
                         <div className="space-y-1 text-center sm:text-left">
                             <h4 className="text-xl font-bold text-foreground">
-                                {isBG ? "Имате въпроси за вашия проект?" : "Have questions about your project?"}
+                                {dt("Имате въпроси за вашия проект?")}
                             </h4>
                             <p className="text-xs text-muted-foreground">
-                                {isBG 
-                                    ? "Нашите консултанти ще изготвят персонализирана калкулация за нуждите на вашия имот." 
-                                    : "Our technical experts will prepare a customized proposal tailored to your property."}
+                                {dt("Нашите консултанти ще изготвят персонализирана калкулация за нуждите на вашия имот.")}
                             </p>
                         </div>
                         <Button asChild size="lg" className="rounded-xl font-bold bg-primary text-primary-foreground shadow-md gap-2 flex-shrink-0">
                             <Link href="/calculator">
-                                <span>{isBG ? "Калкулатор за Дограма" : "Open Calculator"}</span>
+                                <span>{dt("Калкулатор за Дограма")}</span>
                                 <ArrowRight className="w-4 h-4" />
                             </Link>
                         </Button>

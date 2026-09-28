@@ -1,14 +1,12 @@
 "use client";
 
 import { useLanguage } from "@/context/language-context";
-import { translations } from "@/lib/data/translations";
 import { ServicesClient } from "./ServicesClient";
 import { Wrench, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const Services = () => {
-  const { language } = useLanguage();
-  const t = translations[language].services;
+  const { t: dt } = useLanguage();
 
   return (
     <section className="py-20 md:py-32 bg-background relative overflow-hidden">
@@ -20,16 +18,15 @@ const Services = () => {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
             <Wrench className="h-3.5 w-3.5" />
-            <span>{language === 'BG' ? 'Комплексни Услуги' : 'Complete Services'}</span>
+            <span>{dt('Комплексни Услуги')}</span>
           </div>
 
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground"
-            dangerouslySetInnerHTML={{ __html: t.title }}
-          />
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
+            {dt('Професионални Услуги за Всеки Обект')}
+          </h2>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            {t.subtitle}
+            {dt('От безплатен оглед и лазерно измерване до заводско производство и сертифициран монтаж с дългогодишна гаранция.')}
           </p>
         </div>
 

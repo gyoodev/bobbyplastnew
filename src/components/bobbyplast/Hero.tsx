@@ -1,12 +1,12 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { motion } from "framer-motion";
+import anime from "@/lib/anime";
 import { useLanguage } from "@/context/language-context";
-import { translations } from "@/lib/data/translations";
 import {
   Briefcase,
   Calculator,
@@ -15,62 +15,72 @@ import {
   Award,
   ArrowRight,
   Sparkles,
-  PhoneCall,
   CheckCircle2,
 } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 
 const Hero = ({ settings }: { settings: SiteSettings | null }) => {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-background');
-  const { language } = useLanguage();
-  const t = translations[language].hero;
+  const { language, t } = useLanguage();
 
-  const title = language === 'BG' ? settings?.hero_title_bg : settings?.hero_title_en;
-  const subtitle = language === 'BG' ? settings?.hero_subtitle_bg : settings?.hero_subtitle_en;
+  const rawTitle = language === 'BG' 
+    ? settings?.hero_title_bg 
+    : (settings?.hero_title_en || (settings?.hero_title_bg ? t(settings.hero_title_bg) : undefined));
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
+  const rawSubtitle = language === 'BG' 
+    ? settings?.hero_subtitle_bg 
+    : (settings?.hero_subtitle_en || (settings?.hero_subtitle_bg ? t(settings.hero_subtitle_bg) : undefined));
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" },
-    },
-  };
+  const contentRef = useRef<HTMLDivElement>(null);
+  const trustRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (contentRef.current) {
+      anime({
+        targets: contentRef.current.children,
+        opacity: [0, 1],
+        translateY: [14, 0],
+        delay: anime.stagger(120, { start: 100 }),
+        duration: 600,
+        easing: 'easeOutCubic',
+      });
+    }
+
+    if (trustRef.current) {
+      anime({
+        targets: trustRef.current.children,
+        opacity: [0, 1],
+        translateY: [10, 0],
+        delay: anime.stagger(80, { start: 500 }),
+        duration: 500,
+        easing: 'easeOutCubic',
+      });
+    }
+  }, []);
 
   const trustPoints = [
     {
       icon: Star,
-      title: language === 'BG' ? "4.9 / 5 Оценка" : "4.9 / 5 Rating",
-      desc: language === 'BG' ? "Над 300+ доволни клиенти" : "Over 300+ happy clients",
+      title: t("4.9 / 5 Оценка"),
+      desc: t("Над 300+ доволни клиенти"),
       badgeColor: "text-amber-400 bg-amber-400/10 border-amber-400/20",
     },
     {
       icon: ShieldCheck,
-      title: language === 'BG' ? "10 Год. Гаранция" : "10 Years Warranty",
-      desc: language === 'BG' ? "Пълна сертификация и сигурност" : "Fully certified systems",
+      title: t("10 Год. Гаранция"),
+      desc: t("Пълна сертификация и сигурност"),
       badgeColor: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
     },
     {
       icon: Award,
-      title: language === 'BG' ? "Немско Качество" : "German Precision",
-      desc: language === 'BG' ? "Schüco • Alumil • Rehau" : "Certified components",
+      title: t("Немско Качество"),
+      desc: "Schüco • Alumil • Rehau",
       badgeColor: "text-sky-400 bg-sky-400/10 border-sky-400/20",
     },
     {
       icon: CheckCircle2,
-      title: language === 'BG' ? "Безплатен Оглед" : "Free On-Site Survey",
-      desc: language === 'BG' ? "И прецизна оферта до 24ч" : "And custom quote in 24h",
+      title: t("Безплатен Оглед"),
+      desc: t("И прецизна оферта до 24ч"),
       badgeColor: "text-blue-400 bg-blue-400/10 border-blue-400/20",
     },
   ];
@@ -84,7 +94,7 @@ const Hero = ({ settings }: { settings: SiteSettings | null }) => {
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover object-center scale-105 animate-in fade-in duration-1000"
+            className="object-cover object-center scale-105"
             priority
             data-ai-hint={heroImage.imageHint}
           />
@@ -95,77 +105,48 @@ const Hero = ({ settings }: { settings: SiteSettings | null }) => {
 
       {/* Main Content Area */}
       <div className="container mx-auto px-4 relative z-10 my-auto">
-        <motion.div
+        <div
+          ref={contentRef}
           className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
         >
           {/* Eyebrow Pill Beacon */}
-          <motion.div variants={itemVariants} className="inline-flex items-center justify-center">
+          <div className="inline-flex items-center justify-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold shadow-xl">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
               </span>
               <span>
-                {language === 'BG'
-                  ? 'Лидер в PVC & Алуминиева Дограма от 1999 г.'
-                  : 'Leading PVC & Aluminum Solutions Since 1999'}
+                {t('Лидер в PVC & Алуминиева Дограма от 1999 г.')}
               </span>
               <Sparkles className="h-3.5 w-3.5 text-sky-300" />
             </div>
-          </motion.div>
+          </div>
 
           {/* Master Headline */}
-          <motion.h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] text-white"
-            variants={itemVariants}
-          >
-            {title ? (
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.1] text-white">
+            {rawTitle ? (
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-white/95 to-sky-200">
-                {title}
+                {rawTitle}
               </span>
             ) : (
               <span>
-                {language === 'BG' ? (
-                  <>
-                    Съвършенство в{" "}
-                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-blue-400 to-primary">
-                      всеки детайл
-                    </span>{" "}
-                    на Вашия дом
-                  </>
-                ) : (
-                  <>
-                    Precision Crafted{" "}
-                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-blue-400 to-primary">
-                      Architectural Windows
-                    </span>{" "}
-                    & Doors
-                  </>
-                )}
+                {t('Съвършенство в')}{" "}
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-blue-400 to-primary">
+                  {t('всеки детайл')}
+                </span>{" "}
+                {t('на Вашия дом')}
               </span>
             )}
-          </motion.h1>
+          </h1>
 
           {/* Subtitle */}
-          <motion.p
-            className="text-base sm:text-lg md:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed font-normal"
-            variants={itemVariants}
-          >
-            {subtitle || t.subtitle || (
-              language === 'BG'
-                ? 'Производство и прецизен монтаж на енергийно-ефективни прозорци, врати, плъзгащи системи и фасади с най-висок клас немски профили.'
-                : 'Custom manufacturing and installation of energy-efficient windows, doors, sliding systems and facades with premium German profiles.'
-            )}
-          </motion.p>
+          <p className="text-base sm:text-lg md:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed font-normal">
+            {rawSubtitle || t('Производство и прецизен монтаж на енергийно-ефективни прозорци, врати, плъзгащи системи и фасади с най-висок клас немски профили.')}
+          </p>
 
           {/* Action CTAs */}
-          <motion.div
-            className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-4"
-            variants={itemVariants}
-          >
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-4">
             <Button
               asChild
               size="lg"
@@ -173,7 +154,7 @@ const Hero = ({ settings }: { settings: SiteSettings | null }) => {
             >
               <Link href="/calculator">
                 <Calculator className="h-5 w-5" />
-                <span>{language === 'BG' ? 'Изчисли цена онлайн' : 'Estimate Cost Online'}</span>
+                <span>{t('Изчисли цена онлайн')}</span>
                 <ArrowRight className="h-4 w-4 ml-1" />
               </Link>
             </Button>
@@ -186,24 +167,21 @@ const Hero = ({ settings }: { settings: SiteSettings | null }) => {
             >
               <Link href="/projects">
                 <Briefcase className="h-5 w-5 text-sky-400" />
-                <span>{language === 'BG' ? 'Реализирани проекти' : 'Our Projects'}</span>
+                <span>{t('Реализирани проекти')}</span>
               </Link>
             </Button>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
 
       {/* Floating Trust Metrics Bar */}
       <div className="container mx-auto px-4 relative z-10 pt-12 sm:pt-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div ref={trustRef} className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {trustPoints.map((point, index) => {
             const Icon = point.icon;
             return (
-              <motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.2 + index * 0.08 }}
                 className="p-3.5 sm:p-4 rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 shadow-lg flex items-center gap-3 hover:border-white/20 transition-all"
               >
                 <div className={`p-2.5 rounded-xl border shrink-0 ${point.badgeColor}`}>
@@ -217,7 +195,7 @@ const Hero = ({ settings }: { settings: SiteSettings | null }) => {
                     {point.desc}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

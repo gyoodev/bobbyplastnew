@@ -95,7 +95,7 @@ export const translations = {
         },
         calculate: "Calculate Price",
         approxPrice: "Approximate Price:",
-        priceSuffix: "BGN",
+        priceSuffix: "EUR",
         disclaimer: "This price is for estimation purposes only and does not include VAT.",
         requestOffer: "Request a binding offer",
         dialog: {
@@ -589,7 +589,7 @@ export const translations = {
         base: {
             title: "Base Pricing",
             description: "Set the fundamental pricing values for the calculation.",
-            pricePerSqMeter: "Base Price per m² (BGN)",
+            pricePerSqMeter: "Base Price per m² (EUR)",
         },
         frame: {
             title: "Frame Type (Price per m²)",
@@ -610,7 +610,7 @@ export const translations = {
             sliding: "Sliding system",
         },
         extras: {
-            title: "Extras (Fixed Price in BGN)",
+            title: "Extras (Fixed Price in EUR)",
             insectScreen: "Insect screen",
             blinds: "Blinds/Roller system",
             windowsill: "Windowsill",
@@ -974,7 +974,7 @@ export const translations = {
         },
         calculate: "Изчисли цена",
         approxPrice: "Приблизителна цена:",
-        priceSuffix: "лв.",
+        priceSuffix: "EUR",
         disclaimer: "Цената е ориентировъчна и не включва ДДС.",
         requestOffer: "Поискай обвързваща оферта",
         dialog: {
@@ -1468,7 +1468,7 @@ export const translations = {
         base: {
             title: "Базови цени",
             description: "Задайте основните ценови стойности за изчислението.",
-            pricePerSqMeter: "Базова цена на м² (лв.)",
+            pricePerSqMeter: "Базова цена на м² (EUR)",
         },
         frame: {
             title: "Тип дограма (Цена на м²)",
@@ -1489,7 +1489,7 @@ export const translations = {
             sliding: "Плъзгаща система",
         },
         extras: {
-            title: "Екстри (Фиксирана цена в лв.)",
+            title: "Екстри (Фиксирана цена в EUR)",
             insectScreen: "Комарник",
             blinds: "Щора/Ролетна система",
             windowsill: "Подпрозоречен перваз",

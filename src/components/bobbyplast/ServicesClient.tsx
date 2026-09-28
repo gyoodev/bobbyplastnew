@@ -1,23 +1,27 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Wrench } from "lucide-react";
-import { motion } from "framer-motion";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/context/language-context";
-import { translations } from "@/lib/data/translations";
 import type { Service } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
+import { useAnimeInView } from "@/lib/anime";
 
 export const ServicesClient = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const { language } = useLanguage();
-  const t = translations[language].services;
+  const { language, t: dt } = useLanguage();
   const [services, setServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const gridRef = useAnimeInView<HTMLDivElement>({
+    stagger: 100,
+    translateY: [14, 0],
+    duration: 500,
+  });
 
   useEffect(() => {
     const fetchServices = async () => {
@@ -48,23 +52,19 @@ export const ServicesClient = () => {
   }
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
+    <div ref={gridRef} className="grid md:grid-cols-2 gap-8">
       {services.map((service, index) => {
         const isSelected = selectedId === service.id;
-        const title = language === 'BG' ? service.title_bg : (service.title_en || service.title_bg);
-        const subtitle = language === 'BG' ? service.subtitle_bg : (service.subtitle_en || service.subtitle_bg);
+        const title = language === 'BG' ? service.title_bg : (service.title_en || dt(service.title_bg));
+        const subtitle = language === 'BG' ? service.subtitle_bg : (service.subtitle_en || (service.subtitle_bg ? dt(service.subtitle_bg) : undefined));
 
         return (
-          <motion.div
+          <div
             key={service.id}
-            className="group relative overflow-hidden rounded-3xl border border-border/80 bg-card shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer"
+            className="anime-child group relative overflow-hidden rounded-3xl border border-border/80 bg-card shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer"
             onClick={() => setSelectedId(isSelected ? null : service.id)}
             onMouseEnter={() => setSelectedId(service.id)}
             onMouseLeave={() => setSelectedId(null)}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -40px 0px" }}
-            transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
           >
             <div className="relative h-[420px] sm:h-[460px] overflow-hidden bg-muted">
               {service.image_url ? (
@@ -110,19 +110,19 @@ export const ServicesClient = () => {
                     className="rounded-full bg-white text-foreground hover:bg-gray-100 font-bold px-5 gap-2 shadow-lg transition-all"
                   >
                     <Link href={`/services/${service.id}`}>
-                      <span>{t.readMore}</span>
+                      <span>{dt('Научете повече')}</span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </Button>
 
                   <span className="text-xs text-gray-300 hidden sm:inline-flex items-center gap-1 font-medium">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                    {language === 'BG' ? 'Гарантирано качество' : 'Certified Quality'}
+                    {dt('Гарантирано качество')}
                   </span>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         );
       })}
     </div>

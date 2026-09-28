@@ -12,8 +12,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import type { Testimonial as TestimonialType } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
-import { translations } from "@/lib/data/translations";
-import { motion } from "framer-motion";
+import { useAnimeInView } from "@/lib/anime";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs } from "firebase/firestore";
 import { Button } from "../ui/button";
@@ -76,8 +75,23 @@ const TestimonialSubmissionDialog = ({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) => {
-  const { language } = useLanguage();
-  const t = translations[language].testimonials.dialog;
+  const { t: dt } = useLanguage();
+  const t = {
+    title: dt('Споделете вашето мнение'),
+    description: dt('Вашата обратна връзка ни помага да поддържаме най-високи стандарти.'),
+    name: dt('Вашето име'),
+    namePlaceholder: dt('Иван Иванов'),
+    email: dt('Имейл адрес'),
+    emailPlaceholder: 'ivan@example.com',
+    rating: dt('Оценка'),
+    message: dt('Вашият отзив'),
+    messagePlaceholder: dt('Опишете вашия опит с продуктите и монтажа на BobbyPlast...'),
+    submit: dt('Изпрати отзив'),
+    successTitle: dt('Благодарим ви за отзива!'),
+    successDescription: dt('Вашият отзив ще бъде публикуван след преглед.'),
+    errorTitle: dt('Грешка'),
+    errorDescription: dt('Възникна проблем. Моля, опитайте отново.'),
+  };
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
@@ -201,11 +215,11 @@ const TestimonialSubmissionDialog = ({
                 onClick={() => onOpenChange(false)}
                 className="rounded-xl"
               >
-                {language === 'BG' ? 'Отказ' : 'Cancel'}
+                {dt('Отказ')}
               </Button>
               <Button type="submit" disabled={isSubmitting} className="rounded-xl font-bold">
                 {isSubmitting
-                  ? (language === 'BG' ? 'Изпращане...' : 'Submitting...')
+                  ? dt('Изпращане...')
                   : t.submit}
               </Button>
             </DialogFooter>
@@ -217,8 +231,7 @@ const TestimonialSubmissionDialog = ({
 };
 
 export const TestimonialsClient = () => {
-  const { language } = useLanguage();
-  const t = translations[language].testimonials;
+  const { language, t: dt } = useLanguage();
   const [testimonials, setTestimonials] = React.useState<TestimonialType[]>([]);
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [loading, setLoading] = React.useState(true);
@@ -241,53 +254,33 @@ export const TestimonialsClient = () => {
     fetchTestimonials();
   }, []);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 24, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { duration: 0.6, ease: "easeOut" } },
-  };
+  const headerRef = useAnimeInView<HTMLDivElement>({ translateY: [12, 0], duration: 500 });
+  const carouselRef = useAnimeInView<HTMLDivElement>({ translateY: [14, 0], duration: 500, delay: 100 });
 
   return (
     <section className="py-20 md:py-32 bg-card relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-        <motion.div 
+        <div 
+          ref={headerRef}
           className="text-center max-w-3xl mx-auto mb-16 space-y-4"
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "0px 0px -40px 0px" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
             <Award className="h-3.5 w-3.5 text-accent" />
-            <span>{language === 'BG' ? 'Клиентско Доверие' : 'Client Feedback'}</span>
+            <span>{dt('Клиентско Доверие')}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
-            {t.title}
+            {dt('Какво споделят нашите клиенти')}
           </h2>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            {language === 'BG'
-              ? 'Прочетете реални мнения от собственици на жилища и строителни партньори.'
-              : 'Read verified testimonials from homeowners and construction developers.'}
+            {dt('Прочетете реални мнения от собственици на жилища и строителни партньори.')}
           </p>
-        </motion.div>
+        </div>
 
         {testimonials.length > 0 ? (
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -40px 0px" }}
-            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+          <div 
+            ref={carouselRef}
             className="max-w-4xl mx-auto"
           >
             <Carousel
@@ -299,7 +292,7 @@ export const TestimonialsClient = () => {
             >
               <CarouselContent>
                 {testimonials.map((testimonial) => {
-                  const quote = testimonial[language === 'BG' ? 'quote_bg' : 'quote_en'] || testimonial.quote_bg;
+                  const quote = language === 'BG' ? testimonial.quote_bg : (testimonial.quote_en || dt(testimonial.quote_bg));
 
                   return (
                     <CarouselItem key={testimonial.id}>
@@ -357,14 +350,14 @@ export const TestimonialsClient = () => {
               <CarouselPrevious className="hidden md:flex -left-6 lg:-left-12 h-12 w-12 rounded-full bg-card border-border/80 shadow-md hover:bg-muted" />
               <CarouselNext className="hidden md:flex -right-6 lg:-right-12 h-12 w-12 rounded-full bg-card border-border/80 shadow-md hover:bg-muted" />
             </Carousel>
-          </motion.div>
+          </div>
         ) : (
-          <motion.div className="text-center text-muted-foreground py-12" variants={itemVariants}>
-            {t.noTestimonials}
-          </motion.div>
+          <div className="text-center text-muted-foreground py-12">
+            {dt('Все още няма добавени отзиви.')}
+          </div>
         )}
 
-        <motion.div className="text-center mt-12" variants={itemVariants}>
+        <div className="text-center mt-12">
           <Button
             onClick={() => setIsDialogOpen(true)}
             variant="outline"
@@ -372,9 +365,9 @@ export const TestimonialsClient = () => {
             className="rounded-full px-7 font-bold border-border/80 hover:border-primary/50 gap-2 shadow-xs"
           >
             <MessageSquarePlus className="h-4 w-4 text-primary" />
-            <span>{t.addTestimonial}</span>
+            <span>{dt('Споделете вашето мнение')}</span>
           </Button>
-        </motion.div>
+        </div>
       </div>
 
       <TestimonialSubmissionDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />

@@ -11,7 +11,7 @@ import { Skeleton } from '../ui/skeleton';
 import { Badge } from '../ui/badge';
 
 const ServicePageContent = ({ service }: { service: Service | null }) => {
-    const { language } = useLanguage();
+    const { language, t: dt } = useLanguage();
     const isBG = language === 'BG';
   
     if (!service) {
@@ -33,50 +33,40 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
         );
     }
 
-    const title = isBG ? service.title_bg : service.title_en;
-    const subtitle = isBG ? service.subtitle_bg : service.subtitle_en;
-    const content = isBG ? service.content_bg : service.content_en;
+    const title = isBG ? service.title_bg : (service.title_en || dt(service.title_bg));
+    const subtitle = isBG ? service.subtitle_bg : (service.subtitle_en || (service.subtitle_bg ? dt(service.subtitle_bg) : undefined));
+    const content = isBG ? service.content_bg : (service.content_en || (service.content_bg ? dt(service.content_bg) : undefined));
 
     const processSteps = [
         {
             num: "01",
             icon: Ruler,
-            titleBg: "Безплатен Оглед",
-            titleEn: "Free On-Site Survey",
-            descBg: "Посещение на обекта от опитен специалист и прецизно лазерно измерване на светлите отвори.",
-            descEn: "On-site visit by an experienced engineer and laser measurement of openings.",
+            title: dt("Безплатен Оглед"),
+            desc: dt("Посещение на обекта от опитен специалист и прецизно лазерно измерване на светлите отвори."),
         },
         {
             num: "02",
             icon: Sparkles,
-            titleBg: "Проектиране & Оферта",
-            titleEn: "Design & Custom Quote",
-            descBg: "Избор на оптимални профили, стъклопакети и обков съобразно изложението и бюджета.",
-            descEn: "Selection of optimal profiles, glazing, and hardware tailored to your budget.",
+            title: dt("Проектиране & Оферта"),
+            desc: dt("Избор на оптимални профили, стъклопакети и обков съобразно изложението и бюджета."),
         },
         {
             num: "03",
             icon: Wrench,
-            titleBg: "Заводско Производство",
-            titleEn: "In-House Fabrication",
-            descBg: "Изработка на високотехнологични ЦПУ машини с микроскопична точност на заварките.",
-            descEn: "Manufacturing on high-precision CNC equipment adhering to ISO 9001 standards.",
+            title: dt("Заводско Производство"),
+            desc: dt("Изработка на високотехнологични ЦПУ машини с микроскопична точност на заварките."),
         },
         {
             num: "04",
             icon: ShieldCheck,
-            titleBg: "Сертифициран Монтаж",
-            titleEn: "Certified Installation",
-            descBg: "Професионално анкериране, нивелиране и уплътняване от собствени квалифицирани монтажници.",
-            descEn: "Expert anchoring, leveling, and sealing by our dedicated installation teams.",
+            title: dt("Сертифициран Монтаж"),
+            desc: dt("Професионално анкериране, нивелиране и уплътняване от собствени квалифицирани монтажници."),
         },
         {
             num: "05",
             icon: Award,
-            titleBg: "10 Години Гаранция",
-            titleEn: "10-Year Warranty",
-            descBg: "Пълна гаранция на конструкциите и обкова с гарантиран следгаранционен сервиз.",
-            descEn: "Comprehensive warranty coverage with continuous technical support.",
+            title: dt("10 Години Гаранция"),
+            desc: dt("Пълна гаранция на конструкциите и обкова с гарантиран следгаранционен сервиз."),
         }
     ];
     
@@ -90,7 +80,7 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                         <Button asChild variant="outline" size="sm" className="rounded-xl border-border/60 hover:bg-muted">
                             <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold">
                                 <ArrowLeft className="h-4 w-4" />
-                                {isBG ? '← Обратно към началната страница' : '← Back to Home'}
+                                {dt('← Обратно към началната страница')}
                             </Link>
                         </Button>
                     </div>
@@ -117,10 +107,10 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                                 
                                 <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white">
                                     <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20">
-                                        {isBG ? "Цялостна услуга до ключ" : "Turnkey Service"}
+                                        {dt("Цялостна услуга до ключ")}
                                     </span>
                                     <span className="text-xs font-bold text-accent">
-                                        100% {isBG ? "Сертифициран монтаж" : "Certified"}
+                                        100% {dt("Сертифициран монтаж")}
                                     </span>
                                 </div>
                             </div>
@@ -131,7 +121,7 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                             <div>
                                 <Badge variant="outline" className="rounded-full px-3 py-1 bg-primary/10 border-primary/20 text-primary text-xs font-semibold mb-3">
                                     <Sparkles className="w-3.5 h-3.5 mr-1 text-accent" />
-                                    {isBG ? "Професионални Услуги" : "Professional Services"}
+                                    {dt("Професионални Услуги")}
                                 </Badge>
                                 
                                 {subtitle && (
@@ -153,9 +143,7 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                                     <div dangerouslySetInnerHTML={{ __html: content.replace(/\n/g, '<br />') }} />
                                 ) : (
                                     <p>
-                                        {isBG 
-                                            ? "BobbyPlast осигурява пълен цикъл на обслужване – от безплатен консултативен оглед и измерване на място до прецизна фабрична изработка и бърз, чист монтаж с дългогодишна гаранция."
-                                            : "BobbyPlast offers an end-to-end service cycle – from free site survey to precision factory manufacturing and clean certified installation."}
+                                        {dt("BobbyPlast осигурява пълен цикъл на обслужване – от безплатен консултативен оглед и измерване на място до прецизна фабрична изработка и бърз, чист монтаж с дългогодишна гаранция.")}
                                     </p>
                                 )}
                             </div>
@@ -163,10 +151,10 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                             {/* Key Highlights */}
                             <div className="space-y-3 pt-4 border-t border-border/60">
                                 {[
-                                    isBG ? "Безплатен оглед и вземане на точни размери" : "Free on-site laser measurements",
-                                    isBG ? "Официален сертифициран партньор на Schüco, Alumil и Rehau" : "Official partner for Schüco, Alumil, and Rehau",
-                                    isBG ? "Монтажни екипи с над 15 години среден професионален опит" : "Master installers with 15+ years experience",
-                                    isBG ? "10 години писмена заводска гаранция за дограма и монтаж" : "10-year written warranty on products and installation",
+                                    dt("Безплатен оглед и вземане на точни размери"),
+                                    dt("Официален сертифициран партньор на Schüco, Alumil и Rehau"),
+                                    dt("Монтажни екипи с над 15 години среден професионален опит"),
+                                    dt("10 години писмена заводска гаранция за дограма и монтаж"),
                                 ].map((item, idx) => (
                                     <div key={idx} className="flex items-center gap-2.5 text-sm text-foreground">
                                         <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0" />
@@ -179,7 +167,7 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                             <div className="pt-4 flex flex-col sm:flex-row gap-3">
                                 <Button asChild size="lg" className="rounded-xl font-bold bg-primary text-primary-foreground shadow-lg shadow-primary/25 gap-2">
                                     <Link href="/calculator">
-                                        <span>{isBG ? "Изчисли цена за услугата" : "Calculate Price Online"}</span>
+                                        <span>{dt("Изчисли цена за услугата")}</span>
                                         <ArrowRight className="w-4 h-4" />
                                     </Link>
                                 </Button>
@@ -198,10 +186,10 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                     <div className="pt-12 border-t border-border/40">
                         <div className="text-center max-w-2xl mx-auto mb-12">
                             <span className="text-xs font-bold text-accent uppercase tracking-wider block mb-2">
-                                {isBG ? "Работен Процес" : "Workflow"}
+                                {dt("Работен Процес")}
                             </span>
                             <h2 className="text-2xl md:text-4xl font-extrabold text-foreground tracking-tight">
-                                {isBG ? "Как реализираме вашия проект в 5 стъпки" : "How We Deliver Your Project in 5 Steps"}
+                                {dt("Как реализираме вашия проект в 5 стъпки")}
                             </h2>
                         </div>
 
@@ -218,10 +206,10 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
                                                 <span className="font-mono text-xs font-bold text-muted-foreground/60">{step.num}</span>
                                             </div>
                                             <h3 className="font-bold text-base text-foreground mb-2">
-                                                {isBG ? step.titleBg : step.titleEn}
+                                                {step.title}
                                             </h3>
                                             <p className="text-xs text-muted-foreground leading-relaxed">
-                                                {isBG ? step.descBg : step.descEn}
+                                                {step.desc}
                                             </p>
                                         </div>
                                     </div>

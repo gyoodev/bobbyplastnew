@@ -6,9 +6,7 @@ import type { BlogPost as BlogPostType } from "@/lib/types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
-import { translations } from "@/lib/data/translations";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { bg, enUS } from "date-fns/locale";
 import { firestore } from "@/lib/firebase/client";
@@ -17,11 +15,10 @@ import { ArrowRight, BookOpen, Calendar, Newspaper } from "lucide-react";
 import { Badge } from "../ui/badge";
 
 const BlogPost = ({ post }: { post: BlogPostType }) => {
-  const { language } = useLanguage();
-  const t = translations[language].blog;
+  const { language, t: dt } = useLanguage();
 
-  const title = language === 'BG' ? post.title_bg : (post.title_en || post.title_bg);
-  const preview = language === 'BG' ? post.preview_bg : (post.preview_en || post.preview_bg);
+  const title = language === 'BG' ? post.title_bg : (post.title_en || dt(post.title_bg));
+  const preview = language === 'BG' ? post.preview_bg : (post.preview_en || (post.preview_bg ? dt(post.preview_bg) : undefined));
   const dateLocale = language === 'BG' ? bg : enUS;
 
   return (
@@ -67,7 +64,7 @@ const BlogPost = ({ post }: { post: BlogPostType }) => {
           className="p-0 text-primary font-bold text-sm gap-1.5 hover:no-underline group/btn"
         >
           <Link href={`/blog/${post.slug}`}>
-            <span>{t.readMore}</span>
+            <span>{dt('Прочети повече')}</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
           </Link>
         </Button>
@@ -77,8 +74,7 @@ const BlogPost = ({ post }: { post: BlogPostType }) => {
 };
 
 export const BlogClient = () => {
-  const { language } = useLanguage();
-  const t = translations[language].blog;
+  const { t: dt } = useLanguage();
   const [posts, setPosts] = useState<BlogPostType[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -121,17 +117,15 @@ export const BlogClient = () => {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
             <BookOpen className="h-3.5 w-3.5" />
-            <span>{language === 'BG' ? 'Блог и Статии' : 'Blog & Insights'}</span>
+            <span>{dt('Блог и Статии')}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
-            {t.title}
+            {dt('Полезни Съвети & Архитектурни Тенденции')}
           </h2>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            {language === 'BG'
-              ? 'Полезни съвети за избор на дограма, енергийна ефективност и актуални архитектурни тенденции.'
-              : 'Expert tips on window selection, thermal efficiency, and modern architectural solutions.'}
+            {dt('Полезни съвети за избор на дограма, енергийна ефективност и актуални архитектурни тенденции.')}
           </p>
         </div>
 

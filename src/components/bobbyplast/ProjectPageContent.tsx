@@ -9,18 +9,11 @@ import type { Project } from '@/lib/types';
 import { Skeleton } from '../ui/skeleton';
 import { Badge } from '../ui/badge';
 import { TechIcon } from './TechIcon';
-import { translations } from '@/lib/data/translations';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '../ui/carousel';
-import { motion } from 'framer-motion';
 
 const ProjectPageContent = ({ project }: { project: Project | null }) => {
-    const { language } = useLanguage();
+    const { language, t: dt } = useLanguage();
     const isBG = language === 'BG';
-    const t = translations[language]?.projects || {
-        gallery: "Галерия на обекта",
-        technologies: "Използвани системи и материали",
-    };
-    const techT = translations[language]?.technologies || {};
   
     if (!project) {
         return (
@@ -38,8 +31,8 @@ const ProjectPageContent = ({ project }: { project: Project | null }) => {
         );
     }
 
-    const title = isBG ? project.title_bg : project.title_en;
-    const description = isBG ? project.description_bg : project.description_en;
+    const title = isBG ? project.title_bg : (project.title_en || dt(project.title_bg));
+    const description = isBG ? project.description_bg : (project.description_en || (project.description_bg ? dt(project.description_bg) : undefined));
     
     return (
         <main className="flex-grow py-12 md:py-20">
@@ -50,7 +43,7 @@ const ProjectPageContent = ({ project }: { project: Project | null }) => {
                     <Button asChild variant="outline" size="sm" className="rounded-xl border-border/60 hover:bg-muted">
                         <Link href="/projects" className="inline-flex items-center gap-2 text-xs font-semibold">
                             <ArrowLeft className="h-4 w-4" />
-                            {isBG ? '← Всички проекти' : '← Back to Projects'}
+                            {dt('← Всички проекти')}
                         </Link>
                     </Button>
                 </div>
@@ -61,10 +54,10 @@ const ProjectPageContent = ({ project }: { project: Project | null }) => {
                         <div className="flex flex-wrap items-center gap-2">
                             <Badge variant="outline" className="rounded-full px-3 py-1 bg-primary/10 border-primary/20 text-primary text-xs font-semibold">
                                 <Sparkles className="w-3.5 h-3.5 mr-1 text-accent" />
-                                {project.category || (isBG ? "Завършен проект" : "Completed Project")}
+                                {dt(project.category || "Завършен проект")}
                             </Badge>
                             <Badge variant="outline" className="rounded-full px-3 py-1 text-xs text-muted-foreground border-border/60">
-                                10 {isBG ? "Години Гаранция" : "Years Warranty"}
+                                10 {dt("Години Гаранция")}
                             </Badge>
                         </div>
 
@@ -98,23 +91,23 @@ const ProjectPageContent = ({ project }: { project: Project | null }) => {
                     <div className="glass-panel-elevated p-6 md:p-8 rounded-3xl border border-border/50 grid grid-cols-2 md:grid-cols-4 gap-6">
                         <div>
                             <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider block mb-1">
-                                {isBG ? "Тип Обект" : "Project Type"}
+                                {dt("Тип Обект")}
                             </span>
                             <span className="text-sm md:text-base font-bold text-foreground">
-                                {project.category || (isBG ? "Индивидуална сграда" : "Custom Building")}
+                                {dt(project.category || "Индивидуална сграда")}
                             </span>
                         </div>
                         <div>
                             <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider block mb-1">
-                                {isBG ? "Монтаж" : "Installation"}
+                                {dt("Монтаж")}
                             </span>
                             <span className="text-sm md:text-base font-bold text-foreground">
-                                {isBG ? "Сертифициран RAL" : "Certified RAL"}
+                                {dt("Сертифициран RAL")}
                             </span>
                         </div>
                         <div>
                             <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider block mb-1">
-                                {isBG ? "Изолация" : "Insulation"}
+                                {dt("Изолация")}
                             </span>
                             <span className="text-sm md:text-base font-bold text-foreground">
                                 Uw ≤ 0.95 W/m²K
@@ -122,10 +115,10 @@ const ProjectPageContent = ({ project }: { project: Project | null }) => {
                         </div>
                         <div>
                             <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider block mb-1">
-                                {isBG ? "Гаранция" : "Warranty"}
+                                {dt("Гаранция")}
                             </span>
                             <span className="text-sm md:text-base font-bold text-primary">
-                                {isBG ? "10 Години Пълна" : "10 Years Full"}
+                                {dt("10 Години Пълна")}
                             </span>
                         </div>
                     </div>
@@ -135,10 +128,10 @@ const ProjectPageContent = ({ project }: { project: Project | null }) => {
                         <div className="space-y-6 pt-4">
                             <div className="flex items-center justify-between">
                                 <h3 className="text-2xl font-extrabold text-foreground tracking-tight">
-                                    {t.gallery || (isBG ? "Фотогалерия от обекта" : "Project Gallery")}
+                                    {dt("Фотогалерия от обекта")}
                                 </h3>
                                 <span className="text-xs text-muted-foreground font-mono">
-                                    {project.gallery.length} {isBG ? "снимки" : "photos"}
+                                    {project.gallery.length} {dt("снимки")}
                                 </span>
                             </div>
 
@@ -169,7 +162,7 @@ const ProjectPageContent = ({ project }: { project: Project | null }) => {
                     {project.technologies && project.technologies.length > 0 && (
                         <div className="glass-panel-elevated p-8 rounded-3xl border border-border/50 space-y-4">
                             <h4 className="text-xl font-bold text-foreground">
-                                {t.technologies || (isBG ? "Използвани системи и партньори" : "Technologies Used")}
+                                {dt("Използвани системи и партньори")}
                             </h4>
                             <div className="flex flex-wrap gap-3">
                                 {project.technologies.map(tech => (
@@ -189,25 +182,23 @@ const ProjectPageContent = ({ project }: { project: Project | null }) => {
                     <div className="p-8 md:p-10 rounded-3xl border border-primary/30 bg-gradient-to-br from-card via-background to-primary/10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
                         <div className="space-y-2 text-center md:text-left">
                             <h3 className="text-2xl font-extrabold text-foreground">
-                                {isBG ? "Харесва ли ви този проект?" : "Inspired by this project?"}
+                                {dt("Харесва ли ви този проект?")}
                             </h3>
                             <p className="text-sm text-muted-foreground max-w-xl">
-                                {isBG 
-                                    ? "Можем да проектираме и реализираме същото премиум решение за вашия дом, вила или бизнес сграда." 
-                                    : "We can design and build a tailored solution with the same high-standard craftsmanship for your space."}
+                                {dt("Можем да проектираме и реализираме същото премиум решение за вашия дом, вила или бизнес сграда.")}
                             </p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                             <Button asChild size="lg" className="rounded-xl font-bold bg-primary text-primary-foreground shadow-md gap-2">
                                 <Link href="/calculator">
-                                    <span>{isBG ? "Калкулатор за цена" : "Calculate Price"}</span>
+                                    <span>{dt("Калкулатор за цена")}</span>
                                     <ArrowRight className="w-4 h-4" />
                                 </Link>
                             </Button>
                             <Button asChild variant="outline" size="lg" className="rounded-xl">
                                 <a href="tel:+359897893963" className="inline-flex items-center gap-2">
                                     <PhoneCall className="w-4 h-4 text-accent" />
-                                    <span>{isBG ? "Консултация" : "Call us"}</span>
+                                    <span>{dt("Консултация")}</span>
                                 </a>
                             </Button>
                         </div>

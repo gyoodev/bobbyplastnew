@@ -55,41 +55,26 @@ export default function OfferRequestDialog({
   isOpen,
   onOpenChange,
 }: OfferRequestDialogProps) {
-  const { language } = useLanguage();
+  const { language, t: dt } = useLanguage();
   const { toast } = useToast();
 
   const isBG = language === 'BG';
-  const t = isBG ? {
-      title: 'Запитване за оферта',
-      description: 'Попълнете формата по-долу и ние ще се свържем с вас с персонализирана оферта.',
-      name: 'Вашето име',
-      phone: 'Телефонен номер',
-      email: 'Имейл адрес',
-      service: 'Услуга',
-      selectService: 'Изберете услуга',
-      message: 'Вашето съобщение',
-      submit: 'Изпрати запитване',
-      submitting: 'Изпращане...',
-      successTitle: 'Запитването е изпратено!',
-      successDescription: 'Благодарим ви! Ще се свържем с вас скоро.',
-      errorTitle: 'Грешка',
-      errorDescription: 'Възникна проблем. Моля, опитайте отново.',
-  } : {
-      title: 'Request an Offer',
-      description: 'Fill out the form below and we will get back to you with a custom quote.',
-      name: 'Your Name',
-      phone: 'Phone Number',
-      email: 'Email Address',
-      service: 'Service',
-      selectService: 'Select a service',
-      message: 'Your Message',
-      submit: 'Send Request',
-      submitting: 'Sending...',
-      successTitle: 'Request Sent!',
-      successDescription: 'Thank you! We will get back to you shortly.',
-      errorTitle: 'Error',
-      errorDescription: 'There was a problem. Please try again.',
-  }
+  const t = {
+    title: dt('Запитване за оферта'),
+    description: dt('Попълнете формата по-долу и ние ще се свържем с вас с персонализирана оферта.'),
+    name: dt('Вашето име'),
+    phone: dt('Телефонен номер'),
+    email: dt('Имейл адрес'),
+    service: dt('Услуга'),
+    selectService: dt('Изберете услуга'),
+    message: dt('Вашето съобщение'),
+    submit: dt('Изпрати запитване'),
+    submitting: dt('Изпращане...'),
+    successTitle: dt('Запитването е изпратено!'),
+    successDescription: dt('Благодарим ви! Ще се свържем с вас скоро.'),
+    errorTitle: dt('Грешка'),
+    errorDescription: dt('Възникна проблем. Моля, опитайте отново.'),
+  };
 
   const [services, setServices] = useState<Service[]>([]);
 
@@ -214,7 +199,7 @@ export default function OfferRequestDialog({
                             <SelectContent>
                                 {services.map(service => (
                                     <SelectItem key={service.id} value={service.id}>
-                                        {isBG ? service.title_bg : service.title_en}
+                                        {isBG ? service.title_bg : (service.title_en || dt(service.title_bg))}
                                     </SelectItem>
                                 ))}
                             </SelectContent>

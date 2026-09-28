@@ -18,7 +18,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
-import { translations } from "@/lib/data/translations";
 import { Loader2, Send, CheckCircle2, Shield, Sparkles } from "lucide-react";
 
 const formSchema = z.object({
@@ -31,18 +30,16 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 const SERVICE_CHIPS = [
-  { id: "pvc", labelBg: "PVC Дограма", labelEn: "PVC Windows" },
-  { id: "aluminum", labelBg: "Алуминий", labelEn: "Aluminum" },
-  { id: "sliding", labelBg: "Плъзгащи системи", labelEn: "Sliding Systems" },
-  { id: "complex", labelBg: "Цялостен обект", labelEn: "Full Project" },
-  { id: "service", labelBg: "Ремонт / Регулиране", labelEn: "Maintenance" },
+  { id: "pvc", label: "PVC Дограма" },
+  { id: "aluminum", label: "Алуминий" },
+  { id: "sliding", label: "Плъзгащи системи" },
+  { id: "complex", label: "Цялостен обект" },
+  { id: "service", label: "Ремонт / Регулиране" },
 ];
 
 export function ContactForm() {
   const { toast } = useToast();
-  const { language } = useLanguage();
-  const isBG = language === 'BG';
-  const t = translations[language].contactForm;
+  const { language, t: dt } = useLanguage();
 
   const [selectedService, setSelectedService] = useState<string>("pvc");
   const [isSuccess, setIsSuccess] = useState(false);
@@ -60,7 +57,7 @@ export function ContactForm() {
   async function onSubmit(data: FormData) {
     try {
       const activeChip = SERVICE_CHIPS.find(c => c.id === selectedService);
-      const serviceLabel = activeChip ? (isBG ? activeChip.labelBg : activeChip.labelEn) : selectedService;
+      const serviceLabel = activeChip ? activeChip.label : selectedService;
       
       const enrichedMessage = `[Категория: ${serviceLabel}]\n${data.message}`;
 
@@ -88,15 +85,15 @@ export function ContactForm() {
 
       setIsSuccess(true);
       toast({
-        title: t.successTitle,
-        description: t.successDescription,
+        title: dt("Запитването е изпратено!"),
+        description: dt("Благодарим ви! Ще се свържем с вас скоро."),
       });
       form.reset({ name: '', phone: '', email: '', message: '' });
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: t.errorTitle,
-        description: error.message || t.errorDescription,
+        title: dt("Грешка"),
+        description: error.message || dt("Възникна проблем. Моля, опитайте отново."),
       });
     }
   }
@@ -106,7 +103,7 @@ export function ContactForm() {
       {/* Service Type Chips */}
       <div>
         <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-2.5">
-          {isBG ? "Изберете интерес / услуга:" : "Select your interest:"}
+          {dt("Изберете интерес / услуга:")}
         </label>
         <div className="flex flex-wrap gap-2">
           {SERVICE_CHIPS.map((chip) => (
@@ -120,7 +117,7 @@ export function ContactForm() {
                   : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/60"
               }`}
             >
-              {isBG ? chip.labelBg : chip.labelEn}
+              {dt(chip.label)}
             </button>
           ))}
         </div>
@@ -135,11 +132,11 @@ export function ContactForm() {
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
                   <FormLabel className="text-xs font-semibold text-foreground">
-                    {t.name}
+                    {dt("Вашето име")}
                   </FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder={isBG ? "Вашите две имена" : "Your full name"} 
+                      placeholder={dt("Вашите две имена")} 
                       {...field} 
                       className="rounded-xl h-11 bg-background/80 border-border/80 focus:border-primary" 
                     />
@@ -154,7 +151,7 @@ export function ContactForm() {
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
                   <FormLabel className="text-xs font-semibold text-foreground">
-                    {t.phone}
+                    {dt("Телефонен номер")}
                   </FormLabel>
                   <FormControl>
                     <Input 
@@ -175,7 +172,7 @@ export function ContactForm() {
             render={({ field }) => (
               <FormItem className="space-y-1.5">
                 <FormLabel className="text-xs font-semibold text-foreground">
-                  {t.email}
+                  {dt("Имейл адрес")}
                 </FormLabel>
                 <FormControl>
                   <Input 
@@ -196,13 +193,11 @@ export function ContactForm() {
             render={({ field }) => (
               <FormItem className="space-y-1.5">
                 <FormLabel className="text-xs font-semibold text-foreground">
-                  {t.message}
+                  {dt("Вашето съобщение")}
                 </FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder={isBG 
-                      ? "Опишете накратко вашия обект, приблизителни размери или конкретни изисквания..." 
-                      : "Describe your project, approximate dimensions, or requirements..."}
+                    placeholder={dt("Опишете накратко вашия обект, приблизителни размери или конкретни изисквания...")}
                     {...field}
                     rows={4}
                     className="rounded-xl bg-background/80 border-border/80 focus:border-primary leading-relaxed resize-none text-sm"
@@ -223,17 +218,17 @@ export function ContactForm() {
               {form.formState.isSubmitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>{t.submitting}</span>
+                  <span>{dt("Изпращане...")}</span>
                 </>
               ) : isSuccess ? (
                 <>
                   <CheckCircle2 className="h-4 w-4 text-emerald-300" />
-                  <span>{isBG ? "Запитването е изпратено!" : "Message Sent Successfully!"}</span>
+                  <span>{dt("Запитването е изпратено успешно!")}</span>
                 </>
               ) : (
                 <>
                   <Send className="h-4 w-4" />
-                  <span>{t.submit}</span>
+                  <span>{dt("Изпрати запитване")}</span>
                 </>
               )}
             </Button>
@@ -241,7 +236,7 @@ export function ContactForm() {
 
           <div className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground pt-1">
             <Shield className="w-3.5 h-3.5 text-accent" />
-            <span>{isBG ? "Вашите данни са защитени и не се споделят с трети страни." : "Your data is protected under GDPR regulations."}</span>
+            <span>{dt("Вашите данни са защитени и не се споделят с трети страни.")}</span>
           </div>
         </form>
       </Form>

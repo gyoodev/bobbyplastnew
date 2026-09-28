@@ -5,8 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from '@/components/bobbyplast/Footer';
 import { useLanguage } from '@/context/language-context';
-import { translations } from "@/lib/data/translations";
-import { motion, AnimatePresence } from "framer-motion";
+import anime from "@/lib/anime";
 import type { Project } from "@/lib/types";
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, orderBy, query, Timestamp } from "firebase/firestore";
@@ -16,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowRight, Building2, Layers, CheckCircle2 } from "lucide-react";
 
 export default function ProjectsPage() {
-    const { language } = useLanguage();
+    const { language, t: dt } = useLanguage();
     const isBG = language === 'BG';
     const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(true);
@@ -46,18 +45,12 @@ export default function ProjectsPage() {
         fetchProjects();
     }, []);
 
-    const t = translations[language]?.projects || {
-        title: "Реализирани Проекти",
-        subtitle: "Разгледайте нашите завършени обекти – пример за прецизност, естетика и надеждност.",
-        learnMore: "Виж проекта",
-    };
-
     const categories = useMemo(() => [
-        { id: "all", labelBg: "Всички проекти", labelEn: "All Projects" },
-        { id: "residential", labelBg: "Жилищни комплекси & Къщи", labelEn: "Residential & Villas" },
-        { id: "commercial", labelBg: "Офиси & Бизнес сгради", labelEn: "Commercial & Facades" },
-        { id: "doors_windows", labelBg: "Дограма & Плъзгане", labelEn: "Windows & Sliding" },
-    ], []);
+        { id: "all", label: dt("Всички проекти") },
+        { id: "residential", label: dt("Жилищни комплекси & Къщи") },
+        { id: "commercial", label: dt("Офиси & Бизнес сгради") },
+        { id: "doors_windows", label: dt("Дограма & Плъзгане") },
+    ], [dt]);
 
     const filteredProjects = useMemo(() => {
         if (selectedCategory === "all") return projects;
@@ -69,42 +62,51 @@ export default function ProjectsPage() {
         });
     }, [projects, selectedCategory]);
 
+    useEffect(() => {
+        anime({
+            targets: '.projects-header-anim',
+            translateY: [20, 0],
+            opacity: [0, 1],
+            delay: anime.stagger(100),
+            duration: 650,
+            easing: 'easeOutCubic',
+        });
+    }, []);
+
+    useEffect(() => {
+        if (!loading && filteredProjects.length > 0) {
+            anime({
+                targets: '.project-card',
+                translateY: [15, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(40),
+                duration: 450,
+                easing: 'easeOutCubic',
+            });
+        }
+    }, [loading, selectedCategory, filteredProjects.length]);
+
     return (
         <div className="flex flex-col min-h-screen bg-background">
             <main className="flex-grow pt-24 md:pt-32 pb-24">
                 {/* Header Section */}
                 <div className="container mx-auto px-4 max-w-6xl mb-12 text-center">
-                    <motion.div 
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs md:text-sm font-semibold mb-6"
-                    >
+                    <div className="projects-header-anim inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs md:text-sm font-semibold mb-6">
                         <Building2 className="w-4 h-4 text-accent" />
-                        <span>{isBG ? "Архитектурно Портфолио BobbyPlast" : "BobbyPlast Architectural Portfolio"}</span>
-                    </motion.div>
+                        <span>{dt("Архитектурно Портфолио BobbyPlast")}</span>
+                    </div>
 
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                        className="text-4xl md:text-6xl font-black tracking-tight mb-4"
-                    >
-                        {isBG ? "Нашите Реализирани " : "Our Completed "}
-                        <span className="gradient-text">{isBG ? "Проекти" : "Projects"}</span>
-                    </motion.h1>
+                    <h1 className="projects-header-anim text-4xl md:text-6xl font-black tracking-tight mb-4">
+                        {dt("Нашите Реализирани")}{" "}
+                        <span className="gradient-text">{dt("Проекти")}</span>
+                    </h1>
 
-                    <motion.p 
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto"
-                    >
-                        {t.subtitle}
-                    </motion.p>
+                    <p className="projects-header-anim text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+                        {dt("Разгледайте нашите завършени обекти – пример за прецизност, естетика и надеждност.")}
+                    </p>
 
                     {/* Category Filter Tabs */}
-                    <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+                    <div className="projects-header-anim flex flex-wrap items-center justify-center gap-2 mt-8">
                         {categories.map((cat) => (
                             <button
                                 key={cat.id}
@@ -116,7 +118,7 @@ export default function ProjectsPage() {
                                         : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
                                 }`}
                             >
-                                {isBG ? cat.labelBg : cat.labelEn}
+                                {cat.label}
                             </button>
                         ))}
                     </div>
@@ -140,42 +142,33 @@ export default function ProjectsPage() {
                         <div className="text-center py-20 glass-panel-elevated rounded-3xl p-12 max-w-lg mx-auto">
                             <Layers className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
                             <h3 className="text-lg font-bold text-foreground mb-2">
-                                {isBG ? "Няма намерени проекти в тази категория" : "No projects found in this category"}
+                                {dt("Няма намерени проекти в тази категория")}
                             </h3>
                             <p className="text-xs text-muted-foreground mb-6">
-                                {isBG ? "Моля изберете друга категория или разгледайте всички проекти." : "Please select another category or view all."}
+                                {dt("Моля изберете друга категория или разгледайте всички проекти.")}
                             </p>
                             <Button variant="outline" onClick={() => setSelectedCategory("all")}>
-                                {isBG ? "Покажи всички" : "Show All"}
+                                {dt("Покажи всички")}
                             </Button>
                         </div>
                     ) : (
-                        <motion.div 
-                            layout
-                            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-                        >
-                            <AnimatePresence>
-                                {filteredProjects.map((project, idx) => {
-                                    const title = isBG ? project.title_bg : project.title_en;
-                                    const description = isBG ? project.description_bg : project.description_en;
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {filteredProjects.map((project) => {
+                                const title = isBG ? project.title_bg : (project.title_en || dt(project.title_bg));
+                                const description = isBG ? project.description_bg : (project.description_en || (project.description_bg ? dt(project.description_bg) : undefined));
 
-                                    return (
-                                        <motion.div
-                                            key={project.id}
-                                            layout
-                                            initial={{ opacity: 0, scale: 0.95 }}
-                                            animate={{ opacity: 1, scale: 1 }}
-                                            exit={{ opacity: 0, scale: 0.95 }}
-                                            transition={{ duration: 0.4, delay: idx * 0.05 }}
-                                            className="group"
-                                        >
+                                return (
+                                    <div
+                                        key={project.id}
+                                        className="project-card group"
+                                    >
                                             <Link href={`/projects/${project.slug}`} className="block h-full">
                                                 <div className="relative h-full flex flex-col rounded-3xl overflow-hidden glass-panel-elevated border border-border/50 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
                                                     
                                                     {/* Image Container with Zoom */}
                                                     <div className="relative h-64 md:h-72 w-full overflow-hidden bg-muted">
                                                         {project.image_url ? (
-                                                            <Image
+                                                             <Image
                                                                 src={project.image_url}
                                                                 alt={title}
                                                                 fill
@@ -228,7 +221,7 @@ export default function ProjectsPage() {
 
                                                         <div className="pt-4 border-t border-border/40 flex items-center justify-between">
                                                             <span className="text-xs font-semibold text-accent group-hover:underline inline-flex items-center gap-1">
-                                                                {t.learnMore || (isBG ? "Виж детайли" : "View details")}
+                                                                {dt("Виж проекта")}
                                                             </span>
                                                             <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground group-hover:translate-x-1 transition-all">
                                                                 <ArrowRight className="w-4 h-4" />
@@ -238,11 +231,10 @@ export default function ProjectsPage() {
 
                                                 </div>
                                             </Link>
-                                        </motion.div>
+                                        </div>
                                     );
                                 })}
-                            </AnimatePresence>
-                        </motion.div>
+                        </div>
                     )}
                 </div>
             </main>

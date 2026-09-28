@@ -2,10 +2,15 @@
 
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import type { Language } from '@/lib/types';
+import { useDynamicTranslation } from '@/lib/dynamic-translator';
 
 type LanguageContextType = {
   language: Language;
   setLanguage: (language: Language) => void;
+  t: (text: string) => string;
+  translateAsync: (text: string) => Promise<string>;
+  translateBatchAsync: (texts: string[]) => Promise<string[]>;
+  isTranslating: boolean;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -26,13 +31,24 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     setLanguageState(lang);
     sessionStorage.setItem('language', lang);
   };
-  
+
+  const { t, translate, translateBatch, isTranslating } = useDynamicTranslation(language);
+
   if (!isLoaded) {
     return null; // Or a loading spinner
   }
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage }}>
+    <LanguageContext.Provider
+      value={{
+        language,
+        setLanguage,
+        t,
+        translateAsync: translate,
+        translateBatchAsync: translateBatch,
+        isTranslating,
+      }}
+    >
       {children}
     </LanguageContext.Provider>
   );

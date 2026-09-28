@@ -40,7 +40,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useLanguage } from "@/context/language-context";
-import { translations } from "@/lib/data/translations";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -62,7 +61,7 @@ const Header = () => {
   const [isOfferDialogOpen, setIsOfferDialogOpen] = React.useState(false);
   const [navLinks, setNavLinks] = React.useState<NavLinkType[]>([]);
   const [settings, setSettings] = React.useState<SiteSettings | null>(null);
-  const { language } = useLanguage();
+  const { language, t: dt } = useLanguage();
   const t = translations[language].mobileNav;
   const [scrolled, setScrolled] = React.useState(false);
   const pathname = usePathname();
@@ -161,11 +160,11 @@ const Header = () => {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                {language === 'BG' ? 'Официален партньор: Schüco • Alumil • Rehau' : 'Certified Partner: Schüco • Alumil • Rehau'}
+                {dt("Официален партньор: Schüco • Alumil • Rehau")}
               </span>
               <span className="hidden xl:flex items-center gap-1 text-muted-foreground/80">
                 <Clock className="h-3.5 w-3.5 text-primary" />
-                {language === 'BG' ? 'Пон - Петък: 08:30 - 18:00 ч.' : 'Mon - Fri: 08:30 - 18:00'}
+                {dt("Пон - Петък: 08:30 - 18:00 ч.")}
               </span>
             </div>
 
@@ -179,7 +178,7 @@ const Header = () => {
               </a>
               <span className="text-border">|</span>
               <span className="text-[11px] text-muted-foreground">
-                {language === 'BG' ? 'Гарантирано качество 25+ год.' : '25+ Years Proven Quality'}
+                {dt("Гарантирано качество 25+ год.")}
               </span>
             </div>
           </div>
@@ -231,7 +230,7 @@ const Header = () => {
                 >
                   <Link href="/calculator">
                     <Calculator className="h-3.5 w-3.5 mr-1.5 text-primary" />
-                    <span>{language === 'BG' ? 'Калкулатор' : 'Calculator'}</span>
+                    <span>{dt("Калкулатор")}</span>
                   </Link>
                 </Button>
               )}
@@ -243,7 +242,7 @@ const Header = () => {
                 className="rounded-full h-9 sm:h-10 px-4 sm:px-5 font-bold text-xs sm:text-sm shadow-sm hover:shadow-md transition-all gap-1.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary/95 hover:to-blue-600/95"
               >
                 <Sparkles className="h-3.5 w-3.5 text-white/90" />
-                <span>{language === "BG" ? "Поискай оферта" : "Get a Quote"}</span>
+                <span>{dt("Поискай оферта")}</span>
               </Button>
 
               {/* Mobile Hamburger Button */}
@@ -322,8 +321,13 @@ const ListItem = React.forwardRef<
 ListItem.displayName = "ListItem";
 
 const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
-  const { language } = useLanguage();
+  const { language, t: dt } = useLanguage();
   const pathname = usePathname();
+
+  const getTitle = (titleObj: { EN: string; BG: string }) => {
+    if (language === 'BG') return titleObj.BG;
+    return titleObj.EN || dt(titleObj.BG);
+  };
 
   return (
     <NavigationMenu>
@@ -336,14 +340,14 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
               {link.submenu && link.submenu.length > 0 ? (
                 <>
                   <NavigationMenuTrigger className="bg-transparent hover:bg-muted/60 text-sm font-medium rounded-full px-3.5 py-2">
-                    {link.title[language]}
+                    {getTitle(link.title)}
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <ul className="grid w-[400px] gap-2 p-3 md:w-[500px] md:grid-cols-2 rounded-2xl">
                       {link.submenu.map((component) => (
                         <ListItem
                           key={component.title.EN}
-                          title={component.title[language]}
+                          title={getTitle(component.title)}
                           href={component.href}
                         />
                       ))}
@@ -362,7 +366,7 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
                         : "text-foreground/80 hover:text-foreground hover:bg-muted/60"
                     )}
                   >
-                    {link.title[language]}
+                    {getTitle(link.title)}
                   </Link>
                 </NavigationMenuLink>
               )}
@@ -385,9 +389,13 @@ const MobileNav = ({
   onOpenOfferDialog: () => void;
   calculatorEnabled: boolean;
 }) => {
-  const { language } = useLanguage();
+  const { language, t: dt } = useLanguage();
   const pathname = usePathname();
-  const t = translations[language].mobileNav;
+
+  const getTitle = (titleObj: { EN: string; BG: string }) => {
+    if (language === 'BG') return titleObj.BG;
+    return titleObj.EN || dt(titleObj.BG);
+  };
 
   const handleLinkClick = () => {
     setOpen(false);
@@ -403,7 +411,7 @@ const MobileNav = ({
           <AccordionItem key={link.title.EN} value={link.title.EN} className="border-b-0">
             <AccordionTrigger className="py-3 px-4 text-base justify-start gap-3 font-semibold hover:no-underline hover:bg-muted/60 rounded-xl">
               {Icon && <Icon className="h-5 w-5 text-primary" />}
-              <span>{link.title[language]}</span>
+              <span>{getTitle(link.title)}</span>
             </AccordionTrigger>
             <AccordionContent className="pb-1 pl-6">
               <div className="flex flex-col gap-1 py-1">
@@ -426,7 +434,7 @@ const MobileNav = ({
             )}
           >
             {Icon && !isSubmenu && <Icon className="h-4 w-4 text-primary" />}
-            <span>{link.title[language]}</span>
+            <span>{getTitle(link.title)}</span>
           </Link>
         </div>
       );
@@ -453,7 +461,7 @@ const MobileNav = ({
             }}
           >
             <Mail className="h-4 w-4 text-primary" />
-            <span>{t.requestOffer}</span>
+            <span>{dt("Поискай оферта")}</span>
           </Button>
 
           {calculatorEnabled && (
@@ -465,7 +473,7 @@ const MobileNav = ({
             >
               <Link href="/calculator" onClick={handleLinkClick}>
                 <Calculator className="h-4 w-4" />
-                <span>{t.calculator}</span>
+                <span>{dt("Калкулатор")}</span>
               </Link>
             </Button>
           )}

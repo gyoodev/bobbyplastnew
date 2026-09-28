@@ -11,7 +11,7 @@ import { Skeleton } from '../ui/skeleton';
 import { Badge } from '../ui/badge';
 
 const ProductPageContent = ({ product }: { product: Product | null }) => {
-    const { language } = useLanguage();
+    const { language, t: dt } = useLanguage();
     const isBG = language === 'BG';
   
     if (!product) {
@@ -34,41 +34,33 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
         );
     }
 
-    const title = isBG ? product.title_bg : product.title_en;
-    const content = isBG ? product.content_bg : product.content_en;
+    const title = isBG ? product.title_bg : (product.title_en || dt(product.title_bg));
+    const content = isBG ? product.content_bg : (product.content_en || (product.content_bg ? dt(product.content_bg) : undefined));
 
     const technicalHighlights = [
         {
             icon: ThermometerSun,
-            titleBg: "Топлинна Изолация",
-            titleEn: "Thermal Insulation",
+            title: dt("Топлинна Изолация"),
             val: "Uw до 0.85 W/m²K",
-            subBg: "Клас А++ за пасивни къщи",
-            subEn: "A++ Passive House standard",
+            sub: dt("Клас А++ за пасивни къщи"),
         },
         {
             icon: VolumeX,
-            titleBg: "Шумоизолация",
-            titleEn: "Acoustic Proofing",
-            val: "до 48 dB редукция",
-            subBg: "Пълна тишина в дома",
-            subEn: "Whisper-quiet living",
+            title: dt("Шумоизолация"),
+            val: dt("до 48 dB редукция"),
+            sub: dt("Пълна тишина в дома"),
         },
         {
             icon: Lock,
-            titleBg: "Защита от Взлом",
-            titleEn: "Burglary Resistance",
+            title: dt("Защита от Взлом"),
             val: "Клас RC2 / RC3",
-            subBg: "Многоточково заключване",
-            subEn: "Multi-point locking security",
+            sub: dt("Многоточково заключване"),
         },
         {
             icon: Gauge,
-            titleBg: "Дълговечност",
-            titleEn: "Durability",
-            val: "50+ години живот",
-            subBg: "10 г. пълна гаранция",
-            subEn: "10-year factory warranty",
+            title: dt("Дълговечност"),
+            val: dt("50+ години живот"),
+            sub: dt("10 г. пълна гаранция"),
         }
     ];
     
@@ -82,7 +74,7 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
                         <Button asChild variant="outline" size="sm" className="rounded-xl border-border/60 hover:bg-muted">
                             <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold">
                                 <ArrowLeft className="h-4 w-4" />
-                                {isBG ? '← Обратно към началната страница' : '← Back to Home'}
+                                {dt('← Обратно към началната страница')}
                             </Link>
                         </Button>
                     </div>
@@ -109,10 +101,10 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
                                 
                                 <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white">
                                     <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20">
-                                        {isBG ? "Премиум профилна серия" : "Premium profile system"}
+                                        {dt("Премиум профилна серия")}
                                     </span>
                                     <span className="text-xs font-bold text-accent">
-                                        10 {isBG ? "г. Гаранция" : "yr Warranty"}
+                                        10 {dt("г. Гаранция")}
                                     </span>
                                 </div>
                             </div>
@@ -121,11 +113,11 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
                             <div className="grid grid-cols-2 gap-3 text-xs text-muted-foreground">
                                 <div className="p-3 rounded-2xl glass-panel-elevated border border-border/40 flex items-center gap-2">
                                     <ShieldCheck className="w-4 h-4 text-accent flex-shrink-0" />
-                                    <span>{isBG ? "100% Оригинален европейски обков" : "100% Authentic hardware"}</span>
+                                    <span>{dt("100% Оригинален европейски обков")}</span>
                                 </div>
                                 <div className="p-3 rounded-2xl glass-panel-elevated border border-border/40 flex items-center gap-2">
                                     <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0" />
-                                    <span>{isBG ? "Прецизна лазерна изработка" : "Precision laser fabrication"}</span>
+                                    <span>{dt("Прецизна лазерна изработка")}</span>
                                 </div>
                             </div>
                         </div>
@@ -135,7 +127,7 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
                             <div>
                                 <Badge variant="outline" className="rounded-full px-3 py-1 bg-primary/10 border-primary/20 text-primary text-xs font-semibold mb-3">
                                     <Sparkles className="w-3.5 h-3.5 mr-1 text-accent" />
-                                    {isBG ? "Официален Каталог" : "Official Catalog"}
+                                    {dt("Официален Каталог")}
                                 </Badge>
                                 
                                 <h1 className="text-3xl md:text-5xl font-black text-foreground tracking-tight mb-4">
@@ -151,9 +143,7 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
                                     <div dangerouslySetInnerHTML={{ __html: content.replace(/\n/g, '<br />') }} />
                                 ) : (
                                     <p>
-                                        {isBG 
-                                            ? "Висококачествена профилна система BobbyPlast, осигуряваща максимална енергийна ефективност, устойчивост на атмосферни влияния и елегантна съвременна визия за всяка архитектура."
-                                            : "High-grade BobbyPlast architectural profile system delivering superior energy efficiency, structural weather-tightness, and clean contemporary aesthetics."}
+                                        {dt("Висококачествена профилна система BobbyPlast, осигуряваща максимална енергийна ефективност, устойчивост на атмосферни влияния и елегантна съвременна визия за всяка архитектура.")}
                                     </p>
                                 )}
                             </div>
@@ -166,10 +156,10 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
                                         <div key={i} className="p-3.5 rounded-2xl glass-panel-elevated border border-border/50">
                                             <div className="flex items-center gap-2 mb-1">
                                                 <Icon className="w-4 h-4 text-accent" />
-                                                <span className="text-xs font-semibold text-muted-foreground">{isBG ? th.titleBg : th.titleEn}</span>
+                                                <span className="text-xs font-semibold text-muted-foreground">{th.title}</span>
                                             </div>
                                             <p className="text-sm font-bold text-foreground">{th.val}</p>
-                                            <p className="text-[11px] text-muted-foreground">{isBG ? th.subBg : th.subEn}</p>
+                                            <p className="text-[11px] text-muted-foreground">{th.sub}</p>
                                         </div>
                                     );
                                 })}
@@ -179,7 +169,7 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
                             <div className="pt-4 flex flex-col sm:flex-row gap-3">
                                 <Button asChild size="lg" className="rounded-xl font-bold bg-primary text-primary-foreground shadow-lg shadow-primary/25 gap-2">
                                     <Link href="/calculator">
-                                        <span>{isBG ? "Изчисли цена онлайн" : "Calculate Price Online"}</span>
+                                        <span>{dt("Изчисли цена онлайн")}</span>
                                         <ArrowRight className="w-4 h-4" />
                                     </Link>
                                 </Button>
