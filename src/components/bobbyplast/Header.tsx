@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -12,9 +11,14 @@ import {
   LayoutGrid,
   Wrench,
   Building,
-  ChevronDown,
   Calculator,
   User,
+  Phone,
+  Clock,
+  Sparkles,
+  ArrowRight,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import type { NavLink as NavLinkType, Product, Service, SiteSettings } from "@/lib/types";
@@ -49,9 +53,9 @@ import {
 import { firestore } from "@/lib/firebase/client";
 import { collection, getDocs, doc, getDoc } from "firebase/firestore";
 import OfferRequestDialog from "./OfferRequestDialog";
-import { Skeleton } from "../ui/skeleton";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "next-themes";
+import { useMounted } from "@/hooks/use-mounted";
 
 const Header = () => {
   const [openMobileMenu, setOpenMobileMenu] = React.useState(false);
@@ -62,6 +66,8 @@ const Header = () => {
   const t = translations[language].mobileNav;
   const [scrolled, setScrolled] = React.useState(false);
   const pathname = usePathname();
+  const { theme, setTheme } = useTheme();
+  const mounted = useMounted();
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -73,126 +79,216 @@ const Header = () => {
 
   React.useEffect(() => {
     const fetchNavLinks = async () => {
-        try {
-            const productSnapshot = await getDocs(collection(firestore, "products"));
-            const products = productSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()})) as Product[];
-            const productSubmenu: NavLinkType[] = products.map(product => ({
-                title: { EN: product.title_en, BG: product.title_bg },
-                href: `/products/${product.id}`
-            }));
+      try {
+        const productSnapshot = await getDocs(collection(firestore, "products"));
+        const products = productSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Product[];
+        const productSubmenu: NavLinkType[] = products.map(product => ({
+          title: { EN: product.title_en || product.title_bg, BG: product.title_bg },
+          href: `/products/${product.id}`,
+        }));
 
-            const serviceSnapshot = await getDocs(collection(firestore, "services"));
-            const services = serviceSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()})) as Service[];
-            const serviceSubmenu: NavLinkType[] = services.map(service => ({
-                title: { EN: service.title_en, BG: service.title_bg },
-                href: `/services/${service.id}`
-            }));
+        const serviceSnapshot = await getDocs(collection(firestore, "services"));
+        const services = serviceSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Service[];
+        const serviceSubmenu: NavLinkType[] = services.map(service => ({
+          title: { EN: service.title_en || service.title_bg, BG: service.title_bg },
+          href: `/services/${service.id}`,
+        }));
 
-            const staticLinks: NavLinkType[] = [
-              { title: { EN: 'Home', BG: 'Начало' }, href: '/', icon: Home },
-              { title: { EN: 'About', BG: 'За нас' }, href: '/about', icon: User },
-              {
-                title: { EN: 'Products', BG: 'Продукти' },
-                href: '#',
-                icon: LayoutGrid,
-                submenu: productSubmenu
-              },
-              {
-                title: { EN: 'Services', BG: 'Услуги' },
-                href: '#',
-                icon: Wrench,
-                submenu: serviceSubmenu,
-              },
-              { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
-              { title: { EN: 'Blog', BG: 'Блог' }, href: '/blog', icon: Rss },
-              { title: { EN: 'Contact', BG: 'Контакти' }, href: '/#contact', icon: Mail }
-            ];
-            setNavLinks(staticLinks);
-        } catch (error) {
-            console.error("Error fetching nav links:", error);
-        }
-    }
+        const staticLinks: NavLinkType[] = [
+          { title: { EN: 'Home', BG: 'Начало' }, href: '/', icon: Home },
+          { title: { EN: 'About', BG: 'За нас' }, href: '/about', icon: User },
+          {
+            title: { EN: 'Products', BG: 'Продукти' },
+            href: '#',
+            icon: LayoutGrid,
+            submenu: productSubmenu,
+          },
+          {
+            title: { EN: 'Services', BG: 'Услуги' },
+            href: '#',
+            icon: Wrench,
+            submenu: serviceSubmenu,
+          },
+          { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
+          { title: { EN: 'Blog', BG: 'Блог' }, href: '/blog', icon: Rss },
+          { title: { EN: 'Contact', BG: 'Контакти' }, href: '/#contact', icon: Mail },
+        ];
+        setNavLinks(staticLinks);
+      } catch (error) {
+        console.error("Error fetching nav links:", error);
+      }
+    };
+
     const fetchSettings = async () => {
+      try {
         const settingsRef = doc(firestore, 'site_settings', 'config');
         const docSnap = await getDoc(settingsRef);
         if (docSnap.exists()) {
-            setSettings(docSnap.data() as SiteSettings);
+          setSettings(docSnap.data() as SiteSettings);
         }
-    }
+      } catch (error) {
+        console.error("Error fetching site settings:", error);
+      }
+    };
+
     fetchNavLinks();
     fetchSettings();
-  }, [])
-  
+  }, []);
+
   if (pathname.startsWith('/admin')) {
     return null;
   }
-  
-  const isHomePage = pathname === '/';
-  const isScrolledOrNotHome = scrolled || !isHomePage;
+
+  const phone = settings?.contactPhone || "+359 888 123 456";
+  const cleanPhone = phone.replace(/\s/g, '');
 
   return (
     <>
-      <header className={cn(
+      <header
+        className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          "bg-background shadow-md",
-      )}>
-         <div className="container mx-auto px-4">
-            <div className="flex h-20 items-center justify-between">
-                <div className="flex justify-start">
-                  <Link href="/" className="relative flex items-center">
-                      <Logo />
-                  </Link>
-                </div>
-                <div className="hidden items-center gap-1 md:flex flex-1 justify-center">
-                    <DesktopNav navLinks={navLinks} scrolled={true} />
-                </div>
-                <div className="hidden items-center gap-2 pl-4 md:flex flex-1 justify-end">
-                    <LanguageSwitcher variant={'ghost'} className={'text-foreground'}/>
-                    <Button size="sm" onClick={() => setIsOfferDialogOpen(true)}>
-                        <span className="hidden lg:inline">{language === "BG" ? "Контакти" : "Contact"}</span>
-                        <Mail className="lg:hidden h-4 w-4"/>
-                    </Button>
-                </div>
-                <div className="flex items-center gap-1 md:hidden">
-                    <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
-                        <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon" className={'text-primary'}>
-                                <Menu />
-                                <span className="sr-only">Open menu</span>
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col">
-                            <SheetHeader className="p-4 border-b flex flex-row items-center justify-between">
-                                <SheetTitle>
-                                    <Logo />
-                                </SheetTitle>
-                                <div className="flex items-center gap-2">
-                                <LanguageSwitcher />
-                                    <SheetClose asChild>
-                                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
-                                        <X className="h-4 w-4" />
-                                        <span className="sr-only">Close</span>
-                                        </Button>
-                                    </SheetClose>
-                                </div>
-                            </SheetHeader>
-                            <MobileNav
-                                navLinks={navLinks}
-                                setOpen={setOpenMobileMenu}
-                                onOpenOfferDialog={() => setIsOfferDialogOpen(true)}
-                                calculatorEnabled={settings?.calculatorEnabled ?? false}
-                            />
-                        </SheetContent>
-                    </Sheet>
-                </div>
+          scrolled
+            ? "glass-header shadow-md py-0"
+            : "bg-background/95 backdrop-blur-md border-b border-border/50 py-0"
+        )}
+      >
+        {/* Top Micro-Bar (Desktop Only) */}
+        <div className="hidden lg:block border-b border-border/40 bg-muted/40 py-1.5 text-xs text-muted-foreground transition-all">
+          <div className="container mx-auto px-4 flex items-center justify-between">
+            <div className="flex items-center gap-6">
+              <span className="flex items-center gap-1.5 font-medium">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                {language === 'BG' ? 'Официален партньор: Schüco • Alumil • Rehau' : 'Certified Partner: Schüco • Alumil • Rehau'}
+              </span>
+              <span className="hidden xl:flex items-center gap-1 text-muted-foreground/80">
+                <Clock className="h-3.5 w-3.5 text-primary" />
+                {language === 'BG' ? 'Пон - Петък: 08:30 - 18:00 ч.' : 'Mon - Fri: 08:30 - 18:00'}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-5">
+              <a
+                href={`tel:${cleanPhone}`}
+                className="flex items-center gap-1.5 font-semibold text-foreground hover:text-primary transition-colors"
+              >
+                <Phone className="h-3.5 w-3.5 text-primary" />
+                <span>{phone}</span>
+              </a>
+              <span className="text-border">|</span>
+              <span className="text-[11px] text-muted-foreground">
+                {language === 'BG' ? 'Гарантирано качество 25+ год.' : '25+ Years Proven Quality'}
+              </span>
             </div>
           </div>
+        </div>
+
+        {/* Main Navigation Bar */}
+        <div className="container mx-auto px-4">
+          <div className="flex h-16 sm:h-20 items-center justify-between gap-4">
+            {/* Logo */}
+            <div className="flex items-center shrink-0">
+              <Link href="/" className="relative flex items-center group transition-transform hover:scale-[1.02]">
+                <Logo />
+              </Link>
+            </div>
+
+            {/* Desktop Navigation Links */}
+            <div className="hidden md:flex items-center justify-center flex-1 px-4">
+              <DesktopNav navLinks={navLinks} />
+            </div>
+
+            {/* Right Action Cluster */}
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              {/* Theme Toggle */}
+              {mounted && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className="rounded-full h-9 w-9 text-muted-foreground hover:text-foreground"
+                  title={theme === 'dark' ? "Switch to light mode" : "Switch to dark mode"}
+                >
+                  {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
+                  <span className="sr-only">Toggle theme</span>
+                </Button>
+              )}
+
+              {/* Language Switcher */}
+              <div className="hidden sm:block">
+                <LanguageSwitcher variant="ghost" className="text-xs font-semibold rounded-full" />
+              </div>
+
+              {/* Calculator Quick Action */}
+              {settings?.calculatorEnabled && (
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="hidden xl:inline-flex rounded-full border-border/80 hover:border-primary/50 text-xs font-semibold h-9 px-3.5"
+                >
+                  <Link href="/calculator">
+                    <Calculator className="h-3.5 w-3.5 mr-1.5 text-primary" />
+                    <span>{language === 'BG' ? 'Калкулатор' : 'Calculator'}</span>
+                  </Link>
+                </Button>
+              )}
+
+              {/* Primary Quote CTA Button */}
+              <Button
+                size="sm"
+                onClick={() => setIsOfferDialogOpen(true)}
+                className="rounded-full h-9 sm:h-10 px-4 sm:px-5 font-bold text-xs sm:text-sm shadow-sm hover:shadow-md transition-all gap-1.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary/95 hover:to-blue-600/95"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-white/90" />
+                <span>{language === "BG" ? "Поискай оферта" : "Get a Quote"}</span>
+              </Button>
+
+              {/* Mobile Hamburger Button */}
+              <div className="md:hidden">
+                <Sheet open={openMobileMenu} onOpenChange={setOpenMobileMenu}>
+                  <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" className="rounded-xl h-10 w-10 text-primary">
+                      <Menu className="h-6 w-6" />
+                      <span className="sr-only">Open menu</span>
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="right" className="p-0 w-full max-w-sm flex flex-col rounded-l-3xl border-l border-border/70">
+                    <SheetHeader className="p-5 border-b flex flex-row items-center justify-between">
+                      <SheetTitle>
+                        <Logo />
+                      </SheetTitle>
+                      <div className="flex items-center gap-2">
+                        <LanguageSwitcher />
+                        <SheetClose asChild>
+                          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-secondary">
+                            <X className="h-4 w-4" />
+                            <span className="sr-only">Close</span>
+                          </Button>
+                        </SheetClose>
+                      </div>
+                    </SheetHeader>
+                    <MobileNav
+                      navLinks={navLinks}
+                      setOpen={setOpenMobileMenu}
+                      onOpenOfferDialog={() => setIsOfferDialogOpen(true)}
+                      calculatorEnabled={settings?.calculatorEnabled ?? false}
+                    />
+                  </SheetContent>
+                </Sheet>
+              </div>
+            </div>
+          </div>
+        </div>
       </header>
+
+      {/* Offer Modal Dialog */}
       <OfferRequestDialog isOpen={isOfferDialogOpen} onOpenChange={setIsOfferDialogOpen} />
     </>
   );
 };
-
 
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
@@ -204,15 +300,20 @@ const ListItem = React.forwardRef<
         <a
           ref={ref}
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            "group block select-none space-y-1 rounded-xl p-3 leading-none no-underline outline-none transition-colors hover:bg-muted/70 focus:bg-muted",
             className
           )}
           {...props}
         >
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
+          <div className="text-sm font-semibold leading-none text-foreground group-hover:text-primary transition-colors flex items-center justify-between">
+            <span>{title}</span>
+            <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary" />
+          </div>
+          {children && (
+            <p className="line-clamp-2 text-xs leading-snug text-muted-foreground mt-1">
+              {children}
+            </p>
+          )}
         </a>
       </NavigationMenuLink>
     </li>
@@ -220,128 +321,158 @@ const ListItem = React.forwardRef<
 });
 ListItem.displayName = "ListItem";
 
-const DesktopNav = ({ navLinks, scrolled }: { navLinks: NavLinkType[], scrolled: boolean }) => {
-    const { language } = useLanguage();
-    const pathname = usePathname();
-    const mounted = React.useRef(false);
+const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
+  const { language } = useLanguage();
+  const pathname = usePathname();
 
-    React.useEffect(() => {
-        mounted.current = true;
-    }, []);
+  return (
+    <NavigationMenu>
+      <NavigationMenuList className="gap-1">
+        {navLinks.map((link) => {
+          const isActive = pathname === link.href;
 
-    if (!mounted.current) {
-        return <div style={{width: "450px"}}><Skeleton className="h-10 w-full bg-white/20" /></div>;
-    }
-
-    return (
-        <NavigationMenu>
-            <NavigationMenuList>
-                {navLinks.map(link => (
-                     <NavigationMenuItem key={link.title.EN}>
-                         {link.submenu ? (
-                            <>
-                                <NavigationMenuTrigger className={cn("bg-transparent", scrolled ? "text-foreground" : "text-white hover:bg-white/10 focus:bg-white/10 data-[state=open]:bg-white/10")}>{link.title[language]}</NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-                                    {link.submenu.map((component) => (
-                                        <ListItem
-                                            key={component.title.EN}
-                                            title={component.title[language]}
-                                            href={component.href}
-                                        />
-                                    ))}
-                                    </ul>
-                                </NavigationMenuContent>
-                            </>
-                         ) : (
-                            <NavigationMenuLink asChild active={pathname === link.href}>
-                                <Link href={link.href} className={cn(navigationMenuTriggerStyle(), "bg-transparent", scrolled ? "text-foreground" : "text-white hover:bg-white/10 focus:bg-white/10", pathname === link.href && (scrolled ? "bg-accent/10 text-accent" : "bg-white/10 text-white"))}>
-                                    {link.title[language]}
-                                </Link>
-                            </NavigationMenuLink>
-                         )}
-                     </NavigationMenuItem>
-                ))}
-            </NavigationMenuList>
-        </NavigationMenu>
-    );
-}
-
-const MobileNav = ({ navLinks, setOpen, onOpenOfferDialog, calculatorEnabled }: { navLinks: NavLinkType[], setOpen: (open: boolean) => void, onOpenOfferDialog: () => void, calculatorEnabled: boolean }) => {
-    const { language } = useLanguage();
-    const pathname = usePathname();
-    const t = translations[language].mobileNav;
-
-    const handleLinkClick = (href: string) => {
-        setOpen(false);
-    };
-
-    const renderNavLinks = (links: NavLinkType[], isSubmenu = false) => {
-      return links.map((link) => {
-        const Icon = link.icon;
-        const isActive = pathname === link.href;
-
-        if (link.submenu && link.submenu.length > 0) {
           return (
-            <AccordionItem key={link.title.EN} value={link.title.EN} className="border-b-0">
-              <AccordionTrigger className="py-3 px-4 text-lg justify-start gap-4 font-semibold hover:no-underline hover:bg-muted [&>svg]:h-5 [&>svg]:w-5">
-                {Icon && <Icon />}
-                <span>{link.title[language]}</span>
-              </AccordionTrigger>
-              <AccordionContent className="pb-0 pl-8">
-                <div className="flex flex-col gap-1 py-1">
-                  {renderNavLinks(link.submenu, true)}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          );
-        }
-        return (
-          <div key={link.title.EN}>
-            <Link
-              href={link.href}
-              onClick={() => handleLinkClick(link.href)}
-              className={cn(
-                "flex items-center gap-4 py-3 px-4 text-lg font-semibold hover:bg-muted",
-                isActive && "text-primary",
-                isSubmenu && "text-base py-2"
-              )}
-            >
-              {Icon && !isSubmenu && <Icon className="h-5 w-5" />}
-              <span>{link.title[language]}</span>
-            </Link>
-          </div>
-        );
-      });
-    };
-
-    return (
-        <div className="flex-grow flex flex-col justify-between">
-            <div className="py-4 overflow-y-auto">
-                <Accordion type="multiple" className="w-full flex flex-col pt-2">
-                  {renderNavLinks(navLinks)}
-                </Accordion>
-            </div>
-             <div className="p-4 border-t bg-secondary">
-                <div className={cn("grid gap-4", calculatorEnabled ? "grid-cols-2" : "grid-cols-1")}>
-                     <Button variant="outline" size="lg" className="h-auto py-3 flex flex-col items-center justify-center text-center" onClick={() => { onOpenOfferDialog(); handleLinkClick(''); }}>
-                        <Mail size={20} className="mb-1" />
-                        <span className="text-xs font-semibold whitespace-normal">{t.requestOffer}</span>
-                    </Button>
-                    {calculatorEnabled && (
-                        <Button variant="default" size="lg" className="h-auto py-3 w-full flex flex-col items-center justify-center text-center" asChild>
-                            <Link href="/calculator" onClick={() => handleLinkClick('/calculator')}>
-                                <Calculator size={20} className="mb-1" />
-                                <span className="text-xs font-semibold whitespace-normal">{t.calculator}</span>
-                            </Link>
-                        </Button>
+            <NavigationMenuItem key={link.title.EN}>
+              {link.submenu && link.submenu.length > 0 ? (
+                <>
+                  <NavigationMenuTrigger className="bg-transparent hover:bg-muted/60 text-sm font-medium rounded-full px-3.5 py-2">
+                    {link.title[language]}
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[400px] gap-2 p-3 md:w-[500px] md:grid-cols-2 rounded-2xl">
+                      {link.submenu.map((component) => (
+                        <ListItem
+                          key={component.title.EN}
+                          title={component.title[language]}
+                          href={component.href}
+                        />
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </>
+              ) : (
+                <NavigationMenuLink asChild active={isActive}>
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      navigationMenuTriggerStyle(),
+                      "bg-transparent text-sm font-medium rounded-full px-3.5 py-2 transition-all",
+                      isActive
+                        ? "bg-primary/10 text-primary font-semibold"
+                        : "text-foreground/80 hover:text-foreground hover:bg-muted/60"
                     )}
-                </div>
-            </div>
-      </div>
-    );
+                  >
+                    {link.title[language]}
+                  </Link>
+                </NavigationMenuLink>
+              )}
+            </NavigationMenuItem>
+          );
+        })}
+      </NavigationMenuList>
+    </NavigationMenu>
+  );
+};
+
+const MobileNav = ({
+  navLinks,
+  setOpen,
+  onOpenOfferDialog,
+  calculatorEnabled,
+}: {
+  navLinks: NavLinkType[];
+  setOpen: (open: boolean) => void;
+  onOpenOfferDialog: () => void;
+  calculatorEnabled: boolean;
+}) => {
+  const { language } = useLanguage();
+  const pathname = usePathname();
+  const t = translations[language].mobileNav;
+
+  const handleLinkClick = () => {
+    setOpen(false);
   };
 
-export default Header;
+  const renderNavLinks = (links: NavLinkType[], isSubmenu = false) => {
+    return links.map((link) => {
+      const Icon = link.icon;
+      const isActive = pathname === link.href;
 
-    
+      if (link.submenu && link.submenu.length > 0) {
+        return (
+          <AccordionItem key={link.title.EN} value={link.title.EN} className="border-b-0">
+            <AccordionTrigger className="py-3 px-4 text-base justify-start gap-3 font-semibold hover:no-underline hover:bg-muted/60 rounded-xl">
+              {Icon && <Icon className="h-5 w-5 text-primary" />}
+              <span>{link.title[language]}</span>
+            </AccordionTrigger>
+            <AccordionContent className="pb-1 pl-6">
+              <div className="flex flex-col gap-1 py-1">
+                {renderNavLinks(link.submenu, true)}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        );
+      }
+
+      return (
+        <div key={link.title.EN}>
+          <Link
+            href={link.href}
+            onClick={handleLinkClick}
+            className={cn(
+              "flex items-center gap-3 py-2.5 px-4 text-sm font-semibold rounded-xl transition-colors hover:bg-muted/60",
+              isActive ? "bg-primary/10 text-primary" : "text-foreground",
+              isSubmenu && "text-xs py-2 text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {Icon && !isSubmenu && <Icon className="h-4 w-4 text-primary" />}
+            <span>{link.title[language]}</span>
+          </Link>
+        </div>
+      );
+    });
+  };
+
+  return (
+    <div className="flex-grow flex flex-col justify-between overflow-hidden">
+      <div className="py-4 px-3 overflow-y-auto space-y-1">
+        <Accordion type="multiple" className="w-full flex flex-col gap-1">
+          {renderNavLinks(navLinks)}
+        </Accordion>
+      </div>
+
+      <div className="p-4 border-t border-border/70 bg-muted/30 space-y-2.5">
+        <div className={cn("grid gap-2", calculatorEnabled ? "grid-cols-2" : "grid-cols-1")}>
+          <Button
+            variant="outline"
+            size="lg"
+            className="h-11 rounded-xl flex items-center justify-center gap-2 text-xs font-bold"
+            onClick={() => {
+              onOpenOfferDialog();
+              handleLinkClick();
+            }}
+          >
+            <Mail className="h-4 w-4 text-primary" />
+            <span>{t.requestOffer}</span>
+          </Button>
+
+          {calculatorEnabled && (
+            <Button
+              variant="default"
+              size="lg"
+              className="h-11 rounded-xl flex items-center justify-center gap-2 text-xs font-bold"
+              asChild
+            >
+              <Link href="/calculator" onClick={handleLinkClick}>
+                <Calculator className="h-4 w-4" />
+                <span>{t.calculator}</span>
+              </Link>
+            </Button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Header;

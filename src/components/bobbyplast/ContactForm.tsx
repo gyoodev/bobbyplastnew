@@ -1,4 +1,3 @@
-
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -26,6 +25,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import { translations } from "@/lib/data/translations";
+import { Loader2, Send } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -73,9 +73,7 @@ export function ContactForm() {
         title: t.successTitle,
         description: t.successDescription,
       });
-      form.reset();
-      // Keep form values after reset if needed, for example:
-      form.reset({ ...data, message: '', name: '', phone: '', email: '' });
+      form.reset({ name: '', phone: '', email: '', message: '', language: language });
     } catch (error: any) {
       toast({
         variant: "destructive",
@@ -87,16 +85,18 @@ export function ContactForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <div className="grid sm:grid-cols-2 gap-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <div className="grid sm:grid-cols-2 gap-4">
           <FormField
             control={form.control}
             name="name"
             render={({ field }) => (
-              <FormItem>
-                <FormLabel>{t.name}</FormLabel>
+              <FormItem className="space-y-1.5">
+                <FormLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {t.name}
+                </FormLabel>
                 <FormControl>
-                  <Input placeholder={t.namePlaceholder} {...field} />
+                  <Input placeholder={t.namePlaceholder} {...field} className="rounded-xl h-11 bg-muted/20" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -106,65 +106,99 @@ export function ContactForm() {
             control={form.control}
             name="phone"
             render={({ field }) => (
-              <FormItem>
-                <FormLabel>{t.phone}</FormLabel>
+              <FormItem className="space-y-1.5">
+                <FormLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {t.phone}
+                </FormLabel>
                 <FormControl>
-                  <Input placeholder="+1 234 567 890" {...field} />
+                  <Input placeholder="+359 888 123 456" {...field} className="rounded-xl h-11 bg-muted/20" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
         </div>
-        <FormField
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t.email}</FormLabel>
-              <FormControl>
-                <Input placeholder="you@example.com" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+
+        <div className="grid sm:grid-cols-2 gap-4">
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem className="space-y-1.5">
+                <FormLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {t.email}
+                </FormLabel>
+                <FormControl>
+                  <Input placeholder="you@example.com" type="email" {...field} className="rounded-xl h-11 bg-muted/20" />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="language"
+            render={({ field }) => (
+              <FormItem className="space-y-1.5">
+                <FormLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {t.language}
+                </FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger className="rounded-xl h-11 bg-muted/20">
+                      <SelectValue placeholder="Select a language" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent className="rounded-xl">
+                    <SelectItem value="BG">Български (BG)</SelectItem>
+                    <SelectItem value="EN">English (EN)</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
         <FormField
           control={form.control}
           name="message"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t.message}</FormLabel>
+            <FormItem className="space-y-1.5">
+              <FormLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {t.message}
+              </FormLabel>
               <FormControl>
-                <Textarea placeholder={t.messagePlaceholder} {...field} rows={5} />
+                <Textarea
+                  placeholder={t.messagePlaceholder}
+                  {...field}
+                  rows={4}
+                  className="rounded-xl bg-muted/20 leading-relaxed"
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <FormField
-          control={form.control}
-          name="language"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t.language}</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a language" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  <SelectItem value="EN">English</SelectItem>
-                  <SelectItem value="BG">Bulgarian</SelectItem>
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
+
+        <Button
+          type="submit"
+          size="lg"
+          className="w-full rounded-xl h-12 font-bold shadow-md hover:shadow-lg transition-all gap-2"
+          disabled={form.formState.isSubmitting}
+        >
+          {form.formState.isSubmitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>{t.submitting}</span>
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" />
+              <span>{t.submit}</span>
+            </>
           )}
-        />
-        <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? t.submitting : t.submit}
         </Button>
       </form>
     </Form>
