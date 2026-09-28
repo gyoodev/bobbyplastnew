@@ -46,16 +46,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const blogPostsSnapshot = await getDocs(collection(firestore, "blog_posts"));
     const blogRoutes = blogPostsSnapshot.docs.map(doc => {
         const post = doc.data() as BlogPost;
-        // Fallback to current date if published_at is missing or invalid
-        const lastModified = post.published_at ? new Date(post.published_at) : new Date();
-        if (isNaN(lastModified.getTime())) {
-            console.warn(`Invalid date for blog post ${post.slug}. Using current date as fallback.`);
-            return {
-                url: `${BASE_URL}/blog/${post.slug}`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly' as const,
-                priority: 0.8,
-            };
+        const rawDate = (post.published_at as any);
+        let lastModified = new Date();
+        if (rawDate?.toDate && typeof rawDate.toDate === 'function') {
+            lastModified = rawDate.toDate();
+        } else if (rawDate) {
+            const parsed = new Date(rawDate);
+            if (!isNaN(parsed.getTime())) {
+                lastModified = parsed;
+            }
         }
         return {
             url: `${BASE_URL}/blog/${post.slug}`,

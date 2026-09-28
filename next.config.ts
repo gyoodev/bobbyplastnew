@@ -3,6 +3,15 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
+  serverExternalPackages: ['genkit', '@genkit-ai/core', '@genkit-ai/googleai', 'handlebars', 'dotprompt'],
+  webpack: (config) => {
+    config.ignoreWarnings = [
+      ...(config.ignoreWarnings || []),
+      { module: /handlebars/ },
+      /require\.extensions/,
+    ];
+    return config;
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
