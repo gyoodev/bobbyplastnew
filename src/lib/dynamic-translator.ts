@@ -238,5 +238,6 @@ export function T({
   fallback?: React.ReactNode;
 }) {
   const { t } = useDynamicTranslation(lang);
-  return <>{t(children) || fallback || children}</>;
+  return React.createElement(React.Fragment, null, t(children) || fallback || children);
 }
+
