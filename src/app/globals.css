@@ -83,6 +83,21 @@ body {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .glass-header {
+    @apply backdrop-blur-xl bg-background/80 border-b border-border/60 supports-[backdrop-filter]:bg-background/60;
+  }
+  .glass-panel {
+    @apply backdrop-blur-md bg-card/75 border border-border/60 shadow-sm transition-all duration-300;
+  }
+  .glow-card {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 hover:border-primary/30;
+  }
+  .status-beacon {
+    @apply relative flex h-2 w-2;
   }
 }

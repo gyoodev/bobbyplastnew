@@ -2,16 +2,39 @@
 "use client";
 
 import { createContext, useContext, ReactNode, Dispatch, SetStateAction } from 'react';
+import type { User } from 'firebase/auth';
 
-type AdminContextType = {
+export type AdminContextType = {
+  pageTitle?: string;
   setPageTitle: Dispatch<SetStateAction<string>>;
+  user?: User | null;
+  userRole?: 'Admin' | 'Developer' | null;
+  newCounts?: {
+    submissions: number;
+    offers: number;
+    testimonials: number;
+  };
 };
 
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
 
-export const AdminProvider = ({ children, setPageTitle }: { children: ReactNode, setPageTitle: Dispatch<SetStateAction<string>> }) => {
+export const AdminProvider = ({
+  children,
+  setPageTitle,
+  pageTitle = "Dashboard",
+  user = null,
+  userRole = null,
+  newCounts = { submissions: 0, offers: 0, testimonials: 0 }
+}: {
+  children: ReactNode;
+  setPageTitle: Dispatch<SetStateAction<string>>;
+  pageTitle?: string;
+  user?: User | null;
+  userRole?: 'Admin' | 'Developer' | null;
+  newCounts?: { submissions: number; offers: number; testimonials: number };
+}) => {
   return (
-    <AdminContext.Provider value={{ setPageTitle }}>
+    <AdminContext.Provider value={{ setPageTitle, pageTitle, user, userRole, newCounts }}>
       {children}
     </AdminContext.Provider>
   );
