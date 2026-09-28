@@ -124,7 +124,7 @@ function flushQueue() {
 
 /**
  * Request dynamic translation of a single string.
- * Resolves with translated string from memory/localStorage, or fetches via Hybrid DeepL + Gemini.
+ * Resolves with translated string from memory/localStorage, or fetches via Google Gemini.
  */
 export function translateDynamic(text: string, targetLang: string = 'EN'): Promise<string> {
   const trimmed = (text || '').trim();

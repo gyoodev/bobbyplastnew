@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
-import * as deepl from 'deepl-node';
 import { ai } from '@/ai/genkit';
 
-// In-memory server cache to prevent redundant API calls
+// In-memory server cache to prevent redundant Gemini API calls
 const serverCache = new Map<string, string>();
 
 function getCacheKey(text: string, targetLang: string): string {
@@ -12,7 +11,7 @@ function getCacheKey(text: string, targetLang: string): string {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { texts, targetLang = 'EN-GB', sourceLang = 'BG' } = body;
+    const { texts, targetLang = 'EN', sourceLang = 'BG' } = body;
 
     if (!texts || !Array.isArray(texts) || texts.length === 0) {
       return NextResponse.json({ translations: [] });
@@ -40,64 +39,44 @@ export async function POST(request: Request) {
 
     // If all requested texts were already cached, return immediately
     if (missingTexts.length === 0) {
-      return NextResponse.json({ translations: results });
+      return NextResponse.json({ translations: results, cached: true });
     }
 
     let translatedBatch: string[] = [];
-    let usedProvider = 'none';
 
-    // 2. Try Primary: DeepL API
-    const authKey = process.env.DEEPL_API_KEY;
-    if (authKey && authKey.trim() !== '') {
-      try {
-        const translator = new deepl.Translator(authKey);
-        // DeepL expects 'en-GB' or 'en-US' for English target
-        const deeplTarget = targetLang.toUpperCase().startsWith('EN') ? 'en-GB' : (targetLang.toLowerCase() as deepl.TargetLanguageCode);
-        const deeplResult = await translator.translateText(
-          missingTexts,
-          sourceLang.toLowerCase() as deepl.SourceLanguageCode,
-          deeplTarget as deepl.TargetLanguageCode
-        );
+    // 2. Translate missing texts exclusively using Google Gemini AI
+    try {
+      const isEnglish = targetLang.toUpperCase().startsWith('EN');
+      const targetLangName = isEnglish ? 'British English' : targetLang;
 
-        translatedBatch = Array.isArray(deeplResult)
-          ? deeplResult.map(r => r.text)
-          : [deeplResult.text];
-        usedProvider = 'DeepL';
-      } catch (deeplErr: any) {
-        console.warn('DeepL API failed, activating Gemini AI fallback:', deeplErr?.message || deeplErr);
-      }
-    }
+      const geminiPrompt = `You are an expert Bulgarian-to-English architectural and construction manufacturing translator for BobbyPlast (PVC and Aluminum windows, doors, facades, glazing).
+Translate the following array of Bulgarian texts into clear, professional, modern ${targetLangName}.
+Preserve technical and brand names (e.g. PVC, Aluminum, RAL, Schüco, Aluplast, Rehau, Profilink, Alumil, Hebe-Schiebe, chamber, glazing).
+Return strictly a valid JSON array of strings in the exact same order and length as the input.
+Do NOT enclose the JSON in markdown code blocks or add any additional commentary.
 
-    // 3. Fallback: Google Gemini AI (via Genkit)
-    if (translatedBatch.length === 0 && process.env.GEMINI_API_KEY) {
-      try {
-        const geminiPrompt = `You are an expert Bulgarian-to-English architectural and construction manufacturing translator for BobbyPlast.
-Translate the following array of Bulgarian texts into clear, professional, modern English.
-Preserve architectural terms (e.g. PVC, Aluminum, RAL, Schüco, Alumil, Rehau, Hebe-Schiebe, chamber, glazing).
-Return strictly a valid JSON array of strings in the exact same order and length. Do NOT enclose in markdown code block ticks.
-
-Texts to translate:
+Input JSON Array:
 ${JSON.stringify(missingTexts)}`;
 
-        const response = await ai.generate({ prompt: geminiPrompt });
-        const textOutput = (response.text || '').trim();
-        const cleaned = textOutput
-          .replace(/^```json\s*/i, '')
-          .replace(/^```\s*/i, '')
-          .replace(/```\s*$/i, '')
-          .trim();
+      const response = await ai.generate({ prompt: geminiPrompt });
+      const textOutput = (response.text || '').trim();
+      const cleaned = textOutput
+        .replace(/^```json\s*/i, '')
+        .replace(/^```\s*/i, '')
+        .replace(/```\s*$/i, '')
+        .trim();
 
-        const parsed = JSON.parse(cleaned);
-        if (Array.isArray(parsed) && parsed.length === missingTexts.length) {
-          translatedBatch = parsed.map(item => String(item));
-          usedProvider = 'Gemini';
-        }
-      } catch (geminiErr: any) {
-        console.error('Gemini fallback translation failed:', geminiErr?.message || geminiErr);
+      const parsed = JSON.parse(cleaned);
+      if (Array.isArray(parsed) && parsed.length === missingTexts.length) {
+        translatedBatch = parsed.map(item => String(item));
+      } else {
+        console.warn('Gemini response array length mismatch. Fallback to individual items.');
       }
+    } catch (geminiErr: any) {
+      console.error('Gemini translation failed:', geminiErr?.message || geminiErr);
     }
 
-    // 4. Fill in results and populate cache
+    // 3. Fill in results and populate cache
     missingIndices.forEach((originalIdx, i) => {
       const translated = translatedBatch[i] || missingTexts[i];
       results[originalIdx] = translated;
@@ -107,7 +86,7 @@ ${JSON.stringify(missingTexts)}`;
 
     return NextResponse.json({
       translations: results,
-      provider: usedProvider,
+      provider: 'Gemini',
       cachedCount: texts.length - missingTexts.length,
     });
   } catch (error: any) {

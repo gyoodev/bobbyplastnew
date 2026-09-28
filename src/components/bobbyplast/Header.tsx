@@ -62,7 +62,6 @@ const Header = () => {
   const [navLinks, setNavLinks] = React.useState<NavLinkType[]>([]);
   const [settings, setSettings] = React.useState<SiteSettings | null>(null);
   const { language, t: dt } = useLanguage();
-  const t = translations[language].mobileNav;
   const [scrolled, setScrolled] = React.useState(false);
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
