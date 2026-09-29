@@ -8,9 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAnimeInView } from "@/lib/anime";
 import {
-  FileText,
-  Download,
-  ExternalLink,
   Maximize2,
   Minimize2,
   Printer,
@@ -64,10 +61,10 @@ export default function CatalogPage() {
         iframeRef.current.contentWindow.print();
         return;
       } catch (err) {
-        // Cross-origin fallback
+        // Cross-origin or plugin restriction fallback
       }
     }
-    window.open("/docs/catalog.pdf", "_blank");
+    window.print();
   };
 
   const catalogPillars = [
@@ -126,12 +123,8 @@ export default function CatalogPage() {
               {t("Разгледайте пълната продуктова гама на BobbyPlast: сертифицирани немски PVC и алуминиеви профилни системи, конструктивни разрези, технически коефициенти и богата цветова палитра.")}
             </p>
 
-            {/* Document Metadata Badges */}
+            {/* Document Badges (No raw filename) */}
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 border border-border/60 font-mono">
-                <FileText className="w-3.5 h-3.5 text-primary" />
-                PDF • 15.2 MB
-              </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 border border-border/60">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                 {t("Пълна заводска спецификация")}
@@ -168,40 +161,24 @@ export default function CatalogPage() {
             ref={viewerRef}
             className="rounded-3xl border border-border/80 bg-card shadow-2xl overflow-hidden glass-panel-elevated"
           >
-            {/* Top Toolbar */}
-            <div className="p-4 sm:p-5 border-b border-border/60 bg-muted/40 flex flex-wrap items-center justify-between gap-4">
+            {/* Top Toolbar (No raw document filename, no download button, no new window button) */}
+            <div className="p-4 sm:p-5 border-b border-border/60 bg-muted/40 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
-                  <FileText className="w-5 h-5 text-accent" />
+                  <BookOpen className="w-5 h-5 text-accent" />
                 </div>
                 <div>
-                  <div className="font-bold text-foreground text-sm sm:text-base flex items-center gap-2">
-                    <span>BobbyPlast-Catalog-2026.pdf</span>
-                    <Badge variant="outline" className="text-[10px] hidden sm:inline-flex">
-                      v2026.1
-                    </Badge>
-                  </div>
+                  <h3 className="font-bold text-foreground text-sm sm:text-base">
+                    {t("Интерактивен Преглед")}
+                  </h3>
                   <p className="text-xs text-muted-foreground hidden sm:block">
                     {t("Официално печатно издание с висока резолюция")}
                   </p>
                 </div>
               </div>
 
-              {/* Toolbar Action Buttons */}
-              <div className="flex items-center gap-2 flex-wrap">
-                <Button
-                  asChild
-                  variant="outline"
-                  size="sm"
-                  className="rounded-xl text-xs gap-1.5 h-9"
-                  title={t("Отвори в нов раздел")}
-                >
-                  <a href="/docs/catalog.pdf" target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">{t("Нов раздел")}</span>
-                  </a>
-                </Button>
-
+              {/* Toolbar Action Buttons: Fullscreen & Print */}
+              <div className="flex items-center gap-2">
                 <Button
                   type="button"
                   variant="outline"
@@ -216,25 +193,13 @@ export default function CatalogPage() {
 
                 <Button
                   type="button"
-                  variant="outline"
                   size="sm"
                   onClick={() => setIsFullscreen(true)}
-                  className="rounded-xl text-xs gap-1.5 h-9"
+                  className="rounded-xl text-xs font-bold gap-1.5 h-9 bg-primary text-primary-foreground shadow-md hover:bg-primary/90 transition-all"
                   title={t("Цял екран")}
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">{t("Цял екран")}</span>
-                </Button>
-
-                <Button
-                  asChild
-                  size="sm"
-                  className="rounded-xl text-xs font-bold gap-1.5 h-9 bg-primary text-primary-foreground shadow-md"
-                >
-                  <a href="/docs/catalog.pdf" download="BobbyPlast-Catalog-2026.pdf">
-                    <Download className="w-3.5 h-3.5" />
-                    <span>{t("Свали PDF")}</span>
-                  </a>
+                  <span>{t("Цял екран")}</span>
                 </Button>
               </div>
             </div>
@@ -244,12 +209,16 @@ export default function CatalogPage() {
               <div className="p-4 bg-primary/5 border-b border-primary/20 text-xs text-foreground flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <Info className="w-4 h-4 text-accent shrink-0" />
-                  <span>{t("За най-добро мобилно изживяване, отворете или изтеглете документа.")}</span>
+                  <span>{t("За най-удобен мобилен преглед използвайте режим на цял екран.")}</span>
                 </div>
-                <Button asChild size="sm" variant="outline" className="h-7 text-xs shrink-0 rounded-lg">
-                  <a href="/docs/catalog.pdf" target="_blank" rel="noopener noreferrer">
-                    {t("Отвори")}
-                  </a>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setIsFullscreen(true)}
+                  className="h-7 text-xs shrink-0 rounded-lg font-bold gap-1"
+                >
+                  <Maximize2 className="w-3 h-3" />
+                  <span>{t("Цял екран")}</span>
                 </Button>
               </div>
             )}
@@ -269,27 +238,17 @@ export default function CatalogPage() {
                 >
                   {/* Fallback for browsers that cannot display PDF inside iframe */}
                   <div className="flex flex-col items-center justify-center h-full p-8 text-center space-y-4">
-                    <FileText className="w-16 h-16 text-muted-foreground opacity-50" />
+                    <BookOpen className="w-16 h-16 text-muted-foreground opacity-50" />
                     <h3 className="text-lg font-bold text-foreground">
-                      {t("Вашият браузър не поддържа директен преглед на PDF.")}
+                      {t("Преглед на Каталога")}
                     </h3>
                     <p className="text-xs text-muted-foreground max-w-md">
-                      {t("Можете да изтеглите официалния каталог или да го отворите директно в нов раздел.")}
+                      {t("За по-голямо удобство отворете каталога в режим на цял екран.")}
                     </p>
-                    <div className="flex gap-3">
-                      <Button asChild className="rounded-xl">
-                        <a href="/docs/catalog.pdf" download="BobbyPlast-Catalog-2026.pdf">
-                          <Download className="w-4 h-4 mr-1.5" />
-                          {t("Свали PDF Каталог")}
-                        </a>
-                      </Button>
-                      <Button asChild variant="outline" className="rounded-xl">
-                        <a href="/docs/catalog.pdf" target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="w-4 h-4 mr-1.5" />
-                          {t("Отвори в нов раздел")}
-                        </a>
-                      </Button>
-                    </div>
+                    <Button onClick={() => setIsFullscreen(true)} className="rounded-xl">
+                      <Maximize2 className="w-4 h-4 mr-1.5" />
+                      {t("Цял екран")}
+                    </Button>
                   </div>
                 </iframe>
               </object>
@@ -302,22 +261,21 @@ export default function CatalogPage() {
                 <span>{t("Всички права запазени © 2026 BobbyPlast. Официално техническо ръководство.")}</span>
               </div>
               <div className="flex items-center gap-4">
-                <span>{t("Размер:")} 15.2 MB</span>
-                <span>{t("Формат:")} PDF (A4)</span>
+                <span>{t("Формат:")} A4</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Fullscreen Overlay Modal */}
+        {/* Fullscreen Overlay Modal (No raw filename, no download button, no new window button) */}
         {isFullscreen && (
           <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col animate-in fade-in duration-200">
             {/* Fullscreen Header */}
             <div className="px-6 py-4 bg-background/95 border-b border-border/60 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <FileText className="w-5 h-5 text-primary" />
+                <BookOpen className="w-5 h-5 text-primary" />
                 <span className="font-bold text-sm text-foreground">
-                  BobbyPlast-Catalog-2026.pdf
+                  {t("Архитектурен Каталог")}
                 </span>
                 <Badge variant="secondary" className="text-xs">
                   {t("Цял екран")}
@@ -325,12 +283,6 @@ export default function CatalogPage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <Button asChild size="sm" variant="outline" className="rounded-xl text-xs gap-1.5">
-                  <a href="/docs/catalog.pdf" download="BobbyPlast-Catalog-2026.pdf">
-                    <Download className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">{t("Свали")}</span>
-                  </a>
-                </Button>
                 <Button
                   size="sm"
                   variant="ghost"
@@ -339,7 +291,7 @@ export default function CatalogPage() {
                   title="Close (Esc)"
                 >
                   <Minimize2 className="w-4 h-4" />
-                  <span className="hidden sm:inline">{t("Затвори")}</span>
+                  <span className="hidden sm:inline">{t("Изход")}</span>
                 </Button>
                 <Button
                   size="icon"
