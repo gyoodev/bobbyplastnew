@@ -106,6 +106,7 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
     { title: dt("За нас"), href: "/about" },
     { title: dt("Продукти"), href: "/#products" },
     { title: dt("Проекти"), href: "/projects" },
+    { title: dt("Каталог 2026"), href: "/catalog" },
     { title: dt("Блог"), href: "/blog" },
     { title: dt("Контакти"), href: "/#contact" },
   ];

@@ -19,6 +19,7 @@ import {
   ArrowRight,
   Sun,
   Moon,
+  BookOpen,
 } from "lucide-react";
 import { usePathname } from 'next/navigation';
 import type { NavLink as NavLinkType, Product, Service, SiteSettings } from "@/lib/types";
@@ -108,6 +109,7 @@ const Header = () => {
             submenu: serviceSubmenu,
           },
           { title: { EN: 'Projects', BG: 'Проекти' }, href: '/projects', icon: Building },
+          { title: { EN: 'Catalog', BG: 'Каталог' }, href: '/catalog', icon: BookOpen },
           { title: { EN: 'Blog', BG: 'Блог' }, href: '/blog', icon: Rss },
           { title: { EN: 'Contact', BG: 'Контакти' }, href: '/#contact', icon: Mail },
         ];
