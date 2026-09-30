@@ -34,8 +34,14 @@ const ProductPageContent = ({ product }: { product: Product | null }) => {
         );
     }
 
-    const title = isBG ? product.title_bg : (product.title_en || dt(product.title_bg));
-    const content = isBG ? product.content_bg : (product.content_en || (product.content_bg ? dt(product.content_bg) : undefined));
+    const title = isBG 
+        ? product.title_bg 
+        : (language === 'NL' ? dt(product.title_bg) : (product.title_en || dt(product.title_bg)));
+    const content = isBG 
+        ? product.content_bg 
+        : (language === 'NL' 
+            ? (product.content_bg ? dt(product.content_bg) : undefined)
+            : (product.content_en || (product.content_bg ? dt(product.content_bg) : undefined)));
 
     const technicalHighlights = [
         {

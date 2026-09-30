@@ -154,8 +154,14 @@ export default function ProjectsPage() {
                     ) : (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {filteredProjects.map((project) => {
-                                const title = isBG ? project.title_bg : (project.title_en || dt(project.title_bg));
-                                const description = isBG ? project.description_bg : (project.description_en || (project.description_bg ? dt(project.description_bg) : undefined));
+                                const title = isBG 
+                                    ? project.title_bg 
+                                    : (language === 'NL' ? dt(project.title_bg) : (project.title_en || dt(project.title_bg)));
+                                const description = isBG 
+                                    ? project.description_bg 
+                                    : (language === 'NL' 
+                                        ? (project.description_bg ? dt(project.description_bg) : undefined) 
+                                        : (project.description_en || (project.description_bg ? dt(project.description_bg) : undefined)));
 
                                 return (
                                     <div

@@ -325,8 +325,9 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
   const { language, t: dt } = useLanguage();
   const pathname = usePathname();
 
-  const getTitle = (titleObj: { EN: string; BG: string }) => {
+  const getTitle = (titleObj: { EN?: string; BG: string; NL?: string }) => {
     if (language === 'BG') return titleObj.BG;
+    if (language === 'NL') return titleObj.NL || dt(titleObj.BG);
     return titleObj.EN || dt(titleObj.BG);
   };
 
@@ -393,8 +394,9 @@ const MobileNav = ({
   const { language, t: dt } = useLanguage();
   const pathname = usePathname();
 
-  const getTitle = (titleObj: { EN: string; BG: string }) => {
+  const getTitle = (titleObj: { EN?: string; BG: string; NL?: string }) => {
     if (language === 'BG') return titleObj.BG;
+    if (language === 'NL') return titleObj.NL || dt(titleObj.BG);
     return titleObj.EN || dt(titleObj.BG);
   };
 

@@ -17,8 +17,14 @@ import { Badge } from "../ui/badge";
 const BlogPost = ({ post }: { post: BlogPostType }) => {
   const { language, t: dt } = useLanguage();
 
-  const title = language === 'BG' ? post.title_bg : (post.title_en || dt(post.title_bg));
-  const preview = language === 'BG' ? post.preview_bg : (post.preview_en || (post.preview_bg ? dt(post.preview_bg) : undefined));
+  const title = language === 'BG' 
+    ? post.title_bg 
+    : (language === 'NL' ? dt(post.title_bg) : (post.title_en || dt(post.title_bg)));
+  const preview = language === 'BG' 
+    ? post.preview_bg 
+    : (language === 'NL' 
+        ? (post.preview_bg ? dt(post.preview_bg) : undefined) 
+        : (post.preview_en || (post.preview_bg ? dt(post.preview_bg) : undefined)));
   const dateLocale = language === 'BG' ? bg : enUS;
 
   return (

@@ -25,11 +25,15 @@ const Hero = ({ settings }: { settings: SiteSettings | null }) => {
 
   const rawTitle = language === 'BG' 
     ? settings?.hero_title_bg 
-    : (settings?.hero_title_en || (settings?.hero_title_bg ? t(settings.hero_title_bg) : undefined));
+    : (language === 'NL'
+        ? (settings?.hero_title_bg ? t(settings.hero_title_bg) : undefined)
+        : (settings?.hero_title_en || (settings?.hero_title_bg ? t(settings.hero_title_bg) : undefined)));
 
   const rawSubtitle = language === 'BG' 
     ? settings?.hero_subtitle_bg 
-    : (settings?.hero_subtitle_en || (settings?.hero_subtitle_bg ? t(settings.hero_subtitle_bg) : undefined));
+    : (language === 'NL'
+        ? (settings?.hero_subtitle_bg ? t(settings.hero_subtitle_bg) : undefined)
+        : (settings?.hero_subtitle_en || (settings?.hero_subtitle_bg ? t(settings.hero_subtitle_bg) : undefined)));
 
   const contentRef = useRef<HTMLDivElement>(null);
   const trustRef = useRef<HTMLDivElement>(null);

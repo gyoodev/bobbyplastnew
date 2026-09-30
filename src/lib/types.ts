@@ -2,11 +2,13 @@
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
-export type Language = 'EN' | 'BG';
+export type Language = 'BG' | 'EN' | 'NL';
 
 export type TranslatedString = {
-  [key in Language]: string;
-}
+  BG: string;
+  EN?: string;
+  NL?: string;
+};
 
 export type NavLink = {
   title: TranslatedString;

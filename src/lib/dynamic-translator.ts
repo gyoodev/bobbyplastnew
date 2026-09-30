@@ -18,16 +18,18 @@ function getCacheKey(text: string, targetLang: string): string {
   return `${targetLang.toUpperCase()}:::${text.trim()}`;
 }
 
-// Load cache from localStorage on client boot
+// Load cache from localStorage on client boot for all supported languages
 if (typeof window !== 'undefined') {
   try {
-    const raw = localStorage.getItem(`${STORAGE_PREFIX}EN`);
-    if (raw) {
-      const parsed: Record<string, string> = JSON.parse(raw);
-      Object.entries(parsed).forEach(([k, v]) => {
-        memoryCache.set(k, v);
-      });
-    }
+    ['EN', 'NL'].forEach((lang) => {
+      const raw = localStorage.getItem(`${STORAGE_PREFIX}${lang}`);
+      if (raw) {
+        const parsed: Record<string, string> = JSON.parse(raw);
+        Object.entries(parsed).forEach(([k, v]) => {
+          memoryCache.set(k, v);
+        });
+      }
+    });
   } catch (err) {
     console.warn('Failed to parse translation cache from localStorage', err);
   }
@@ -88,7 +90,7 @@ function flushQueue() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           texts: uniqueTexts,
-          targetLang: lang === 'EN' ? 'EN-GB' : lang,
+          targetLang: lang,
           sourceLang: 'BG',
         }),
       });

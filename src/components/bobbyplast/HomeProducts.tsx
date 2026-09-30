@@ -66,7 +66,9 @@ export const HomeProducts = () => {
         ) : (
           <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {products.map((product) => {
-              const title = isBG ? product.title_bg : (product.title_en || dt(product.title_bg));
+              const title = isBG 
+                ? product.title_bg 
+                : (language === 'NL' ? dt(product.title_bg) : (product.title_en || dt(product.title_bg)));
 
               return (
                 <div

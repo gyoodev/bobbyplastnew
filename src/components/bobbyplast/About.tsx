@@ -13,11 +13,15 @@ const About = ({ settings }: { settings: SiteSettings | null }) => {
 
   const p1 = language === 'BG' 
     ? settings?.about_p1_bg 
-    : (settings?.about_p1_en || (settings?.about_p1_bg ? t(settings.about_p1_bg) : undefined));
+    : (language === 'NL' 
+        ? (settings?.about_p1_bg ? t(settings.about_p1_bg) : undefined)
+        : (settings?.about_p1_en || (settings?.about_p1_bg ? t(settings.about_p1_bg) : undefined)));
 
   const p2 = language === 'BG' 
     ? settings?.about_p2_bg 
-    : (settings?.about_p2_en || (settings?.about_p2_bg ? t(settings.about_p2_bg) : undefined));
+    : (language === 'NL' 
+        ? (settings?.about_p2_bg ? t(settings.about_p2_bg) : undefined)
+        : (settings?.about_p2_en || (settings?.about_p2_bg ? t(settings.about_p2_bg) : undefined)));
 
   const leftRef = useAnimeInView<HTMLDivElement>({ translateY: [14, 0], duration: 500 });
   const rightRef = useAnimeInView<HTMLDivElement>({ translateY: [14, 0], duration: 500, delay: 100 });

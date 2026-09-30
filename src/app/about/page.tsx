@@ -68,19 +68,27 @@ export default function AboutPage() {
 
     const title = language === 'BG' 
         ? settings?.about_page_title_bg 
-        : (settings?.about_page_title_en || (settings?.about_page_title_bg ? dt(settings.about_page_title_bg) : undefined));
+        : (language === 'NL'
+            ? (settings?.about_page_title_bg ? dt(settings.about_page_title_bg) : undefined)
+            : (settings?.about_page_title_en || (settings?.about_page_title_bg ? dt(settings.about_page_title_bg) : undefined)));
 
     const subtitle = language === 'BG' 
         ? settings?.about_page_subtitle_bg 
-        : (settings?.about_page_subtitle_en || (settings?.about_page_subtitle_bg ? dt(settings.about_page_subtitle_bg) : undefined));
+        : (language === 'NL'
+            ? (settings?.about_page_subtitle_bg ? dt(settings.about_page_subtitle_bg) : undefined)
+            : (settings?.about_page_subtitle_en || (settings?.about_page_subtitle_bg ? dt(settings.about_page_subtitle_bg) : undefined)));
 
     const p1 = language === 'BG' 
         ? settings?.about_page_p1_bg 
-        : (settings?.about_page_p1_en || (settings?.about_page_p1_bg ? dt(settings.about_page_p1_bg) : undefined));
+        : (language === 'NL'
+            ? (settings?.about_page_p1_bg ? dt(settings.about_page_p1_bg) : undefined)
+            : (settings?.about_page_p1_en || (settings?.about_page_p1_bg ? dt(settings.about_page_p1_bg) : undefined)));
 
     const p2 = language === 'BG' 
         ? settings?.about_page_p2_bg 
-        : (settings?.about_page_p2_en || (settings?.about_page_p2_bg ? dt(settings.about_page_p2_bg) : undefined));
+        : (language === 'NL'
+            ? (settings?.about_page_p2_bg ? dt(settings.about_page_p2_bg) : undefined)
+            : (settings?.about_page_p2_en || (settings?.about_page_p2_bg ? dt(settings.about_page_p2_bg) : undefined)));
 
     const gallery = settings?.about_page_gallery || [];
 

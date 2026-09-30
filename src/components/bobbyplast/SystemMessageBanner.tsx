@@ -10,8 +10,12 @@ type SystemMessageBannerProps = {
 }
 
 export default function SystemMessageBanner({ bannerSetting }: SystemMessageBannerProps) {
-    const { language } = useLanguage();
-    const message = language === 'BG' ? bannerSetting.message_bg : bannerSetting.message_en;
+    const { language, t: dt } = useLanguage();
+    const message = language === 'BG' 
+        ? bannerSetting.message_bg 
+        : (language === 'NL' 
+            ? (bannerSetting.message_bg ? dt(bannerSetting.message_bg) : bannerSetting.message_en) 
+            : bannerSetting.message_en);
 
     if (!message) return null;
 
