@@ -51,7 +51,7 @@ export default function Home() {
           <Blog />
           <Contact settings={settings} />
         </main>
-        <Footer socialLinks={settings?.socialLinks || []} />
+        <Footer settings={settings} socialLinks={settings?.socialLinks} />
         <CookieBanner />
       </div>
   );

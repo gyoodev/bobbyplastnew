@@ -349,7 +349,7 @@ export default function CatalogPage() {
         </div>
 
       </main>
-      <Footer socialLinks={[]} />
+      <Footer />
     </div>
   );
 }

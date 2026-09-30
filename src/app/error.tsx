@@ -39,7 +39,7 @@ export default function GlobalError({
                     }
                 />
             </main>
-            <Footer socialLinks={[]} />
+            <Footer />
         </div>
     );
 }

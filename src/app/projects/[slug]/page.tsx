@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: { params: { slug: string }
             <main className="flex-grow pt-20">
                 <ProjectPageContent project={project} />
             </main>
-            <Footer socialLinks={[]} />
+            <Footer />
         </div>
     )
 }

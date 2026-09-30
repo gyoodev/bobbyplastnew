@@ -242,7 +242,7 @@ export default function ProjectsPage() {
                     )}
                 </div>
             </main>
-            <Footer socialLinks={[]} />
+            <Footer />
         </div>
     );
 }

@@ -48,7 +48,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
             <main className="flex-grow pt-20">
                 <ServicePageContent service={service} />
             </main>
-            <Footer socialLinks={[]} />
+            <Footer />
        </div>
     )
 }

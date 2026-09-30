@@ -60,7 +60,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             <main className="flex-grow pt-20">
                 <BlogPostPageContent post={post} />
             </main>
-            <Footer socialLinks={[]} />
+            <Footer />
         </div>
     )
 }

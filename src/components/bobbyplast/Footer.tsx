@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Facebook,
@@ -20,10 +21,12 @@ import {
 import Logo from "./Logo";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
-import type { SocialLink } from "@/lib/types";
+import type { SocialLink, SiteSettings } from "@/lib/types";
 import { useTheme } from "next-themes";
 import { useMounted } from "@/hooks/use-mounted";
 import { cn } from "@/lib/utils";
+import { firestore } from "@/lib/firebase/client";
+import { doc, getDoc } from "firebase/firestore";
 
 const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -43,13 +46,31 @@ const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const socialIcons: { [key: string]: React.ComponentType<any> } = {
-  Facebook: Facebook,
-  Instagram: Instagram,
-  TikTok: TikTokIcon,
-  X: XIcon,
-  LinkedIn: Linkedin,
+const getSocialIcon = (platform: string) => {
+  const p = (platform || '').trim().toLowerCase();
+  if (p === 'facebook') return Facebook;
+  if (p === 'instagram') return Instagram;
+  if (p === 'tiktok') return TikTokIcon;
+  if (p === 'x' || p === 'twitter') return XIcon;
+  if (p === 'linkedin') return Linkedin;
+  return null;
 };
+
+const formatSocialUrl = (url: string) => {
+  const trimmed = (url || '').trim();
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('//')) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+};
+
+// In-memory cache across client navigations
+let cachedSiteSettings: SiteSettings | null = null;
+
+export interface FooterProps {
+  socialLinks?: SocialLink[];
+  settings?: SiteSettings | null;
+}
 
 const ThemeSwitcher = () => {
   const { theme, setTheme } = useTheme();
@@ -99,8 +120,33 @@ const ThemeSwitcher = () => {
   );
 };
 
-const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
+const Footer = ({ socialLinks: propSocialLinks, settings: propSettings }: FooterProps = {}) => {
   const { t: dt } = useLanguage();
+  const [settings, setSettings] = useState<SiteSettings | null>(propSettings || cachedSiteSettings);
+
+  useEffect(() => {
+    if (propSettings) {
+      cachedSiteSettings = propSettings;
+      setSettings(propSettings);
+      return;
+    }
+
+    const fetchSettings = async () => {
+      try {
+        const settingsRef = doc(firestore, 'site_settings', 'config');
+        const docSnap = await getDoc(settingsRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data() as SiteSettings;
+          cachedSiteSettings = data;
+          setSettings(data);
+        }
+      } catch (error) {
+        console.error("Failed to fetch settings for Footer:", error);
+      }
+    };
+
+    fetchSettings();
+  }, [propSettings]);
 
   const quickLinks = [
     { title: dt("За нас"), href: "/about" },
@@ -127,9 +173,22 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
     { title: dt("Често задавани въпроси"), href: "/faq" },
   ];
 
-  const address = "гр. Пловдив, бул. Марица 54";
-  const phone = "+359 897 893 963";
-  const email = "office@bobbyplast.com";
+  // Social links priority: 1) database settings, 2) passed props (if non-empty)
+  const effectiveSocialLinks: SocialLink[] =
+    (settings?.socialLinks && settings.socialLinks.length > 0)
+      ? settings.socialLinks
+      : ((propSocialLinks && propSocialLinks.length > 0)
+        ? propSocialLinks
+        : []);
+
+  const activeSocialLinks = effectiveSocialLinks.filter(
+    (link) => link && link.url && link.url.trim()
+  );
+
+  const address = (settings?.address || propSettings?.address || "").trim() || "гр. София, кв. Обеля 1, ул. 106, No 12";
+  const phone = (settings?.contactPhone || propSettings?.contactPhone || "").trim() || "+359 897 893 963";
+  const email = (settings?.contactEmail || propSettings?.contactEmail || "").trim() || "bobbyplast@gmail.com";
+  const cleanPhone = phone.replace(/\s/g, '');
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
   return (
@@ -150,26 +209,34 @@ const Footer = ({ socialLinks = [] }: { socialLinks?: SocialLink[] }) => {
               {dt("Водещ производител на висок клас PVC и алуминиева дограма. 25+ години немски стандарти за енергийна ефективност и архитектурна прецизност.")}
             </p>
 
-            {/* Social Icons */}
-            <div className="flex items-center gap-2 pt-2">
-              {socialLinks.map((link) => {
-                const Icon = socialIcons[link.platform];
-                if (!Icon) return null;
-                return (
-                  <Button
-                    asChild
-                    key={link.id}
-                    variant="ghost"
-                    size="icon"
-                    className="rounded-xl h-10 w-10 bg-card border border-border/60 hover:border-primary/40 hover:text-primary transition-all shadow-xs"
-                  >
-                    <Link href={link.url} target="_blank" aria-label={link.platform}>
-                      <Icon className={link.platform.toLowerCase() === 'x' ? 'h-4 w-4' : 'h-4 w-4'} />
-                    </Link>
-                  </Button>
-                );
-              })}
-            </div>
+            {/* Social Icons from Database */}
+            {activeSocialLinks.length > 0 && (
+              <div className="flex items-center gap-2 pt-2">
+                {activeSocialLinks.map((link, idx) => {
+                  const Icon = getSocialIcon(link.platform);
+                  if (!Icon) return null;
+                  const formattedUrl = formatSocialUrl(link.url);
+                  return (
+                    <Button
+                      asChild
+                      key={link.id || idx}
+                      variant="ghost"
+                      size="icon"
+                      className="rounded-xl h-10 w-10 bg-card border border-border/60 hover:border-primary/40 hover:text-primary transition-all shadow-xs"
+                    >
+                      <a
+                        href={formattedUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={link.platform}
+                      >
+                        <Icon className={link.platform?.toLowerCase() === 'x' ? 'h-4 w-4' : 'h-4 w-4'} />
+                      </a>
+                    </Button>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="pt-2">
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 text-xs font-semibold border border-emerald-500/20">

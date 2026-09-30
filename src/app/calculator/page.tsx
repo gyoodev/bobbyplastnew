@@ -722,7 +722,7 @@ export default function CalculatorPage() {
                     </DialogContent>
                 </Dialog>
             </main>
-            <Footer socialLinks={[]} />
+            <Footer />
         </div>
     );
 }

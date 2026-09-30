@@ -119,7 +119,7 @@ export default function AboutPage() {
                         {[...Array(6)].map((_, i) => <Skeleton key={i} className="aspect-square w-full rounded-2xl" />)}
                      </div>
                 </main>
-                <Footer socialLinks={[]} />
+                <Footer />
             </div>
         );
     }
@@ -320,7 +320,7 @@ export default function AboutPage() {
                 </div>
 
             </main>
-            <Footer socialLinks={settings?.socialLinks} />
+            <Footer settings={settings} />
         </div>
     );
 }

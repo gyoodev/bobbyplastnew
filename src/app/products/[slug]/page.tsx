@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
             <main className="flex-grow pt-20">
                 <ProductPageContent product={product} />
             </main>
-            <Footer socialLinks={[]} />
+            <Footer />
         </div>
     )
 }

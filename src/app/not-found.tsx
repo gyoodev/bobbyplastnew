@@ -19,7 +19,7 @@ export default function NotFound() {
                     actionButton={<Button asChild size="lg"><Link href="/">{t("Към Начало")}</Link></Button>}
                 />
             </main>
-            <Footer socialLinks={[]} />
+            <Footer />
         </div>
     );
 }
