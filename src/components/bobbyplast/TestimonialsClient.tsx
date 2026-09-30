@@ -294,7 +294,7 @@ export const TestimonialsClient = () => {
                 {testimonials.map((testimonial) => {
                   const quote = language === 'BG' 
                     ? testimonial.quote_bg 
-                    : (language === 'NL' ? dt(testimonial.quote_bg) : (testimonial.quote_en || dt(testimonial.quote_bg)));
+                    : (testimonial.quote_bg ? dt(testimonial.quote_bg) : testimonial.quote_en);
 
                   return (
                     <CarouselItem key={testimonial.id}>

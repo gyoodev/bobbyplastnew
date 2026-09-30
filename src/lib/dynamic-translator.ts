@@ -9,9 +9,16 @@ const STORAGE_PREFIX = 'bobbyplast_dt_cache_';
 // Client-side in-memory translation cache: Map<`${targetLang}:${sourceText}`, translatedText>
 const memoryCache = new Map<string, string>();
 const listeners = new Set<() => void>();
+const inFlightSet = new Set<string>();
 
 function notifyListeners() {
-  listeners.forEach((listener) => listener());
+  listeners.forEach((listener) => {
+    try {
+      listener();
+    } catch (err) {
+      console.error('Translation listener error:', err);
+    }
+  });
 }
 
 function getCacheKey(text: string, targetLang: string): string {
@@ -118,6 +125,9 @@ function flushQueue() {
       console.warn('Real-time translation error, fallback to original text:', error);
       items.forEach((item) => item.resolve(item.text));
     } finally {
+      uniqueTexts.forEach((text) => {
+        inFlightSet.delete(getCacheKey(text, lang));
+      });
       activeRequestsCount--;
       notifyListeners();
     }
@@ -126,7 +136,7 @@ function flushQueue() {
 
 /**
  * Request dynamic translation of a single string.
- * Resolves with translated string from memory/localStorage, or fetches via Google Gemini.
+ * Resolves with translated string from memory/localStorage, or fetches via MyMemory API.
  */
 export function translateDynamic(text: string, targetLang: string = 'EN'): Promise<string> {
   const trimmed = (text || '').trim();
@@ -138,6 +148,12 @@ export function translateDynamic(text: string, targetLang: string = 'EN'): Promi
   if (memoryCache.has(key)) {
     return Promise.resolve(memoryCache.get(key)!);
   }
+
+  if (inFlightSet.has(key)) {
+    return Promise.resolve(text);
+  }
+
+  inFlightSet.add(key);
 
   return new Promise<string>((resolve, reject) => {
     queue.push({
@@ -185,7 +201,6 @@ export function getCachedTranslation(text: string, targetLang: string = 'EN'): s
  */
 export function useDynamicTranslation(currentLang: Language = 'BG') {
   const [, setTick] = useState(0);
-  const requestedSet = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     const handleUpdate = () => setTick((v) => v + 1);
@@ -205,10 +220,9 @@ export function useDynamicTranslation(currentLang: Language = 'BG') {
         return cached;
       }
 
-      // If not yet requested, trigger background translation
-      const reqKey = `${currentLang}:::${trimmed}`;
-      if (!requestedSet.current.has(reqKey)) {
-        requestedSet.current.add(reqKey);
+      // If not yet cached and not in flight, trigger background translation
+      const reqKey = `${currentLang.toUpperCase()}:::${trimmed}`;
+      if (!inFlightSet.has(reqKey)) {
         translateDynamic(trimmed, currentLang);
       }
 
@@ -242,4 +256,3 @@ export function T({
   const { t } = useDynamicTranslation(lang);
   return React.createElement(React.Fragment, null, t(children) || fallback || children);
 }
-

@@ -118,8 +118,8 @@ export default function BlogPage() {
                     ) : (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {posts.map((post) => {
-                                const title = isBG ? post.title_bg : (post.title_en || dt(post.title_bg));
-                                const preview = isBG ? post.preview_bg : (post.preview_en || (post.preview_bg ? dt(post.preview_bg) : undefined));
+                                const title = isBG ? post.title_bg : (post.title_bg ? dt(post.title_bg) : post.title_en);
+                                const preview = isBG ? post.preview_bg : (post.preview_bg ? dt(post.preview_bg) : post.preview_en);
 
                                 return (
                                     <article 

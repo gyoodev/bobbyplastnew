@@ -35,17 +35,13 @@ const ServicePageContent = ({ service }: { service: Service | null }) => {
 
     const title = isBG 
         ? service.title_bg 
-        : (language === 'NL' ? dt(service.title_bg) : (service.title_en || dt(service.title_bg)));
+        : (service.title_bg ? dt(service.title_bg) : service.title_en);
     const subtitle = isBG 
         ? service.subtitle_bg 
-        : (language === 'NL' 
-            ? (service.subtitle_bg ? dt(service.subtitle_bg) : undefined) 
-            : (service.subtitle_en || (service.subtitle_bg ? dt(service.subtitle_bg) : undefined)));
+        : (service.subtitle_bg ? dt(service.subtitle_bg) : service.subtitle_en);
     const content = isBG 
         ? service.content_bg 
-        : (language === 'NL' 
-            ? (service.content_bg ? dt(service.content_bg) : undefined) 
-            : (service.content_en || (service.content_bg ? dt(service.content_bg) : undefined)));
+        : (service.content_bg ? dt(service.content_bg) : service.content_en);
 
     const processSteps = [
         {

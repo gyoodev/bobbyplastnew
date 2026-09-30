@@ -33,15 +33,43 @@ function normalizeTargetLang(targetLang: string): { code: 'en' | 'nl'; name: str
   return { code: 'en', name: 'British English' };
 }
 
-// Fetch single translation from MyMemory API (https://mymemory.translated.net/doc/spec.php)
-async function fetchMyMemoryTranslation(text: string, targetCode: 'en' | 'nl'): Promise<string | null> {
-  // MyMemory GET requests have a recommended character limit around 450-500 chars
-  if (text.length > 450) {
-    return null; // Delegate large texts directly to Gemini fallback
+// Split long text into smart sentence chunks of max maxLen characters
+function splitTextIntoChunks(text: string, maxLen = 350): string[] {
+  const trimmed = text.trim();
+  if (trimmed.length <= maxLen) return [trimmed];
+
+  const sentences = trimmed.match(/[^.!?\n]+[.!?\n]+|[^.!?\n]+$/g) || [trimmed];
+  const chunks: string[] = [];
+  let current = '';
+
+  for (const s of sentences) {
+    if (current && (current + ' ' + s).length > maxLen) {
+      chunks.push(current.trim());
+      current = s;
+    } else {
+      current = current ? (current + ' ' + s) : s;
+    }
+  }
+
+  if (current.trim()) {
+    chunks.push(current.trim());
+  }
+
+  return chunks.length > 0 ? chunks : [trimmed];
+}
+
+// Fetch single small chunk translation from MyMemory API (https://mymemory.translated.net/doc/spec.php)
+async function fetchSingleMyMemoryChunk(chunk: string, targetCode: 'en' | 'nl'): Promise<string | null> {
+  const trimmed = chunk.trim();
+  if (!trimmed) return '';
+
+  const cacheKey = getCacheKey(trimmed, targetCode);
+  if (serverCache.has(cacheKey)) {
+    return serverCache.get(cacheKey)!;
   }
 
   try {
-    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=bg|${targetCode}&de=bobbyplast@gmail.com&mt=1`;
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=bg|${targetCode}&de=bobbyplast@gmail.com&mt=1`;
     const res = await fetch(url, {
       signal: AbortSignal.timeout(6000),
       headers: {
@@ -61,7 +89,7 @@ async function fetchMyMemoryTranslation(text: string, targetCode: 'en' | 'nl'): 
     }
 
     if (data.responseStatus === 200 && data.responseData?.translatedText) {
-      let translated = data.responseData.translatedText.trim();
+      const translated = data.responseData.translatedText.trim();
       
       // Check for MyMemory warning strings
       if (
@@ -73,14 +101,51 @@ async function fetchMyMemoryTranslation(text: string, targetCode: 'en' | 'nl'): 
         return null;
       }
 
-      return decodeHtmlEntities(translated);
+      const decoded = decodeHtmlEntities(translated);
+      serverCache.set(cacheKey, decoded);
+      return decoded;
     }
 
     return null;
   } catch (error) {
-    console.warn(`MyMemory request failed for text "${text.slice(0, 30)}...":`, error);
+    console.warn(`MyMemory request failed for chunk "${trimmed.slice(0, 30)}...":`, error);
     return null;
   }
+}
+
+// Fetch full translation from MyMemory with automatic sentence chunking
+async function fetchMyMemoryTranslation(text: string, targetCode: 'en' | 'nl'): Promise<string | null> {
+  const trimmed = text.trim();
+  if (!trimmed) return '';
+
+  const fullCacheKey = getCacheKey(trimmed, targetCode);
+  if (serverCache.has(fullCacheKey)) {
+    return serverCache.get(fullCacheKey)!;
+  }
+
+  // If text is short, fetch directly
+  if (trimmed.length <= 350) {
+    const res = await fetchSingleMyMemoryChunk(trimmed, targetCode);
+    if (res) serverCache.set(fullCacheKey, res);
+    return res;
+  }
+
+  // If text is long, split by sentences and translate each piece
+  const chunks = splitTextIntoChunks(trimmed, 350);
+  const translatedPieces: string[] = [];
+
+  for (const chunk of chunks) {
+    const res = await fetchSingleMyMemoryChunk(chunk, targetCode);
+    if (!res) {
+      // If any chunk fails, return null so Gemini can handle the full text
+      return null;
+    }
+    translatedPieces.push(res);
+  }
+
+  const combined = translatedPieces.join(' ');
+  serverCache.set(fullCacheKey, combined);
+  return combined;
 }
 
 // Concurrency helper for micro-batches
@@ -139,8 +204,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ translations: results, cached: true });
     }
 
-    // 2. Query MyMemory API with concurrency control (max 5 parallel calls)
-    const myMemoryResults = await mapConcurrent(missingTexts, 5, async (text) => {
+    // 2. Query MyMemory API with concurrency control (max 6 parallel calls)
+    const myMemoryResults = await mapConcurrent(missingTexts, 6, async (text) => {
       return fetchMyMemoryTranslation(text, targetCode);
     });
 

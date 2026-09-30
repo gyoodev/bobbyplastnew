@@ -57,12 +57,10 @@ export const ServicesClient = () => {
         const isSelected = selectedId === service.id;
         const title = language === 'BG' 
           ? service.title_bg 
-          : (language === 'NL' ? dt(service.title_bg) : (service.title_en || dt(service.title_bg)));
+          : (service.title_bg ? dt(service.title_bg) : service.title_en);
         const subtitle = language === 'BG' 
           ? service.subtitle_bg 
-          : (language === 'NL' 
-              ? (service.subtitle_bg ? dt(service.subtitle_bg) : undefined) 
-              : (service.subtitle_en || (service.subtitle_bg ? dt(service.subtitle_bg) : undefined)));
+          : (service.subtitle_bg ? dt(service.subtitle_bg) : service.subtitle_en);
 
         return (
           <div

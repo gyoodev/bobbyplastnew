@@ -68,7 +68,7 @@ export const HomeProducts = () => {
             {products.map((product) => {
               const title = isBG 
                 ? product.title_bg 
-                : (language === 'NL' ? dt(product.title_bg) : (product.title_en || dt(product.title_bg)));
+                : (product.title_bg ? dt(product.title_bg) : product.title_en);
 
               return (
                 <div

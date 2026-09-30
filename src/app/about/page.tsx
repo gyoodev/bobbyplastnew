@@ -66,29 +66,15 @@ export default function AboutPage() {
         fetchSettings();
     }, []);
 
-    const title = language === 'BG' 
-        ? settings?.about_page_title_bg 
-        : (language === 'NL'
-            ? (settings?.about_page_title_bg ? dt(settings.about_page_title_bg) : undefined)
-            : (settings?.about_page_title_en || (settings?.about_page_title_bg ? dt(settings.about_page_title_bg) : undefined)));
+    const rawTitleBg = settings?.about_page_title_bg || "За BobbyPlast – Качество без Компромиси";
+    const rawSubtitleBg = settings?.about_page_subtitle_bg || "Лидер в производството и монтажа на висок клас алуминиева и PVC дограма с доказано немско качество.";
+    const rawP1Bg = settings?.about_page_p1_bg || "BobbyPlast стартира своята дейност с ясна и категорична визия: да предостави на българския потребител дограма и фасадни решения, които покриват най-взискателните европейски стандарти за енергийна ефективност, шумоизолация и сигурност.";
+    const rawP2Bg = settings?.about_page_p2_bg || "С модерна производствена база, оборудвана с автоматизирани машини, ние контролираме всеки етап от процеса – от прецизния разкрой до финалния монтаж от сертифицирани специалисти.";
 
-    const subtitle = language === 'BG' 
-        ? settings?.about_page_subtitle_bg 
-        : (language === 'NL'
-            ? (settings?.about_page_subtitle_bg ? dt(settings.about_page_subtitle_bg) : undefined)
-            : (settings?.about_page_subtitle_en || (settings?.about_page_subtitle_bg ? dt(settings.about_page_subtitle_bg) : undefined)));
-
-    const p1 = language === 'BG' 
-        ? settings?.about_page_p1_bg 
-        : (language === 'NL'
-            ? (settings?.about_page_p1_bg ? dt(settings.about_page_p1_bg) : undefined)
-            : (settings?.about_page_p1_en || (settings?.about_page_p1_bg ? dt(settings.about_page_p1_bg) : undefined)));
-
-    const p2 = language === 'BG' 
-        ? settings?.about_page_p2_bg 
-        : (language === 'NL'
-            ? (settings?.about_page_p2_bg ? dt(settings.about_page_p2_bg) : undefined)
-            : (settings?.about_page_p2_en || (settings?.about_page_p2_bg ? dt(settings.about_page_p2_bg) : undefined)));
+    const title = language === 'BG' ? rawTitleBg : dt(rawTitleBg);
+    const subtitle = language === 'BG' ? rawSubtitleBg : dt(rawSubtitleBg);
+    const p1 = language === 'BG' ? rawP1Bg : dt(rawP1Bg);
+    const p2 = language === 'BG' ? rawP2Bg : dt(rawP2Bg);
 
     const gallery = settings?.about_page_gallery || [];
 
@@ -152,11 +138,11 @@ export default function AboutPage() {
                         </div>
 
                         <h1 className="about-header-anim text-4xl md:text-6xl font-black tracking-tight mb-6">
-                            {title || t.title}
+                            {title}
                         </h1>
 
                         <p className="about-header-anim text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                            {subtitle || t.subtitle}
+                            {subtitle}
                         </p>
                     </div>
                 </div>
@@ -167,7 +153,7 @@ export default function AboutPage() {
                         <div className="about-story-card glass-panel-elevated p-8 md:p-10 rounded-3xl border border-border/60 relative overflow-hidden flex flex-col justify-between">
                             <div className="space-y-4 text-foreground/90 leading-relaxed text-base md:text-lg">
                                 <div className="w-12 h-1.5 bg-gradient-to-r from-primary to-accent rounded-full mb-6" />
-                                <p>{p1 || t.p1}</p>
+                                <p>{p1}</p>
                             </div>
                             <div className="mt-8 pt-6 border-t border-border/40 flex items-center gap-4 text-xs text-muted-foreground">
                                 <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
@@ -183,7 +169,7 @@ export default function AboutPage() {
                         <div className="about-story-card glass-panel-elevated p-8 md:p-10 rounded-3xl border border-primary/20 bg-gradient-to-br from-card to-primary/5 relative overflow-hidden flex flex-col justify-between">
                             <div className="space-y-4 text-foreground/90 leading-relaxed text-base md:text-lg">
                                 <div className="w-12 h-1.5 bg-accent rounded-full mb-6" />
-                                <p>{p2 || t.p2}</p>
+                                <p>{p2}</p>
                             </div>
 
                             <div className="mt-8 pt-6 border-t border-border/40 flex items-center justify-between">

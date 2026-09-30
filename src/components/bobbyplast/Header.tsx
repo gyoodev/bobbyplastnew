@@ -82,14 +82,14 @@ const Header = () => {
         const productSnapshot = await getDocs(collection(firestore, "products"));
         const products = productSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Product[];
         const productSubmenu: NavLinkType[] = products.map(product => ({
-          title: { EN: product.title_en || product.title_bg, BG: product.title_bg },
+          title: { BG: product.title_bg, EN: product.title_en },
           href: `/products/${product.id}`,
         }));
 
         const serviceSnapshot = await getDocs(collection(firestore, "services"));
         const services = serviceSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Service[];
         const serviceSubmenu: NavLinkType[] = services.map(service => ({
-          title: { EN: service.title_en || service.title_bg, BG: service.title_bg },
+          title: { BG: service.title_bg, EN: service.title_en },
           href: `/services/${service.id}`,
         }));
 
@@ -327,8 +327,7 @@ const DesktopNav = ({ navLinks }: { navLinks: NavLinkType[] }) => {
 
   const getTitle = (titleObj: { EN?: string; BG: string; NL?: string }) => {
     if (language === 'BG') return titleObj.BG;
-    if (language === 'NL') return titleObj.NL || dt(titleObj.BG);
-    return titleObj.EN || dt(titleObj.BG);
+    return dt(titleObj.BG);
   };
 
   return (
@@ -396,8 +395,7 @@ const MobileNav = ({
 
   const getTitle = (titleObj: { EN?: string; BG: string; NL?: string }) => {
     if (language === 'BG') return titleObj.BG;
-    if (language === 'NL') return titleObj.NL || dt(titleObj.BG);
-    return titleObj.EN || dt(titleObj.BG);
+    return dt(titleObj.BG);
   };
 
   const handleLinkClick = () => {

@@ -20,16 +20,25 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    const savedLanguage = sessionStorage.getItem('language') as Language | null;
-    if (savedLanguage) {
-      setLanguageState(savedLanguage);
+    try {
+      const savedLanguage = (localStorage.getItem('language') || sessionStorage.getItem('language')) as Language | null;
+      if (savedLanguage && (savedLanguage === 'BG' || savedLanguage === 'EN' || savedLanguage === 'NL')) {
+        setLanguageState(savedLanguage);
+      }
+    } catch (e) {
+      console.warn('Could not read saved language from storage', e);
     }
     setIsLoaded(true);
   }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    sessionStorage.setItem('language', lang);
+    try {
+      localStorage.setItem('language', lang);
+      sessionStorage.setItem('language', lang);
+    } catch (e) {
+      console.warn('Could not persist language to storage', e);
+    }
   };
 
   const { t, translate, translateBatch, isTranslating } = useDynamicTranslation(language);

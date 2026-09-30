@@ -201,7 +201,7 @@ export default function OfferRequestDialog({
                                     <SelectItem key={service.id} value={service.id}>
                                         {isBG 
                                             ? service.title_bg 
-                                            : (language === 'NL' ? dt(service.title_bg) : (service.title_en || dt(service.title_bg)))}
+                                            : (service.title_bg ? dt(service.title_bg) : service.title_en)}
                                     </SelectItem>
                                 ))}
                             </SelectContent>

@@ -33,12 +33,10 @@ const ProjectPageContent = ({ project }: { project: Project | null }) => {
 
     const title = isBG 
         ? project.title_bg 
-        : (language === 'NL' ? dt(project.title_bg) : (project.title_en || dt(project.title_bg)));
+        : (project.title_bg ? dt(project.title_bg) : project.title_en);
     const description = isBG 
         ? project.description_bg 
-        : (language === 'NL' 
-            ? (project.description_bg ? dt(project.description_bg) : undefined) 
-            : (project.description_en || (project.description_bg ? dt(project.description_bg) : undefined)));
+        : (project.description_bg ? dt(project.description_bg) : project.description_en);
     
     return (
         <main className="flex-grow py-12 md:py-20">

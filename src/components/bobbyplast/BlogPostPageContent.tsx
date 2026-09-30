@@ -91,12 +91,10 @@ const BlogPostPageContent = ({ post: initialPost }: { post: BlogPost | null }) =
 
     const title = isBG 
         ? post.title_bg 
-        : (language === 'NL' ? dt(post.title_bg) : (post.title_en || dt(post.title_bg)));
+        : (post.title_bg ? dt(post.title_bg) : post.title_en);
     const content = isBG 
         ? post.content_bg 
-        : (language === 'NL' 
-            ? (post.content_bg ? dt(post.content_bg) : undefined) 
-            : (post.content_en || (post.content_bg ? dt(post.content_bg) : undefined)));
+        : (post.content_bg ? dt(post.content_bg) : post.content_en);
     const dateLocale = isBG ? bg : enUS;
     
     return (

@@ -14,7 +14,7 @@ const ProductCard = ({ product }: { product: (typeof products)[0] }) => {
   const { language, t } = useLanguage();
   const [isSelected, setIsSelected] = useState(false);
   const productImage = PlaceHolderImages.find((p) => p.id === product.image);
-  const title = language === 'BG' ? product.title.BG : (language === 'NL' ? t(product.title.BG) : (product.title.EN || t(product.title.BG)));
+  const title = language === 'BG' ? product.title.BG : (product.title.BG ? t(product.title.BG) : product.title.EN);
   const slug = product.title["EN"].toLowerCase().replace(/\s+/g, "-");
 
   return (
